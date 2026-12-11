@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts | Chapter III: Computer Networking">
+  <title>Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html" data-article-title="Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts" data-chapter-numeral="Chapter III" data-chapter-title="Computer Networking">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter III</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html" aria-current="page">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-3">Chapter III: Computer Networking</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="part-15-routing-internals-static-routes-and-multi-homed-hosts">Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</h1>
+<h1 id="335-routing-versus-forwarding">335. Routing Versus Forwarding</h1>
+<h2 id="335-1-routing">335.1 Routing</h2>
+<p><strong>Routing</strong> is the process of determining which paths or next hops should be used to reach destination networks.</p>
+<p>Routing information can come from:</p>
+<ul>
+<li>Directly connected interfaces</li>
+<li>Static configuration</li>
+<li>A default route</li>
+<li>Router advertisements</li>
+<li>Dynamic routing protocols</li>
+<li>Policy-routing rules</li>
+<li>Tunnel or virtual-interface configuration</li>
+</ul>
+<p>Routing constructs the information used for packet delivery.</p>
+<hr />
+<h2 id="335-2-forwarding">335.2 Forwarding</h2>
+<p><strong>Forwarding</strong> is the per-packet action of applying routing information.</p>
+<p>For each packet, a router or host determines:</p>
+<ul>
+<li>Whether the destination is local</li>
+<li>Which outgoing interface to use</li>
+<li>Which next hop to use</li>
+<li>Which source address may be appropriate</li>
+<li>Whether the packet can be forwarded</li>
+<li>Whether an error must be returned</li>
+</ul>
+<p>Simplified distinction:</p>
+<div class="highlight"><pre><span></span><code>Routing:
+Learn or configure paths.
+
+Forwarding:
+Use those paths for packets.
+</code></pre></div>
+<hr />
+<h2 id="335-3-control-plane-and-data-plane">335.3 Control plane and data plane</h2>
+<p>A useful mental model separates:</p>
+<h3 id="control-plane">Control plane</h3>
+<p>Creates and maintains routing information.</p>
+<p>Examples:</p>
+<ul>
+<li>Static-route configuration</li>
+<li>Receiving an IPv6 Router Advertisement</li>
+<li>Running a routing protocol</li>
+<li>Applying route-management policy</li>
+</ul>
+<h3 id="data-plane">Data plane</h3>
+<p>Processes actual packets using installed forwarding information.</p>
+<p>Examples:</p>
+<ul>
+<li>Longest-prefix lookup</li>
+<li>TTL decrement</li>
+<li>Next-hop resolution</li>
+<li>Packet transmission</li>
+</ul>
+<hr />
+<h2 id="335-4-route-changes-affect-later-packets">335.4 Route changes affect later packets</h2>
+<p>Suppose traffic initially uses:</p>
+<div class="highlight"><pre><span></span><code>default via 192.0.2.1 dev eth0
+</code></pre></div>
+<p>The route changes to:</p>
+<div class="highlight"><pre><span></span><code>default via 198.51.100.1 dev eth1
+</code></pre></div>
+<p>Later packets may use <code>eth1</code>.</p>
+<p>An existing TCP connection is not logically attached to one physical route, although its selected source address and NAT state may make route changes disruptive.</p>
+<hr />
+<h2 id="335-5-hosts-route-too">335.5 Hosts route too</h2>
+<p>Routing is not performed only by dedicated routers.</p>
+<p>A normal host performs route lookup for every outgoing IP packet.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Destination:
+203.0.113.20
+
+Host route result:
+via 192.0.2.1 dev eth0 src 192.0.2.10
+</code></pre></div>
+<p>The host must decide where to send the packet before the first router sees it.</p>
+<hr />
+<h2 id="questions">Questions</h2>
+<ol>
+<li>How does routing differ from forwarding?</li>
+<li>Which plane performs longest-prefix lookup for each packet?</li>
+<li>Can a normal laptop perform routing decisions?</li>
+<li>Why can a route change disrupt an existing connection?</li>
+<li>Which plane receives or installs routing information?</li>
+</ol>
+<hr />
+<h1 id="336-routing-table-entries">336. Routing Table Entries</h1>
+<h2 id="336-1-conceptual-fields">336.1 Conceptual fields</h2>
+<p>A route can contain information such as:</p>
+<div class="highlight"><pre><span></span><code>Destination prefix
+Next hop
+Outgoing interface
+Preferred source
+Metric
+Protocol or origin
+Scope
+Route type
+</code></pre></div>
+<p>Not every route displays every field.</p>
+<hr />
+<h2 id="336-2-connected-route">336.2 Connected route</h2>
+<p>An address assignment such as:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10/24 on eth0
+</code></pre></div>
+<p>commonly produces a connected route:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.0/24 dev eth0
+</code></pre></div>
+<p>Meaning:</p>
+<div class="highlight"><pre><span></span><code>Destinations in 192.0.2.0/24
+are directly reachable through eth0.
+</code></pre></div>
+<p>A next-hop router is not specified.</p>
+<hr />
+<h2 id="336-3-local-route">336.3 Local route</h2>
+<p>The operating system also recognizes addresses belonging to itself.</p>
+<p>For:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10/24
+</code></pre></div>
+<p>a local route conceptually says:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10 is owned by this host.
+Deliver matching packets locally.
+</code></pre></div>
+<p>Linux often stores these routes in a separate local routing table.</p>
+<hr />
+<h2 id="336-4-static-route-through-a-gateway">336.4 Static route through a gateway</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.0/24 via 192.0.2.254 dev eth0
+</code></pre></div>
+<p>Meaning:</p>
+<div class="highlight"><pre><span></span><code>Send packets for 203.0.113.0/24
+to router 192.0.2.254 through eth0.
+</code></pre></div>
+<p>The host resolves the MAC address of <code>192.0.2.254</code>.</p>
+<p>It does not resolve the MAC address of the final remote destination.</p>
+<hr />
+<h2 id="336-5-interface-only-route">336.5 Interface-only route</h2>
+<p>Some routes specify an outgoing interface without an explicit gateway:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.0/24 dev eth1
+</code></pre></div>
+<p>This usually means destinations are considered directly reachable through that interface.</p>
+<p>The host may attempt direct neighbor resolution for each destination.</p>
+<p>Using such a route for a network that is actually behind a router can fail.</p>
+<hr />
+<h2 id="336-6-default-route">336.6 Default route</h2>
+<p>IPv4:</p>
+<div class="highlight"><pre><span></span><code>default via 192.0.2.1 dev eth0
+</code></pre></div>
+<p>Equivalent prefix:</p>
+<div class="highlight"><pre><span></span><code>0.0.0.0/0
+</code></pre></div>
+<p>IPv6:</p>
+<div class="highlight"><pre><span></span><code>default via fe80::1 dev eth0
+</code></pre></div>
+<p>Equivalent prefix:</p>
+<div class="highlight"><pre><span></span><code>::/0
+</code></pre></div>
+<p>The default route matches every destination in that address family but loses to any more-specific match.</p>
+<hr />
+<h2 id="questions_1">Questions</h2>
+<ol>
+<li>What route commonly appears when an interface receives <code>/24</code> addressing?</li>
+<li>How does a local route differ from a connected route?</li>
+<li>Which MAC address is resolved for a gateway route?</li>
+<li>What does an interface-only route imply?</li>
+<li>Why does a default route lose to a <code>/24</code> route?</li>
+</ol>
+<hr />
+<h1 id="337-linux-routing-tables">337. Linux Routing Tables</h1>
+<h2 id="337-1-main-routing-table">337.1 Main routing table</h2>
+<p>The usual command:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route
+</code></pre></div>
+<p>displays the main IPv4 routing table.</p>
+<p>IPv6:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>route
+</code></pre></div>
+<hr />
+<h2 id="337-2-local-table">337.2 Local table</h2>
+<p>Inspect IPv4 local routes:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>show<span class="w"> </span>table<span class="w"> </span><span class="nb">local</span>
+</code></pre></div>
+<p>IPv6:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>show<span class="w"> </span>table<span class="w"> </span><span class="nb">local</span>
+</code></pre></div>
+<p>Possible route types include:</p>
+<ul>
+<li>Local host addresses</li>
+<li>Broadcast addresses</li>
+<li>Local subnet-related entries</li>
+<li>Loopback-related entries</li>
+</ul>
+<hr />
+<h2 id="337-3-all-tables">337.3 All tables</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>show<span class="w"> </span>table<span class="w"> </span>all
+</code></pre></div>
+<p>For IPv6:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>show<span class="w"> </span>table<span class="w"> </span>all
+</code></pre></div>
+<p>This is useful when policy routing or specialized network software creates routes outside the main table.</p>
+<hr />
+<h2 id="337-4-table-names">337.4 Table names</h2>
+<p>Linux commonly defines names in:</p>
+<div class="highlight"><pre><span></span><code>/etc/iproute2/rt_tables
+</code></pre></div>
+<p>Typical built-in table concepts include:</p>
+<div class="highlight"><pre><span></span><code>local
+main
+default
+</code></pre></div>
+<p>Additional tables may be assigned names or numeric IDs.</p>
+<hr />
+<h2 id="337-5-why-ip-route-may-appear-correct-while-forwarding-differs">337.5 Why <code>ip route</code> may appear correct while forwarding differs</h2>
+<p>A packet may be influenced by:</p>
+<ul>
+<li>Policy-routing rules</li>
+<li>Another route table</li>
+<li>Source-address selection</li>
+<li>Marks set by local networking components</li>
+<li>VRF or namespace context</li>
+<li>A different address family</li>
+</ul>
+<p>Therefore, inspect the actual lookup:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span>DESTINATION
+</code></pre></div>
+<p>and the rules:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>rule
+</code></pre></div>
+<hr />
+<h2 id="questions_2">Questions</h2>
+<ol>
+<li>Which table does plain <code>ip route</code> normally show?</li>
+<li>Where are host-owned addresses represented?</li>
+<li>Why might the main table not determine every packet's route?</li>
+<li>Which command displays all routing tables?</li>
+<li>Why must routing be inspected inside the relevant namespace?</li>
+</ol>
+<hr />
+<h1 id="338-longest-prefix-matching-in-detail">338. Longest-Prefix Matching in Detail</h1>
+<h2 id="338-1-matching-routes">338.1 Matching routes</h2>
+<p>Suppose the table contains:</p>
+<div class="highlight"><pre><span></span><code>0.0.0.0/0 via 192.0.2.1
+203.0.0.0/16 via 192.0.2.2
+203.0.113.0/24 via 192.0.2.3
+203.0.113.20/32 via 192.0.2.4
+</code></pre></div>
+<p>Destination:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+</code></pre></div>
+<p>All four routes match.</p>
+<p>The <code>/32</code> route wins because it has the longest prefix.</p>
+<hr />
+<h2 id="338-2-prefix-length-means-specificity">338.2 Prefix length means specificity</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th style="text-align: right;">Addresses matched</th>
+<th>Specificity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/0</code></td>
+<td style="text-align: right;">All IPv4 addresses</td>
+<td>Least specific</td>
+</tr>
+<tr>
+<td><code>/16</code></td>
+<td style="text-align: right;">65,536 addresses</td>
+<td>More specific</td>
+</tr>
+<tr>
+<td><code>/24</code></td>
+<td style="text-align: right;">256 addresses</td>
+<td>More specific</td>
+</tr>
+<tr>
+<td><code>/32</code></td>
+<td style="text-align: right;">One address</td>
+<td>Most specific</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="338-3-metric-is-considered-after-specificity">338.3 Metric is considered after specificity</h2>
+<p>Suppose:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.0/24 via 192.0.2.2 metric 500
+default via 192.0.2.1 metric 10
+</code></pre></div>
+<p>For destination <code>203.0.113.20</code>, the <code>/24</code> route wins despite its higher metric.</p>
+<p>The default route's lower metric does not override the more-specific prefix.</p>
+<hr />
+<h2 id="338-4-equal-length-candidates">338.4 Equal-length candidates</h2>
+<p>Metrics or preference values become relevant among comparable routes to the same prefix.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>default via 192.0.2.1 metric 100
+default via 198.51.100.1 metric 500
+</code></pre></div>
+<p>The lower metric is commonly preferred when both are otherwise valid.</p>
+<hr />
+<h2 id="338-5-host-route-as-exception">338.5 Host route as exception</h2>
+<p>A <code>/32</code> IPv4 or <code>/128</code> IPv6 route can direct one exact destination differently.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20/32 via 198.51.100.1 dev eth1
+default via 192.0.2.1 dev eth0
+</code></pre></div>
+<p>Only <code>203.0.113.20</code> uses <code>eth1</code>.</p>
+<hr />
+<h2 id="questions_3">Questions</h2>
+<ol>
+<li>Which route wins for an address matching <code>/0</code>, <code>/16</code>, and <code>/24</code>?</li>
+<li>Does a low-metric default override a matching <code>/24</code>?</li>
+<li>When does metric become relevant?</li>
+<li>What is an IPv4 host route?</li>
+<li>Why can one destination use a different interface from every other Internet address?</li>
+</ol>
+<hr />
+<h1 id="339-route-metrics-and-administrative-preference">339. Route Metrics and Administrative Preference</h1>
+<h2 id="339-1-metric-meaning">339.1 Metric meaning</h2>
+<p>A metric expresses a preference or cost among route candidates.</p>
+<p>On a host with two defaults:</p>
+<div class="highlight"><pre><span></span><code>default via 192.0.2.1 dev eth0 metric 100
+default via 198.51.100.1 dev wlan0 metric 600
+</code></pre></div>
+<p><code>eth0</code> is commonly preferred.</p>
+<hr />
+<h2 id="339-2-metrics-are-not-universal-physical-distance">339.2 Metrics are not universal physical distance</h2>
+<p>A metric can be influenced by:</p>
+<ul>
+<li>Interface preference</li>
+<li>Network manager policy</li>
+<li>Routing-protocol cost</li>
+<li>Administrator configuration</li>
+<li>Link type</li>
+<li>Automatically derived values</li>
+</ul>
+<p>It does not necessarily measure:</p>
+<ul>
+<li>Milliseconds</li>
+<li>Physical kilometres</li>
+<li>Available bandwidth</li>
+<li>Number of routers</li>
+</ul>
+<hr />
+<h2 id="339-3-route-origin-preference">339.3 Route origin preference</h2>
+<p>Routing systems may prefer routes based on where they came from.</p>
+<p>Possible origins include:</p>
+<ul>
+<li>Connected</li>
+<li>Static</li>
+<li>DHCP</li>
+<li>Router Advertisement</li>
+<li>Routing protocol</li>
+<li>Kernel-generated local route</li>
+</ul>
+<p>Different systems use different preference rules.</p>
+<p>At the Linux host level, inspect what is actually installed rather than assuming one universal hierarchy.</p>
+<hr />
+<h2 id="339-4-metric-can-create-backup-behavior">339.4 Metric can create backup behavior</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>default via 192.0.2.1 dev eth0 metric 100
+default via 198.51.100.1 dev wlan0 metric 600
+</code></pre></div>
+<p>If the Ethernet route is removed, the wireless route becomes the best remaining default.</p>
+<p>This is failover based on route presence, not necessarily active end-to-end health.</p>
+<hr />
+<h2 id="339-5-route-remains-while-upstream-is-broken">339.5 Route remains while upstream is broken</h2>
+<p>An Ethernet interface may remain up and retain its preferred default while:</p>
+<ul>
+<li>Gateway cannot reach the Internet</li>
+<li>Provider path is broken</li>
+<li>DNS is unavailable</li>
+<li>Remote routes fail</li>
+</ul>
+<p>The kernel may continue selecting it because the route still exists.</p>
+<p>Link state alone is not full path health.</p>
+<hr />
+<h2 id="questions_4">Questions</h2>
+<ol>
+<li>What does a route metric express?</li>
+<li>Does metric directly equal latency?</li>
+<li>How can metrics support a backup default route?</li>
+<li>Why can the preferred route remain selected despite Internet failure?</li>
+<li>Why should installed routes be observed rather than inferred from their origin?</li>
+</ol>
+<hr />
+<h1 id="340-static-route-configuration">340. Static Route Configuration</h1>
+<p>The following commands modify live routing.</p>
+<p>Use only in a controlled lab or with a recovery path.</p>
+<hr />
+<h2 id="340-1-add-a-network-route">340.1 Add a network route</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">203</span>.0.113.0/24<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>via<span class="w"> </span><span class="m">192</span>.0.2.254<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dev<span class="w"> </span>eth0
+</code></pre></div>
+<p>Meaning:</p>
+<div class="highlight"><pre><span></span><code>Reach 203.0.113.0/24
+through router 192.0.2.254 on eth0.
+</code></pre></div>
+<hr />
+<h2 id="340-2-add-a-host-route">340.2 Add a host route</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">203</span>.0.113.20/32<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>via<span class="w"> </span><span class="m">192</span>.0.2.254<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dev<span class="w"> </span>eth0
+</code></pre></div>
+<p>This affects only one IPv4 destination.</p>
+<hr />
+<h2 id="340-3-add-a-default-route">340.3 Add a default route</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>default<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>via<span class="w"> </span><span class="m">192</span>.0.2.1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dev<span class="w"> </span>eth0
+</code></pre></div>
+<hr />
+<h2 id="340-4-add-route-with-metric">340.4 Add route with metric</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>default<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>via<span class="w"> </span><span class="m">198</span>.51.100.1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dev<span class="w"> </span>eth1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>metric<span class="w"> </span><span class="m">500</span>
+</code></pre></div>
+<hr />
+<h2 id="340-5-replace-a-route">340.5 Replace a route</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">203</span>.0.113.0/24<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>via<span class="w"> </span><span class="m">192</span>.0.2.253<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dev<span class="w"> </span>eth0
+</code></pre></div>
+<p><code>replace</code> adds the route if absent or updates an existing matching route.</p>
+<hr />
+<h2 id="340-6-delete-a-route">340.6 Delete a route</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>delete<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">203</span>.0.113.0/24<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>via<span class="w"> </span><span class="m">192</span>.0.2.254<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dev<span class="w"> </span>eth0
+</code></pre></div>
+<p>Use enough attributes to identify the intended entry.</p>
+<hr />
+<h2 id="340-7-ipv6-static-route">340.7 IPv6 static route</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">2001</span>:db8:200::/48<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>via<span class="w"> </span>fe80::1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dev<span class="w"> </span>eth0
+</code></pre></div>
+<p>The interface is important because the link-local next hop is meaningful only on a specific link.</p>
+<hr />
+<h2 id="340-8-temporary-nature">340.8 Temporary nature</h2>
+<p>Commands entered with <code>ip route</code> usually modify the running kernel state only.</p>
+<p>They may disappear after:</p>
+<ul>
+<li>Reboot</li>
+<li>Interface restart</li>
+<li>Network-manager reconfiguration</li>
+<li>DHCP renewal</li>
+<li>Profile reactivation</li>
+</ul>
+<p>Persistent configuration must use the host's network-management system.</p>
+<hr />
+<h2 id="340-9-remote-access-warning">340.9 Remote-access warning</h2>
+<p>Deleting or replacing the route carrying an SSH session can immediately disconnect it.</p>
+<p>Record:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span>SSH_CLIENT_ADDRESS
+</code></pre></div>
+<p>before modifying routes remotely.</p>
+<hr />
+<h2 id="questions_5">Questions</h2>
+<ol>
+<li>How does a host route differ from a network route?</li>
+<li>Why must an IPv6 link-local gateway include an interface?</li>
+<li>What does <code>ip route replace</code> do?</li>
+<li>Why may an <code>ip route add</code> command not survive reboot?</li>
+<li>Which route should be checked before changing a remote server's routing?</li>
+</ol>
+<hr />
+<h1 id="341-recursive-next-hop-resolution">341. Recursive Next-Hop Resolution</h1>
+<h2 id="341-1-gateway-must-itself-be-reachable">341.1 Gateway must itself be reachable</h2>
+<p>Consider:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.0/24 via 192.0.2.254
+</code></pre></div>
+<p>The host must know how to reach:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.254
+</code></pre></div>
+<p>Commonly, a connected route provides:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.0/24 dev eth0
+</code></pre></div>
+<hr />
+<h2 id="341-2-invalid-gateway">341.2 Invalid gateway</h2>
+<p>Host address:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10/24
+</code></pre></div>
+<p>Attempted route:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.0/24 via 198.51.100.1 dev eth0
+</code></pre></div>
+<p><code>198.51.100.1</code> is not directly reachable through the connected <code>/24</code>.</p>
+<p>The kernel may reject the route or require special on-link handling.</p>
+<hr />
+<h2 id="341-3-on-link-assertion">341.3 On-link assertion</h2>
+<p>Linux can be told that a gateway should be treated as directly reachable even when ordinary prefix calculation does not show it.</p>
+<p>This is an advanced configuration escape hatch and should be used only when the network topology genuinely supports it.</p>
+<p>Incorrect on-link configuration causes unresolved neighbor attempts and packet loss.</p>
+<hr />
+<h2 id="341-4-route-to-gateway-versus-route-through-gateway">341.4 Route to gateway versus route through gateway</h2>
+<p>Avoid circular logic:</p>
+<div class="highlight"><pre><span></span><code>Route to 203.0.113.0/24 uses gateway 192.0.2.254
+Route to 192.0.2.254 must not depend on reaching 203.0.113.0/24 first
+</code></pre></div>
+<p>The gateway normally needs a connected or otherwise resolvable path.</p>
+<hr />
+<h2 id="questions_6">Questions</h2>
+<ol>
+<li>Why must a next-hop router itself be reachable?</li>
+<li>Which route commonly makes a local gateway reachable?</li>
+<li>What happens when an invalid gateway is configured?</li>
+<li>Why is an on-link assertion potentially dangerous?</li>
+<li>What is circular next-hop resolution?</li>
+</ol>
+<hr />
+<h1 id="342-route-scope-and-route-types">342. Route Scope and Route Types</h1>
+<h2 id="342-1-unicast-route">342.1 Unicast route</h2>
+<p>A normal unicast route forwards packets toward an interface or next hop.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.0/24 via 192.0.2.1
+</code></pre></div>
+<hr />
+<h2 id="342-2-local-route">342.2 Local route</h2>
+<p>A local route delivers packets into the host's own protocol stack.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>local 192.0.2.10 dev lo
+</code></pre></div>
+<p>Even if the address is configured on <code>eth0</code>, local delivery may be represented through a local route associated with loopback processing.</p>
+<hr />
+<h2 id="342-3-unreachable-route">342.3 Unreachable route</h2>
+<p>A route can explicitly declare a destination unreachable.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>unreachable 203.0.113.0/24
+</code></pre></div>
+<p>Packets matching it are rejected locally, often with an error.</p>
+<hr />
+<h2 id="342-4-blackhole-route">342.4 Blackhole route</h2>
+<p>A blackhole route silently discards matching packets.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>blackhole 203.0.113.0/24
+</code></pre></div>
+<p>The sender may experience timeout because no explicit error is returned.</p>
+<hr />
+<h2 id="342-5-prohibit-route">342.5 Prohibit route</h2>
+<p>A prohibit route rejects traffic as administratively disallowed.</p>
+<p>The exact error exposed to the application depends on the system.</p>
+<hr />
+<h2 id="342-6-throw-route">342.6 Throw route</h2>
+<p>In Linux policy routing, a throw route can terminate lookup in one table and allow the rule system to continue with another table.</p>
+<p>This is useful in specialized multi-table designs.</p>
+<p>It is not ordinary packet forwarding.</p>
+<hr />
+<h2 id="342-7-diagnostic-distinction">342.7 Diagnostic distinction</h2>
+<h3 id="no-matching-route">No matching route</h3>
+<p>The kernel cannot select a path.</p>
+<h3 id="explicit-unreachable-route">Explicit unreachable route</h3>
+<p>A configured route intentionally rejects the destination.</p>
+<h3 id="blackhole-route">Blackhole route</h3>
+<p>A configured route intentionally drops traffic silently.</p>
+<p>All can appear as connectivity failure, but packet capture and application errors differ.</p>
+<hr />
+<h2 id="questions_7">Questions</h2>
+<ol>
+<li>What does a local route do?</li>
+<li>How does an unreachable route differ from a blackhole route?</li>
+<li>Why can a blackhole route produce a timeout?</li>
+<li>What does a unicast route represent?</li>
+<li>Why are explicit rejection routes useful for diagnostics and policy?</li>
+</ol>
+<hr />
+<h1 id="343-source-address-selection">343. Source Address Selection</h1>
+<h2 id="343-1-outgoing-packets-need-a-source-address">343.1 Outgoing packets need a source address</h2>
+<p>When an application has not explicitly bound a source address, the kernel selects one.</p>
+<p>Selection can depend on:</p>
+<ul>
+<li>Outgoing interface</li>
+<li>Route's preferred source</li>
+<li>Destination address</li>
+<li>Address scope</li>
+<li>IPv4 or IPv6 selection rules</li>
+<li>Current address state</li>
+</ul>
+<hr />
+<h2 id="343-2-route-lookup-output">343.2 Route lookup output</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">203</span>.0.113.20
+</code></pre></div>
+<p>Conceptual result:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20 via 192.0.2.1 dev eth0 src 192.0.2.10
+</code></pre></div>
+<p>The <code>src</code> value is the address the kernel expects to use.</p>
+<hr />
+<h2 id="343-3-multi-address-host">343.3 Multi-address host</h2>
+<p>Interface:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10/24
+192.0.2.20/24
+</code></pre></div>
+<p>The kernel must choose one source for an unbound connection.</p>
+<p>A route can include a preferred source:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.0/24 via 192.0.2.1 src 192.0.2.20
+</code></pre></div>
+<hr />
+<h2 id="343-4-why-source-selection-matters">343.4 Why source selection matters</h2>
+<p>Replies are addressed to the source IP.</p>
+<p>An inappropriate source can cause:</p>
+<ul>
+<li>No return route</li>
+<li>Unexpected server policy</li>
+<li>NAT mismatch</li>
+<li>Response delivered to another interface context</li>
+<li>Application identity confusion</li>
+</ul>
+<hr />
+<h2 id="343-5-explicit-application-binding">343.5 Explicit application binding</h2>
+<p>An application can bind its outgoing socket to a local address before connecting.</p>
+<p>Example intent:</p>
+<div class="highlight"><pre><span></span><code>Use 192.0.2.20 as source
+when connecting to 203.0.113.20.
+</code></pre></div>
+<p>The route must still support that source and destination combination.</p>
+<hr />
+<h2 id="343-6-source-removed-after-socket-creation">343.6 Source removed after socket creation</h2>
+<p>If an application bound to an address that is later removed, later communication may fail or behave unpredictably depending on protocol state and operating-system handling.</p>
+<hr />
+<h2 id="questions_8">Questions</h2>
+<ol>
+<li>Which route-lookup field shows expected source selection?</li>
+<li>Why does source address affect the return path?</li>
+<li>Can an application request a specific source address?</li>
+<li>What happens if the selected source is not routed by the remote side?</li>
+<li>Why is source selection important on multi-homed hosts?</li>
+</ol>
+<hr />
+<h1 id="344-multi-homed-hosts">344. Multi-Homed Hosts</h1>
+<h2 id="344-1-what-multi-homed-means">344.1 What multi-homed means</h2>
+<p>A multi-homed host has connectivity through more than one network interface or IP path.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>eth0:
+192.0.2.10/24
+Gateway 192.0.2.1
+
+wlan0:
+198.51.100.10/24
+Gateway 198.51.100.1
+</code></pre></div>
+<hr />
+<h2 id="344-2-two-default-routes">344.2 Two default routes</h2>
+<p>Routing table:</p>
+<div class="highlight"><pre><span></span><code>default via 192.0.2.1 dev eth0 metric 100
+default via 198.51.100.1 dev wlan0 metric 600
+</code></pre></div>
+<p>New traffic normally uses <code>eth0</code>.</p>
+<hr />
+<h2 id="344-3-incoming-connection-on-secondary-interface">344.3 Incoming connection on secondary interface</h2>
+<p>A remote client connects to:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.10
+</code></pre></div>
+<p>The server receives the request on <code>wlan0</code>.</p>
+<p>The ordinary main-table default may still point through <code>eth0</code>.</p>
+<p>If the reply uses source <code>198.51.100.10</code> but exits <code>eth0</code>, the path may become asymmetric or fail upstream validation.</p>
+<hr />
+<h2 id="344-4-existing-socket-source">344.4 Existing socket source</h2>
+<p>A connected TCP socket retains its local source address.</p>
+<p>A later route lookup may select an outgoing interface that does not correspond naturally to that source.</p>
+<p>This can occur after:</p>
+<ul>
+<li>Interface priority change</li>
+<li>Route replacement</li>
+<li>Failover</li>
+<li>VPN activation</li>
+<li>Network manager update</li>
+</ul>
+<hr />
+<h2 id="344-5-multi-homing-does-not-automatically-provide-robust-failover">344.5 Multi-homing does not automatically provide robust failover</h2>
+<p>A second interface may provide another route, but active connections can still fail because of:</p>
+<ul>
+<li>Source-address change</li>
+<li>NAT state</li>
+<li>Remote tuple expectations</li>
+<li>Different DNS path</li>
+<li>Asymmetric return traffic</li>
+<li>Application binding</li>
+</ul>
+<hr />
+<h2 id="questions_9">Questions</h2>
+<ol>
+<li>What makes a host multi-homed?</li>
+<li>Which default route normally wins between metrics 100 and 600?</li>
+<li>Why can a request arriving on one interface receive a reply through another?</li>
+<li>Does a second default route guarantee existing TCP-session survival?</li>
+<li>Why can route changes conflict with a socket's selected source address?</li>
+</ol>
+<hr />
+<h1 id="345-asymmetric-routing">345. Asymmetric Routing</h1>
+<h2 id="345-1-definition">345.1 Definition</h2>
+<p>Routing is asymmetric when forward and return traffic use different paths.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Forward:
+Client → Router A → Server
+
+Return:
+Server → Router B → Client
+</code></pre></div>
+<p>Asymmetry is not inherently invalid.</p>
+<p>IP routing does not require identical paths in both directions.</p>
+<hr />
+<h2 id="345-2-when-asymmetry-works">345.2 When asymmetry works</h2>
+<p>Asymmetry can work when:</p>
+<ul>
+<li>Both directions have valid routes</li>
+<li>No stateful device requires seeing both directions</li>
+<li>Source addresses remain correct</li>
+<li>Path MTU works in both directions</li>
+<li>Application endpoints remain unchanged</li>
+</ul>
+<hr />
+<h2 id="345-3-when-asymmetry-causes-problems">345.3 When asymmetry causes problems</h2>
+<p>Problems arise when a stateful component sees only one direction.</p>
+<p>Examples:</p>
+<ul>
+<li>NAT device</li>
+<li>Stateful packet filter</li>
+<li>Connection-tracking load balancer</li>
+<li>Middlebox requiring bidirectional state</li>
+</ul>
+<p>If request passes through NAT Router A but reply uses Router B, Router B lacks the translation mapping.</p>
+<hr />
+<h2 id="345-4-asymmetric-multi-homed-server">345.4 Asymmetric multi-homed server</h2>
+<p>Server receives:</p>
+<div class="highlight"><pre><span></span><code>Client → 198.51.100.10 on wlan0
+</code></pre></div>
+<p>Reply route selects:</p>
+<div class="highlight"><pre><span></span><code>default via 192.0.2.1 dev eth0
+</code></pre></div>
+<p>The reply may leave <code>eth0</code> with source <code>198.51.100.10</code>.</p>
+<p>Possible outcomes:</p>
+<ul>
+<li>Upstream accepts and routes it</li>
+<li>Upstream rejects unexpected source</li>
+<li>Return path lacks correct routing</li>
+<li>Stateful devices drop it</li>
+<li>Client never receives it</li>
+</ul>
+<hr />
+<h2 id="345-5-diagnostic-pattern">345.5 Diagnostic pattern</h2>
+<p>Server capture:</p>
+<div class="highlight"><pre><span></span><code>SYN arrives on wlan0
+SYN-ACK leaves eth0
+</code></pre></div>
+<p>Client capture:</p>
+<div class="highlight"><pre><span></span><code>Repeated SYN
+No SYN-ACK
+</code></pre></div>
+<p>The server application may be healthy.</p>
+<p>The failure is path asymmetry or return routing.</p>
+<hr />
+<h2 id="questions_10">Questions</h2>
+<ol>
+<li>Does IP require forward and return paths to be identical?</li>
+<li>Why does NAT often require both directions through the same device?</li>
+<li>What packet pattern reveals asymmetric server reply?</li>
+<li>Can asymmetry work without stateful middleboxes?</li>
+<li>Why can a packet with a valid source still be rejected upstream?</li>
+</ol>
+<hr />
+<h1 id="346-reverse-path-validation">346. Reverse-Path Validation</h1>
+<h2 id="346-1-basic-idea">346.1 Basic idea</h2>
+<p>A host or router may check whether the source address of an incoming packet appears reachable through an expected path.</p>
+<p>This can help reject packets with implausible source addresses.</p>
+<hr />
+<h2 id="346-2-strict-conceptual-behavior">346.2 Strict conceptual behavior</h2>
+<p>A strict check asks:</p>
+<div class="highlight"><pre><span></span><code>Would the best route back to this source
+use the interface on which the packet arrived?
+</code></pre></div>
+<p>If not, the packet may be rejected.</p>
+<hr />
+<h2 id="346-3-loose-conceptual-behavior">346.3 Loose conceptual behavior</h2>
+<p>A loose check asks:</p>
+<div class="highlight"><pre><span></span><code>Does any route to this source exist?
+</code></pre></div>
+<p>This tolerates more asymmetric routing.</p>
+<hr />
+<h2 id="346-4-why-multi-homing-can-expose-the-issue">346.4 Why multi-homing can expose the issue</h2>
+<p>Packet arrives through <code>wlan0</code>.</p>
+<p>The best route to its source points through <code>eth0</code>.</p>
+<p>A strict reverse-path check may reject the packet before the application sees it.</p>
+<hr />
+<h2 id="346-5-linux-observation">346.5 Linux observation</h2>
+<p>Linux exposes reverse-path filtering settings through sysctl values such as:</p>
+<div class="highlight"><pre><span></span><code>sysctl<span class="w"> </span>net.ipv4.conf.all.rp_filter
+</code></pre></div>
+<p>and per-interface values:</p>
+<div class="highlight"><pre><span></span><code>sysctl<span class="w"> </span>net.ipv4.conf.eth0.rp_filter
+</code></pre></div>
+<p>Interpretation depends on kernel documentation and distribution configuration.</p>
+<p>Changing these values affects source validation and should not be done casually.</p>
+<hr />
+<h2 id="346-6-diagnostic-evidence">346.6 Diagnostic evidence</h2>
+<p>Symptoms can include:</p>
+<ul>
+<li>Packet visible on interface capture</li>
+<li>No socket response</li>
+<li>No ordinary application log</li>
+<li>Asymmetric route present</li>
+<li>Behavior changes between interfaces</li>
+</ul>
+<p>Packet capture hooks can observe a packet before later kernel validation drops it.</p>
+<hr />
+<h2 id="questions_11">Questions</h2>
+<ol>
+<li>What question does strict reverse-path validation ask?</li>
+<li>Why can strict validation conflict with asymmetric routing?</li>
+<li>How does loose checking differ?</li>
+<li>Can a packet appear in capture but still be dropped before socket delivery?</li>
+<li>Why should reverse-path settings not be changed without understanding the topology?</li>
+</ol>
+<hr />
+<h1 id="347-policy-routing">347. Policy Routing</h1>
+<h2 id="347-1-why-destination-only-lookup-can-be-insufficient">347.1 Why destination-only lookup can be insufficient</h2>
+<p>Ordinary routing asks:</p>
+<div class="highlight"><pre><span></span><code>Where should packets for this destination go?
+</code></pre></div>
+<p>A multi-homed host may need routing that also considers:</p>
+<ul>
+<li>Source address</li>
+<li>Incoming interface</li>
+<li>Packet mark</li>
+<li>Application-generated attributes</li>
+<li>Other policy criteria</li>
+</ul>
+<p>Linux supports policy routing through rules and multiple routing tables.</p>
+<hr />
+<h2 id="347-2-rule-processing-mental-model">347.2 Rule-processing mental model</h2>
+<div class="highlight"><pre><span></span><code>Packet lookup context
+        ↓
+Evaluate routing rules in priority order
+        ↓
+Select a routing table
+        ↓
+Perform longest-prefix match in that table
+</code></pre></div>
+<hr />
+<h2 id="347-3-inspect-rules">347.3 Inspect rules</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>rule<span class="w"> </span>show
+</code></pre></div>
+<p>Conceptual default rules may include:</p>
+<div class="highlight"><pre><span></span><code>lookup local
+lookup main
+lookup default
+</code></pre></div>
+<p>Exact priorities are displayed by the command.</p>
+<hr />
+<h2 id="347-4-source-based-rule">347.4 Source-based rule</h2>
+<p>Conceptual rule:</p>
+<div class="highlight"><pre><span></span><code>Packets sourced from 198.51.100.10
+should use routing table 200.
+</code></pre></div>
+<p>This can keep replies sourced from the secondary interface on that interface's path.</p>
+<hr />
+<h2 id="347-5-separate-routing-table">347.5 Separate routing table</h2>
+<p>Table 200 might contain:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.0/24 dev wlan0
+default via 198.51.100.1 dev wlan0
+</code></pre></div>
+<p>The main table might retain:</p>
+<div class="highlight"><pre><span></span><code>default via 192.0.2.1 dev eth0
+</code></pre></div>
+<hr />
+<h2 id="347-6-example-lab-commands">347.6 Example lab commands</h2>
+<p>These commands alter live routing and can disconnect access.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">198</span>.51.100.0/24<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dev<span class="w"> </span>wlan0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>src<span class="w"> </span><span class="m">198</span>.51.100.10<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>table<span class="w"> </span><span class="m">200</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>default<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>via<span class="w"> </span><span class="m">198</span>.51.100.1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dev<span class="w"> </span>wlan0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>table<span class="w"> </span><span class="m">200</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>rule<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>from<span class="w"> </span><span class="m">198</span>.51.100.10/32<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>table<span class="w"> </span><span class="m">200</span>
+</code></pre></div>
+<hr />
+<h2 id="347-7-inspect-table">347.7 Inspect table</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>show<span class="w"> </span>table<span class="w"> </span><span class="m">200</span>
+</code></pre></div>
+<p>Inspect a source-aware lookup:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">203</span>.0.113.20<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>from<span class="w"> </span><span class="m">198</span>.51.100.10
+</code></pre></div>
+<hr />
+<h2 id="347-8-cleanup-in-a-lab">347.8 Cleanup in a lab</h2>
+<p>Remove the rule:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>rule<span class="w"> </span>delete<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>from<span class="w"> </span><span class="m">198</span>.51.100.10/32<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>table<span class="w"> </span><span class="m">200</span>
+</code></pre></div>
+<p>Remove table routes as configured.</p>
+<p>Be exact to avoid deleting unrelated routes.</p>
+<hr />
+<h2 id="questions_12">Questions</h2>
+<ol>
+<li>Why can destination-only routing fail on a multi-homed host?</li>
+<li>What determines rule-processing order?</li>
+<li>What occurs after a rule selects a table?</li>
+<li>How can source-based routing keep replies on the expected interface?</li>
+<li>Which command tests a route lookup for a specified source?</li>
+</ol>
+<hr />
+<h1 id="348-policy-rule-priorities">348. Policy Rule Priorities</h1>
+<h2 id="348-1-ordered-evaluation">348.1 Ordered evaluation</h2>
+<p>Policy rules are evaluated by priority.</p>
+<p>Lower numeric values are commonly evaluated earlier.</p>
+<p>Inspect actual values:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>rule<span class="w"> </span>show
+</code></pre></div>
+<hr />
+<h2 id="348-2-first-successful-lookup">348.2 First successful lookup</h2>
+<p>A rule may direct lookup into a table.</p>
+<p>If that table produces a usable route, processing normally stops.</p>
+<p>If the table lacks a matching route or uses a throw route, later rules may be considered.</p>
+<hr />
+<h2 id="348-3-broad-rule-can-hide-later-rules">348.3 Broad rule can hide later rules</h2>
+<p>Suppose an early rule says:</p>
+<div class="highlight"><pre><span></span><code>All traffic uses table 100.
+</code></pre></div>
+<p>A later source-specific rule may never be reached if table 100 always provides a default route.</p>
+<p>Rule ordering is therefore critical.</p>
+<hr />
+<h2 id="348-4-local-routes-must-remain-reachable">348.4 Local routes must remain reachable</h2>
+<p>The built-in local table handles destinations owned by the host.</p>
+<p>Careless rule changes can interfere with local delivery or expected management behavior.</p>
+<p>Do not replace default rule structures without a precise design.</p>
+<hr />
+<h2 id="questions_13">Questions</h2>
+<ol>
+<li>In what order are Linux policy rules normally evaluated?</li>
+<li>Why can a broad early rule prevent a later specific rule from running?</li>
+<li>What happens when the selected table has no usable route?</li>
+<li>Why is the local routing table important?</li>
+<li>Why must both rules and their selected tables be inspected?</li>
+</ol>
+<hr />
+<h1 id="349-incoming-interface-policy">349. Incoming Interface Policy</h1>
+<h2 id="349-1-rule-by-incoming-interface">349.1 Rule by incoming interface</h2>
+<p>A router can select a routing table based on the interface on which a packet arrived.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Packets arriving on interface A
+use table A.
+</code></pre></div>
+<p>This can support multiple upstream or isolated routing contexts.</p>
+<hr />
+<h2 id="349-2-locally-generated-traffic-differs">349.2 Locally generated traffic differs</h2>
+<p>A locally generated packet did not arrive through an external ingress interface in the same sense.</p>
+<p>An incoming-interface rule may therefore not affect local application traffic.</p>
+<p>Source-based or mark-based logic may be required instead.</p>
+<hr />
+<h2 id="349-3-forwarded-versus-local-packets">349.3 Forwarded versus local packets</h2>
+<p>Two packets to the same destination can use different routing policy:</p>
+<div class="highlight"><pre><span></span><code>Forwarded packet:
+entered eth1
+
+Local packet:
+generated by server process
+</code></pre></div>
+<p>Understanding packet origin is essential.</p>
+<hr />
+<h2 id="questions_14">Questions</h2>
+<ol>
+<li>What does an incoming-interface rule match?</li>
+<li>Why may it not affect locally generated connections?</li>
+<li>Can forwarded and locally generated packets use different route tables?</li>
+<li>Why must packet origin be known during policy-routing diagnosis?</li>
+<li>Which routing criterion may be more appropriate for local replies from a secondary address?</li>
+</ol>
+<hr />
+<h1 id="350-equal-cost-multiple-paths">350. Equal-Cost Multiple Paths</h1>
+<h2 id="350-1-concept">350.1 Concept</h2>
+<p>A route can have several next hops with equal preference.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.0/24
+├── via 192.0.2.1 dev eth0
+└── via 198.51.100.1 dev eth1
+</code></pre></div>
+<p>This is commonly called Equal-Cost Multi-Path, or ECMP.</p>
+<hr />
+<h2 id="350-2-why-per-packet-alternation-is-risky">350.2 Why per-packet alternation is risky</h2>
+<p>If consecutive packets of one TCP flow alternate paths:</p>
+<ul>
+<li>They may arrive out of order</li>
+<li>Paths may have different MTUs</li>
+<li>Stateful devices may see only part of the flow</li>
+<li>Latency may vary</li>
+<li>NAT state may differ</li>
+</ul>
+<p>Systems commonly select a path using a flow-related hash rather than alternating every packet.</p>
+<hr />
+<h2 id="350-3-flow-hashing">350.3 Flow hashing</h2>
+<p>A hash may use fields such as:</p>
+<ul>
+<li>Source IP</li>
+<li>Destination IP</li>
+<li>Source port</li>
+<li>Destination port</li>
+<li>Protocol</li>
+</ul>
+<p>The goal is to keep one flow on one selected path while distributing different flows.</p>
+<hr />
+<h2 id="350-4-one-flow-does-not-use-all-path-bandwidth-automatically">350.4 One flow does not use all path bandwidth automatically</h2>
+<p>A single TCP connection may remain on one next hop.</p>
+<p>Multiple flows can be spread across several paths.</p>
+<p>Therefore, ECMP can improve aggregate capacity without doubling one flow's throughput.</p>
+<hr />
+<h2 id="350-5-path-failure">350.5 Path failure</h2>
+<p>If one next hop disappears from the installed route, new lookups can use remaining paths.</p>
+<p>Existing flows may be moved, causing:</p>
+<ul>
+<li>Reordering</li>
+<li>NAT mismatch</li>
+<li>Temporary loss</li>
+<li>Connection failure</li>
+</ul>
+<p>Behavior depends on where state exists.</p>
+<hr />
+<h2 id="questions_15">Questions</h2>
+<ol>
+<li>What does ECMP provide?</li>
+<li>Why is per-flow selection preferable to per-packet alternation?</li>
+<li>Which fields can participate in a flow hash?</li>
+<li>Does one TCP flow automatically combine the bandwidth of all equal-cost paths?</li>
+<li>Why can an ECMP path change break stateful processing?</li>
+</ol>
+<hr />
+<h1 id="351-route-caching-and-flow-consistency">351. Route Caching and Flow Consistency</h1>
+<h2 id="351-1-historical-and-modern-behavior">351.1 Historical and modern behavior</h2>
+<p>Operating systems may cache route-related decisions or retain destination information associated with sockets and flows.</p>
+<p>Exact implementation varies by kernel version.</p>
+<p>Do not assume that every packet performs an entirely independent high-level lookup with no retained context.</p>
+<hr />
+<h2 id="351-2-connected-socket-behavior">351.2 Connected socket behavior</h2>
+<p>A TCP socket retains:</p>
+<ul>
+<li>Local source address</li>
+<li>Remote destination</li>
+<li>Transport state</li>
+<li>Cached path-related information where implemented</li>
+</ul>
+<p>A routing change can invalidate or alter some path state while the socket tuple remains fixed.</p>
+<hr />
+<h2 id="351-3-neighbor-cache-is-separate">351.3 Neighbor cache is separate</h2>
+<p>Route decision:</p>
+<div class="highlight"><pre><span></span><code>Use gateway 192.0.2.1 through eth0.
+</code></pre></div>
+<p>Neighbor cache:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.1 is at MAC 52:54:00:aa:bb:01.
+</code></pre></div>
+<p>These are related but separate caches.</p>
+<p>Deleting one does not necessarily remove the other.</p>
+<hr />
+<h2 id="351-4-dns-cache-is-separate-again">351.4 DNS cache is separate again</h2>
+<p>DNS cache:</p>
+<div class="highlight"><pre><span></span><code>www.example.com → 203.0.113.20
+</code></pre></div>
+<p>Route cache or lookup:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20 via 192.0.2.1
+</code></pre></div>
+<p>Neighbor cache:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.1 → gateway MAC
+</code></pre></div>
+<p>Each stage caches different information.</p>
+<hr />
+<h2 id="questions_16">Questions</h2>
+<ol>
+<li>Does a socket retain its endpoint tuple after a route change?</li>
+<li>How does route information differ from neighbor information?</li>
+<li>Does clearing DNS cache remove an ARP entry?</li>
+<li>Why can route changes affect a fixed TCP tuple?</li>
+<li>Why should cache layers be diagnosed independently?</li>
+</ol>
+<hr />
+<h1 id="352-ipv6-default-routers">352. IPv6 Default Routers</h1>
+<h2 id="352-1-router-advertisement-installation">352.1 Router Advertisement installation</h2>
+<p>An IPv6 host may learn a default router through Router Advertisements.</p>
+<p>Example installed route:</p>
+<div class="highlight"><pre><span></span><code>default via fe80::1 dev eth0
+</code></pre></div>
+<hr />
+<h2 id="352-2-why-link-local-next-hops-are-used">352.2 Why link-local next hops are used</h2>
+<p>Routers and hosts always have link-local IPv6 addresses on suitable interfaces.</p>
+<p>Using a link-local next hop avoids dependence on the router retaining one particular global address.</p>
+<hr />
+<h2 id="352-3-interface-is-mandatory-context">352.3 Interface is mandatory context</h2>
+<p>The address:</p>
+<div class="highlight"><pre><span></span><code>fe80::1
+</code></pre></div>
+<p>can exist on several links.</p>
+<p>The route must include:</p>
+<div class="highlight"><pre><span></span><code>dev eth0
+</code></pre></div>
+<p>to identify the correct neighbor.</p>
+<hr />
+<h2 id="352-4-router-lifetime">352.4 Router lifetime</h2>
+<p>Router Advertisements include a lifetime indicating how long the sender should remain usable as a default router.</p>
+<p>If advertisements stop, the route can eventually expire.</p>
+<hr />
+<h2 id="352-5-multiple-ipv6-routers">352.5 Multiple IPv6 routers</h2>
+<p>A host may learn several default routers.</p>
+<p>Selection can consider:</p>
+<ul>
+<li>Router preference</li>
+<li>Reachability</li>
+<li>Route lifetime</li>
+<li>Implementation behavior</li>
+</ul>
+<p>A router can remain listed while its upstream path is impaired.</p>
+<hr />
+<h2 id="questions_17">Questions</h2>
+<ol>
+<li>How does an IPv6 host commonly learn a default router?</li>
+<li>Why is a link-local address suitable as a next hop?</li>
+<li>Why must the interface accompany the next hop?</li>
+<li>What happens when the router lifetime expires?</li>
+<li>Does receiving Router Advertisements prove the router has working Internet access?</li>
+</ol>
+<hr />
+<h1 id="353-redirect-messages">353. Redirect Messages</h1>
+<h2 id="353-1-purpose">353.1 Purpose</h2>
+<p>A router can inform a host that a better next hop exists for a destination on the same link.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Host sends packet to Router A.
+Router A knows Router B is a better next hop.
+Router A forwards packet and sends a redirect to host.
+</code></pre></div>
+<p>IPv4 and IPv6 have redirect mechanisms.</p>
+<hr />
+<h2 id="353-2-why-redirects-exist">353.2 Why redirects exist</h2>
+<p>They allow a host with a simple default route to learn a more direct path without running a routing protocol.</p>
+<hr />
+<h2 id="353-3-example-topology">353.3 Example topology</h2>
+<div class="mermaid">flowchart LR
+    H[Host]
+    A[Router A&lt;br/&gt;Default gateway]
+    B[Router B&lt;br/&gt;Better next hop]
+    D[Destination network]
+
+    H --&gt; A
+    H -. Same link .- B
+    A --&gt; B --&gt; D</div>
+<p>Router A may tell Host:</p>
+<div class="highlight"><pre><span></span><code>Use Router B directly for this destination.
+</code></pre></div>
+<hr />
+<h2 id="353-4-diagnostic-implications">353.4 Diagnostic implications</h2>
+<p>Redirects can reveal:</p>
+<ul>
+<li>Multiple routers on one LAN</li>
+<li>Suboptimal default-gateway choice</li>
+<li>Unexpected on-link topology</li>
+<li>Host route adjustments</li>
+</ul>
+<p>They should not be treated as a general substitute for correct routing design.</p>
+<hr />
+<h2 id="353-5-observation">353.5 Observation</h2>
+<p>Capture IPv4 ICMP:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span>icmp
+</code></pre></div>
+<p>Capture IPv6 control traffic:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span>icmp6
+</code></pre></div>
+<hr />
+<h2 id="questions_18">Questions</h2>
+<ol>
+<li>What problem does a redirect attempt to correct?</li>
+<li>Must the better next hop be reachable on the host's local link?</li>
+<li>Why can redirects indicate a suboptimal topology?</li>
+<li>Which protocols carry IPv4 and IPv6 redirect information?</li>
+<li>Do redirects replace the need for a valid initial route?</li>
+</ol>
+<hr />
+<h1 id="354-proxy-arp">354. Proxy ARP</h1>
+<h2 id="354-1-basic-idea">354.1 Basic idea</h2>
+<p>With Proxy ARP, one device answers an ARP request on behalf of another IP address.</p>
+<p>Host A asks:</p>
+<div class="highlight"><pre><span></span><code>Who has 192.0.2.20?
+</code></pre></div>
+<p>Router responds:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.20 is at Router MAC.
+</code></pre></div>
+<p>The router then forwards packets toward the real <code>192.0.2.20</code>.</p>
+<hr />
+<h2 id="354-2-why-it-exists">354.2 Why it exists</h2>
+<p>Proxy ARP can connect hosts that believe they share one directly connected subnet even though a router lies between them.</p>
+<p>It can also support specialized transition or remote-access designs.</p>
+<hr />
+<h2 id="354-3-addressing-illusion">354.3 Addressing illusion</h2>
+<p>Host A believes:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.20 is on-link.
+</code></pre></div>
+<p>Its ARP table contains the router's MAC for that destination.</p>
+<p>The router hides the Layer 3 boundary by responding at Layer 2.</p>
+<hr />
+<h2 id="354-4-operational-cost">354.4 Operational cost</h2>
+<p>Proxy ARP can make topology harder to understand because:</p>
+<ul>
+<li>Hosts do not visibly use a gateway for those destinations</li>
+<li>ARP entries point multiple IPs to one router MAC</li>
+<li>Subnet boundaries become less obvious</li>
+<li>Broadcast and neighbor behavior can be surprising</li>
+</ul>
+<p>Use explicit routing where practical.</p>
+<hr />
+<h2 id="354-5-diagnostic-clue">354.5 Diagnostic clue</h2>
+<p>Neighbor table:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.20 → 52:54:00:aa:bb:01
+192.0.2.30 → 52:54:00:aa:bb:01
+192.0.2.40 → 52:54:00:aa:bb:01
+</code></pre></div>
+<p>The shared MAC may belong to a router answering on behalf of several addresses.</p>
+<p>It can also arise from other designs, so verify with packet capture and topology knowledge.</p>
+<hr />
+<h2 id="questions_19">Questions</h2>
+<ol>
+<li>What does a Proxy ARP device answer on behalf of?</li>
+<li>Why does the host believe the remote destination is directly connected?</li>
+<li>Which MAC address appears in the host's neighbor table?</li>
+<li>Why can Proxy ARP obscure subnet boundaries?</li>
+<li>What observation suggests one router is answering for many IP addresses?</li>
+</ol>
+<hr />
+<h1 id="355-route-mtu-and-per-route-attributes">355. Route MTU and Per-Route Attributes</h1>
+<h2 id="355-1-interface-mtu-versus-path-mtu">355.1 Interface MTU versus path MTU</h2>
+<p>Interface MTU:</p>
+<div class="highlight"><pre><span></span><code>Maximum packet size accepted by one local interface.
+</code></pre></div>
+<p>Path MTU:</p>
+<div class="highlight"><pre><span></span><code>Smallest supported packet size across the complete path.
+</code></pre></div>
+<p>A route may include attributes that influence packet sizing for a destination.</p>
+<hr />
+<h2 id="355-2-route-specific-mtu">355.2 Route-specific MTU</h2>
+<p>Conceptual route:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.0/24 via 192.0.2.1 mtu 1400
+</code></pre></div>
+<p>Traffic to that prefix uses a lower MTU constraint than the interface's normal value.</p>
+<hr />
+<h2 id="355-3-why-route-mtu-may-be-used">355.3 Why route MTU may be used</h2>
+<p>Possible reasons:</p>
+<ul>
+<li>Tunnel overhead</li>
+<li>Known downstream limitation</li>
+<li>Temporary compatibility measure</li>
+<li>Specialized link characteristics</li>
+</ul>
+<p>It should not replace fixing broken Path MTU Discovery where that is possible.</p>
+<hr />
+<h2 id="355-4-tcp-mss-relationship">355.4 TCP MSS relationship</h2>
+<p>TCP can derive an MSS appropriate for the path.</p>
+<p>Lower route MTU generally reduces the payload size selected for TCP segments.</p>
+<p>For IPv4 with no options:</p>
+<div class="highlight"><pre><span></span><code>MSS ≈ MTU - 20-byte IPv4 header - 20-byte TCP header
+</code></pre></div>
+<p>For MTU 1400:</p>
+<div class="highlight"><pre><span></span><code>MSS ≈ 1360 bytes
+</code></pre></div>
+<hr />
+<h2 id="355-5-observe-route-details">355.5 Observe route details</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">203</span>.0.113.20
+</code></pre></div>
+<p>Extended route or socket information may reveal MTU and MSS-related state depending on system version.</p>
+<hr />
+<h2 id="questions_20">Questions</h2>
+<ol>
+<li>How does interface MTU differ from path MTU?</li>
+<li>Why might one route use a smaller MTU than the interface?</li>
+<li>What approximate IPv4 TCP MSS corresponds to MTU 1400?</li>
+<li>Why is route MTU not the preferred fix for every PMTU failure?</li>
+<li>How can route attributes influence TCP segmentation?</li>
+</ol>
+<hr />
+<h1 id="356-routing-and-nat-interaction">356. Routing and NAT Interaction</h1>
+<h2 id="356-1-route-selection-commonly-precedes-source-translation">356.1 Route selection commonly precedes source translation</h2>
+<p>For an outbound packet, the system generally determines:</p>
+<div class="highlight"><pre><span></span><code>Where will this packet leave?
+</code></pre></div>
+<p>Then source-NAT policy can use the selected path and interface.</p>
+<p>Exact internal hook order depends on implementation, but route and translation are tightly related.</p>
+<hr />
+<h2 id="356-2-translation-can-require-another-route-decision">356.2 Translation can require another route decision</h2>
+<p>Destination NAT changes the destination address.</p>
+<p>After destination translation:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:8443
+        ↓
+192.168.1.50:443
+</code></pre></div>
+<p>the system must route toward the translated private destination.</p>
+<hr />
+<h2 id="356-3-policy-routing-and-marks">356.3 Policy routing and marks</h2>
+<p>A translation or packet-processing system may assign metadata that later affects route selection.</p>
+<p>Conversely, the selected route can determine which NAT rule applies.</p>
+<p>This creates dependencies between:</p>
+<ul>
+<li>Routing rules</li>
+<li>Route tables</li>
+<li>NAT state</li>
+<li>Interface selection</li>
+</ul>
+<hr />
+<h2 id="356-4-asymmetric-nat-failure">356.4 Asymmetric NAT failure</h2>
+<p>Forward packet:</p>
+<div class="highlight"><pre><span></span><code>Client → NAT Router A → Server
+</code></pre></div>
+<p>Reply:</p>
+<div class="highlight"><pre><span></span><code>Server → Router B
+</code></pre></div>
+<p>Router B lacks Router A's mapping.</p>
+<p>The reply cannot be translated back correctly.</p>
+<hr />
+<h2 id="356-5-multi-homed-nat-gateway">356.5 Multi-homed NAT gateway</h2>
+<p>A gateway with two public links needs consistent decisions for:</p>
+<ul>
+<li>Chosen public source address</li>
+<li>Outgoing provider</li>
+<li>Return path</li>
+<li>Translation state</li>
+<li>Policy table</li>
+</ul>
+<p>A default-route change can invalidate active translated sessions.</p>
+<hr />
+<h2 id="questions_21">Questions</h2>
+<ol>
+<li>Why does destination NAT require routing toward the translated address?</li>
+<li>How can selected interface influence source NAT?</li>
+<li>Why must replies return through the device holding NAT state?</li>
+<li>What can happen to active sessions after a public default-route change?</li>
+<li>Why are routing and translation troubles often interdependent?</li>
+</ol>
+<hr />
+<h1 id="357-routing-loops">357. Routing Loops</h1>
+<h2 id="357-1-how-an-ip-loop-forms">357.1 How an IP loop forms</h2>
+<p>Router A sends a destination to Router B.</p>
+<p>Router B sends the same destination back to Router A.</p>
+<div class="mermaid">flowchart LR
+    A[Router A]
+    B[Router B]
+    A --&gt;|Packet| B
+    B --&gt;|Same packet| A</div>
+<hr />
+<h2 id="357-2-ttl-or-hop-limit-ends-the-loop">357.2 TTL or Hop Limit ends the loop</h2>
+<p>Each router decrements:</p>
+<ul>
+<li>IPv4 TTL</li>
+<li>IPv6 Hop Limit</li>
+</ul>
+<p>When it reaches zero, the router drops the packet and commonly sends an ICMP time-exceeded message.</p>
+<hr />
+<h2 id="357-3-example">357.3 Example</h2>
+<p>Initial TTL:</p>
+<div class="highlight"><pre><span></span><code>64
+</code></pre></div>
+<p>After repeated forwarding:</p>
+<div class="highlight"><pre><span></span><code>63
+62
+61
+...
+1
+0 → drop
+</code></pre></div>
+<hr />
+<h2 id="357-4-traceroute-symptom">357.4 Traceroute symptom</h2>
+<p>A routing loop may show repeating router addresses:</p>
+<div class="highlight"><pre><span></span><code>1  192.0.2.1
+2  198.51.100.1
+3  192.0.2.1
+4  198.51.100.1
+5  192.0.2.1
+</code></pre></div>
+<p>Not every repetition proves a loop, but a stable repeating pattern is strong evidence.</p>
+<hr />
+<h2 id="357-5-difference-from-layer-2-loop">357.5 Difference from Layer 2 loop</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>IP routing loop</th>
+<th>Ethernet switching loop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TTL/Hop Limit eventually expires</td>
+<td>No ordinary frame TTL</td>
+</tr>
+<tr>
+<td>Packet follows incorrect routes</td>
+<td>Frame circulates through bridges</td>
+</tr>
+<tr>
+<td>ICMP time exceeded may appear</td>
+<td>Broadcast storm and MAC flapping common</td>
+</tr>
+<tr>
+<td>Usually affects selected prefixes</td>
+<td>Can disrupt whole broadcast domain</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="questions_22">Questions</h2>
+<ol>
+<li>What causes an IP routing loop?</li>
+<li>Which field limits its lifetime?</li>
+<li>What traceroute pattern suggests a loop?</li>
+<li>How does an IP loop differ from a Layer 2 loop?</li>
+<li>Why can an IP loop affect only one destination prefix?</li>
+</ol>
+<hr />
+<h1 id="358-route-black-holes">358. Route Black Holes</h1>
+<h2 id="358-1-definition">358.1 Definition</h2>
+<p>A route black hole occurs when traffic is forwarded into a path where it is silently discarded.</p>
+<p>Possible reasons:</p>
+<ul>
+<li>Explicit blackhole route</li>
+<li>Missing next-hop forwarding</li>
+<li>Incorrect route advertisement</li>
+<li>Return-path absence</li>
+<li>Silent packet policy</li>
+<li>Broken tunnel</li>
+<li>Stale route after topology change</li>
+</ul>
+<hr />
+<h2 id="358-2-symptom-pattern">358.2 Symptom pattern</h2>
+<p>Client:</p>
+<div class="highlight"><pre><span></span><code>SYN
+SYN retransmission
+SYN retransmission
+</code></pre></div>
+<p>No reset or unreachable error returns.</p>
+<hr />
+<h2 id="358-3-forward-versus-return-black-hole">358.3 Forward versus return black hole</h2>
+<h3 id="forward-path-black-hole">Forward-path black hole</h3>
+<p>The destination never receives the packet.</p>
+<h3 id="return-path-black-hole">Return-path black hole</h3>
+<p>The destination receives and responds, but the client never receives the reply.</p>
+<p>A one-point capture cannot distinguish them.</p>
+<hr />
+<h2 id="358-4-multi-point-diagnosis">358.4 Multi-point diagnosis</h2>
+<p>Client capture:</p>
+<div class="highlight"><pre><span></span><code>SYN leaves.
+</code></pre></div>
+<p>Server capture:</p>
+<div class="highlight"><pre><span></span><code>SYN arrives.
+SYN-ACK leaves.
+</code></pre></div>
+<p>Client capture:</p>
+<div class="highlight"><pre><span></span><code>No SYN-ACK arrives.
+</code></pre></div>
+<p>This proves a return-path problem.</p>
+<hr />
+<h2 id="358-5-packet-size-black-hole">358.5 Packet-size black hole</h2>
+<p>Small packets succeed.</p>
+<p>Large packets disappear because:</p>
+<ul>
+<li>Path MTU is smaller</li>
+<li>Packet Too Big or fragmentation-needed errors are lost</li>
+<li>Endpoint continues sending oversized packets</li>
+</ul>
+<p>This is a specific PMTU black-hole pattern.</p>
+<hr />
+<h2 id="questions_23">Questions</h2>
+<ol>
+<li>What distinguishes a black hole from explicit rejection?</li>
+<li>Why does a timeout not reveal whether the forward or return path failed?</li>
+<li>How do two endpoint captures locate the direction of loss?</li>
+<li>What symptom suggests a PMTU black hole?</li>
+<li>Can a stale but valid-looking route create a black hole?</li>
+</ol>
+<hr />
+<h1 id="359-default-route-failover">359. Default Route Failover</h1>
+<h2 id="359-1-route-presence-failover">359.1 Route-presence failover</h2>
+<p>Two defaults:</p>
+<div class="highlight"><pre><span></span><code>default via 192.0.2.1 dev eth0 metric 100
+default via 198.51.100.1 dev wlan0 metric 600
+</code></pre></div>
+<p>If <code>eth0</code> goes down and its route is removed, <code>wlan0</code> becomes preferred.</p>
+<hr />
+<h2 id="359-2-gateway-reachability-limitation">359.2 Gateway-reachability limitation</h2>
+<p>The interface may remain up while the gateway or provider is unusable.</p>
+<p>If the route remains installed, the kernel continues selecting it.</p>
+<p>Route metrics alone do not perform complete Internet health detection.</p>
+<hr />
+<h2 id="359-3-existing-connection-behavior">359.3 Existing connection behavior</h2>
+<p>After failover:</p>
+<ul>
+<li>New connections may use the backup source address.</li>
+<li>Existing TCP connections retain their old source address.</li>
+<li>Old NAT state may exist only on the failed path.</li>
+<li>Remote endpoints expect the old tuple.</li>
+</ul>
+<p>Existing connections therefore commonly fail.</p>
+<hr />
+<h2 id="359-4-dns-implications">359.4 DNS implications</h2>
+<p>Different links may provide different DNS resolvers or search domains.</p>
+<p>Failover may require resolver configuration to change alongside routes.</p>
+<p>A working backup default with a stale unreachable resolver still produces application failure.</p>
+<hr />
+<h2 id="359-5-application-retry">359.5 Application retry</h2>
+<p>After path failure, an application may need to:</p>
+<ol>
+<li>Detect socket failure.</li>
+<li>Resolve the hostname again where appropriate.</li>
+<li>Create a new socket.</li>
+<li>Connect using the new route and source.</li>
+<li>Retry only if application semantics allow.</li>
+</ol>
+<hr />
+<h2 id="questions_24">Questions</h2>
+<ol>
+<li>What event causes a higher-metric default to become preferred?</li>
+<li>Why can an interface remain up while its Internet path is broken?</li>
+<li>Why do existing TCP connections often fail during link failover?</li>
+<li>Why must DNS configuration be considered during failover?</li>
+<li>Which operations may an application repeat after a path change?</li>
+</ol>
+<hr />
+<h1 id="360-routing-in-network-namespaces">360. Routing in Network Namespaces</h1>
+<h2 id="360-1-each-namespace-has-its-own-routing-tables">360.1 Each namespace has its own routing tables</h2>
+<p>Host namespace:</p>
+<div class="highlight"><pre><span></span><code>default via 192.0.2.1 dev eth0
+</code></pre></div>
+<p>Container namespace:</p>
+<div class="highlight"><pre><span></span><code>default via 172.18.0.1 dev eth0
+</code></pre></div>
+<p>These are independent.</p>
+<hr />
+<h2 id="360-2-host-route-does-not-automatically-exist-inside-namespace">360.2 Host route does not automatically exist inside namespace</h2>
+<p>Adding a route to the host's main table does not insert it into <code>ns-a</code>.</p>
+<p>Inspect inside:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>route
+</code></pre></div>
+<hr />
+<h2 id="360-3-namespace-route-to-host-gateway">360.3 Namespace route to host gateway</h2>
+<p>A container or namespace commonly sends remote traffic to a host-side virtual gateway.</p>
+<p>The host then performs another routing decision.</p>
+<p>Packet path:</p>
+<div class="highlight"><pre><span></span><code>Namespace route lookup
+        ↓
+Host route lookup
+        ↓
+Possible NAT
+        ↓
+Physical network
+</code></pre></div>
+<hr />
+<h2 id="360-4-two-routing-failures-are-possible">360.4 Two routing failures are possible</h2>
+<p>The namespace may lack a default route.</p>
+<p>Or the host may lack a route beyond the virtual subnet.</p>
+<p>Troubleshoot each routing domain separately.</p>
+<hr />
+<h2 id="questions_25">Questions</h2>
+<ol>
+<li>Does the host's default route automatically appear inside every namespace?</li>
+<li>How many route lookups can a container packet undergo?</li>
+<li>Where is the container's virtual gateway configured?</li>
+<li>Why must namespace and host routing be inspected separately?</li>
+<li>Can the namespace reach its gateway while the host cannot reach the Internet?</li>
+</ol>
+<hr />
+<h1 id="361-routing-troubleshooting-workflow">361. Routing Troubleshooting Workflow</h1>
+<p>Assume a host cannot reach:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+</code></pre></div>
+<hr />
+<h2 id="step-1-inspect-destination-lookup">Step 1: Inspect destination lookup</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">203</span>.0.113.20
+</code></pre></div>
+<p>Record:</p>
+<ul>
+<li>Table result</li>
+<li>Next hop</li>
+<li>Interface</li>
+<li>Source address</li>
+</ul>
+<hr />
+<h2 id="step-2-inspect-relevant-route-tables">Step 2: Inspect relevant route tables</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route
+ip<span class="w"> </span>route<span class="w"> </span>show<span class="w"> </span>table<span class="w"> </span>all
+</code></pre></div>
+<p>If policy routing exists:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>rule<span class="w"> </span>show
+</code></pre></div>
+<hr />
+<h2 id="step-3-verify-selected-source-exists">Step 3: Verify selected source exists</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>address<span class="w"> </span>show
+</code></pre></div>
+<p>Confirm the <code>src</code> address belongs to the host and is usable.</p>
+<hr />
+<h2 id="step-4-verify-interface-state">Step 4: Verify interface state</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>SELECTED_INTERFACE
+</code></pre></div>
+<hr />
+<h2 id="step-5-verify-next-hop-reachability">Step 5: Verify next-hop reachability</h2>
+<p>For a gateway route:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>neighbor<span class="w"> </span>show<span class="w"> </span>GATEWAY_ADDRESS
+</code></pre></div>
+<p>Capture:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>SELECTED_INTERFACE<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'arp or icmp6'</span>
+</code></pre></div>
+<hr />
+<h2 id="step-6-generate-one-controlled-packet">Step 6: Generate one controlled packet</h2>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">203</span>.0.113.20
+</code></pre></div>
+<p>Use an authorized destination.</p>
+<p>For a service-specific path:</p>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-vz<span class="w"> </span><span class="m">203</span>.0.113.20<span class="w"> </span><span class="m">443</span>
+</code></pre></div>
+<hr />
+<h2 id="step-7-capture-routed-traffic-and-errors">Step 7: Capture routed traffic and errors</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>SELECTED_INTERFACE<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host 203.0.113.20 or icmp or icmp6'</span>
+</code></pre></div>
+<hr />
+<h2 id="step-8-compare-another-source-or-interface">Step 8: Compare another source or interface</h2>
+<p>Where intentional:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">203</span>.0.113.20<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>from<span class="w"> </span><span class="m">198</span>.51.100.10
+</code></pre></div>
+<p>This can reveal source-dependent policy differences.</p>
+<hr />
+<h2 id="step-9-compare-endpoint-captures">Step 9: Compare endpoint captures</h2>
+<p>If remote access is available, capture at the destination.</p>
+<p>Classify:</p>
+<ul>
+<li>Request absent remotely</li>
+<li>Request arrives, response absent</li>
+<li>Response leaves, client does not receive</li>
+<li>Both directions work at IP layer</li>
+</ul>
+<hr />
+<h2 id="step-10-check-route-changes-over-time">Step 10: Check route changes over time</h2>
+<p>Record repeated output only when instability is suspected:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>monitor<span class="w"> </span>route
+</code></pre></div>
+<h3 id="what-it-does">What it does</h3>
+<p>Displays route changes as the kernel reports them.</p>
+<p>Stop with <code>Ctrl+C</code>.</p>
+<p>It is observational but may expose network details.</p>
+<hr />
+<h1 id="362-monitoring-address-and-link-changes">362. Monitoring Address and Link Changes</h1>
+<h2 id="362-1-ip-monitor">362.1 <code>ip monitor</code></h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>monitor
+</code></pre></div>
+<p>This can report changes involving:</p>
+<ul>
+<li>Links</li>
+<li>Addresses</li>
+<li>Routes</li>
+<li>Neighbors</li>
+<li>Rules</li>
+</ul>
+<hr />
+<h2 id="362-2-route-only-monitoring">362.2 Route-only monitoring</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>monitor<span class="w"> </span>route
+</code></pre></div>
+<p>Useful for intermittent failover or route replacement.</p>
+<hr />
+<h2 id="362-3-neighbor-only-monitoring">362.3 Neighbor-only monitoring</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>monitor<span class="w"> </span>neigh
+</code></pre></div>
+<p>Useful when a gateway repeatedly changes between reachable and failed states.</p>
+<hr />
+<h2 id="362-4-link-monitoring">362.4 Link monitoring</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>monitor<span class="w"> </span>link
+</code></pre></div>
+<p>Can show interface state changes.</p>
+<hr />
+<h2 id="362-5-why-event-monitoring-helps">362.5 Why event monitoring helps</h2>
+<p>A static snapshot may miss:</p>
+<ul>
+<li>Route appearing briefly</li>
+<li>DHCP replacing a default</li>
+<li>Interface flapping</li>
+<li>Neighbor entry failing intermittently</li>
+<li>VPN inserting routes</li>
+<li>Network manager changing metrics</li>
+</ul>
+<p>Event monitoring captures the transition.</p>
+<hr />
+<h2 id="questions_26">Questions</h2>
+<ol>
+<li>Why can a static route snapshot miss an intermittent failure?</li>
+<li>Which command monitors route changes?</li>
+<li>What can neighbor monitoring reveal?</li>
+<li>Why might a VPN cause route events?</li>
+<li>Does <code>ip monitor</code> itself modify network state?</li>
+</ol>
+<hr />
+<h1 id="363-common-routing-failure-scenarios">363. Common Routing Failure Scenarios</h1>
+<h2 id="363-1-missing-default-route">363.1 Missing default route</h2>
+<p>Symptoms:</p>
+<ul>
+<li>Same-subnet hosts work</li>
+<li>Remote destinations fail</li>
+<li><code>ip route get</code> reports unreachable</li>
+</ul>
+<hr />
+<h2 id="363-2-wrong-prefix-length">363.2 Wrong prefix length</h2>
+<p>Host believes remote destinations are local.</p>
+<p>Symptoms:</p>
+<ul>
+<li>ARP requests for addresses that should use a gateway</li>
+<li>No gateway traffic</li>
+<li>Selected route shows direct interface</li>
+</ul>
+<hr />
+<h2 id="363-3-wrong-default-gateway">363.3 Wrong default gateway</h2>
+<p>Host sends frames to a router that:</p>
+<ul>
+<li>Does not forward the traffic</li>
+<li>Is not reachable</li>
+<li>Serves another network</li>
+<li>Lacks a return route</li>
+</ul>
+<hr />
+<h2 id="363-4-more-specific-stale-route">363.4 More-specific stale route</h2>
+<p>Default route works generally.</p>
+<p>One prefix fails because of:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.0/24 via old gateway
+</code></pre></div>
+<p>Longest-prefix matching sends that destination away from the working default.</p>
+<hr />
+<h2 id="363-5-wrong-source-address">363.5 Wrong source address</h2>
+<p>Packet leaves expected interface but uses a source that has no valid return path.</p>
+<hr />
+<h2 id="363-6-policy-table-missing-default">363.6 Policy table missing default</h2>
+<p>Source-based rule selects table 200.</p>
+<p>Table 200 has only:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.0/24 dev wlan0
+</code></pre></div>
+<p>No default route exists.</p>
+<p>Traffic to Internet destinations becomes unreachable despite the main table having a valid default.</p>
+<hr />
+<h2 id="363-7-rule-ordering-mistake">363.7 Rule ordering mistake</h2>
+<p>A broad early rule selects the wrong table before the intended source-specific rule is reached.</p>
+<hr />
+<h2 id="363-8-asymmetric-nat-path">363.8 Asymmetric NAT path</h2>
+<p>Outbound translation occurs on Router A.</p>
+<p>Return packet arrives at Router B and is discarded.</p>
+<hr />
+<h2 id="363-9-interface-only-route-for-remote-network">363.9 Interface-only route for remote network</h2>
+<p>Route:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.0/24 dev eth0
+</code></pre></div>
+<p>The host ARPs for every destination in that remote network instead of sending to a gateway.</p>
+<hr />
+<h2 id="363-10-backup-route-never-activates">363.10 Backup route never activates</h2>
+<p>Primary interface remains operational at link level, so the preferred route remains installed despite upstream failure.</p>
+<hr />
+<h2 id="363-11-ipv6-default-expired">363.11 IPv6 default expired</h2>
+<p>Router Advertisements stop.</p>
+<p>The default-router lifetime expires.</p>
+<p>Host retains a global address but no longer has an IPv6 default route.</p>
+<hr />
+<h2 id="363-12-strict-reverse-path-validation">363.12 Strict reverse-path validation</h2>
+<p>Packet arrives on a secondary interface.</p>
+<p>Best return route uses the primary interface.</p>
+<p>The kernel rejects the packet before application delivery.</p>
+<hr />
+<h2 id="questions_27">Questions</h2>
+<ol>
+<li>What pattern indicates a missing default route?</li>
+<li>Why can one prefix fail while all other Internet destinations work?</li>
+<li>How does a policy table with no default create failure?</li>
+<li>Why can a backup route fail to activate during upstream failure?</li>
+<li>What happens when an IPv6 default-router lifetime expires?</li>
+<li>How can a packet be visible in capture but absent from the application?</li>
+</ol>
+<hr />
+<h1 id="364-routing-misconceptions">364. Routing Misconceptions</h1>
+<h2 id="misconception-1-the-default-route-is-always-used-for-remote-traffic">Misconception 1: The default route is always used for remote traffic</h2>
+<p>A more-specific route always takes priority.</p>
+<hr />
+<h2 id="misconception-2-lowest-metric-always-wins">Misconception 2: Lowest metric always wins</h2>
+<p>Prefix specificity is evaluated before metric among ordinary candidates.</p>
+<hr />
+<h2 id="misconception-3-an-interface-marked-up-has-a-working-path">Misconception 3: An interface marked UP has a working path</h2>
+<p>Interface state does not prove gateway or Internet health.</p>
+<hr />
+<h2 id="misconception-4-forward-and-return-paths-must-match">Misconception 4: Forward and return paths must match</h2>
+<p>IP permits asymmetry, although stateful devices may not.</p>
+<hr />
+<h2 id="misconception-5-one-routing-table-controls-every-packet">Misconception 5: One routing table controls every packet</h2>
+<p>Policy routing can select other tables.</p>
+<hr />
+<h2 id="misconception-6-the-source-address-is-always-the-interface-s-first-address">Misconception 6: The source address is always the interface's first address</h2>
+<p>Source selection follows route and address rules.</p>
+<hr />
+<h2 id="misconception-7-a-static-route-guarantees-reachability">Misconception 7: A static route guarantees reachability</h2>
+<p>The next hop, return route, link, and destination must also work.</p>
+<hr />
+<h2 id="misconception-8-two-default-routes-combine-bandwidth-automatically">Misconception 8: Two default routes combine bandwidth automatically</h2>
+<p>Metrics may create preference, while ECMP generally distributes flows rather than merging one flow.</p>
+<hr />
+<h2 id="misconception-9-route-failover-preserves-all-connections">Misconception 9: Route failover preserves all connections</h2>
+<p>Existing tuples and NAT state commonly make reconnection necessary.</p>
+<hr />
+<h2 id="misconception-10-seeing-a-packet-in-tcpdump-proves-the-application-received-it">Misconception 10: Seeing a packet in <code>tcpdump</code> proves the application received it</h2>
+<p>The kernel may drop it after the capture point because of validation or socket lookup.</p>
+<hr />
+<h1 id="365-practical-routing-lab-with-namespaces">365. Practical Routing Lab with Namespaces</h1>
+<h2 id="objective">Objective</h2>
+<p>Create two end hosts connected through a Linux router namespace.</p>
+<p>Topology:</p>
+<div class="mermaid">flowchart LR
+    A[ns-a&lt;br/&gt;192.0.2.10/24]
+    R[ns-r&lt;br/&gt;192.0.2.1/24&lt;br/&gt;198.51.100.1/24]
+    B[ns-b&lt;br/&gt;198.51.100.20/24]
+
+    A &lt;--&gt; R &lt;--&gt; B</div>
+<p>Use only the temporary names shown or names chosen specifically for a lab.</p>
+<hr />
+<h2 id="365-1-create-namespaces">365.1 Create namespaces</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>ns-a
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>ns-r
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>ns-b
+</code></pre></div>
+<hr />
+<h2 id="365-2-create-first-veth-pair">365.2 Create first veth pair</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>a0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>peer<span class="w"> </span>name<span class="w"> </span>r0
+</code></pre></div>
+<p>Move endpoints:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>a0<span class="w"> </span>netns<span class="w"> </span>ns-a
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>r0<span class="w"> </span>netns<span class="w"> </span>ns-r
+</code></pre></div>
+<hr />
+<h2 id="365-3-create-second-veth-pair">365.3 Create second veth pair</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>b0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>peer<span class="w"> </span>name<span class="w"> </span>r1
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>b0<span class="w"> </span>netns<span class="w"> </span>ns-b
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>r1<span class="w"> </span>netns<span class="w"> </span>ns-r
+</code></pre></div>
+<hr />
+<h2 id="365-4-configure-host-a">365.4 Configure Host A</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.10/24<span class="w"> </span>dev<span class="w"> </span>a0
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>lo<span class="w"> </span>up
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>a0<span class="w"> </span>up
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">192</span>.0.2.1
+</code></pre></div>
+<hr />
+<h2 id="365-5-configure-router-interfaces">365.5 Configure router interfaces</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-r<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.1/24<span class="w"> </span>dev<span class="w"> </span>r0
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-r<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">198</span>.51.100.1/24<span class="w"> </span>dev<span class="w"> </span>r1
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-r<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>lo<span class="w"> </span>up
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-r<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>r0<span class="w"> </span>up
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-r<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>r1<span class="w"> </span>up
+</code></pre></div>
+<hr />
+<h2 id="365-6-configure-host-b">365.6 Configure Host B</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">198</span>.51.100.20/24<span class="w"> </span>dev<span class="w"> </span>b0
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>lo<span class="w"> </span>up
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>b0<span class="w"> </span>up
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">198</span>.51.100.1
+</code></pre></div>
+<hr />
+<h2 id="365-7-test-before-forwarding">365.7 Test before forwarding</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">198</span>.51.100.20
+</code></pre></div>
+<p>Expected failure:</p>
+<ul>
+<li>Host A reaches Router <code>192.0.2.1</code></li>
+<li>Router namespace owns both networks</li>
+<li>IPv4 forwarding is still disabled</li>
+</ul>
+<hr />
+<h2 id="365-8-enable-forwarding-inside-router-namespace">365.8 Enable forwarding inside router namespace</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-r<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>sysctl<span class="w"> </span>-w<span class="w"> </span>net.ipv4.ip_forward<span class="o">=</span><span class="m">1</span>
+</code></pre></div>
+<p>This changes only the router namespace's IPv4 forwarding state.</p>
+<hr />
+<h2 id="365-9-test-again">365.9 Test again</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">198</span>.51.100.20
+</code></pre></div>
+<p>Expected success.</p>
+<hr />
+<h2 id="365-10-inspect-route-decisions">365.10 Inspect route decisions</h2>
+<p>Host A:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">198</span>.51.100.20
+</code></pre></div>
+<p>Router:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-r<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">198</span>.51.100.20
+</code></pre></div>
+<p>Host B reply:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">192</span>.0.2.10
+</code></pre></div>
+<hr />
+<h2 id="365-11-capture-both-links">365.11 Capture both links</h2>
+<p>On router interface <code>r0</code>:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-r<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>tcpdump<span class="w"> </span>-nvei<span class="w"> </span>r0<span class="w"> </span>icmp
+</code></pre></div>
+<p>On <code>r1</code>:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-r<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>tcpdump<span class="w"> </span>-nvei<span class="w"> </span>r1<span class="w"> </span>icmp
+</code></pre></div>
+<p>Observe:</p>
+<ul>
+<li>Same IP source and destination</li>
+<li>Different Ethernet source and destination</li>
+<li>Reduced TTL after forwarding</li>
+</ul>
+<hr />
+<h2 id="365-12-cleanup">365.12 Cleanup</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>delete<span class="w"> </span>ns-a
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>delete<span class="w"> </span>ns-r
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>delete<span class="w"> </span>ns-b
+</code></pre></div>
+<p>Deleting namespaces removes their contained virtual interfaces.</p>
+<hr />
+<h2 id="review-questions">Review questions</h2>
+<ol>
+<li>Why does the first end-to-end ping fail before forwarding is enabled?</li>
+<li>Which MAC address does Host A use for the remote destination?</li>
+<li>Does the router perform NAT in this lab?</li>
+<li>Which packet field changes between <code>r0</code> and <code>r1</code>?</li>
+<li>Why does Host B need a route back to <code>192.0.2.0/24</code>?</li>
+<li>What would happen if Host B had no default route?</li>
+</ol>
+<hr />
+<h1 id="366-static-route-variation-lab">366. Static-Route Variation Lab</h1>
+<p>Use the namespace router lab from the previous section.</p>
+<hr />
+<h2 id="366-1-remove-host-a-s-default">366.1 Remove Host A's default</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>route<span class="w"> </span>delete<span class="w"> </span>default
+</code></pre></div>
+<hr />
+<h2 id="366-2-test-remote-network">366.2 Test remote network</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">198</span>.51.100.20
+</code></pre></div>
+<p>Expected:</p>
+<div class="highlight"><pre><span></span><code>Network unreachable
+</code></pre></div>
+<p>or equivalent local route failure.</p>
+<hr />
+<h2 id="366-3-add-a-specific-route-instead">366.3 Add a specific route instead</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">198</span>.51.100.0/24<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>via<span class="w"> </span><span class="m">192</span>.0.2.1
+</code></pre></div>
+<hr />
+<h2 id="366-4-test-again">366.4 Test again</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">198</span>.51.100.20
+</code></pre></div>
+<p>It should work without a default route because a matching specific route exists.</p>
+<hr />
+<h2 id="366-5-test-unrelated-destination">366.5 Test unrelated destination</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">203</span>.0.113.20
+</code></pre></div>
+<p>Expected failure because no default or matching specific route exists.</p>
+<hr />
+<h2 id="review-questions_1">Review questions</h2>
+<ol>
+<li>Why does <code>198.51.100.20</code> work without a default route?</li>
+<li>Why does <code>203.0.113.20</code> remain unreachable?</li>
+<li>Which route wins if the default is later restored?</li>
+<li>Does the specific route require Host A to ARP for Host B?</li>
+<li>Which next hop does Host A resolve?</li>
+</ol>
+<hr />
+<h1 id="367-asymmetric-route-lab-extension">367. Asymmetric-Route Lab Extension</h1>
+<p>This is a conceptual extension because creating realistic asymmetric stateful paths requires additional interfaces and careful configuration.</p>
+<hr />
+<h2 id="367-1-intended-observation">367.1 Intended observation</h2>
+<p>A server with two interfaces receives a connection through Interface B.</p>
+<p>Its main default sends the reply through Interface A.</p>
+<p>Capture both interfaces:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>interface-a<span class="w"> </span><span class="s1">'tcp port 9000'</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>interface-b<span class="w"> </span><span class="s1">'tcp port 9000'</span>
+</code></pre></div>
+<hr />
+<h2 id="367-2-evidence">367.2 Evidence</h2>
+<p>Interface B:</p>
+<div class="highlight"><pre><span></span><code>Client SYN arrives.
+</code></pre></div>
+<p>Interface A:</p>
+<div class="highlight"><pre><span></span><code>Server SYN-ACK leaves.
+</code></pre></div>
+<p>This proves the server selected an asymmetric return path.</p>
+<hr />
+<h2 id="367-3-corrective-design-concept">367.3 Corrective design concept</h2>
+<p>Possible design approaches include:</p>
+<ul>
+<li>Correct source-based routing</li>
+<li>Correct upstream routes</li>
+<li>Ensure both directions traverse required stateful devices</li>
+<li>Bind service and routes intentionally</li>
+<li>Use one preferred interface</li>
+</ul>
+<p>The correct choice depends on topology.</p>
+<hr />
+<h1 id="368-routing-performance-considerations">368. Routing Performance Considerations</h1>
+<h2 id="368-1-route-lookup-cost">368.1 Route lookup cost</h2>
+<p>Routers and hosts perform frequent prefix lookups.</p>
+<p>Modern implementations use optimized forwarding structures rather than linearly scanning every route for every packet.</p>
+<p>Detailed forwarding hardware is beyond this scope.</p>
+<hr />
+<h2 id="368-2-larger-routing-tables">368.2 Larger routing tables</h2>
+<p>More routes can increase:</p>
+<ul>
+<li>Memory use</li>
+<li>Update processing</li>
+<li>Diagnostic complexity</li>
+<li>Convergence work</li>
+<li>Control-plane load</li>
+</ul>
+<p>It does not necessarily create proportionally slower packet forwarding in optimized systems.</p>
+<hr />
+<h2 id="368-3-route-instability">368.3 Route instability</h2>
+<p>Frequent route changes can cause:</p>
+<ul>
+<li>Packet reordering</li>
+<li>Temporary black holes</li>
+<li>Connection resets</li>
+<li>NAT mismatch</li>
+<li>Variable latency</li>
+<li>DNS or application retries</li>
+</ul>
+<hr />
+<h2 id="368-4-ecmp-and-ordering">368.4 ECMP and ordering</h2>
+<p>Different flows can use different paths with different latency.</p>
+<p>One application's several parallel connections may therefore complete at different rates.</p>
+<hr />
+<h2 id="368-5-mtu-variation">368.5 MTU variation</h2>
+<p>Two possible paths may have different path MTUs.</p>
+<p>A flow moved from a high-MTU path to a lower-MTU path may need new PMTU information.</p>
+<hr />
+<h1 id="369-routing-security-boundaries-at-this-level">369. Routing Security Boundaries at This Level</h1>
+<p>Advanced routing security is outside the requested scope, but several basic principles are necessary.</p>
+<h2 id="369-1-route-information-controls-traffic-direction">369.1 Route information controls traffic direction</h2>
+<p>An incorrect route can send traffic toward:</p>
+<ul>
+<li>Wrong gateway</li>
+<li>Untrusted network</li>
+<li>Dead end</li>
+<li>Unexpected interface</li>
+<li>Capturing intermediary</li>
+</ul>
+<p>Routing information must therefore be treated as operationally sensitive.</p>
+<hr />
+<h2 id="369-2-source-validation">369.2 Source validation</h2>
+<p>Networks may reject packets with source addresses inappropriate for the interface or provider.</p>
+<p>This helps limit accidental or forged source addressing.</p>
+<p>It can also expose badly designed asymmetric routing.</p>
+<hr />
+<h2 id="369-3-static-route-changes-are-privileged">369.3 Static-route changes are privileged</h2>
+<p>On Linux, changing system routes normally requires administrative capability because routes affect other processes and users.</p>
+<hr />
+<h2 id="369-4-route-output-reveals-topology">369.4 Route output reveals topology</h2>
+<p>Diagnostic output can expose:</p>
+<ul>
+<li>Internal prefixes</li>
+<li>Gateways</li>
+<li>Tunnel interfaces</li>
+<li>Provider links</li>
+<li>Policy tables</li>
+<li>Management networks</li>
+</ul>
+<p>Review it before sharing.</p>
+<hr />
+<h1 id="370-routing-recall-and-diagnostic-questions">370. Routing Recall and Diagnostic Questions</h1>
+<ol>
+<li>
+<p>Distinguish routing from forwarding.</p>
+</li>
+<li>
+<p>Distinguish control plane from data plane.</p>
+</li>
+<li>
+<p>What information does a connected route represent?</p>
+</li>
+<li>
+<p>How does a local route differ from a connected route?</p>
+</li>
+<li>
+<p>Why must a static route's gateway be reachable?</p>
+</li>
+<li>
+<p>Which route wins for destination <code>203.0.113.20</code>?</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>default via 192.0.2.1
+203.0.0.0/16 via 192.0.2.2
+203.0.113.0/24 via 192.0.2.3
+203.0.113.20/32 via 192.0.2.4
+</code></pre></div>
+<ol start="7">
+<li>
+<p>Why does the metric-10 default not override a metric-500 <code>/24</code>?</p>
+</li>
+<li>
+<p>What does <code>ip route get</code> reveal?</p>
+</li>
+<li>
+<p>Why can <code>ip route</code> appear correct while actual lookup differs?</p>
+</li>
+<li>
+<p>Which Linux table commonly holds host-owned addresses?</p>
+</li>
+<li>
+<p>What does an interface-only route imply?</p>
+</li>
+<li>
+<p>Why can an interface-only route to a remote network cause repeated ARP?</p>
+</li>
+<li>
+<p>What does a route metric express?</p>
+</li>
+<li>
+<p>Why does a preferred route remain selected when its upstream Internet path is broken?</p>
+</li>
+<li>
+<p>How does route-presence failover differ from active path-health detection?</p>
+</li>
+<li>
+<p>Why can existing TCP connections fail after default-route failover?</p>
+</li>
+<li>
+<p>How does source-address selection affect the return path?</p>
+</li>
+<li>
+<p>How can an application explicitly choose a source address?</p>
+</li>
+<li>
+<p>Define a multi-homed host.</p>
+</li>
+<li>
+<p>What creates asymmetric routing?</p>
+</li>
+<li>
+<p>Is asymmetric routing inherently invalid?</p>
+</li>
+<li>
+<p>Why can asymmetric traffic fail through NAT?</p>
+</li>
+<li>
+<p>What does strict reverse-path validation test?</p>
+</li>
+<li>
+<p>Why can strict reverse-path validation reject valid asymmetric traffic?</p>
+</li>
+<li>
+<p>What is policy routing?</p>
+</li>
+<li>
+<p>In what order are policy rules evaluated?</p>
+</li>
+<li>
+<p>Why can a broad early rule hide a later specific rule?</p>
+</li>
+<li>
+<p>What does this command test?</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">203</span>.0.113.20<span class="w"> </span>from<span class="w"> </span><span class="m">198</span>.51.100.10
+</code></pre></div>
+<ol start="29">
+<li>
+<p>How can source-based routing keep replies on the expected provider?</p>
+</li>
+<li>
+<p>What is ECMP?</p>
+</li>
+<li>
+<p>Why do systems commonly select an ECMP path per flow rather than per packet?</p>
+</li>
+<li>
+<p>Does one TCP connection automatically combine all ECMP links?</p>
+</li>
+<li>
+<p>How does a route cache differ from a neighbor cache?</p>
+</li>
+<li>
+<p>How does a neighbor cache differ from a DNS cache?</p>
+</li>
+<li>
+<p>Why does an IPv6 default route commonly use a link-local gateway?</p>
+</li>
+<li>
+<p>What causes an IPv6 default route learned from RA to expire?</p>
+</li>
+<li>
+<p>What is an ICMP redirect intended to communicate?</p>
+</li>
+<li>
+<p>What is Proxy ARP?</p>
+</li>
+<li>
+<p>Why can Proxy ARP make a routed boundary look like one subnet?</p>
+</li>
+<li>
+<p>What is a route-specific MTU?</p>
+</li>
+<li>
+<p>How does route MTU influence TCP MSS?</p>
+</li>
+<li>
+<p>Why can destination NAT trigger routing toward a different address?</p>
+</li>
+<li>
+<p>What causes an IP routing loop?</p>
+</li>
+<li>
+<p>Which field ends an IP routing loop?</p>
+</li>
+<li>
+<p>How does an IP routing loop differ from a switching loop?</p>
+</li>
+<li>
+<p>What is a route black hole?</p>
+</li>
+<li>
+<p>How do endpoint captures distinguish forward-path from return-path loss?</p>
+</li>
+<li>
+<p>Diagnose:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Same-subnet traffic works.
+Every remote destination reports network unreachable.
+</code></pre></div>
+<ol start="49">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Most Internet destinations work.
+203.0.113.0/24 fails.
+A static /24 route exists through an old gateway.
+</code></pre></div>
+<ol start="50">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>SYN arrives on wlan0.
+SYN-ACK leaves eth0.
+Client sees only repeated SYN.
+</code></pre></div>
+<ol start="51">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Packet is visible in tcpdump.
+No application socket receives it.
+Strict reverse-path checking is enabled.
+</code></pre></div>
+<ol start="52">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Source-based rule selects table 200.
+Table 200 contains the local subnet but no default.
+</code></pre></div>
+<ol start="53">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Ethernet remains UP.
+Preferred default remains installed.
+Provider path behind the gateway has failed.
+Backup default never activates.
+</code></pre></div>
+<ol start="54">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>IPv6 global address remains configured.
+IPv6 default route disappears several minutes after router advertisements stop.
+</code></pre></div>
+<ol start="55">
+<li>
+<p>Construct a troubleshooting sequence for a multi-homed server that accepts connections on one interface but returns traffic through another.</p>
+</li>
+<li>
+<p>Construct a capture plan to prove that a packet is routed through a namespace router without NAT.</p>
+</li>
+<li>
+<p>Explain the source and destination MAC addresses on both sides of that router.</p>
+</li>
+<li>
+<p>Explain why the IP source and destination remain unchanged.</p>
+</li>
+<li>
+<p>Explain why TTL changes.</p>
+</li>
+<li>
+<p>Describe the route, neighbor, transport, and application evidence needed to prove end-to-end success.</p>
+</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch03-14-sockets-and-operating-system-network-internals.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Part 14 — Sockets and Operating-System Network Internals</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+          <a class="pager-card next" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Part 16 — Tunnels, Overlay Networks, and VPN Routing</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch03-14-sockets-and-operating-system-network-internals.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+  <script type="module">
+    try {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          darkMode: true,
+          background: '#0d0d0d',
+          primaryColor: '#1a1a1a',
+          primaryTextColor: '#f4f4f4',
+          primaryBorderColor: '#454545',
+          lineColor: '#a1a1aa',
+          secondaryColor: '#161616',
+          tertiaryColor: '#121212',
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '14px'
+        }
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+      if (window.ekbEnhanceDiagrams) window.ekbEnhanceDiagrams();
+    } catch (_) {}
+  </script>
+</body>
+</html>

@@ -1,0 +1,3340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation | Chapter III: Computer Networking">
+  <title>Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html" data-article-title="Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation" data-chapter-numeral="Chapter III" data-chapter-title="Computer Networking">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter III</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html" aria-current="page">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-3">Chapter III: Computer Networking</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="part-23-tunnels-vpns-virtual-interfaces-and-encapsulation">Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</h1>
+<h1 id="662-why-tunnels-exist">662. Why Tunnels Exist</h1>
+<h2 id="662-1-carrying-one-network-through-another">662.1 Carrying one network through another</h2>
+<p>A tunnel carries packets from one network architecture through another network path.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Original packet
+    ↓
+Tunnel encapsulation
+    ↓
+Outer packet crosses an underlay network
+    ↓
+Tunnel decapsulation
+    ↓
+Original packet continues
+</code></pre></div>
+<p>The intermediate network forwards the <strong>outer</strong> packet.</p>
+<p>It does not need to understand the complete inner network.</p>
+<hr />
+<h2 id="662-2-common-uses">662.2 Common uses</h2>
+<p>Tunnels are used to:</p>
+<ul>
+<li>Connect a remote user to a private network</li>
+<li>Connect two private networks through the Internet</li>
+<li>Carry IPv6 through an IPv4 region</li>
+<li>Carry IPv4 through an IPv6 region</li>
+<li>Build virtual networks over physical infrastructure</li>
+<li>Protect traffic through an encrypted VPN</li>
+<li>Route traffic through a selected gateway</li>
+<li>Encapsulate traffic for overlays or testing</li>
+<li>Reach addresses not routed by the ordinary underlay</li>
+</ul>
+<hr />
+<h2 id="662-3-tunnel-versus-encryption">662.3 Tunnel versus encryption</h2>
+<p>A tunnel does not inherently imply encryption.</p>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>Plain encapsulation:
+Inner packet is wrapped but may remain readable.
+
+Encrypted VPN:
+Inner packet is encrypted and encapsulated.
+</code></pre></div>
+<p>GRE and IP-in-IP are examples of tunneling mechanisms that do not provide confidentiality by themselves.</p>
+<p>A VPN commonly combines tunneling with authentication, encryption, and integrity protection.</p>
+<hr />
+<h2 id="662-4-tunnel-endpoints">662.4 Tunnel endpoints</h2>
+<p>A tunnel normally has two logical endpoints:</p>
+<div class="highlight"><pre><span></span><code>Tunnel endpoint A
+        ↓
+Underlay network
+        ↓
+Tunnel endpoint B
+</code></pre></div>
+<p>Each endpoint:</p>
+<ul>
+<li>Receives inner packets</li>
+<li>Adds or removes tunnel headers</li>
+<li>Maintains tunnel state where required</li>
+<li>Routes packets between the tunnel and other interfaces</li>
+</ul>
+<hr />
+<h2 id="662-5-a-tunnel-is-not-physical-distance-removal">662.5 A tunnel is not physical distance removal</h2>
+<p>A tunnel can make remote networks appear logically adjacent or directly routed.</p>
+<p>It does not eliminate:</p>
+<ul>
+<li>Physical latency</li>
+<li>Packet loss</li>
+<li>Bandwidth limits</li>
+<li>MTU limits</li>
+<li>Congestion</li>
+<li>Underlay routing failures</li>
+</ul>
+<hr />
+<h2 id="questions">Questions</h2>
+<ol>
+<li>What does an intermediate underlay router normally inspect?</li>
+<li>Does every tunnel encrypt its inner packet?</li>
+<li>What work does a tunnel endpoint perform?</li>
+<li>Can a tunnel remove physical propagation delay?</li>
+<li>Why can a tunnel reach networks absent from ordinary public routing?</li>
+</ol>
+<hr />
+<h1 id="663-underlay-and-overlay-networks">663. Underlay and Overlay Networks</h1>
+<h2 id="663-1-underlay">663.1 Underlay</h2>
+<p>The <strong>underlay</strong> is the network that transports tunnel packets between tunnel endpoints.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Public Internet
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>Physical data-center network
+</code></pre></div>
+<p>Underlay addresses identify the tunnel endpoints as seen by the transport network.</p>
+<hr />
+<h2 id="663-2-overlay">663.2 Overlay</h2>
+<p>The <strong>overlay</strong> is the logical network carried through the tunnel.</p>
+<p>Overlay packets can use addresses unrelated to the underlay.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Underlay endpoints:
+198.51.100.10
+203.0.113.20
+
+Overlay endpoints:
+10.10.0.1
+10.10.0.2
+</code></pre></div>
+<hr />
+<h2 id="663-3-layer-separation">663.3 Layer separation</h2>
+<div class="mermaid">flowchart LR
+    A[Overlay host&lt;br/&gt;10.20.0.10]
+    TA[Tunnel endpoint A&lt;br/&gt;198.51.100.10]
+    U[Underlay Internet]
+    TB[Tunnel endpoint B&lt;br/&gt;203.0.113.20]
+    B[Overlay host&lt;br/&gt;10.30.0.20]
+
+    A --&gt; TA
+    TA == "Outer packets" ==&gt; U
+    U ==&gt; TB
+    TB --&gt; B</div>
+<p>The underlay needs routes to:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.10
+203.0.113.20
+</code></pre></div>
+<p>It does not necessarily need routes to:</p>
+<div class="highlight"><pre><span></span><code>10.20.0.0/24
+10.30.0.0/24
+</code></pre></div>
+<hr />
+<h2 id="663-4-recursive-dependency">663.4 Recursive dependency</h2>
+<p>The tunnel depends on the underlay route.</p>
+<p>If the route to the remote tunnel endpoint is accidentally placed inside the tunnel itself, a routing loop or tunnel failure can occur.</p>
+<p>A critical invariant is:</p>
+<blockquote>
+<p>The tunnel endpoint must remain reachable through a working underlay path.</p>
+</blockquote>
+<hr />
+<h2 id="663-5-different-failure-domains">663.5 Different failure domains</h2>
+<h3 id="underlay-failure">Underlay failure</h3>
+<p>The tunnel packets cannot reach the remote endpoint.</p>
+<h3 id="overlay-failure">Overlay failure</h3>
+<p>The tunnel is established, but inner routes, policy, or destination access fail.</p>
+<p>These must be diagnosed separately.</p>
+<hr />
+<h2 id="questions_1">Questions</h2>
+<ol>
+<li>What is the underlay?</li>
+<li>What is the overlay?</li>
+<li>Must an Internet router know the private overlay routes?</li>
+<li>Why must the remote tunnel endpoint remain reachable outside the tunnel?</li>
+<li>Can overlay routing fail while the underlay remains healthy?</li>
+</ol>
+<hr />
+<h1 id="664-tunnel-encapsulation">664. Tunnel Encapsulation</h1>
+<h2 id="664-1-inner-packet">664.1 Inner packet</h2>
+<p>Suppose an application sends:</p>
+<div class="highlight"><pre><span></span><code>10.20.0.10:49152
+    →
+10.30.0.20:443
+</code></pre></div>
+<p>The original inner IP packet contains:</p>
+<div class="highlight"><pre><span></span><code>Inner source:
+10.20.0.10
+
+Inner destination:
+10.30.0.20
+</code></pre></div>
+<hr />
+<h2 id="664-2-outer-packet">664.2 Outer packet</h2>
+<p>Tunnel endpoint A encapsulates the packet:</p>
+<div class="highlight"><pre><span></span><code>Outer source:
+198.51.100.10
+
+Outer destination:
+203.0.113.20
+</code></pre></div>
+<p>The underlay forwards according to the outer destination.</p>
+<hr />
+<h2 id="664-3-packet-structure">664.3 Packet structure</h2>
+<p>Conceptual packet:</p>
+<div class="highlight"><pre><span></span><code>Outer IP header
+Tunnel or transport header
+Inner IP header
+TCP header
+Application data
+</code></pre></div>
+<p>For a UDP-based encrypted tunnel:</p>
+<div class="highlight"><pre><span></span><code>Outer IP
+UDP
+VPN header
+Encrypted inner IP packet
+</code></pre></div>
+<hr />
+<h2 id="664-4-decapsulation">664.4 Decapsulation</h2>
+<p>Tunnel endpoint B:</p>
+<ol>
+<li>Receives the outer packet.</li>
+<li>Verifies it belongs to the tunnel.</li>
+<li>Validates or decrypts it where applicable.</li>
+<li>Removes outer headers.</li>
+<li>Processes the inner packet.</li>
+<li>Routes the inner destination.</li>
+</ol>
+<hr />
+<h2 id="664-5-which-ttl-changes">664.5 Which TTL changes?</h2>
+<p>The outer packet has its own TTL or Hop Limit.</p>
+<p>The inner packet also has its own TTL or Hop Limit.</p>
+<p>During underlay transit:</p>
+<ul>
+<li>Underlay routers decrement the outer TTL.</li>
+<li>They do not ordinarily modify the encapsulated inner TTL.</li>
+</ul>
+<p>Tunnel endpoint behavior for the inner TTL depends on the tunnel type and routing model.</p>
+<p>A routed forwarding step normally decrements the inner TTL as appropriate.</p>
+<hr />
+<h2 id="664-6-two-address-views">664.6 Two address views</h2>
+<p>An underlay packet capture sees:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.10 → 203.0.113.20
+</code></pre></div>
+<p>A capture on the tunnel interface sees:</p>
+<div class="highlight"><pre><span></span><code>10.20.0.10 → 10.30.0.20
+</code></pre></div>
+<p>Both captures can describe the same logical traffic at different stages.</p>
+<hr />
+<h2 id="questions_2">Questions</h2>
+<ol>
+<li>Which destination does an underlay router use?</li>
+<li>Where is the original TCP header located?</li>
+<li>What does decapsulation remove?</li>
+<li>Why can two captures show different source and destination addresses?</li>
+<li>Do underlay routers normally decrement the inner packet's TTL?</li>
+</ol>
+<hr />
+<h1 id="665-encapsulation-overhead">665. Encapsulation Overhead</h1>
+<h2 id="665-1-additional-headers-consume-space">665.1 Additional headers consume space</h2>
+<p>A normal Ethernet path might support an IP packet of:</p>
+<div class="highlight"><pre><span></span><code>1500 bytes
+</code></pre></div>
+<p>A tunnel adds outer headers.</p>
+<p>If tunnel overhead is:</p>
+<div class="highlight"><pre><span></span><code>60 bytes
+</code></pre></div>
+<p>the inner packet may need to fit within approximately:</p>
+<div class="highlight"><pre><span></span><code>1500 - 60 = 1440 bytes
+</code></pre></div>
+<p>The exact value depends on the encapsulation.</p>
+<hr />
+<h2 id="665-2-sources-of-overhead">665.2 Sources of overhead</h2>
+<p>Possible overhead includes:</p>
+<ul>
+<li>Outer IPv4 or IPv6 header</li>
+<li>UDP header</li>
+<li>Tunnel protocol header</li>
+<li>Encryption nonce or sequence information</li>
+<li>Authentication tag</li>
+<li>Padding</li>
+<li>Additional transport headers</li>
+<li>Carrier or VPN headers</li>
+<li>Nested tunnel headers</li>
+</ul>
+<hr />
+<h2 id="665-3-nested-encapsulation">665.3 Nested encapsulation</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Application
+    ↓
+TCP
+    ↓
+Inner IP
+    ↓
+Corporate VPN
+    ↓
+UDP
+    ↓
+Outer IP
+    ↓
+Mobile provider tunnel
+    ↓
+Another outer IP
+</code></pre></div>
+<p>Each layer reduces the payload available before reaching the physical MTU.</p>
+<hr />
+<h2 id="665-4-exact-overhead-is-implementation-specific">665.4 Exact overhead is implementation-specific</h2>
+<p>A VPN called “UDP-based” does not have one universal fixed overhead.</p>
+<p>Overhead can change according to:</p>
+<ul>
+<li>IPv4 versus IPv6</li>
+<li>Cipher mode</li>
+<li>Packet type</li>
+<li>Tunnel options</li>
+<li>Address family</li>
+<li>Padding</li>
+<li>Extension headers</li>
+<li>Connection identifier size</li>
+</ul>
+<p>Measure or consult the implementation's protocol documentation.</p>
+<hr />
+<h2 id="665-5-effective-tunnel-mtu">665.5 Effective tunnel MTU</h2>
+<p>A tunnel interface commonly exposes a smaller MTU than the physical interface.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>eth0:
+1500
+
+tun0:
+1400
+</code></pre></div>
+<p>This helps the operating system create inner packets that fit after encapsulation.</p>
+<hr />
+<h2 id="questions_3">Questions</h2>
+<ol>
+<li>Why is tunnel-interface MTU commonly smaller?</li>
+<li>What happens to available payload when tunnels are nested?</li>
+<li>Is every VPN's overhead exactly 60 bytes?</li>
+<li>Which outer header is larger: basic IPv4 or basic IPv6?</li>
+<li>Why is effective MTU important before encryption?</li>
+</ol>
+<hr />
+<h1 id="666-virtual-interfaces">666. Virtual Interfaces</h1>
+<h2 id="666-1-interface-presented-by-software">666.1 Interface presented by software</h2>
+<p>A tunnel or VPN often creates a virtual network interface such as:</p>
+<div class="highlight"><pre><span></span><code>tun0
+tap0
+wg0
+gre0
+ipip0
+</code></pre></div>
+<p>Applications normally do not send directly to the VPN process.</p>
+<p>They send normal socket data, and the kernel routes resulting packets to the virtual interface.</p>
+<hr />
+<h2 id="666-2-routed-tunnel-interface">666.2 Routed tunnel interface</h2>
+<p>A routed interface handles IP packets.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>tun0:
+10.100.0.2/24
+</code></pre></div>
+<p>The kernel can route:</p>
+<div class="highlight"><pre><span></span><code>10.50.0.0/16 dev tun0
+</code></pre></div>
+<hr />
+<h2 id="666-3-interface-state">666.3 Interface state</h2>
+<p>Inspect:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>link<span class="w"> </span>show
+</code></pre></div>
+<p>Addresses:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>address<span class="w"> </span>show
+</code></pre></div>
+<p>Routes:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>show
+ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>show
+</code></pre></div>
+<hr />
+<h2 id="666-4-interface-up-does-not-prove-tunnel-health">666.4 Interface up does not prove tunnel health</h2>
+<p>A virtual interface can show:</p>
+<div class="highlight"><pre><span></span><code>state UNKNOWN
+UP
+</code></pre></div>
+<p>while:</p>
+<ul>
+<li>Remote endpoint is unreachable</li>
+<li>Cryptographic handshake is stale</li>
+<li>No route points to it</li>
+<li>Peer rejects traffic</li>
+<li>Return path is broken</li>
+<li>DNS configuration is incorrect</li>
+</ul>
+<p>Interface state is one piece of evidence.</p>
+<hr />
+<h2 id="666-5-counters">666.5 Counters</h2>
+<p>Inspect:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-s<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>tun0
+</code></pre></div>
+<p>Counters can reveal:</p>
+<ul>
+<li>Transmitted inner packets</li>
+<li>Received inner packets</li>
+<li>Drops</li>
+<li>Errors</li>
+</ul>
+<p>A growing transmit count with no receive count can indicate one-way or remote-path failure.</p>
+<hr />
+<h2 id="questions_4">Questions</h2>
+<ol>
+<li>What does a virtual tunnel interface represent?</li>
+<li>Do applications need to understand tunnel encapsulation?</li>
+<li>Which command shows interface counters?</li>
+<li>Does <code>UP</code> prove the remote peer is reachable?</li>
+<li>What can transmit-only counter growth indicate?</li>
+</ol>
+<hr />
+<h1 id="667-tun-and-tap-interfaces">667. TUN and TAP Interfaces</h1>
+<h2 id="667-1-tun">667.1 TUN</h2>
+<p>A TUN device carries Layer 3 packets, commonly IP.</p>
+<p>Conceptual path:</p>
+<div class="highlight"><pre><span></span><code>Kernel route
+    ↓
+TUN interface
+    ↓
+User-space tunnel process
+</code></pre></div>
+<p>The user-space process reads and writes IP packets.</p>
+<hr />
+<h2 id="667-2-tap">667.2 TAP</h2>
+<p>A TAP device carries Layer 2 Ethernet frames.</p>
+<p>It can transport:</p>
+<ul>
+<li>Ethernet source and destination addresses</li>
+<li>ARP</li>
+<li>IPv4</li>
+<li>IPv6</li>
+<li>VLAN-tagged frames where supported</li>
+<li>Broadcast</li>
+<li>Multicast</li>
+</ul>
+<hr />
+<h2 id="667-3-comparison">667.3 Comparison</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>TUN</th>
+<th>TAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer</td>
+<td>Layer 3</td>
+<td>Layer 2</td>
+</tr>
+<tr>
+<td>Carries</td>
+<td>IP packets</td>
+<td>Ethernet frames</td>
+</tr>
+<tr>
+<td>ARP carried through tunnel</td>
+<td>Not as ordinary Ethernet ARP</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Broadcast domain extension</td>
+<td>No</td>
+<td>Possible</td>
+</tr>
+<tr>
+<td>Typical route model</td>
+<td>Routed</td>
+<td>Bridged or switched</td>
+</tr>
+<tr>
+<td>Header overhead</td>
+<td>Lower</td>
+<td>Includes Ethernet header</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="667-4-routed-designs-are-often-simpler">667.4 Routed designs are often simpler</h2>
+<p>A routed TUN-style VPN avoids extending:</p>
+<ul>
+<li>Ethernet broadcast</li>
+<li>ARP</li>
+<li>Layer 2 loops</li>
+<li>Unknown-unicast flooding</li>
+</ul>
+<p>across a wide-area path.</p>
+<p>A TAP-style bridge can be useful when an application genuinely requires Layer 2 adjacency.</p>
+<hr />
+<h2 id="667-5-layer-2-extension-cost">667.5 Layer 2 extension cost</h2>
+<p>Carrying Ethernet through a tunnel can transport:</p>
+<ul>
+<li>Broadcast</li>
+<li>Multicast</li>
+<li>Discovery protocols</li>
+<li>Unknown destinations</li>
+</ul>
+<p>This can consume bandwidth and create failure modes that would not exist in a routed design.</p>
+<hr />
+<h2 id="questions_5">Questions</h2>
+<ol>
+<li>Which interface carries IP packets?</li>
+<li>Which interface carries Ethernet frames?</li>
+<li>Would ordinary ARP cross a TUN interface?</li>
+<li>Why can TAP consume more wide-area bandwidth?</li>
+<li>When might Layer 2 extension be required?</li>
+</ol>
+<hr />
+<h1 id="668-route-based-tunnels">668. Route-Based Tunnels</h1>
+<h2 id="668-1-tunnel-as-a-routing-interface">668.1 Tunnel as a routing interface</h2>
+<p>In a route-based design, the tunnel appears as an interface.</p>
+<p>Routes decide which packets enter it.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>10.50.0.0/16 dev tun0
+</code></pre></div>
+<hr />
+<h2 id="668-2-packet-selection">668.2 Packet selection</h2>
+<p>Application sends to:</p>
+<div class="highlight"><pre><span></span><code>10.50.20.30
+</code></pre></div>
+<p>Kernel performs longest-prefix matching and selects:</p>
+<div class="highlight"><pre><span></span><code>tun0
+</code></pre></div>
+<p>The tunnel implementation encapsulates the packet.</p>
+<hr />
+<h2 id="668-3-route-inspection">668.3 Route inspection</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">10</span>.50.20.30
+</code></pre></div>
+<p>Possible result:</p>
+<div class="highlight"><pre><span></span><code>10.50.20.30 dev tun0 src 10.100.0.2
+</code></pre></div>
+<p>This reveals:</p>
+<ul>
+<li>Tunnel interface</li>
+<li>Selected inner source address</li>
+<li>Route choice</li>
+</ul>
+<hr />
+<h2 id="668-4-routing-remains-ordinary">668.4 Routing remains ordinary</h2>
+<p>The same routing principles still apply:</p>
+<ul>
+<li>Longest-prefix match</li>
+<li>Metrics</li>
+<li>Policy routing</li>
+<li>Source selection</li>
+<li>Recursive next-hop resolution</li>
+</ul>
+<p>A VPN does not replace routing; it changes available interfaces and routes.</p>
+<hr />
+<h2 id="668-5-return-path">668.5 Return path</h2>
+<p>The remote system must have a route back to the selected source.</p>
+<p>If the client sends:</p>
+<div class="highlight"><pre><span></span><code>10.100.0.2 → 10.50.20.30
+</code></pre></div>
+<p>the destination side needs a route for:</p>
+<div class="highlight"><pre><span></span><code>10.100.0.2
+</code></pre></div>
+<p>through the tunnel or an appropriate translation.</p>
+<hr />
+<h2 id="questions_6">Questions</h2>
+<ol>
+<li>What decides whether a packet enters a route-based tunnel?</li>
+<li>Which command predicts the selected tunnel route?</li>
+<li>Does a VPN eliminate longest-prefix matching?</li>
+<li>Why must the remote side know the return route?</li>
+<li>Can source-address selection determine whether replies succeed?</li>
+</ol>
+<hr />
+<h1 id="669-policy-based-tunnel-selection">669. Policy-Based Tunnel Selection</h1>
+<h2 id="669-1-selection-by-more-than-destination">669.1 Selection by more than destination</h2>
+<p>Some tunnel implementations select traffic using policy matching.</p>
+<p>Policy can consider:</p>
+<ul>
+<li>Source prefix</li>
+<li>Destination prefix</li>
+<li>Protocol</li>
+<li>Transport port</li>
+<li>Interface</li>
+<li>Packet mark</li>
+<li>Security association</li>
+<li>Application identity in some products</li>
+</ul>
+<hr />
+<h2 id="669-2-conceptual-policy">669.2 Conceptual policy</h2>
+<div class="highlight"><pre><span></span><code>Protect traffic when:
+
+Source:
+10.20.0.0/16
+
+Destination:
+10.30.0.0/16
+</code></pre></div>
+<p>Traffic outside that pair uses ordinary routing.</p>
+<hr />
+<h2 id="669-3-routing-can-appear-normal">669.3 Routing can appear normal</h2>
+<p>A route lookup may show an ordinary physical next hop while a later policy layer intercepts and encapsulates the packet.</p>
+<p>This can confuse troubleshooting.</p>
+<hr />
+<h2 id="669-4-evidence-sources">669.4 Evidence sources</h2>
+<p>Depending on implementation, inspect:</p>
+<ul>
+<li>Routing table</li>
+<li>Policy rules</li>
+<li>Tunnel peer state</li>
+<li>Security policy</li>
+<li>Packet marks</li>
+<li>Interface captures</li>
+<li>Underlay captures</li>
+<li>Application logs</li>
+</ul>
+<p>One command may not reveal the complete decision.</p>
+<hr />
+<h2 id="669-5-route-based-versus-policy-based">669.5 Route-based versus policy-based</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Route-based</th>
+<th>Policy-based</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tunnel appears as route target</td>
+<td>Policy selects protected traffic</td>
+</tr>
+<tr>
+<td>Easy interface counters</td>
+<td>State may be associated with selectors</td>
+</tr>
+<tr>
+<td>Ordinary route lookup often reveals path</td>
+<td>Route lookup may not show encapsulation</td>
+</tr>
+<tr>
+<td>Flexible dynamic routing</td>
+<td>Strong selector-oriented model</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="questions_7">Questions</h2>
+<ol>
+<li>Which packet fields can policy-based selection inspect?</li>
+<li>Why can <code>ip route get</code> be insufficient?</li>
+<li>Does policy-based tunneling ignore routing completely?</li>
+<li>Which captures can prove encapsulation occurred?</li>
+<li>How does route-based selection differ conceptually?</li>
+</ol>
+<hr />
+<h1 id="670-full-tunnel-vpns">670. Full-Tunnel VPNs</h1>
+<h2 id="670-1-default-route-through-vpn">670.1 Default route through VPN</h2>
+<p>A full-tunnel VPN attempts to carry most or all client traffic through the VPN gateway.</p>
+<p>Conceptual route:</p>
+<div class="highlight"><pre><span></span><code>0.0.0.0/0 dev tun0
+</code></pre></div>
+<p>and for IPv6:</p>
+<div class="highlight"><pre><span></span><code>::/0 dev tun0
+</code></pre></div>
+<hr />
+<h2 id="670-2-endpoint-route-exception">670.2 Endpoint-route exception</h2>
+<p>The VPN server's public underlay address must remain reachable outside the tunnel.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>VPN endpoint:
+203.0.113.20
+
+Specific underlay route:
+203.0.113.20 via 192.168.1.1 dev wlan0
+</code></pre></div>
+<p>Then the default route can point through the tunnel.</p>
+<hr />
+<h2 id="670-3-packet-path">670.3 Packet path</h2>
+<p>A request to:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.80
+</code></pre></div>
+<p>becomes:</p>
+<div class="highlight"><pre><span></span><code>Client inner packet
+    ↓
+Tunnel to VPN gateway
+    ↓
+VPN gateway forwards toward 198.51.100.80
+</code></pre></div>
+<p>The destination commonly sees the VPN gateway's public address rather than the client's local public address.</p>
+<hr />
+<h2 id="670-4-local-network-access">670.4 Local network access</h2>
+<p>Full-tunnel policy can intentionally block or permit access to the local LAN.</p>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.0/24 via local interface
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>Local LAN excluded for isolation
+</code></pre></div>
+<p>Behavior is policy-dependent.</p>
+<hr />
+<h2 id="670-5-ipv4-only-full-tunnel">670.5 IPv4-only full tunnel</h2>
+<p>If only IPv4 default traffic enters the tunnel while IPv6 remains local, IPv6-capable applications can bypass the intended full-tunnel path.</p>
+<p>A complete design must consider both families.</p>
+<hr />
+<h2 id="questions_8">Questions</h2>
+<ol>
+<li>Which route represents an IPv4 full tunnel?</li>
+<li>Why is a specific route to the VPN endpoint needed?</li>
+<li>Which public address does an external site commonly see?</li>
+<li>Can a full tunnel still permit local LAN access?</li>
+<li>Why must IPv6 routes be considered separately?</li>
+</ol>
+<hr />
+<h1 id="671-split-tunneling">671. Split Tunneling</h1>
+<h2 id="671-1-selected-prefixes-through-vpn">671.1 Selected prefixes through VPN</h2>
+<p>A split tunnel sends only selected traffic through the VPN.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>10.20.0.0/16 dev tun0
+10.30.0.0/16 dev tun0
+default via 192.168.1.1 dev wlan0
+</code></pre></div>
+<hr />
+<h2 id="671-2-path-examples">671.2 Path examples</h2>
+<p>Destination:</p>
+<div class="highlight"><pre><span></span><code>10.20.30.40
+</code></pre></div>
+<p>uses:</p>
+<div class="highlight"><pre><span></span><code>tun0
+</code></pre></div>
+<p>Destination:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.80
+</code></pre></div>
+<p>uses the ordinary local Internet path.</p>
+<hr />
+<h2 id="671-3-benefits">671.3 Benefits</h2>
+<p>Split tunneling can reduce:</p>
+<ul>
+<li>VPN gateway bandwidth</li>
+<li>Tunnel latency for public services</li>
+<li>Unnecessary backhaul</li>
+<li>VPN processing load</li>
+</ul>
+<hr />
+<h2 id="671-4-risks-and-complexity">671.4 Risks and complexity</h2>
+<p>Split tunneling can create:</p>
+<ul>
+<li>Different source addresses for different destinations</li>
+<li>DNS ambiguity</li>
+<li>Local-network exposure</li>
+<li>Policy bypass</li>
+<li>Asymmetric routing</li>
+<li>Overlapping-prefix problems</li>
+<li>Different IPv4 and IPv6 behavior</li>
+</ul>
+<hr />
+<h2 id="671-5-more-specific-route-wins">671.5 More-specific route wins</h2>
+<p>Suppose:</p>
+<div class="highlight"><pre><span></span><code>10.0.0.0/8 dev tun0
+10.20.30.0/24 via local gateway
+</code></pre></div>
+<p>Traffic to:</p>
+<div class="highlight"><pre><span></span><code>10.20.30.40
+</code></pre></div>
+<p>uses the more-specific <code>/24</code>, not the VPN <code>/8</code>.</p>
+<hr />
+<h2 id="questions_9">Questions</h2>
+<ol>
+<li>What distinguishes split tunneling from full tunneling?</li>
+<li>Why can split tunneling improve performance?</li>
+<li>Which route wins between <code>/8</code> and <code>/24</code>?</li>
+<li>How can split tunneling complicate DNS?</li>
+<li>Can public and private destinations use different source addresses?</li>
+</ol>
+<hr />
+<h1 id="672-vpn-route-installation">672. VPN Route Installation</h1>
+<h2 id="672-1-before-connection">672.1 Before connection</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>default via 192.168.1.1 dev wlan0
+</code></pre></div>
+<hr />
+<h2 id="672-2-after-connection">672.2 After connection</h2>
+<p>The VPN client may install:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20 via 192.168.1.1 dev wlan0
+default dev tun0
+</code></pre></div>
+<p>The first route preserves underlay reachability to the VPN endpoint.</p>
+<hr />
+<h2 id="672-3-two-default-technique">672.3 Two-default technique</h2>
+<p>Some clients install two more-specific routes instead of replacing the default:</p>
+<div class="highlight"><pre><span></span><code>0.0.0.0/1 dev tun0
+128.0.0.0/1 dev tun0
+</code></pre></div>
+<p>Together, these cover all IPv4 destinations.</p>
+<p>Because <code>/1</code> is more specific than <code>/0</code>, they override the original default while leaving it installed.</p>
+<hr />
+<h2 id="672-4-why-preserve-the-original-default">672.4 Why preserve the original default?</h2>
+<p>The route to the VPN server itself can use:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20/32 via original gateway
+</code></pre></div>
+<p>Other traffic matches one of the <code>/1</code> tunnel routes.</p>
+<hr />
+<h2 id="672-5-inspect-changes">672.5 Inspect changes</h2>
+<p>Before connecting:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>show
+ip<span class="w"> </span>rule<span class="w"> </span>show
+</code></pre></div>
+<p>After connecting:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>show
+ip<span class="w"> </span>rule<span class="w"> </span>show
+</code></pre></div>
+<p>Compare:</p>
+<ul>
+<li>New routes</li>
+<li>Removed routes</li>
+<li>Metrics</li>
+<li>Policy rules</li>
+<li>Tunnel interface</li>
+<li>Endpoint exceptions</li>
+</ul>
+<hr />
+<h2 id="672-6-route-changes-can-persist-after-failure">672.6 Route changes can persist after failure</h2>
+<p>A crashed VPN client can leave stale:</p>
+<ul>
+<li>Default routes</li>
+<li>Policy rules</li>
+<li>DNS settings</li>
+<li>Firewall rules</li>
+</ul>
+<p>Symptoms can continue even though the tunnel process is gone.</p>
+<hr />
+<h2 id="questions_10">Questions</h2>
+<ol>
+<li>Why do two <code>/1</code> routes override a <code>/0</code> default?</li>
+<li>Which route preserves the VPN endpoint's underlay path?</li>
+<li>Why compare <code>ip rule</code> as well as <code>ip route</code>?</li>
+<li>Can stale VPN state break networking after disconnection?</li>
+<li>Does the original default route always need to be deleted?</li>
+</ol>
+<hr />
+<h1 id="673-source-address-selection-through-a-tunnel">673. Source-Address Selection Through a Tunnel</h1>
+<h2 id="673-1-inner-source-address">673.1 Inner source address</h2>
+<p>A tunnel interface may have:</p>
+<div class="highlight"><pre><span></span><code>tun0:
+10.100.0.2
+</code></pre></div>
+<p>A route can select this source for packets entering the tunnel.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>10.100.0.2 → 10.50.20.30
+</code></pre></div>
+<hr />
+<h2 id="673-2-physical-address-remains-in-outer-packet">673.2 Physical address remains in outer packet</h2>
+<p>Encapsulation can produce:</p>
+<div class="highlight"><pre><span></span><code>Outer:
+192.168.1.10 → 203.0.113.20
+
+Inner:
+10.100.0.2 → 10.50.20.30
+</code></pre></div>
+<p>The inner and outer source addresses serve different networks.</p>
+<hr />
+<h2 id="673-3-application-binding">673.3 Application binding</h2>
+<p>An application can bind to a specific source address.</p>
+<p>If it binds:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10
+</code></pre></div>
+<p>but the route requires:</p>
+<div class="highlight"><pre><span></span><code>10.100.0.2
+</code></pre></div>
+<p>the connection can fail or bypass the intended path.</p>
+<hr />
+<h2 id="673-4-reply-routing">673.4 Reply routing</h2>
+<p>The remote destination replies to:</p>
+<div class="highlight"><pre><span></span><code>10.100.0.2
+</code></pre></div>
+<p>not the outer client address.</p>
+<p>The VPN gateway or remote network needs to route that overlay source correctly.</p>
+<hr />
+<h2 id="673-5-diagnostic-command">673.5 Diagnostic command</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">10</span>.50.20.30
+</code></pre></div>
+<p>Observe the <code>src</code> value.</p>
+<p>For a specific source test:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">10</span>.50.20.30<span class="w"> </span>from<span class="w"> </span><span class="m">10</span>.100.0.2
+</code></pre></div>
+<p>Support and output depend on the route configuration.</p>
+<hr />
+<h2 id="questions_11">Questions</h2>
+<ol>
+<li>Can inner and outer source addresses differ?</li>
+<li>Which address does the private destination reply to?</li>
+<li>How can application source binding interfere with a VPN?</li>
+<li>Which route output field reveals selected source?</li>
+<li>Must the remote network route the outer private Wi-Fi address?</li>
+</ol>
+<hr />
+<h1 id="674-remote-access-vpn-flow">674. Remote-Access VPN Flow</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Client local address:
+192.168.1.10
+
+VPN server public address:
+203.0.113.20
+
+Client tunnel address:
+10.100.0.2
+
+Private destination:
+10.50.20.30
+</code></pre></div>
+<hr />
+<h2 id="674-1-underlay-connection">674.1 Underlay connection</h2>
+<p>The client reaches:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+</code></pre></div>
+<p>through its ordinary gateway.</p>
+<hr />
+<h2 id="674-2-tunnel-establishment">674.2 Tunnel establishment</h2>
+<p>Client and VPN server:</p>
+<ul>
+<li>Authenticate each other according to the VPN protocol</li>
+<li>Establish encryption keys</li>
+<li>Exchange tunnel configuration</li>
+<li>Assign or use overlay addresses</li>
+<li>Install routes</li>
+<li>Configure DNS where applicable</li>
+</ul>
+<hr />
+<h2 id="674-3-application-packet">674.3 Application packet</h2>
+<p>Application sends:</p>
+<div class="highlight"><pre><span></span><code>10.100.0.2:49152
+    →
+10.50.20.30:443
+</code></pre></div>
+<p>The kernel routes it to the VPN interface.</p>
+<hr />
+<h2 id="674-4-encapsulation">674.4 Encapsulation</h2>
+<p>Outer packet may be:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:53000
+    →
+203.0.113.20:VPN-port
+</code></pre></div>
+<p>Inside is the protected packet toward <code>10.50.20.30</code>.</p>
+<hr />
+<h2 id="674-5-nat-at-local-edge">674.5 NAT at local edge</h2>
+<p>The home router can translate the outer packet:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:62000
+    →
+203.0.113.20:VPN-port
+</code></pre></div>
+<p>The inner private packet remains protected inside the VPN encapsulation.</p>
+<hr />
+<h2 id="674-6-vpn-server-forwarding">674.6 VPN server forwarding</h2>
+<p>The VPN server:</p>
+<ol>
+<li>Decapsulates the packet.</li>
+<li>Obtains the inner packet.</li>
+<li>Routes it toward <code>10.50.20.30</code>.</li>
+<li>Applies relevant policy.</li>
+<li>Possibly performs source NAT depending on architecture.</li>
+</ol>
+<hr />
+<h2 id="674-7-reply">674.7 Reply</h2>
+<p>The private destination replies to:</p>
+<div class="highlight"><pre><span></span><code>10.100.0.2
+</code></pre></div>
+<p>The VPN server encapsulates the reply toward the client's current public path.</p>
+<hr />
+<h2 id="diagram">Diagram</h2>
+<div class="mermaid">sequenceDiagram
+    participant A as Application
+    participant C as VPN Client
+    participant N as Local NAT
+    participant V as VPN Gateway
+    participant S as Private Server
+
+    A-&gt;&gt;C: Inner packet&lt;br/&gt;10.100.0.2 → 10.50.20.30
+    C-&gt;&gt;N: Encrypted outer packet&lt;br/&gt;192.168.1.10 → 203.0.113.20
+    N-&gt;&gt;V: NAT-translated outer packet
+    V-&gt;&gt;V: Decrypt and decapsulate
+    V-&gt;&gt;S: Forward inner packet
+    S--&gt;&gt;V: Reply to 10.100.0.2
+    V--&gt;&gt;N: Encrypted reply
+    N--&gt;&gt;C: Reverse-translated outer packet
+    C--&gt;&gt;A: Decapsulated reply</div>
+<hr />
+<h2 id="questions_12">Questions</h2>
+<ol>
+<li>Which packet is translated by the home NAT?</li>
+<li>Which address does the private server see?</li>
+<li>Where is the inner packet decrypted?</li>
+<li>Can the VPN gateway apply source NAT?</li>
+<li>Which route sends the application packet to the VPN client?</li>
+</ol>
+<hr />
+<h1 id="675-site-to-site-tunnels">675. Site-to-Site Tunnels</h1>
+<h2 id="675-1-network-to-network-connection">675.1 Network-to-network connection</h2>
+<p>A site-to-site tunnel connects networks through gateway devices.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Site A:
+10.20.0.0/16
+
+Site B:
+10.30.0.0/16
+</code></pre></div>
+<hr />
+<h2 id="675-2-hosts-may-not-run-vpn-software">675.2 Hosts may not run VPN software</h2>
+<p>A host at Site A sends normally:</p>
+<div class="highlight"><pre><span></span><code>10.20.10.10 → 10.30.20.20
+</code></pre></div>
+<p>Its local router recognizes the Site B prefix and sends it through the tunnel.</p>
+<hr />
+<h2 id="675-3-gateway-roles">675.3 Gateway roles</h2>
+<p>Each gateway:</p>
+<ul>
+<li>Routes local private prefixes into the tunnel</li>
+<li>Encapsulates outgoing packets</li>
+<li>Decapsulates incoming packets</li>
+<li>Routes toward local destination networks</li>
+<li>Maintains tunnel security or state</li>
+<li>Enforces policy</li>
+</ul>
+<hr />
+<h2 id="675-4-routing-requirements">675.4 Routing requirements</h2>
+<p>Site A needs:</p>
+<div class="highlight"><pre><span></span><code>10.30.0.0/16 via tunnel
+</code></pre></div>
+<p>Site B needs:</p>
+<div class="highlight"><pre><span></span><code>10.20.0.0/16 via tunnel
+</code></pre></div>
+<p>Return routes are essential.</p>
+<hr />
+<h2 id="675-5-overlap-problem">675.5 Overlap problem</h2>
+<p>If both sites use:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.0/24
+</code></pre></div>
+<p>the gateways cannot distinguish remote from local destinations using ordinary routing alone.</p>
+<p>Solutions can involve:</p>
+<ul>
+<li>Renumbering</li>
+<li>Translation</li>
+<li>More complex virtual routing</li>
+<li>Application gateways</li>
+</ul>
+<p>These increase complexity.</p>
+<hr />
+<h2 id="questions_13">Questions</h2>
+<ol>
+<li>Do individual hosts always need VPN client software?</li>
+<li>Which gateways perform encapsulation?</li>
+<li>What route does Site B need for replies?</li>
+<li>Why are overlapping prefixes difficult?</li>
+<li>Can ordinary longest-prefix routing distinguish identical local and remote prefixes?</li>
+</ol>
+<hr />
+<h1 id="676-ip-in-ip-tunneling">676. IP-in-IP Tunneling</h1>
+<h2 id="676-1-basic-concept">676.1 Basic concept</h2>
+<p>IP-in-IP places one IP packet inside another IP packet.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Outer IPv4
+    ↓
+Inner IPv4
+</code></pre></div>
+<p>No UDP or TCP header is required for the basic encapsulation.</p>
+<hr />
+<h2 id="676-2-use">676.2 Use</h2>
+<p>IP-in-IP can carry routed traffic between tunnel endpoints when:</p>
+<ul>
+<li>Both endpoints have reachable underlay addresses</li>
+<li>The underlay permits the encapsulation protocol</li>
+<li>No encryption is required from the tunnel itself</li>
+<li>Routes are configured correctly</li>
+</ul>
+<hr />
+<h2 id="676-3-packet-structure">676.3 Packet structure</h2>
+<div class="highlight"><pre><span></span><code>Outer IPv4 header
+Inner IPv4 header
+Transport header
+Application data
+</code></pre></div>
+<p>Basic overhead for two IPv4 headers is approximately:</p>
+<div class="highlight"><pre><span></span><code>20 bytes
+</code></pre></div>
+<p>when neither header contains options.</p>
+<hr />
+<h2 id="676-4-limitations">676.4 Limitations</h2>
+<p>IP-in-IP does not inherently provide:</p>
+<ul>
+<li>Encryption</li>
+<li>Peer authentication</li>
+<li>Integrity protection</li>
+<li>Transport ports for easy NAT mapping</li>
+<li>Multiplexing across UDP port policy</li>
+</ul>
+<p>Some NAT or firewall devices may not handle it as easily as UDP-based tunnels.</p>
+<hr />
+<h2 id="676-5-routing-loop-risk">676.5 Routing loop risk</h2>
+<p>The remote tunnel endpoint must be reached through the physical underlay route.</p>
+<p>If the route to the endpoint enters the IP-in-IP interface, encapsulation can recurse.</p>
+<hr />
+<h2 id="questions_14">Questions</h2>
+<ol>
+<li>What does IP-in-IP add?</li>
+<li>Does it use TCP port 22?</li>
+<li>Does it encrypt the inner packet?</li>
+<li>Why can NAT handling be difficult?</li>
+<li>What route must avoid the tunnel interface?</li>
+</ol>
+<hr />
+<h1 id="677-gre-fundamentals">677. GRE Fundamentals</h1>
+<h2 id="677-1-generic-routing-encapsulation">677.1 Generic Routing Encapsulation</h2>
+<p>GRE is a tunnel mechanism that can carry several network-layer protocols through an IP underlay.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Outer IP
+GRE header
+Inner packet
+</code></pre></div>
+<hr />
+<h2 id="677-2-gre-properties">677.2 GRE properties</h2>
+<p>GRE can provide:</p>
+<ul>
+<li>Logical point-to-point tunnel</li>
+<li>Protocol identification</li>
+<li>Optional keys or sequence-related fields</li>
+<li>Transport of routed payloads</li>
+</ul>
+<p>It does not inherently provide strong encryption or authentication.</p>
+<hr />
+<h2 id="677-3-gre-and-nat">677.3 GRE and NAT</h2>
+<p>GRE does not use ordinary TCP or UDP ports.</p>
+<p>Basic NAT devices may have difficulty distinguishing several GRE sessions between the same endpoint addresses.</p>
+<p>Implementation-specific GRE tracking may be required.</p>
+<hr />
+<h2 id="677-4-gre-mtu">677.4 GRE MTU</h2>
+<p>Basic GRE over IPv4 commonly adds:</p>
+<ul>
+<li>Outer IPv4 header</li>
+<li>GRE header</li>
+</ul>
+<p>Optional GRE fields add more overhead.</p>
+<p>Tunnel MTU must account for the selected header format.</p>
+<hr />
+<h2 id="677-5-gre-plus-security">677.5 GRE plus security</h2>
+<p>GRE can be combined with a separate security mechanism.</p>
+<p>In that design:</p>
+<ul>
+<li>GRE provides tunneling flexibility.</li>
+<li>Another protocol provides encryption and authentication.</li>
+</ul>
+<p>The combination introduces additional overhead and configuration layers.</p>
+<hr />
+<h2 id="questions_15">Questions</h2>
+<ol>
+<li>What does GRE encapsulate?</li>
+<li>Does GRE inherently encrypt traffic?</li>
+<li>Why can GRE be difficult through basic NAT?</li>
+<li>Which headers reduce GRE's inner MTU?</li>
+<li>Why might GRE be combined with another protocol?</li>
+</ol>
+<hr />
+<h1 id="678-udp-based-vpn-encapsulation">678. UDP-Based VPN Encapsulation</h1>
+<h2 id="678-1-outer-udp">678.1 Outer UDP</h2>
+<p>Many VPNs carry protected packets inside UDP.</p>
+<p>Packet:</p>
+<div class="highlight"><pre><span></span><code>Outer IP
+UDP
+VPN protocol header
+Encrypted inner packet
+</code></pre></div>
+<hr />
+<h2 id="678-2-nat-friendliness">678.2 NAT friendliness</h2>
+<p>A NAT device understands UDP tuples:</p>
+<div class="highlight"><pre><span></span><code>source IP
+source port
+destination IP
+destination port
+</code></pre></div>
+<p>It can create an outbound mapping using ordinary stateful behavior.</p>
+<hr />
+<h2 id="678-3-port-flexibility">678.3 Port flexibility</h2>
+<p>A VPN server can listen on a configured UDP port.</p>
+<p>The port helps middleboxes identify the application flow but does not prove a specific VPN protocol is in use.</p>
+<hr />
+<h2 id="678-4-loss-behavior">678.4 Loss behavior</h2>
+<p>UDP itself does not retransmit.</p>
+<p>The VPN or the inner protocol determines loss recovery.</p>
+<p>Examples:</p>
+<h3 id="inner-tcp">Inner TCP</h3>
+<p>TCP retransmits lost application bytes.</p>
+<h3 id="inner-udp-application">Inner UDP application</h3>
+<p>The application may tolerate loss or implement recovery.</p>
+<h3 id="vpn-control-messages">VPN control messages</h3>
+<p>The VPN protocol may retransmit its own required control messages.</p>
+<hr />
+<h2 id="678-5-datagram-boundaries">678.5 Datagram boundaries</h2>
+<p>UDP preserves datagram boundaries for the outer tunnel packets.</p>
+<p>Each outer datagram can contain one or more protocol-defined records or inner-packet fragments depending on the VPN design.</p>
+<hr />
+<h2 id="questions_16">Questions</h2>
+<ol>
+<li>Why is UDP useful through NAT?</li>
+<li>Does outer UDP retransmit a lost VPN packet?</li>
+<li>Which layer repairs loss for inner TCP?</li>
+<li>Does a UDP port uniquely prove the VPN protocol?</li>
+<li>Are UDP datagram boundaries preserved?</li>
+</ol>
+<hr />
+<h1 id="679-tcp-based-tunnels">679. TCP-Based Tunnels</h1>
+<h2 id="679-1-outer-tcp">679.1 Outer TCP</h2>
+<p>Some tunnels carry traffic through a TCP connection.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Outer TCP byte stream
+    ↓
+Tunnel records
+    ↓
+Inner packets or application data
+</code></pre></div>
+<hr />
+<h2 id="679-2-why-use-tcp">679.2 Why use TCP</h2>
+<p>Possible reasons include:</p>
+<ul>
+<li>Network permits TCP but blocks UDP</li>
+<li>Existing TLS-based transport</li>
+<li>Proxy compatibility</li>
+<li>Reliable ordered tunnel-control channel</li>
+<li>Simpler traversal in some environments</li>
+</ul>
+<hr />
+<h2 id="679-3-inner-udp">679.3 Inner UDP</h2>
+<p>Carrying an inner UDP application through outer TCP adds reliable ordered delivery at the tunnel layer.</p>
+<p>This changes behavior:</p>
+<ul>
+<li>Lost outer segment delays later inner datagrams</li>
+<li>Later datagrams cannot pass the missing bytes</li>
+<li>Latency can increase</li>
+</ul>
+<hr />
+<h2 id="679-4-inner-tcp">679.4 Inner TCP</h2>
+<p>Carrying TCP through TCP can produce interacting recovery mechanisms.</p>
+<p>This is commonly called <strong>TCP-over-TCP</strong> behavior.</p>
+<hr />
+<h2 id="679-5-fallback-value">679.5 Fallback value</h2>
+<p>A VPN may prefer UDP but offer TCP fallback for restrictive networks.</p>
+<p>The fallback can improve connectivity while reducing performance under loss.</p>
+<hr />
+<h2 id="questions_17">Questions</h2>
+<ol>
+<li>Why might a VPN use outer TCP?</li>
+<li>What happens to inner UDP ordering?</li>
+<li>What is TCP-over-TCP?</li>
+<li>Why can TCP fallback still be operationally useful?</li>
+<li>Which path condition makes outer TCP blocking visible?</li>
+</ol>
+<hr />
+<h1 id="680-tcp-over-tcp-behavior">680. TCP-over-TCP Behavior</h1>
+<h2 id="680-1-two-reliability-layers">680.1 Two reliability layers</h2>
+<p>Consider:</p>
+<div class="highlight"><pre><span></span><code>Inner TCP connection
+    ↓
+Outer tunnel TCP connection
+</code></pre></div>
+<p>Both implement:</p>
+<ul>
+<li>Ordered delivery</li>
+<li>Retransmission</li>
+<li>Congestion control</li>
+<li>Flow control</li>
+</ul>
+<hr />
+<h2 id="680-2-outer-loss">680.2 Outer loss</h2>
+<p>An outer TCP segment is lost.</p>
+<p>Outer TCP withholds all later tunnel bytes until the missing segment is repaired.</p>
+<p>This blocks packets belonging to:</p>
+<ul>
+<li>One inner TCP flow</li>
+<li>Other inner TCP flows</li>
+<li>Inner UDP flows</li>
+<li>Tunnel control data</li>
+</ul>
+<hr />
+<h2 id="680-3-inner-timeout">680.3 Inner timeout</h2>
+<p>While outer TCP is repairing the loss, the inner TCP connection may also infer loss or delay.</p>
+<p>It can retransmit data that is already queued inside the blocked outer stream.</p>
+<p>This creates redundant recovery and poor congestion interaction.</p>
+<hr />
+<h2 id="680-4-meltdown-pattern">680.4 Meltdown pattern</h2>
+<p>Under sustained loss:</p>
+<ol>
+<li>Outer TCP retransmits.</li>
+<li>Inner TCP retransmits.</li>
+<li>Outer queue grows.</li>
+<li>Latency increases.</li>
+<li>More inner timeouts occur.</li>
+<li>Throughput can collapse.</li>
+</ol>
+<hr />
+<h2 id="680-5-not-always-catastrophic">680.5 Not always catastrophic</h2>
+<p>On a stable low-loss path, TCP-based tunneling may work acceptably.</p>
+<p>Problems become more visible with:</p>
+<ul>
+<li>Lossy Wi-Fi</li>
+<li>Mobile networks</li>
+<li>Long RTT</li>
+<li>Congested links</li>
+<li>Several multiplexed flows</li>
+</ul>
+<hr />
+<h2 id="questions_18">Questions</h2>
+<ol>
+<li>Which two layers retransmit?</li>
+<li>Why does outer loss block unrelated inner flows?</li>
+<li>How can redundant retransmission occur?</li>
+<li>Which networks make the problem more visible?</li>
+<li>Does TCP-over-TCP always fail completely?</li>
+</ol>
+<hr />
+<h1 id="681-tunnel-mtu">681. Tunnel MTU</h1>
+<h2 id="681-1-physical-mtu">681.1 Physical MTU</h2>
+<p>Suppose:</p>
+<div class="highlight"><pre><span></span><code>eth0 MTU:
+1500
+</code></pre></div>
+<p>The tunnel must add headers before transmission.</p>
+<hr />
+<h2 id="681-2-inner-mtu">681.2 Inner MTU</h2>
+<p>If maximum overhead is approximately:</p>
+<div class="highlight"><pre><span></span><code>80 bytes
+</code></pre></div>
+<p>a conservative inner MTU might be:</p>
+<div class="highlight"><pre><span></span><code>1420
+</code></pre></div>
+<p>The actual correct value depends on the protocol.</p>
+<hr />
+<h2 id="681-3-inspect-mtu">681.3 Inspect MTU</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>eth0
+ip<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>tun0
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>eth0: mtu 1500
+tun0: mtu 1420
+</code></pre></div>
+<hr />
+<h2 id="681-4-oversized-inner-packet">681.4 Oversized inner packet</h2>
+<p>If the kernel generates an inner packet too large after encapsulation, the tunnel implementation can:</p>
+<ul>
+<li>Fragment the outer packet</li>
+<li>Fragment the inner IPv4 packet where allowed</li>
+<li>Return an ICMP error</li>
+<li>Drop the packet</li>
+<li>Perform protocol-specific segmentation</li>
+<li>Reduce effective size through PMTU logic</li>
+</ul>
+<hr />
+<h2 id="681-5-ipv6-minimum-considerations">681.5 IPv6 minimum considerations</h2>
+<p>IPv6 path behavior relies on endpoint fragmentation rather than router fragmentation.</p>
+<p>Tunnel implementations must ensure packets fit or provide correct Packet Too Big signaling.</p>
+<p>Blocking ICMPv6 can break this process.</p>
+<hr />
+<h2 id="questions_19">Questions</h2>
+<ol>
+<li>Why must tunnel MTU be lower than physical MTU?</li>
+<li>Which command shows interface MTU?</li>
+<li>Can a tunnel simply ignore oversized packets safely?</li>
+<li>Why is ICMPv6 important for tunneled IPv6?</li>
+<li>Does one overhead estimate fit every packet type?</li>
+</ol>
+<hr />
+<h1 id="682-tcp-mss-through-a-tunnel">682. TCP MSS Through a Tunnel</h1>
+<h2 id="682-1-mss">682.1 MSS</h2>
+<p>TCP Maximum Segment Size indicates the largest TCP payload an endpoint wants to receive in one segment.</p>
+<p>It is influenced by the effective IP MTU.</p>
+<hr />
+<h2 id="682-2-example">682.2 Example</h2>
+<p>For IPv4 with an effective tunnel MTU of:</p>
+<div class="highlight"><pre><span></span><code>1400
+</code></pre></div>
+<p>and basic headers:</p>
+<div class="highlight"><pre><span></span><code>IPv4:
+20 bytes
+
+TCP:
+20 bytes
+</code></pre></div>
+<p>a possible MSS is:</p>
+<div class="highlight"><pre><span></span><code>1400 - 20 - 20 = 1360
+</code></pre></div>
+<p>TCP options do not increase IP payload size beyond MSS, although actual packet header length affects total packet size.</p>
+<hr />
+<h2 id="682-3-mss-advertisement-timing">682.3 MSS advertisement timing</h2>
+<p>MSS is advertised during the TCP handshake.</p>
+<p>If the endpoints do not know about the smaller tunnel path, they can advertise values suited to a 1500-byte path.</p>
+<hr />
+<h2 id="682-4-mss-adjustment">682.4 MSS adjustment</h2>
+<p>A tunnel gateway can modify TCP SYN MSS options so that endpoints send smaller segments.</p>
+<p>This is often called MSS clamping.</p>
+<p>It helps TCP but does not fix arbitrary oversized UDP or non-TCP packets.</p>
+<hr />
+<h2 id="682-5-end-to-end-pmtu-remains-preferable">682.5 End-to-end PMTU remains preferable</h2>
+<p>Correct PMTU Discovery allows endpoints to adapt based on actual path behavior.</p>
+<p>MSS adjustment is a practical mitigation when required ICMP signaling is unreliable or the tunnel path is known to be smaller.</p>
+<hr />
+<h2 id="questions_20">Questions</h2>
+<ol>
+<li>How is a basic IPv4 MSS of 1360 calculated?</li>
+<li>When is MSS advertised?</li>
+<li>What does MSS clamping modify?</li>
+<li>Does MSS clamping fix large UDP datagrams?</li>
+<li>Why is PMTU Discovery still important?</li>
+</ol>
+<hr />
+<h1 id="683-tunnel-pmtu-discovery">683. Tunnel PMTU Discovery</h1>
+<h2 id="683-1-inner-and-outer-paths">683.1 Inner and outer paths</h2>
+<p>A tunneled flow has at least two related size constraints:</p>
+<ul>
+<li>Inner tunnel-interface MTU</li>
+<li>Outer underlay path MTU</li>
+</ul>
+<hr />
+<h2 id="683-2-oversized-outer-packet">683.2 Oversized outer packet</h2>
+<p>Suppose the tunnel creates:</p>
+<div class="highlight"><pre><span></span><code>Outer packet:
+1500 bytes
+</code></pre></div>
+<p>but an underlay link permits:</p>
+<div class="highlight"><pre><span></span><code>1480 bytes
+</code></pre></div>
+<p>A router or endpoint needs to signal that the packet is too large.</p>
+<hr />
+<h2 id="683-3-error-translation">683.3 Error translation</h2>
+<p>The tunnel endpoint may need to convert outer-path MTU information into an inner error meaningful to the original sender.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Outer path reports:
+Packet too large
+
+Tunnel endpoint calculates:
+Maximum inner packet is 1400
+
+Inner sender receives:
+Packet Too Big or fragmentation-needed indication
+</code></pre></div>
+<hr />
+<h2 id="683-4-pmtu-black-hole">683.4 PMTU black hole</h2>
+<p>A black hole can occur when:</p>
+<ol>
+<li>Small packets work.</li>
+<li>Large packets require MTU adjustment.</li>
+<li>ICMP error is blocked or lost.</li>
+<li>Sender continues transmitting oversized packets.</li>
+<li>Connection stalls after initial setup.</li>
+</ol>
+<hr />
+<h2 id="683-5-common-symptoms">683.5 Common symptoms</h2>
+<ul>
+<li>TCP handshake succeeds</li>
+<li>SSH login starts but file copy stalls</li>
+<li>HTTPS headers arrive but body stalls</li>
+<li>Ping with small payload works</li>
+<li>Large ping with no-fragment behavior fails</li>
+<li>VPN appears connected but selected applications hang</li>
+</ul>
+<hr />
+<h2 id="questions_21">Questions</h2>
+<ol>
+<li>Why are there inner and outer MTU constraints?</li>
+<li>What must the tunnel endpoint do with an outer MTU error?</li>
+<li>Why do small packets often work during a PMTU black hole?</li>
+<li>Which application stages commonly succeed first?</li>
+<li>Can MTU failure appear application-specific?</li>
+</ol>
+<hr />
+<h1 id="684-diagnosing-tunnel-mtu">684. Diagnosing Tunnel MTU</h1>
+<h2 id="684-1-tracepath">684.1 <code>tracepath</code></h2>
+<div class="highlight"><pre><span></span><code>tracepath<span class="w"> </span><span class="m">10</span>.50.20.30
+</code></pre></div>
+<p>This can estimate path MTU where supported.</p>
+<p>Run it through the tunnel and compare with a non-tunneled destination.</p>
+<hr />
+<h2 id="684-2-ipv4-ping-size-testing">684.2 IPv4 ping size testing</h2>
+<p>For an authorized destination:</p>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-M<span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-s<span class="w"> </span><span class="m">1372</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">10</span>.50.20.30
+</code></pre></div>
+<p>For ordinary IPv4 ICMP Echo with 20-byte IP and 8-byte ICMP headers:</p>
+<div class="highlight"><pre><span></span><code>1372 + 20 + 8 = 1400 bytes
+</code></pre></div>
+<p>Header options or encapsulation behavior can change practical results.</p>
+<hr />
+<h2 id="684-3-binary-search">684.3 Binary search</h2>
+<p>Test progressively smaller sizes:</p>
+<div class="highlight"><pre><span></span><code>1472
+1440
+1400
+1372
+1320
+</code></pre></div>
+<p>Find the largest reliable payload.</p>
+<p>Do not send excessive probes.</p>
+<hr />
+<h2 id="684-4-interface-captures">684.4 Interface captures</h2>
+<p>Capture inner packets:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>tun0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host 10.50.20.30'</span>
+</code></pre></div>
+<p>Capture outer packets on the physical interface:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>wlan0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host VPN_SERVER_ADDRESS'</span>
+</code></pre></div>
+<p>Look for:</p>
+<ul>
+<li>Inner packet size</li>
+<li>Outer packet size</li>
+<li>ICMP errors</li>
+<li>Repeated retransmission</li>
+<li>Fragmentation</li>
+</ul>
+<hr />
+<h2 id="684-5-lowering-mtu-as-a-diagnostic">684.5 Lowering MTU as a diagnostic</h2>
+<p>Temporarily lowering a tunnel MTU can test the hypothesis.</p>
+<p>Example in an isolated lab:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>tun0<span class="w"> </span>mtu<span class="w"> </span><span class="m">1300</span>
+</code></pre></div>
+<h3 id="safety">Safety</h3>
+<p>Changing MTU can disrupt active traffic.</p>
+<p>Record the original value:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>tun0
+</code></pre></div>
+<p>Restore it after the test.</p>
+<hr />
+<h2 id="questions_22">Questions</h2>
+<ol>
+<li>How does <code>-M do</code> help identify an IPv4 MTU problem?</li>
+<li>Why capture both tunnel and physical interfaces?</li>
+<li>What does repeated large-packet retransmission suggest?</li>
+<li>Why must the original MTU be recorded?</li>
+<li>Does a successful small ping prove large TCP transfers will work?</li>
+</ol>
+<hr />
+<h1 id="685-tunnel-fragmentation">685. Tunnel Fragmentation</h1>
+<h2 id="685-1-inner-fragmentation">685.1 Inner fragmentation</h2>
+<p>An IPv4 inner packet may be fragmented before encapsulation where permitted.</p>
+<p>Each fragment is then carried through the tunnel.</p>
+<hr />
+<h2 id="685-2-outer-fragmentation">685.2 Outer fragmentation</h2>
+<p>The complete encapsulated packet can be fragmented at the outer IP layer where permitted.</p>
+<p>The remote tunnel endpoint must reassemble it before normal decapsulation.</p>
+<hr />
+<h2 id="685-3-double-fragmentation-risk">685.3 Double fragmentation risk</h2>
+<p>A poorly sized tunnel can produce fragmentation at more than one layer.</p>
+<p>This increases:</p>
+<ul>
+<li>Packet count</li>
+<li>Processing</li>
+<li>Reassembly state</li>
+<li>Loss sensitivity</li>
+<li>Diagnostic complexity</li>
+</ul>
+<hr />
+<h2 id="685-4-one-lost-fragment">685.4 One lost fragment</h2>
+<p>If one fragment is lost, the reassembled packet cannot be completed.</p>
+<p>For a large UDP datagram, loss of one fragment loses the complete datagram.</p>
+<p>For TCP, retransmission eventually sends missing application bytes again.</p>
+<hr />
+<h2 id="685-5-prefer-correct-packet-sizing">685.5 Prefer correct packet sizing</h2>
+<p>Correct tunnel MTU and PMTU behavior reduce dependence on fragmentation.</p>
+<p>Fragmentation should not be treated as a universal fix for encapsulation overhead.</p>
+<hr />
+<h2 id="questions_23">Questions</h2>
+<ol>
+<li>How does inner fragmentation differ from outer fragmentation?</li>
+<li>Why is double fragmentation undesirable?</li>
+<li>What happens when one fragment of a UDP datagram is lost?</li>
+<li>Can TCP recover from fragment loss?</li>
+<li>Why is packet sizing preferable?</li>
+</ol>
+<hr />
+<h1 id="686-vpn-keepalives-and-nat-state">686. VPN Keepalives and NAT State</h1>
+<h2 id="686-1-udp-mapping-expiration">686.1 UDP mapping expiration</h2>
+<p>A UDP-based VPN behind NAT depends on a mapping such as:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:53000
+    ↔
+198.51.100.25:62000
+</code></pre></div>
+<p>If no packets cross for long enough, the NAT can expire the mapping.</p>
+<hr />
+<h2 id="686-2-peer-cannot-reach-stale-mapping">686.2 Peer cannot reach stale mapping</h2>
+<p>The VPN server may continue sending toward:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:62000
+</code></pre></div>
+<p>but the NAT no longer knows which internal host should receive the datagram.</p>
+<hr />
+<h2 id="686-3-keepalive">686.3 Keepalive</h2>
+<p>The client can send periodic authenticated tunnel traffic to:</p>
+<ul>
+<li>Maintain NAT state</li>
+<li>Confirm path liveness</li>
+<li>Detect peer failure</li>
+<li>Refresh idle policy</li>
+</ul>
+<hr />
+<h2 id="686-4-tradeoffs">686.4 Tradeoffs</h2>
+<p>Frequent keepalives consume:</p>
+<ul>
+<li>Battery</li>
+<li>Mobile radio activity</li>
+<li>Packets</li>
+<li>Server processing</li>
+<li>NAT state</li>
+</ul>
+<p>Intervals should match expected network behavior.</p>
+<hr />
+<h2 id="686-5-keepalive-is-not-data-recovery">686.5 Keepalive is not data recovery</h2>
+<p>A keepalive can maintain or test the path.</p>
+<p>It does not guarantee:</p>
+<ul>
+<li>Application service availability</li>
+<li>Correct routing</li>
+<li>DNS correctness</li>
+<li>Adequate bandwidth</li>
+<li>No packet loss</li>
+</ul>
+<hr />
+<h2 id="questions_24">Questions</h2>
+<ol>
+<li>Why can a UDP VPN fail after inactivity?</li>
+<li>What does a keepalive preserve?</li>
+<li>Why are very frequent keepalives costly?</li>
+<li>Does keepalive prove private services are working?</li>
+<li>Which endpoint commonly initiates keepalives behind NAT?</li>
+</ol>
+<hr />
+<h1 id="687-vpn-roaming-and-address-change">687. VPN Roaming and Address Change</h1>
+<h2 id="687-1-client-path-can-change">687.1 Client path can change</h2>
+<p>A mobile device may move:</p>
+<div class="highlight"><pre><span></span><code>Wi-Fi
+    ↓
+Mobile network
+</code></pre></div>
+<p>Its outer source changes from:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:62000
+</code></pre></div>
+<p>to:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.90:54000
+</code></pre></div>
+<hr />
+<h2 id="687-2-tunnel-identity">687.2 Tunnel identity</h2>
+<p>Some VPN protocols associate peers with cryptographic identity rather than one permanent source tuple.</p>
+<p>They can accept authenticated packets from a new path and update the peer endpoint.</p>
+<hr />
+<h2 id="687-3-new-nat-mapping">687.3 New NAT mapping</h2>
+<p>The new network creates a different NAT or public source mapping.</p>
+<p>The VPN server must direct later responses to the new endpoint.</p>
+<hr />
+<h2 id="687-4-traffic-interruption">687.4 Traffic interruption</h2>
+<p>During movement:</p>
+<ul>
+<li>Packets can be lost</li>
+<li>Existing inner TCP connections can pause</li>
+<li>Tunnel keepalive can detect the new path</li>
+<li>Routing can be reinstalled</li>
+<li>DNS configuration can change</li>
+</ul>
+<p>If the inner tunnel address remains stable, inner application connections can sometimes survive.</p>
+<hr />
+<h2 id="687-5-not-universal">687.5 Not universal</h2>
+<p>Some VPNs require complete reconnection after an outer address change.</p>
+<p>Application behavior depends on:</p>
+<ul>
+<li>Protocol</li>
+<li>Client implementation</li>
+<li>Server implementation</li>
+<li>Authentication state</li>
+<li>Path policy</li>
+<li>Timeout state</li>
+</ul>
+<hr />
+<h2 id="questions_25">Questions</h2>
+<ol>
+<li>Which tuple changes during network movement?</li>
+<li>How can a cryptographic peer identity help?</li>
+<li>Can inner TCP survive if the tunnel address remains stable?</li>
+<li>Is seamless roaming universal?</li>
+<li>Why can DNS change during movement?</li>
+</ol>
+<hr />
+<h1 id="688-vpn-dns-configuration">688. VPN DNS Configuration</h1>
+<h2 id="688-1-private-name-resolution">688.1 Private name resolution</h2>
+<p>A VPN may configure a resolver that knows names such as:</p>
+<div class="highlight"><pre><span></span><code>database.internal.example
+</code></pre></div>
+<p>The local public resolver may not know them.</p>
+<hr />
+<h2 id="688-2-full-dns-redirection">688.2 Full DNS redirection</h2>
+<p>A VPN can direct all DNS queries to a tunnel-provided resolver.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>All domains
+    →
+VPN DNS server
+</code></pre></div>
+<hr />
+<h2 id="688-3-split-dns">688.3 Split DNS</h2>
+<p>Split DNS sends selected domains to selected resolvers.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>*.internal.example
+    →
+10.50.0.53 through VPN
+
+Other domains
+    →
+Local resolver
+</code></pre></div>
+<hr />
+<h2 id="688-4-routing-dependency">688.4 Routing dependency</h2>
+<p>The tunnel DNS server:</p>
+<div class="highlight"><pre><span></span><code>10.50.0.53
+</code></pre></div>
+<p>must itself be reachable through the tunnel.</p>
+<p>If its route is missing, DNS fails even though the VPN interface is up.</p>
+<hr />
+<h2 id="688-5-search-domains">688.5 Search domains</h2>
+<p>A VPN can add a search suffix:</p>
+<div class="highlight"><pre><span></span><code>internal.example
+</code></pre></div>
+<p>Then:</p>
+<div class="highlight"><pre><span></span><code>database
+</code></pre></div>
+<p>may be tried as:</p>
+<div class="highlight"><pre><span></span><code>database.internal.example
+</code></pre></div>
+<p>This affects application behavior and troubleshooting.</p>
+<hr />
+<h2 id="688-6-dns-cache">688.6 DNS cache</h2>
+<p>Old answers can remain cached after:</p>
+<ul>
+<li>VPN connection</li>
+<li>VPN disconnection</li>
+<li>Resolver change</li>
+<li>Split-DNS policy change</li>
+</ul>
+<p>A stale public answer can be used when a private answer is expected.</p>
+<hr />
+<h2 id="questions_26">Questions</h2>
+<ol>
+<li>Why can a private name resolve only while VPN is active?</li>
+<li>What is split DNS?</li>
+<li>Which route must exist for the VPN resolver?</li>
+<li>How can search domains change an application lookup?</li>
+<li>Why can DNS remain wrong after route repair?</li>
+</ol>
+<hr />
+<h1 id="689-dns-leak-concept">689. DNS Leak Concept</h1>
+<h2 id="689-1-intended-path">689.1 Intended path</h2>
+<p>In a full-tunnel design, the intended DNS path may be:</p>
+<div class="highlight"><pre><span></span><code>Application
+    ↓
+VPN resolver
+    ↓
+Tunnel
+</code></pre></div>
+<hr />
+<h2 id="689-2-leak-path">689.2 Leak path</h2>
+<p>A DNS leak occurs when queries unexpectedly use another path, such as:</p>
+<div class="highlight"><pre><span></span><code>Application
+    ↓
+Local network resolver
+    ↓
+Ordinary Internet path
+</code></pre></div>
+<hr />
+<h2 id="689-3-causes">689.3 Causes</h2>
+<ul>
+<li>Resolver not changed</li>
+<li>IPv6 DNS configuration remains local</li>
+<li>Browser uses its own DNS mechanism</li>
+<li>Split DNS configured incorrectly</li>
+<li>Resolver fallback occurs</li>
+<li>VPN disconnects temporarily</li>
+<li>Multiple network managers disagree</li>
+</ul>
+<hr />
+<h2 id="689-4-observation">689.4 Observation</h2>
+<p>Inspect configured resolvers using system-specific tools.</p>
+<p>On systems using <code>systemd-resolved</code>:</p>
+<div class="highlight"><pre><span></span><code>resolvectl<span class="w"> </span>status
+</code></pre></div>
+<p>Generic lookup:</p>
+<div class="highlight"><pre><span></span><code>getent<span class="w"> </span>hosts<span class="w"> </span>private.internal.example
+</code></pre></div>
+<p>Packet capture:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>any<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'port 53'</span>
+</code></pre></div>
+<p>Encrypted DNS may not appear as port 53.</p>
+<hr />
+<h2 id="689-5-privacy-versus-correctness">689.5 Privacy versus correctness</h2>
+<p>A DNS leak can expose queried names.</p>
+<p>It can also return an incorrect public answer rather than the required private address.</p>
+<hr />
+<h2 id="questions_27">Questions</h2>
+<ol>
+<li>What is a DNS leak?</li>
+<li>Can a browser use DNS independently of system resolver settings?</li>
+<li>Why might IPv6 DNS bypass an IPv4 VPN configuration?</li>
+<li>Which capture finds ordinary DNS?</li>
+<li>Can a DNS leak cause both privacy and reachability problems?</li>
+</ol>
+<hr />
+<h1 id="690-ipv6-and-vpns">690. IPv6 and VPNs</h1>
+<h2 id="690-1-independent-routing-family">690.1 Independent routing family</h2>
+<p>IPv4 and IPv6 use separate routing tables.</p>
+<p>Installing:</p>
+<div class="highlight"><pre><span></span><code>0.0.0.0/0 dev tun0
+</code></pre></div>
+<p>does not install:</p>
+<div class="highlight"><pre><span></span><code>::/0 dev tun0
+</code></pre></div>
+<hr />
+<h2 id="690-2-ipv6-bypass">690.2 IPv6 bypass</h2>
+<p>A dual-stack application can select an AAAA address.</p>
+<p>If IPv6 remains outside the tunnel, traffic can follow the local interface even while IPv4 uses the VPN.</p>
+<hr />
+<h2 id="690-3-design-options">690.3 Design options</h2>
+<p>A VPN can:</p>
+<ul>
+<li>Carry both IPv4 and IPv6</li>
+<li>Disable IPv6 while connected</li>
+<li>Install policy that blocks non-tunneled IPv6</li>
+<li>Route only selected IPv6 prefixes</li>
+<li>Leave IPv6 intentionally outside the tunnel</li>
+</ul>
+<p>The behavior should be deliberate.</p>
+<hr />
+<h2 id="690-4-link-local-ipv6">690.4 Link-local IPv6</h2>
+<p>Addresses in:</p>
+<div class="highlight"><pre><span></span><code>fe80::/10
+</code></pre></div>
+<p>remain interface-local.</p>
+<p>They are not normally routed through a remote-access tunnel merely because the VPN carries IPv6.</p>
+<hr />
+<h2 id="690-5-observation">690.5 Observation</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>address<span class="w"> </span>show
+ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>show
+ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">2001</span>:db8::20
+</code></pre></div>
+<p>Compare before and after VPN connection.</p>
+<hr />
+<h2 id="questions_28">Questions</h2>
+<ol>
+<li>Does an IPv4 default tunnel control IPv6?</li>
+<li>How can an application bypass an IPv4-only VPN?</li>
+<li>Which command shows IPv6 routes?</li>
+<li>Are link-local addresses globally tunneled?</li>
+<li>Why must IPv6 policy be explicit?</li>
+</ol>
+<hr />
+<h1 id="691-vpn-gateway-nat">691. VPN Gateway NAT</h1>
+<h2 id="691-1-private-destination-with-return-route">691.1 Private destination with return route</h2>
+<p>Suppose a VPN client uses:</p>
+<div class="highlight"><pre><span></span><code>10.100.0.2
+</code></pre></div>
+<p>and a private server has a route back to:</p>
+<div class="highlight"><pre><span></span><code>10.100.0.0/24
+</code></pre></div>
+<p>No source NAT is required for return routing.</p>
+<hr />
+<h2 id="691-2-no-return-route">691.2 No return route</h2>
+<p>If the private network does not know:</p>
+<div class="highlight"><pre><span></span><code>10.100.0.0/24
+</code></pre></div>
+<p>the VPN gateway can translate:</p>
+<div class="highlight"><pre><span></span><code>10.100.0.2
+    →
+VPN gateway's internal address
+</code></pre></div>
+<p>The private server then replies to the gateway.</p>
+<hr />
+<h2 id="691-3-internet-breakout">691.3 Internet breakout</h2>
+<p>For full-tunnel Internet access, the VPN gateway may translate tunnel client sources to its public address.</p>
+<p>External destination sees:</p>
+<div class="highlight"><pre><span></span><code>VPN gateway public IP
+</code></pre></div>
+<hr />
+<h2 id="691-4-logging-implication">691.4 Logging implication</h2>
+<p>A private or public server may record the VPN gateway address instead of the individual client tunnel address.</p>
+<p>Application metadata or gateway logs may be required for user attribution.</p>
+<hr />
+<h2 id="691-5-nat-is-architecture-dependent">691.5 NAT is architecture-dependent</h2>
+<p>A VPN does not inherently require source NAT.</p>
+<p>Routing without translation is often preferable when the complete network can carry the client prefixes.</p>
+<hr />
+<h2 id="questions_29">Questions</h2>
+<ol>
+<li>When is VPN source NAT unnecessary?</li>
+<li>Why might a gateway translate client tunnel addresses?</li>
+<li>Which address does a public website see during VPN Internet breakout?</li>
+<li>How can NAT reduce server-side client visibility?</li>
+<li>Is NAT a mandatory property of every VPN?</li>
+</ol>
+<hr />
+<h1 id="692-overlapping-address-spaces">692. Overlapping Address Spaces</h1>
+<h2 id="692-1-common-collision">692.1 Common collision</h2>
+<p>The local network uses:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.0/24
+</code></pre></div>
+<p>The remote VPN network also uses:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.0/24
+</code></pre></div>
+<hr />
+<h2 id="692-2-local-route">692.2 Local route</h2>
+<p>The client already has:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.0/24 dev wlan0
+</code></pre></div>
+<p>A remote destination:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.50
+</code></pre></div>
+<p>matches the local connected route.</p>
+<p>The packet may never enter the VPN.</p>
+<hr />
+<h2 id="692-3-installing-an-identical-remote-route">692.3 Installing an identical remote route</h2>
+<p>The VPN cannot create an unambiguous ordinary route for the same prefix and address meaning.</p>
+<p>Even if metrics force the VPN route, the client can lose access to its actual local gateway or devices.</p>
+<hr />
+<h2 id="692-4-possible-approaches">692.4 Possible approaches</h2>
+<ul>
+<li>Renumber one network</li>
+<li>Translate remote addresses</li>
+<li>Translate local addresses</li>
+<li>Provide unique virtual prefixes</li>
+<li>Use application gateways</li>
+<li>Use host-specific <code>/32</code> routes for limited cases</li>
+<li>Separate routing domains or namespaces</li>
+</ul>
+<p>Renumbering to unique prefixes is the cleanest long-term solution.</p>
+<hr />
+<h2 id="692-5-dns-interaction">692.5 DNS interaction</h2>
+<p>Private DNS may return:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.50
+</code></pre></div>
+<p>The name resolves correctly, but routing sends it to the local LAN.</p>
+<p>This can appear as a DNS failure even though the real problem is address overlap.</p>
+<hr />
+<h2 id="questions_30">Questions</h2>
+<ol>
+<li>Why does the packet remain on the local LAN?</li>
+<li>Can routing distinguish two meanings for the same address in one table?</li>
+<li>Why can forcing the VPN route break local access?</li>
+<li>What is the cleanest long-term solution?</li>
+<li>How can correct DNS still lead to the wrong host?</li>
+</ol>
+<hr />
+<h1 id="693-vpn-kill-switch-concept">693. VPN Kill-Switch Concept</h1>
+<h2 id="693-1-intended-behavior">693.1 Intended behavior</h2>
+<p>A kill switch prevents selected traffic from leaving through the ordinary network when the VPN is unavailable.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Permit traffic through tunnel.
+
+Permit traffic required to establish tunnel.
+
+Block other protected traffic.
+</code></pre></div>
+<hr />
+<h2 id="693-2-why-it-exists">693.2 Why it exists</h2>
+<p>Without such policy:</p>
+<ol>
+<li>VPN disconnects.</li>
+<li>Tunnel routes disappear.</li>
+<li>Original default route becomes active.</li>
+<li>Applications continue through the local network.</li>
+</ol>
+<p>This can expose traffic outside the intended path.</p>
+<hr />
+<h2 id="693-3-required-exceptions">693.3 Required exceptions</h2>
+<p>The client must still reach:</p>
+<ul>
+<li>VPN server address</li>
+<li>DHCP where needed</li>
+<li>Local gateway</li>
+<li>Possibly DNS used to locate the VPN endpoint</li>
+<li>Network authentication services</li>
+<li>Other explicitly permitted local resources</li>
+</ul>
+<p>Overly broad blocking can prevent VPN reconnection.</p>
+<hr />
+<h2 id="693-4-stale-policy">693.4 Stale policy</h2>
+<p>If the VPN client crashes, kill-switch rules can remain.</p>
+<p>Symptoms:</p>
+<ul>
+<li>No Internet access</li>
+<li>DNS failure</li>
+<li>VPN process absent</li>
+<li>Routes look normal</li>
+<li>Firewall still blocks traffic</li>
+</ul>
+<hr />
+<h2 id="693-5-not-proof-of-confidentiality">693.5 Not proof of confidentiality</h2>
+<p>A kill switch controls routing or policy during failure.</p>
+<p>It does not validate:</p>
+<ul>
+<li>VPN server identity</li>
+<li>Encryption strength</li>
+<li>DNS correctness</li>
+<li>Application security</li>
+</ul>
+<hr />
+<h2 id="questions_31">Questions</h2>
+<ol>
+<li>What does a kill switch prevent?</li>
+<li>Why must traffic to the VPN server remain permitted?</li>
+<li>How can stale rules break networking?</li>
+<li>Does a kill switch authenticate the VPN gateway?</li>
+<li>Which event causes ordinary default routing to resume?</li>
+</ol>
+<hr />
+<h1 id="694-local-network-access-during-vpn-use">694. Local-Network Access During VPN Use</h1>
+<h2 id="694-1-common-local-services">694.1 Common local services</h2>
+<p>Users may need access to:</p>
+<ul>
+<li>Printer</li>
+<li>Router management</li>
+<li>Local file server</li>
+<li>Casting device</li>
+<li>Development system</li>
+<li>Smart-home controller</li>
+</ul>
+<hr />
+<h2 id="694-2-local-route-exception">694.2 Local route exception</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.0/24 dev wlan0
+</code></pre></div>
+<p>while the default uses the tunnel.</p>
+<p>This permits local LAN traffic outside the VPN.</p>
+<hr />
+<h2 id="694-3-security-tradeoff">694.3 Security tradeoff</h2>
+<p>Permitting local access means the device remains connected to an untrusted or semi-trusted local network while also connected to the private VPN.</p>
+<p>A hostile local host may attempt to reach exposed client services.</p>
+<hr />
+<h2 id="694-4-client-isolation-option">694.4 Client isolation option</h2>
+<p>Some VPN policies block local LAN access entirely.</p>
+<p>This improves isolation but can prevent:</p>
+<ul>
+<li>Printing</li>
+<li>Local DNS</li>
+<li>Captive portal access</li>
+<li>Router administration</li>
+</ul>
+<hr />
+<h2 id="694-5-address-overlap">694.5 Address overlap</h2>
+<p>A local-LAN exception becomes impossible to interpret correctly if the remote VPN uses the same prefix.</p>
+<hr />
+<h2 id="questions_32">Questions</h2>
+<ol>
+<li>How is local LAN access commonly preserved?</li>
+<li>What security exposure does this create?</li>
+<li>Why might a VPN block local access?</li>
+<li>Which services can stop working?</li>
+<li>How does overlapping addressing complicate the exception?</li>
+</ol>
+<hr />
+<h1 id="695-capturing-tunnel-traffic">695. Capturing Tunnel Traffic</h1>
+<h2 id="695-1-inner-capture">695.1 Inner capture</h2>
+<p>On a routed tunnel interface:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>tun0
+</code></pre></div>
+<p>This can show:</p>
+<ul>
+<li>Inner source and destination</li>
+<li>Inner transport ports</li>
+<li>Unencrypted inner packet headers</li>
+<li>Application plaintext when the application itself is unencrypted</li>
+</ul>
+<p>Access must be restricted because this capture is inside the VPN security boundary.</p>
+<hr />
+<h2 id="695-2-outer-capture">695.2 Outer capture</h2>
+<p>On the physical interface:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>wlan0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host VPN_SERVER_ADDRESS'</span>
+</code></pre></div>
+<p>This shows:</p>
+<ul>
+<li>Outer endpoint addresses</li>
+<li>Outer TCP or UDP ports</li>
+<li>Encapsulated packet sizes</li>
+<li>Timing</li>
+<li>Retransmission at applicable outer transport</li>
+<li>NAT-visible traffic</li>
+</ul>
+<hr />
+<h2 id="695-3-simultaneous-captures">695.3 Simultaneous captures</h2>
+<p>Capture both:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>tun0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-w<span class="w"> </span>/tmp/tunnel-inner.pcap
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>wlan0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host VPN_SERVER_ADDRESS'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-w<span class="w"> </span>/tmp/tunnel-outer.pcap
+</code></pre></div>
+<p>Stop with <code>Ctrl+C</code>.</p>
+<p>Review captures before sharing because the inner capture can contain sensitive traffic.</p>
+<hr />
+<h2 id="695-4-diagnostic-mapping">695.4 Diagnostic mapping</h2>
+<h3 id="inner-packet-visible-no-outer-packet">Inner packet visible, no outer packet</h3>
+<p>Tunnel process, policy, encapsulation, or route-to-peer problem.</p>
+<h3 id="outer-packet-visible-no-reply">Outer packet visible, no reply</h3>
+<p>Underlay, server, filtering, NAT, or remote endpoint problem.</p>
+<h3 id="outer-replies-visible-no-inner-replies">Outer replies visible, no inner replies</h3>
+<p>Authentication, decryption, replay protection, tunnel state, or decapsulation problem.</p>
+<h3 id="inner-reply-visible-application-still-waits">Inner reply visible, application still waits</h3>
+<p>Local socket, policy, MTU, application, or return-to-process issue.</p>
+<hr />
+<h2 id="695-5-capture-point-matters">695.5 Capture point matters</h2>
+<p>A capture on:</p>
+<div class="highlight"><pre><span></span><code>tun0
+</code></pre></div>
+<p>does not prove the packet left the physical interface.</p>
+<p>A capture on:</p>
+<div class="highlight"><pre><span></span><code>wlan0
+</code></pre></div>
+<p>does not prove the remote endpoint decapsulated it.</p>
+<hr />
+<h2 id="questions_33">Questions</h2>
+<ol>
+<li>Which capture shows private inner addresses?</li>
+<li>Which capture shows the VPN server's public address?</li>
+<li>What does inner-only transmission suggest?</li>
+<li>Why is an inner capture especially sensitive?</li>
+<li>Does a physical-interface capture prove remote decapsulation?</li>
+</ol>
+<hr />
+<h1 id="696-linux-tunnel-observation-commands">696. Linux Tunnel Observation Commands</h1>
+<h2 id="696-1-interfaces-and-addresses">696.1 Interfaces and addresses</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>link
+ip<span class="w"> </span>-brief<span class="w"> </span>address
+</code></pre></div>
+<p>Look for newly created virtual interfaces.</p>
+<hr />
+<h2 id="696-2-routes">696.2 Routes</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>show
+ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>show
+</code></pre></div>
+<p>More detailed table view:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>show<span class="w"> </span>table<span class="w"> </span>all
+ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>show<span class="w"> </span>table<span class="w"> </span>all
+</code></pre></div>
+<hr />
+<h2 id="696-3-policy-rules">696.3 Policy rules</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>rule<span class="w"> </span>show
+ip<span class="w"> </span>-6<span class="w"> </span>rule<span class="w"> </span>show
+</code></pre></div>
+<hr />
+<h2 id="696-4-route-prediction">696.4 Route prediction</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">10</span>.50.20.30
+</code></pre></div>
+<p>Public destination:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">203</span>.0.113.80
+</code></pre></div>
+<p>VPN endpoint:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span>VPN_SERVER_ADDRESS
+</code></pre></div>
+<p>Compare all three.</p>
+<hr />
+<h2 id="696-5-sockets">696.5 Sockets</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-tunap
+</code></pre></div>
+<p>This can show the VPN client's outer TCP or UDP socket where permissions allow.</p>
+<hr />
+<h2 id="696-6-network-statistics">696.6 Network statistics</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-s<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>tun0
+ip<span class="w"> </span>-s<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>wlan0
+</code></pre></div>
+<p>Protocol counters:</p>
+<div class="highlight"><pre><span></span><code>nstat
+</code></pre></div>
+<hr />
+<h2 id="696-7-dns-state">696.7 DNS state</h2>
+<p>Where applicable:</p>
+<div class="highlight"><pre><span></span><code>resolvectl<span class="w"> </span>status
+</code></pre></div>
+<p>Generic resolver configuration may also be visible in:</p>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>/etc/resolv.conf
+</code></pre></div>
+<p>The file can be generated or indirect, so interpret according to the system resolver.</p>
+<hr />
+<h2 id="questions_34">Questions</h2>
+<ol>
+<li>Which command shows all route tables?</li>
+<li>Why inspect policy rules?</li>
+<li>Which three route lookups should be compared?</li>
+<li>What can <code>ss</code> reveal about a VPN?</li>
+<li>Why can <code>/etc/resolv.conf</code> be misleading on some systems?</li>
+</ol>
+<hr />
+<h1 id="697-tunnel-establishment-failure-boundaries">697. Tunnel Establishment Failure Boundaries</h1>
+<h2 id="697-1-name-resolution-failure">697.1 Name resolution failure</h2>
+<p>The VPN endpoint hostname cannot be resolved.</p>
+<p>No underlay connection begins.</p>
+<hr />
+<h2 id="697-2-underlay-route-failure">697.2 Underlay route failure</h2>
+<p>Endpoint resolves, but:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span>VPN_SERVER_ADDRESS
+</code></pre></div>
+<p>fails or selects an unusable path.</p>
+<hr />
+<h2 id="697-3-outer-port-blocked">697.3 Outer port blocked</h2>
+<p>Client sends:</p>
+<div class="highlight"><pre><span></span><code>UDP or TCP packets to VPN server
+</code></pre></div>
+<p>but receives no response.</p>
+<p>Possible causes:</p>
+<ul>
+<li>Local policy</li>
+<li>Network policy</li>
+<li>Server unavailable</li>
+<li>Wrong port</li>
+<li>Return-path failure</li>
+<li>NAT issue</li>
+</ul>
+<hr />
+<h2 id="697-4-authentication-failure">697.4 Authentication failure</h2>
+<p>The outer path works.</p>
+<p>Client and server exchange protocol packets.</p>
+<p>The server rejects:</p>
+<ul>
+<li>User credentials</li>
+<li>Device certificate</li>
+<li>Peer key</li>
+<li>Token</li>
+<li>Account policy</li>
+<li>Time-based authentication state</li>
+</ul>
+<hr />
+<h2 id="697-5-configuration-exchange-failure">697.5 Configuration exchange failure</h2>
+<p>Authentication succeeds, but the client does not obtain or install:</p>
+<ul>
+<li>Tunnel address</li>
+<li>Routes</li>
+<li>DNS</li>
+<li>Policy</li>
+<li>Session configuration</li>
+</ul>
+<p>The tunnel can appear partly established.</p>
+<hr />
+<h2 id="697-6-interface-up-no-handshake-state">697.6 Interface up, no handshake state</h2>
+<p>A stale virtual interface may remain from a prior session.</p>
+<p>Do not infer active security state only from interface presence.</p>
+<hr />
+<h2 id="questions_35">Questions</h2>
+<ol>
+<li>Which failure occurs before any packet reaches the server?</li>
+<li>What does bidirectional outer traffic followed by rejection suggest?</li>
+<li>Can authentication succeed while route installation fails?</li>
+<li>Why is a stale interface misleading?</li>
+<li>Which route must be tested before tunnel setup?</li>
+</ol>
+<hr />
+<h1 id="698-established-tunnel-failure-scenarios">698. Established-Tunnel Failure Scenarios</h1>
+<h2 id="698-1-tunnel-works-private-service-fails">698.1 Tunnel works, private service fails</h2>
+<p>Possible causes:</p>
+<ul>
+<li>Missing remote route</li>
+<li>Destination policy</li>
+<li>Service not listening</li>
+<li>Wrong port</li>
+<li>DNS points to wrong address</li>
+<li>Application authorization</li>
+<li>Return route absent</li>
+</ul>
+<hr />
+<h2 id="698-2-one-private-subnet-works-another-fails">698.2 One private subnet works, another fails</h2>
+<p>Likely areas:</p>
+<ul>
+<li>Missing prefix route</li>
+<li>Split-tunnel policy</li>
+<li>Remote routing</li>
+<li>Per-subnet policy</li>
+<li>Address overlap</li>
+<li>Different NAT behavior</li>
+</ul>
+<hr />
+<h2 id="698-3-dns-names-fail-ip-addresses-work">698.3 DNS names fail, IP addresses work</h2>
+<p>Possible causes:</p>
+<ul>
+<li>VPN resolver not installed</li>
+<li>Resolver route missing</li>
+<li>Split-DNS domain absent</li>
+<li>Search suffix missing</li>
+<li>Stale cache</li>
+<li>Browser-specific DNS</li>
+</ul>
+<hr />
+<h2 id="698-4-small-packets-work-large-packets-fail">698.4 Small packets work, large packets fail</h2>
+<p>Likely MTU or PMTU issue.</p>
+<p>Check:</p>
+<ul>
+<li>Tunnel MTU</li>
+<li>Underlay MTU</li>
+<li>ICMP handling</li>
+<li>Nested tunnels</li>
+<li>MSS</li>
+<li>Fragmentation</li>
+</ul>
+<hr />
+<h2 id="698-5-tunnel-disconnects-when-idle">698.5 Tunnel disconnects when idle</h2>
+<p>Possible causes:</p>
+<ul>
+<li>NAT timeout</li>
+<li>Firewall timeout</li>
+<li>Server idle timeout</li>
+<li>Keepalive absent</li>
+<li>Mobile sleep</li>
+<li>Client power management</li>
+</ul>
+<hr />
+<h2 id="698-6-internet-works-private-network-fails">698.6 Internet works, private network fails</h2>
+<p>In a full-tunnel design, public Internet breakout can succeed while private routes are missing.</p>
+<p>VPN connection success does not prove every protected prefix is installed.</p>
+<hr />
+<h2 id="698-7-private-network-works-internet-fails">698.7 Private network works, Internet fails</h2>
+<p>Possible causes:</p>
+<ul>
+<li>Split tunnel intentionally excludes Internet</li>
+<li>Full-tunnel default missing</li>
+<li>VPN gateway lacks forwarding</li>
+<li>Gateway NAT missing</li>
+<li>Public DNS unavailable</li>
+<li>Kill-switch policy</li>
+</ul>
+<hr />
+<h2 id="questions_36">Questions</h2>
+<ol>
+<li>What pattern suggests a DNS-specific failure?</li>
+<li>What pattern suggests MTU?</li>
+<li>Why can Internet breakout work while private routing fails?</li>
+<li>What does one-subnet-only failure suggest?</li>
+<li>Why can idle failure point to NAT state?</li>
+</ol>
+<hr />
+<h1 id="699-vpn-troubleshooting-workflow">699. VPN Troubleshooting Workflow</h1>
+<p>Assume the VPN reports “connected,” but a private service does not work.</p>
+<hr />
+<h2 id="step-1-define-the-exact-target">Step 1: Define the exact target</h2>
+<p>Record:</p>
+<ul>
+<li>Hostname</li>
+<li>Resolved IP</li>
+<li>Address family</li>
+<li>Port</li>
+<li>Protocol</li>
+<li>Expected private prefix</li>
+<li>Whether the service ever worked</li>
+</ul>
+<hr />
+<h2 id="step-2-verify-endpoint-underlay">Step 2: Verify endpoint underlay</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span>VPN_SERVER_ADDRESS
+</code></pre></div>
+<p>Confirm the endpoint uses the physical network rather than recursively entering the tunnel.</p>
+<hr />
+<h2 id="step-3-inspect-virtual-interface">Step 3: Inspect virtual interface</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>address
+ip<span class="w"> </span>-s<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>tun0
+</code></pre></div>
+<p>Confirm:</p>
+<ul>
+<li>Interface exists</li>
+<li>Expected tunnel address is assigned</li>
+<li>Counters change during testing</li>
+</ul>
+<hr />
+<h2 id="step-4-inspect-routes">Step 4: Inspect routes</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>show<span class="w"> </span>table<span class="w"> </span>all
+ip<span class="w"> </span>rule<span class="w"> </span>show
+</code></pre></div>
+<p>For IPv6:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>show<span class="w"> </span>table<span class="w"> </span>all
+ip<span class="w"> </span>-6<span class="w"> </span>rule<span class="w"> </span>show
+</code></pre></div>
+<hr />
+<h2 id="step-5-predict-target-path">Step 5: Predict target path</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span>PRIVATE_TARGET_ADDRESS
+</code></pre></div>
+<p>Confirm:</p>
+<ul>
+<li>Correct interface</li>
+<li>Correct source</li>
+<li>Correct routing table</li>
+<li>Expected next hop</li>
+</ul>
+<hr />
+<h2 id="step-6-test-name-resolution">Step 6: Test name resolution</h2>
+<div class="highlight"><pre><span></span><code>getent<span class="w"> </span>ahosts<span class="w"> </span>PRIVATE_HOSTNAME
+</code></pre></div>
+<p>Where available:</p>
+<div class="highlight"><pre><span></span><code>resolvectl<span class="w"> </span>query<span class="w"> </span>PRIVATE_HOSTNAME
+</code></pre></div>
+<p>Compare with direct server information if authorized.</p>
+<hr />
+<h2 id="step-7-test-reachability-by-layer">Step 7: Test reachability by layer</h2>
+<p>Route:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span>PRIVATE_TARGET_ADDRESS
+</code></pre></div>
+<p>ICMP where allowed:</p>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span>PRIVATE_TARGET_ADDRESS
+</code></pre></div>
+<p>TCP service:</p>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-vz<span class="w"> </span>PRIVATE_TARGET_ADDRESS<span class="w"> </span>PORT
+</code></pre></div>
+<p>Application:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>http://PRIVATE_TARGET_ADDRESS:PORT/
+</code></pre></div>
+<p>Use the correct application protocol.</p>
+<hr />
+<h2 id="step-8-capture-inner-traffic">Step 8: Capture inner traffic</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>tun0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host PRIVATE_TARGET_ADDRESS'</span>
+</code></pre></div>
+<p>Classify:</p>
+<ul>
+<li>No packet generated</li>
+<li>Request leaves, no reply</li>
+<li>Reset returns</li>
+<li>ICMP error returns</li>
+<li>Complete handshake occurs</li>
+</ul>
+<hr />
+<h2 id="step-9-capture-outer-traffic">Step 9: Capture outer traffic</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>PHYSICAL_INTERFACE<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host VPN_SERVER_ADDRESS'</span>
+</code></pre></div>
+<p>Determine whether inner requests cause outer tunnel packets.</p>
+<hr />
+<h2 id="step-10-verify-return-routing">Step 10: Verify return routing</h2>
+<p>On controlled remote infrastructure, confirm a route back to the client's tunnel prefix.</p>
+<p>If source NAT is expected, confirm translation state.</p>
+<hr />
+<h2 id="step-11-test-mtu">Step 11: Test MTU</h2>
+<div class="highlight"><pre><span></span><code>tracepath<span class="w"> </span>PRIVATE_TARGET_ADDRESS
+</code></pre></div>
+<p>Use controlled no-fragment probes where appropriate.</p>
+<p>Compare small and large transfers.</p>
+<hr />
+<h2 id="step-12-compare-prefixes">Step 12: Compare prefixes</h2>
+<p>Test:</p>
+<ul>
+<li>A known working private host</li>
+<li>The failing host</li>
+<li>Another host in the same subnet</li>
+<li>Another subnet</li>
+</ul>
+<p>This narrows route and policy scope.</p>
+<hr />
+<h2 id="step-13-inspect-dns-and-ipv6-leaks">Step 13: Inspect DNS and IPv6 leaks</h2>
+<p>Verify that:</p>
+<ul>
+<li>Private DNS uses intended resolver</li>
+<li>IPv4 and IPv6 use intended paths</li>
+<li>Browser-specific DNS is not bypassing system policy</li>
+<li>Cached answers are not stale</li>
+</ul>
+<hr />
+<h2 id="step-14-inspect-stale-policy">Step 14: Inspect stale policy</h2>
+<p>After disconnecting, check for leftover:</p>
+<ul>
+<li>Routes</li>
+<li>Policy rules</li>
+<li>Firewall rules</li>
+<li>DNS configuration</li>
+<li>Virtual interfaces</li>
+</ul>
+<hr />
+<h1 id="700-ip-in-ip-namespace-lab">700. IP-in-IP Namespace Lab</h1>
+<h2 id="objective">Objective</h2>
+<p>Build a simple unencrypted IP-in-IP tunnel between two Linux namespaces.</p>
+<p>This demonstrates:</p>
+<ul>
+<li>Underlay addresses</li>
+<li>Overlay addresses</li>
+<li>Encapsulation</li>
+<li>Tunnel routes</li>
+<li>Inner and outer captures</li>
+<li>MTU overhead</li>
+</ul>
+<p>The lab requires administrative privileges and Linux IP-in-IP support.</p>
+<hr />
+<h2 id="700-1-topology">700.1 Topology</h2>
+<div class="mermaid">flowchart LR
+    A[ns-a&lt;br/&gt;Underlay 192.0.2.10&lt;br/&gt;Tunnel 10.255.0.1]
+    L[Virtual underlay link]
+    B[ns-b&lt;br/&gt;Underlay 192.0.2.20&lt;br/&gt;Tunnel 10.255.0.2]
+
+    A &lt;--&gt; L &lt;--&gt; B</div>
+<hr />
+<h2 id="700-2-create-namespaces">700.2 Create namespaces</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>tun-a
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>tun-b
+</code></pre></div>
+<hr />
+<h2 id="700-3-create-underlay-veth-pair">700.3 Create underlay veth pair</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ua0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>peer<span class="w"> </span>name<span class="w"> </span>ub0
+</code></pre></div>
+<p>Move interfaces:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>ua0<span class="w"> </span>netns<span class="w"> </span>tun-a
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>ub0<span class="w"> </span>netns<span class="w"> </span>tun-b
+</code></pre></div>
+<hr />
+<h2 id="700-4-configure-underlay-addresses">700.4 Configure underlay addresses</h2>
+<p>Namespace A:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.10/24<span class="w"> </span>dev<span class="w"> </span>ua0
+</code></pre></div>
+<p>Namespace B:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.20/24<span class="w"> </span>dev<span class="w"> </span>ub0
+</code></pre></div>
+<hr />
+<h2 id="700-5-enable-interfaces">700.5 Enable interfaces</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>lo<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>ua0<span class="w"> </span>up
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>lo<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>ub0<span class="w"> </span>up
+</code></pre></div>
+<hr />
+<h2 id="700-6-verify-underlay">700.6 Verify underlay</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">192</span>.0.2.20
+</code></pre></div>
+<p>Do not continue until underlay connectivity works.</p>
+<hr />
+<h2 id="700-7-create-tunnel-in-namespace-a">700.7 Create tunnel in namespace A</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>tunnel<span class="w"> </span>add<span class="w"> </span>ipip0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mode<span class="w"> </span>ipip<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="m">192</span>.0.2.10<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>remote<span class="w"> </span><span class="m">192</span>.0.2.20
+</code></pre></div>
+<hr />
+<h2 id="700-8-create-tunnel-in-namespace-b">700.8 Create tunnel in namespace B</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>tunnel<span class="w"> </span>add<span class="w"> </span>ipip0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mode<span class="w"> </span>ipip<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="m">192</span>.0.2.20<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>remote<span class="w"> </span><span class="m">192</span>.0.2.10
+</code></pre></div>
+<hr />
+<h2 id="700-9-assign-overlay-addresses">700.9 Assign overlay addresses</h2>
+<p>Namespace A:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.255.0.1/30<span class="w"> </span>dev<span class="w"> </span>ipip0
+</code></pre></div>
+<p>Namespace B:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.255.0.2/30<span class="w"> </span>dev<span class="w"> </span>ipip0
+</code></pre></div>
+<hr />
+<h2 id="700-10-enable-tunnel-interfaces">700.10 Enable tunnel interfaces</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>ipip0<span class="w"> </span>up
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>ipip0<span class="w"> </span>up
+</code></pre></div>
+<hr />
+<h2 id="700-11-inspect-tunnel-configuration">700.11 Inspect tunnel configuration</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>tunnel<span class="w"> </span>show
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>address<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>ipip0
+</code></pre></div>
+<p>Repeat in <code>tun-b</code>.</p>
+<hr />
+<h2 id="700-12-test-overlay">700.12 Test overlay</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">10</span>.255.0.2
+</code></pre></div>
+<p>The application targets the overlay address.</p>
+<p>The underlay transports encapsulated traffic between <code>192.0.2.10</code> and <code>192.0.2.20</code>.</p>
+<hr />
+<h2 id="700-13-capture-inner-packets">700.13 Capture inner packets</h2>
+<p>In one terminal:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>ipip0
+</code></pre></div>
+<p>Expected logical traffic:</p>
+<div class="highlight"><pre><span></span><code>10.255.0.1 → 10.255.0.2
+</code></pre></div>
+<hr />
+<h2 id="700-14-capture-outer-packets">700.14 Capture outer packets</h2>
+<p>In another terminal:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>ua0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host 192.0.2.20'</span>
+</code></pre></div>
+<p>Expected underlay traffic:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10 → 192.0.2.20
+</code></pre></div>
+<p>The outer IP protocol identifies IP encapsulation rather than TCP or UDP.</p>
+<hr />
+<h2 id="700-15-inspect-mtu">700.15 Inspect MTU</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>ua0
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>ipip0
+</code></pre></div>
+<p>The tunnel interface should account for outer-header overhead.</p>
+<p>Exact values depend on kernel behavior and configuration.</p>
+<hr />
+<h2 id="700-16-underlay-failure-experiment">700.16 Underlay failure experiment</h2>
+<p>Bring down the underlay interface:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>ua0<span class="w"> </span>down
+</code></pre></div>
+<p>Overlay ping fails because the tunnel depends on the underlay.</p>
+<p>Restore:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>tun-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>ua0<span class="w"> </span>up
+</code></pre></div>
+<hr />
+<h2 id="700-17-wrong-endpoint-experiment">700.17 Wrong endpoint experiment</h2>
+<p>Inspect the tunnel definition and consider what would happen if namespace A used an unreachable remote underlay address.</p>
+<p>The tunnel interface could still exist, but outer packets would not reach a decapsulating peer.</p>
+<p>Do not change several parameters simultaneously during diagnosis.</p>
+<hr />
+<h2 id="700-18-cleanup">700.18 Cleanup</h2>
+<p>Stop captures with <code>Ctrl+C</code>.</p>
+<p>Remove namespaces:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>delete<span class="w"> </span>tun-a
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>delete<span class="w"> </span>tun-b
+</code></pre></div>
+<p>Deleting the namespaces also removes the contained tunnel and veth interfaces.</p>
+<hr />
+<h2 id="review-questions">Review questions</h2>
+<ol>
+<li>Which addresses form the underlay?</li>
+<li>Which addresses form the overlay?</li>
+<li>Which interface capture shows the inner Echo Request?</li>
+<li>Which interface capture shows the outer packet?</li>
+<li>Does the tunnel provide encryption?</li>
+<li>Why does bringing down <code>ua0</code> break overlay ping?</li>
+<li>Does an <code>ipip0</code> interface prove the remote endpoint exists?</li>
+<li>Why must the remote endpoint route avoid <code>ipip0</code>?</li>
+<li>Which header creates the tunnel overhead?</li>
+<li>Why does the lab not require TCP or UDP ports?</li>
+</ol>
+<hr />
+<h1 id="701-tunnel-performance">701. Tunnel Performance</h1>
+<h2 id="701-1-added-processing">701.1 Added processing</h2>
+<p>Tunnel endpoints can perform:</p>
+<ul>
+<li>Encapsulation</li>
+<li>Decapsulation</li>
+<li>Encryption</li>
+<li>Decryption</li>
+<li>Integrity verification</li>
+<li>Packet classification</li>
+<li>Route lookup</li>
+<li>NAT</li>
+<li>Compression in some systems</li>
+<li>User-space copying in some implementations</li>
+</ul>
+<hr />
+<h2 id="701-2-cpu-bottleneck">701.2 CPU bottleneck</h2>
+<p>A high-bandwidth physical interface can exceed the tunnel endpoint's cryptographic or packet-processing capacity.</p>
+<p>Symptoms:</p>
+<ul>
+<li>One CPU core saturated</li>
+<li>Physical link underused</li>
+<li>Throughput plateaus</li>
+<li>Latency increases under load</li>
+<li>Packet drops rise</li>
+</ul>
+<hr />
+<h2 id="701-3-packet-rate">701.3 Packet rate</h2>
+<p>Many small packets require more processing per transmitted byte.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>100,000 small packets/s
+</code></pre></div>
+<p>can be harder than a smaller number of large packets carrying equal bandwidth.</p>
+<hr />
+<h2 id="701-4-user-space-overhead">701.4 User-space overhead</h2>
+<p>A user-space VPN can require:</p>
+<ul>
+<li>Kernel-to-user packet transfer</li>
+<li>Encryption in user space</li>
+<li>User-to-kernel outer send</li>
+<li>Context switches</li>
+</ul>
+<p>Modern interfaces and batching can reduce this overhead, but implementation matters.</p>
+<hr />
+<h2 id="701-5-latency">701.5 Latency</h2>
+<p>A tunnel adds:</p>
+<ul>
+<li>Gateway path detour</li>
+<li>Encapsulation processing</li>
+<li>Queueing</li>
+<li>Encryption work</li>
+<li>Possible proxying</li>
+<li>Additional DNS path</li>
+</ul>
+<p>A geographically distant VPN gateway can dominate total RTT.</p>
+<hr />
+<h2 id="701-6-performance-commands">701.6 Performance commands</h2>
+<p>Interface counters:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-s<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>tun0
+</code></pre></div>
+<p>CPU:</p>
+<div class="highlight"><pre><span></span><code>top
+</code></pre></div>
+<p>Socket and TCP state:</p>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-ti
+</code></pre></div>
+<p>RTT:</p>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">10</span><span class="w"> </span>PRIVATE_TARGET
+</code></pre></div>
+<p>Application timing:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-w<span class="w"> </span><span class="s1">'connect=%{time_connect}\nfirst_byte=%{time_starttransfer}\ntotal=%{time_total}\n'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://PRIVATE_SERVICE/
+</code></pre></div>
+<hr />
+<h2 id="questions_37">Questions</h2>
+<ol>
+<li>Why can tunnel throughput be below physical-link capacity?</li>
+<li>Why are small packets expensive?</li>
+<li>How can gateway distance affect RTT?</li>
+<li>Which command shows tunnel drops?</li>
+<li>Does low bandwidth use prove the network path is uncongested?</li>
+</ol>
+<hr />
+<h1 id="702-tunnel-security-boundaries-at-this-level">702. Tunnel Security Boundaries at This Level</h1>
+<h2 id="702-1-authentication">702.1 Authentication</h2>
+<p>An encrypted VPN should authenticate the peer or service.</p>
+<p>Encryption without correct peer authentication can protect traffic to an unintended endpoint.</p>
+<hr />
+<h2 id="702-2-endpoint-visibility">702.2 Endpoint visibility</h2>
+<p>A VPN gateway is part of the traffic path.</p>
+<p>Depending on architecture, it can observe:</p>
+<ul>
+<li>Inner IP addresses</li>
+<li>DNS queries</li>
+<li>Unencrypted application data</li>
+<li>Destination metadata</li>
+<li>Timing</li>
+<li>User assignment</li>
+</ul>
+<p>Application-layer TLS can provide additional protection beyond the VPN gateway.</p>
+<hr />
+<h2 id="702-3-local-endpoint-risk">702.3 Local endpoint risk</h2>
+<p>A VPN does not protect traffic from:</p>
+<ul>
+<li>Compromised client</li>
+<li>Compromised server</li>
+<li>Malicious application</li>
+<li>Key theft</li>
+<li>Local packet capture with sufficient privileges</li>
+<li>Data exposure after decryption</li>
+</ul>
+<hr />
+<h2 id="702-4-route-and-dns-policy">702.4 Route and DNS policy</h2>
+<p>A secure cryptographic tunnel can still leak or misroute traffic because of:</p>
+<ul>
+<li>Wrong routes</li>
+<li>Missing IPv6 policy</li>
+<li>DNS bypass</li>
+<li>Split-tunnel mistake</li>
+<li>Application proxy settings</li>
+<li>Stale firewall rules</li>
+</ul>
+<hr />
+<h2 id="702-5-plain-tunnels">702.5 Plain tunnels</h2>
+<p>IP-in-IP and GRE can be useful for controlled networking.</p>
+<p>They should not be described as secure VPNs merely because the inner address is hidden inside another packet.</p>
+<hr />
+<h2 id="questions_38">Questions</h2>
+<ol>
+<li>Why is peer authentication required?</li>
+<li>Can a VPN gateway read plaintext HTTP carried through it?</li>
+<li>Does a VPN protect a compromised client?</li>
+<li>Can correct encryption coexist with route leaks?</li>
+<li>Why is GRE not automatically a secure VPN?</li>
+</ol>
+<hr />
+<h1 id="703-tunnel-and-vpn-misconceptions">703. Tunnel and VPN Misconceptions</h1>
+<h2 id="misconception-1-every-tunnel-encrypts-traffic">Misconception 1: Every tunnel encrypts traffic</h2>
+<p>Encapsulation and encryption are separate properties.</p>
+<hr />
+<h2 id="misconception-2-a-vpn-replaces-routing">Misconception 2: A VPN replaces routing</h2>
+<p>VPN clients and gateways depend heavily on routing.</p>
+<hr />
+<h2 id="misconception-3-an-interface-marked-up-proves-the-vpn-works">Misconception 3: An interface marked UP proves the VPN works</h2>
+<p>The peer, routes, DNS, and return path can still fail.</p>
+<hr />
+<h2 id="misconception-4-full-tunnel-means-ipv4-and-ipv6-automatically">Misconception 4: Full tunnel means IPv4 and IPv6 automatically</h2>
+<p>Each address family requires explicit routing or policy.</p>
+<hr />
+<h2 id="misconception-5-split-tunneling-sends-half-of-each-packet-through-the-vpn">Misconception 5: Split tunneling sends half of each packet through the VPN</h2>
+<p>It selects different traffic flows or destinations for different paths.</p>
+<hr />
+<h2 id="misconception-6-the-underlay-sees-private-inner-destinations">Misconception 6: The underlay sees private inner destinations</h2>
+<p>An encrypted tunnel normally exposes outer endpoint metadata, not ordinary inner addresses.</p>
+<hr />
+<h2 id="misconception-7-tunnel-mtu-equals-physical-mtu">Misconception 7: Tunnel MTU equals physical MTU</h2>
+<p>Encapsulation reduces usable inner size.</p>
+<hr />
+<h2 id="misconception-8-mss-clamping-fixes-all-mtu-problems">Misconception 8: MSS clamping fixes all MTU problems</h2>
+<p>It applies to TCP SYN negotiation, not arbitrary protocols.</p>
+<hr />
+<h2 id="misconception-9-udp-based-vpns-cannot-be-reliable">Misconception 9: UDP-based VPNs cannot be reliable</h2>
+<p>Reliability can be implemented by the inner protocol or VPN control protocol.</p>
+<hr />
+<h2 id="misconception-10-tcp-fallback-is-always-equivalent-to-udp-mode">Misconception 10: TCP fallback is always equivalent to UDP mode</h2>
+<p>TCP-over-TCP can behave poorly under loss.</p>
+<hr />
+<h2 id="misconception-11-a-vpn-always-requires-nat">Misconception 11: A VPN always requires NAT</h2>
+<p>Routed tunnel prefixes can work without translation.</p>
+<hr />
+<h2 id="misconception-12-correct-private-dns-proves-the-packet-enters-the-vpn">Misconception 12: Correct private DNS proves the packet enters the VPN</h2>
+<p>Routing can still direct the resolved private address elsewhere.</p>
+<hr />
+<h1 id="704-tunnel-and-vpn-review-questions">704. Tunnel and VPN Review Questions</h1>
+<ol>
+<li>
+<p>Define tunneling.</p>
+</li>
+<li>
+<p>How does tunneling differ from encryption?</p>
+</li>
+<li>
+<p>What is an underlay?</p>
+</li>
+<li>
+<p>What is an overlay?</p>
+</li>
+<li>
+<p>Which packet addresses do underlay routers inspect?</p>
+</li>
+<li>
+<p>What is an inner packet?</p>
+</li>
+<li>
+<p>What is an outer packet?</p>
+</li>
+<li>
+<p>Which endpoint removes tunnel encapsulation?</p>
+</li>
+<li>
+<p>Why can inner and outer packet captures show different addresses?</p>
+</li>
+<li>
+<p>What consumes tunnel MTU?</p>
+</li>
+<li>
+<p>Why are nested tunnels especially sensitive to MTU?</p>
+</li>
+<li>
+<p>What is a virtual tunnel interface?</p>
+</li>
+<li>
+<p>Does an interface state of <code>UP</code> prove peer reachability?</p>
+</li>
+<li>
+<p>Compare TUN and TAP.</p>
+</li>
+<li>
+<p>Which one carries Ethernet frames?</p>
+</li>
+<li>
+<p>Which one carries IP packets?</p>
+</li>
+<li>
+<p>Why can Layer 2 extension consume more bandwidth?</p>
+</li>
+<li>
+<p>What selects traffic in a route-based tunnel?</p>
+</li>
+<li>
+<p>Why can policy-based tunneling be less obvious in route output?</p>
+</li>
+<li>
+<p>What route represents an IPv4 full tunnel?</p>
+</li>
+<li>
+<p>Why must a route to the VPN endpoint remain outside the tunnel?</p>
+</li>
+<li>
+<p>How do two <code>/1</code> routes override the original <code>/0</code>?</p>
+</li>
+<li>
+<p>What is split tunneling?</p>
+</li>
+<li>
+<p>Which route wins between <code>/8</code> and <code>/24</code>?</p>
+</li>
+<li>
+<p>How can an application-bound source address interfere with a tunnel?</p>
+</li>
+<li>
+<p>Why must the remote network know the tunnel-client return prefix?</p>
+</li>
+<li>
+<p>Trace a remote-access packet's inner and outer addresses.</p>
+</li>
+<li>
+<p>What is a site-to-site tunnel?</p>
+</li>
+<li>
+<p>Do individual site hosts need VPN software?</p>
+</li>
+<li>
+<p>Why are overlapping private prefixes difficult?</p>
+</li>
+<li>
+<p>What does IP-in-IP add to the packet?</p>
+</li>
+<li>
+<p>Does IP-in-IP encrypt traffic?</p>
+</li>
+<li>
+<p>What does GRE provide?</p>
+</li>
+<li>
+<p>Why can GRE be difficult through NAT?</p>
+</li>
+<li>
+<p>Why are UDP-based VPNs NAT-friendly?</p>
+</li>
+<li>
+<p>Does outer UDP retransmit inner TCP data?</p>
+</li>
+<li>
+<p>Why might a VPN offer TCP fallback?</p>
+</li>
+<li>
+<p>What is TCP-over-TCP blocking?</p>
+</li>
+<li>
+<p>Why can an outer TCP loss stall several inner flows?</p>
+</li>
+<li>
+<p>How is a tunnel-interface MTU chosen?</p>
+</li>
+<li>
+<p>Calculate a basic IPv4 TCP MSS for a 1400-byte inner MTU.</p>
+</li>
+<li>
+<p>What does MSS clamping change?</p>
+</li>
+<li>
+<p>Why does it not fix large UDP datagrams?</p>
+</li>
+<li>
+<p>What is a tunnel PMTU black hole?</p>
+</li>
+<li>
+<p>Why can a handshake work while a large transfer stalls?</p>
+</li>
+<li>
+<p>Why capture both inner and outer interfaces?</p>
+</li>
+<li>
+<p>How does inner fragmentation differ from outer fragmentation?</p>
+</li>
+<li>
+<p>Why is double fragmentation undesirable?</p>
+</li>
+<li>
+<p>Why can idle UDP NAT state expire?</p>
+</li>
+<li>
+<p>What does a VPN keepalive accomplish?</p>
+</li>
+<li>
+<p>Can a VPN survive a client public-address change?</p>
+</li>
+<li>
+<p>What is split DNS?</p>
+</li>
+<li>
+<p>What route must exist for a private DNS resolver?</p>
+</li>
+<li>
+<p>What is a DNS leak?</p>
+</li>
+<li>
+<p>Can a browser bypass system DNS configuration?</p>
+</li>
+<li>
+<p>Why can IPv6 bypass an IPv4-only full tunnel?</p>
+</li>
+<li>
+<p>Does a VPN always need source NAT?</p>
+</li>
+<li>
+<p>When might VPN gateway NAT be required?</p>
+</li>
+<li>
+<p>What happens when local and remote networks both use <code>192.168.1.0/24</code>?</p>
+</li>
+<li>
+<p>What is a VPN kill switch?</p>
+</li>
+<li>
+<p>Why must it permit tunnel-establishment traffic?</p>
+</li>
+<li>
+<p>How can stale kill-switch policy break networking?</p>
+</li>
+<li>
+<p>Which command predicts the path to a private destination?</p>
+</li>
+<li>
+<p>Which command shows policy-routing rules?</p>
+</li>
+<li>
+<p>Which command shows all route tables?</p>
+</li>
+<li>
+<p>Which capture point shows private inner transport ports?</p>
+</li>
+<li>
+<p>Which capture point shows the VPN server's public address?</p>
+</li>
+<li>
+<p>Diagnose:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Tunnel interface exists.
+No route points to it.
+</code></pre></div>
+<ol start="69">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Route to VPN server itself points through the VPN.
+</code></pre></div>
+<ol start="70">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>VPN connects.
+Private IP addresses work.
+Private hostnames do not resolve.
+</code></pre></div>
+<ol start="71">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Private DNS returns 192.168.1.50.
+Client's local LAN is also 192.168.1.0/24.
+</code></pre></div>
+<ol start="72">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>IPv4 uses the VPN.
+IPv6 reaches public sites directly.
+</code></pre></div>
+<ol start="73">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Small ping succeeds.
+Large HTTPS download stalls.
+</code></pre></div>
+<ol start="74">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Tunnel works immediately after traffic.
+It fails after twenty minutes idle.
+</code></pre></div>
+<ol start="75">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Inner packets appear on tun0.
+No outer packets appear on wlan0.
+</code></pre></div>
+<ol start="76">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Outer packets leave.
+No outer replies return.
+</code></pre></div>
+<ol start="77">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Outer replies arrive.
+No inner reply appears.
+</code></pre></div>
+<ol start="78">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>One private subnet works.
+Another private subnet follows the local default route.
+</code></pre></div>
+<ol start="79">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Internet works through VPN.
+Private destinations have no return path.
+</code></pre></div>
+<ol start="80">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>VPN disconnects.
+Internet remains blocked.
+</code></pre></div>
+<ol start="81">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>UDP VPN performs well.
+TCP fallback performs poorly on lossy Wi-Fi.
+</code></pre></div>
+<ol start="82">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Site A and Site B use the same private prefix.
+</code></pre></div>
+<ol start="83">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>VPN gateway sees incoming tunnel traffic.
+Private server replies through another router.
+</code></pre></div>
+<ol start="84">
+<li>Construct a tunnel-establishment workflow separating:</li>
+</ol>
+<ul>
+<li>DNS</li>
+<li>endpoint route</li>
+<li>outer transport</li>
+<li>NAT</li>
+<li>peer authentication</li>
+<li>address assignment</li>
+<li>route installation</li>
+<li>DNS installation</li>
+</ul>
+<ol start="85">
+<li>Construct an established-tunnel workflow separating:</li>
+</ol>
+<ul>
+<li>target resolution</li>
+<li>route selection</li>
+<li>source selection</li>
+<li>inner packet</li>
+<li>encapsulation</li>
+<li>outer path</li>
+<li>decapsulation</li>
+<li>remote route</li>
+<li>return route</li>
+<li>application service</li>
+</ul>
+<ol start="86">
+<li>Construct an MTU workflow comparing:</li>
+</ol>
+<ul>
+<li>Physical MTU</li>
+<li>Tunnel MTU</li>
+<li>Inner packet size</li>
+<li>Outer packet size</li>
+<li>ICMP errors</li>
+<li>TCP MSS</li>
+<li>Small versus large application traffic</li>
+</ul>
+<ol start="87">
+<li>Trace one full-tunnel Internet request through:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Application
+Tunnel interface
+VPN client
+Local NAT
+VPN gateway
+Gateway NAT
+Public destination
+</code></pre></div>
+<ol start="88">
+<li>Trace one site-to-site packet through:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Site A host
+Site A router
+Tunnel underlay
+Site B router
+Site B host
+</code></pre></div>
+<ol start="89">
+<li>
+<p>Explain why a secure VPN can still have DNS leaks, IPv6 leaks, routing mistakes, or application-layer security failures.</p>
+</li>
+<li>
+<p>Explain why observing both the underlay and overlay is essential for tunnel troubleshooting.</p>
+</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+          <a class="pager-card next" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+  <script type="module">
+    try {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          darkMode: true,
+          background: '#0d0d0d',
+          primaryColor: '#1a1a1a',
+          primaryTextColor: '#f4f4f4',
+          primaryBorderColor: '#454545',
+          lineColor: '#a1a1aa',
+          secondaryColor: '#161616',
+          tertiaryColor: '#121212',
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '14px'
+        }
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+      if (window.ekbEnhanceDiagrams) window.ekbEnhanceDiagrams();
+    } catch (_) {}
+  </script>
+</body>
+</html>

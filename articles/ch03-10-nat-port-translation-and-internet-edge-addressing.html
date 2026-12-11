@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Part 10 — NAT, Port Translation, and Internet Edge Addressing | Chapter III: Computer Networking">
+  <title>Part 10 — NAT, Port Translation, and Internet Edge Addressing | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch03-10-nat-port-translation-and-internet-edge-addressing.html" data-article-title="Part 10 — NAT, Port Translation, and Internet Edge Addressing" data-chapter-numeral="Chapter III" data-chapter-title="Computer Networking">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter III</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html" aria-current="page">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-3">Chapter III: Computer Networking</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="part-10-nat-port-translation-and-internet-edge-addressing">Part 10 — NAT, Port Translation, and Internet Edge Addressing</h1>
+<h1 id="170-why-address-translation-exists">170. Why Address Translation Exists</h1>
+<h2 id="170-1-the-addressing-problem">170.1 The addressing problem</h2>
+<p>A private network may contain many devices:</p>
+<div class="highlight"><pre><span></span><code>Laptop:       192.168.1.10
+Phone:        192.168.1.11
+Television:   192.168.1.12
+Printer:      192.168.1.13
+</code></pre></div>
+<p>These addresses belong to a private IPv4 range:</p>
+<div class="highlight"><pre><span></span><code>192.168.0.0/16
+</code></pre></div>
+<p>Private IPv4 addresses are not normally routed across the public Internet.</p>
+<p>The network may have only one public IPv4 address:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25
+</code></pre></div>
+<p>The edge router must therefore translate communication between:</p>
+<div class="highlight"><pre><span></span><code>Inside private addressing
+</code></pre></div>
+<p>and:</p>
+<div class="highlight"><pre><span></span><code>Public Internet addressing
+</code></pre></div>
+<p>This function is commonly performed through <strong>Network Address Translation</strong>, or NAT.</p>
+<hr />
+<h2 id="170-2-what-nat-is">170.2 What NAT is</h2>
+<p>NAT modifies IP addressing information as packets cross a translating device.</p>
+<p>A simplified outbound translation is:</p>
+<div class="highlight"><pre><span></span><code>Before translation:
+
+Source:      192.168.1.10
+Destination: 203.0.113.20
+</code></pre></div>
+<p>After translation:</p>
+<div class="highlight"><pre><span></span><code>Source:      198.51.100.25
+Destination: 203.0.113.20
+</code></pre></div>
+<p>The private source address is replaced with a public address.</p>
+<p>For ordinary multi-client Internet access, transport ports are usually translated as well.</p>
+<hr />
+<h2 id="170-3-why-nat-became-common">170.3 Why NAT became common</h2>
+<p>NAT became widespread primarily because it allows many privately addressed systems to share a smaller number of public IPv4 addresses.</p>
+<p>It can also:</p>
+<ul>
+<li>Hide internal addressing changes from outside systems</li>
+<li>Allow overlapping private address plans to be connected through additional translation</li>
+<li>Support controlled mappings from public addresses to internal services</li>
+<li>Separate internal address administration from provider-assigned addresses</li>
+</ul>
+<p>NAT should not be confused with encryption, authentication, or a complete security policy.</p>
+<hr />
+<h2 id="170-4-translation-changes-the-end-to-end-addressing-model">170.4 Translation changes the end-to-end addressing model</h2>
+<p>Without NAT:</p>
+<div class="highlight"><pre><span></span><code>Source IP and destination IP
+normally remain unchanged end to end
+</code></pre></div>
+<p>With NAT:</p>
+<div class="highlight"><pre><span></span><code>A device in the path rewrites address or port information
+</code></pre></div>
+<p>This means the source address observed by the remote server may not be the source address configured on the original client.</p>
+<hr />
+<h2 id="170-5-basic-topology">170.5 Basic topology</h2>
+<div class="mermaid">flowchart LR
+    C1[Client A&lt;br/&gt;192.168.1.10]
+    C2[Client B&lt;br/&gt;192.168.1.11]
+    R[Edge Router / NAT&lt;br/&gt;Inside: 192.168.1.1&lt;br/&gt;Outside: 198.51.100.25]
+    I[Internet]
+    S[Server&lt;br/&gt;203.0.113.20]
+
+    C1 --&gt; R
+    C2 --&gt; R
+    R --&gt; I --&gt; S</div>
+<hr />
+<h2 id="questions">Questions</h2>
+<ol>
+<li>Why can <code>192.168.1.10</code> not normally be used as an Internet-routable source address?</li>
+<li>Which packet field does basic source NAT modify?</li>
+<li>Why is NAT not equivalent to encryption?</li>
+<li>What address will a public server normally observe when a private client communicates through NAT?</li>
+<li>How does NAT change the ordinary end-to-end IP-address model?</li>
+</ol>
+<hr />
+<h1 id="171-nat-terminology">171. NAT Terminology</h1>
+<p>NAT terminology varies between implementations and vendors.</p>
+<p>The following concepts are more important than memorizing one vendor's naming conventions.</p>
+<hr />
+<h2 id="171-1-inside-address">171.1 Inside address</h2>
+<p>An inside address belongs to a system on the private or translated side.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10
+</code></pre></div>
+<hr />
+<h2 id="171-2-outside-address">171.2 Outside address</h2>
+<p>An outside address belongs to a system beyond the translating boundary.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+</code></pre></div>
+<hr />
+<h2 id="171-3-original-tuple">171.3 Original tuple</h2>
+<p>Before translation:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:49152 → 203.0.113.20:443
+</code></pre></div>
+<p>This contains:</p>
+<ul>
+<li>Original source IP</li>
+<li>Original source port</li>
+<li>Destination IP</li>
+<li>Destination port</li>
+<li>Transport protocol</li>
+</ul>
+<hr />
+<h2 id="171-4-translated-tuple">171.4 Translated tuple</h2>
+<p>After source translation:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:61001 → 203.0.113.20:443
+</code></pre></div>
+<p>The translating device changed:</p>
+<div class="highlight"><pre><span></span><code>Source IP:   192.168.1.10 → 198.51.100.25
+Source port: 49152 → 61001
+</code></pre></div>
+<p>The destination remained:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:443
+</code></pre></div>
+<hr />
+<h2 id="171-5-translation-state">171.5 Translation state</h2>
+<p>The NAT device records a relationship:</p>
+<div class="highlight"><pre><span></span><code>Inside tuple:
+192.168.1.10:49152
+
+Translated tuple:
+198.51.100.25:61001
+
+Remote endpoint:
+203.0.113.20:443
+
+Protocol:
+TCP
+</code></pre></div>
+<p>When the reply arrives for:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:61001
+</code></pre></div>
+<p>the device knows to translate it back to:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:49152
+</code></pre></div>
+<hr />
+<h2 id="171-6-why-protocol-is-part-of-the-mapping">171.6 Why protocol is part of the mapping</h2>
+<p>TCP and UDP have separate port spaces.</p>
+<p>These can coexist:</p>
+<div class="highlight"><pre><span></span><code>TCP 198.51.100.25:61001
+UDP 198.51.100.25:61001
+</code></pre></div>
+<p>The translation device must include the transport protocol when identifying state.</p>
+<hr />
+<h1 id="172-source-nat">172. Source NAT</h1>
+<h2 id="172-1-what-source-nat-does">172.1 What source NAT does</h2>
+<p>Source NAT modifies the packet's source address.</p>
+<p>It is commonly applied to outbound traffic leaving a private network.</p>
+<p>Original packet:</p>
+<div class="highlight"><pre><span></span><code>Source IP:      192.168.1.10
+Destination IP: 203.0.113.20
+</code></pre></div>
+<p>Translated packet:</p>
+<div class="highlight"><pre><span></span><code>Source IP:      198.51.100.25
+Destination IP: 203.0.113.20
+</code></pre></div>
+<p>The remote server sends its reply to the translated public source.</p>
+<hr />
+<h2 id="172-2-why-source-nat-is-necessary-for-private-ipv4-clients">172.2 Why source NAT is necessary for private IPv4 clients</h2>
+<p>Suppose a packet left the private network unchanged:</p>
+<div class="highlight"><pre><span></span><code>Source: 192.168.1.10
+Destination: 203.0.113.20
+</code></pre></div>
+<p>Even if the packet reached the server, the server's network would not normally have a public Internet route back to the client's private address.</p>
+<p>The server might attempt to send:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20 → 192.168.1.10
+</code></pre></div>
+<p>but private space is not globally routed.</p>
+<p>Source NAT supplies a return address meaningful on the public side:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25
+</code></pre></div>
+<hr />
+<h2 id="172-3-static-source-translation">172.3 Static source translation</h2>
+<p>A fixed mapping may translate:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.50 → 198.51.100.50
+</code></pre></div>
+<p>Every translated packet from that internal address uses the same public address.</p>
+<p>This requires enough public address space to provide the intended mappings.</p>
+<hr />
+<h2 id="172-4-dynamic-address-pool-translation">172.4 Dynamic address-pool translation</h2>
+<p>A translating device may select an address from a public pool:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.20
+198.51.100.21
+198.51.100.22
+</code></pre></div>
+<p>An internal host is mapped to an available public address for some period or communication state.</p>
+<p>This still does not provide the large sharing efficiency of port translation when public addresses are scarce.</p>
+<hr />
+<h2 id="172-5-masquerading">172.5 Masquerading</h2>
+<p>On Linux and some other systems, <strong>masquerading</strong> commonly refers to source NAT where the translated source address is taken dynamically from the outgoing interface.</p>
+<p>It is useful when the public address may change.</p>
+<p>Conceptual behavior:</p>
+<div class="highlight"><pre><span></span><code>Private source
+    ↓
+Use the current address of the external interface
+</code></pre></div>
+<p>The term is implementation-oriented; the fundamental operation is source translation.</p>
+<hr />
+<h2 id="questions_1">Questions</h2>
+<ol>
+<li>Why is a public return address required for an outbound private client?</li>
+<li>How does static source translation differ from address-pool translation?</li>
+<li>What problem does masquerading solve when an outside address changes?</li>
+<li>Does source NAT normally modify the destination of an outbound Internet connection?</li>
+<li>Why is address-only source NAT insufficient for thousands of clients sharing one public address simultaneously?</li>
+</ol>
+<hr />
+<h1 id="173-port-address-translation">173. Port Address Translation</h1>
+<h2 id="173-1-what-pat-is">173.1 What PAT is</h2>
+<p>Port Address Translation changes transport ports in addition to IP addresses.</p>
+<p>It is also commonly called:</p>
+<ul>
+<li>NAT overload</li>
+<li>Many-to-one NAT</li>
+<li>Source NAT with port translation</li>
+<li>NAPT, meaning Network Address and Port Translation</li>
+</ul>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:49152
+        ↓
+198.51.100.25:61001
+</code></pre></div>
+<hr />
+<h2 id="173-2-why-ports-must-be-translated">173.2 Why ports must be translated</h2>
+<p>Two private clients can independently choose the same source port:</p>
+<div class="highlight"><pre><span></span><code>Client A:
+192.168.1.10:49152 → 203.0.113.20:443
+
+Client B:
+192.168.1.11:49152 → 203.0.113.20:443
+</code></pre></div>
+<p>If both were translated only by changing the source IP:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:49152 → 203.0.113.20:443
+</code></pre></div>
+<p>the return traffic would be ambiguous.</p>
+<p>The NAT device would not know whether the reply belongs to Client A or Client B.</p>
+<p>Port translation solves this:</p>
+<div class="highlight"><pre><span></span><code>Client A:
+192.168.1.10:49152
+    ↔ 198.51.100.25:61001
+
+Client B:
+192.168.1.11:49152
+    ↔ 198.51.100.25:61002
+</code></pre></div>
+<hr />
+<h2 id="173-3-mapping-table">173.3 Mapping table</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Private endpoint</th>
+<th>Public translated endpoint</th>
+<th>Remote endpoint</th>
+<th>Protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>192.168.1.10:49152</code></td>
+<td><code>198.51.100.25:61001</code></td>
+<td><code>203.0.113.20:443</code></td>
+<td>TCP</td>
+</tr>
+<tr>
+<td><code>192.168.1.11:49152</code></td>
+<td><code>198.51.100.25:61002</code></td>
+<td><code>203.0.113.20:443</code></td>
+<td>TCP</td>
+</tr>
+<tr>
+<td><code>192.168.1.12:53000</code></td>
+<td><code>198.51.100.25:62020</code></td>
+<td><code>192.0.2.53:53</code></td>
+<td>UDP</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="173-4-reply-processing">173.4 Reply processing</h2>
+<p>Server reply:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:443 → 198.51.100.25:61001
+</code></pre></div>
+<p>NAT lookup finds:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:61001
+        ↓
+192.168.1.10:49152
+</code></pre></div>
+<p>Translated reply:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:443 → 192.168.1.10:49152
+</code></pre></div>
+<p>The edge router then forwards the packet onto the private network.</p>
+<hr />
+<h2 id="173-5-port-translation-is-not-application-port-forwarding">173.5 Port translation is not application port forwarding</h2>
+<p>These two concepts are easy to confuse.</p>
+<h3 id="outbound-pat">Outbound PAT</h3>
+<p>A temporary mapping created because an internal client initiated communication:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:49152
+    ↔ 198.51.100.25:61001
+</code></pre></div>
+<h3 id="inbound-port-forwarding">Inbound port forwarding</h3>
+<p>A configured rule directing new incoming traffic toward an internal service:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:8443
+    → 192.168.1.50:443
+</code></pre></div>
+<p>Outbound PAT is normally dynamic.</p>
+<p>Port forwarding is normally configured intentionally.</p>
+<hr />
+<h2 id="questions_2">Questions</h2>
+<ol>
+<li>Why can two clients use the same private source port without conflict?</li>
+<li>Which value distinguishes their public mappings?</li>
+<li>Why must the NAT table include the transport protocol?</li>
+<li>How does outbound PAT differ from inbound port forwarding?</li>
+<li>What would make a return packet ambiguous if only the source IP were translated?</li>
+</ol>
+<hr />
+<h1 id="174-complete-tcp-connection-through-nat">174. Complete TCP Connection Through NAT</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Client:
+192.168.1.10:49152
+
+NAT public address:
+198.51.100.25
+
+Web server:
+203.0.113.20:443
+</code></pre></div>
+<p>The NAT device selects:</p>
+<div class="highlight"><pre><span></span><code>Translated source port:
+61001
+</code></pre></div>
+<hr />
+<h2 id="174-1-step-1-client-creates-tcp-syn">174.1 Step 1: Client creates TCP SYN</h2>
+<div class="highlight"><pre><span></span><code>Ethernet source:
+Client MAC
+
+Ethernet destination:
+Private gateway MAC
+
+IPv4 source:
+192.168.1.10
+
+IPv4 destination:
+203.0.113.20
+
+TCP source port:
+49152
+
+TCP destination port:
+443
+
+TCP flags:
+SYN
+</code></pre></div>
+<hr />
+<h2 id="174-2-step-2-client-sends-frame-to-gateway">174.2 Step 2: Client sends frame to gateway</h2>
+<p>The IP destination is remote, so the client resolves the private gateway's MAC address.</p>
+<p>The frame arrives at the NAT router.</p>
+<hr />
+<h2 id="174-3-step-3-router-performs-normal-routing-decision">174.3 Step 3: Router performs normal routing decision</h2>
+<p>The router:</p>
+<ol>
+<li>Removes the incoming link-layer frame.</li>
+<li>Reads the destination IP.</li>
+<li>Selects its public-facing route.</li>
+<li>Determines that source translation applies.</li>
+</ol>
+<hr />
+<h2 id="174-4-step-4-router-creates-translation-state">174.4 Step 4: Router creates translation state</h2>
+<p>It records:</p>
+<div class="highlight"><pre><span></span><code>Protocol:
+TCP
+
+Original:
+192.168.1.10:49152 → 203.0.113.20:443
+
+Translated:
+198.51.100.25:61001 → 203.0.113.20:443
+</code></pre></div>
+<hr />
+<h2 id="174-5-step-5-router-rewrites-source-information">174.5 Step 5: Router rewrites source information</h2>
+<p>The packet becomes:</p>
+<div class="highlight"><pre><span></span><code>IPv4 source:
+198.51.100.25
+
+IPv4 destination:
+203.0.113.20
+
+TCP source port:
+61001
+
+TCP destination port:
+443
+</code></pre></div>
+<hr />
+<h2 id="174-6-step-6-checksums-must-be-updated">174.6 Step 6: Checksums must be updated</h2>
+<p>Changing the IPv4 address or TCP port affects checksum calculations.</p>
+<p>The translator updates relevant values, including:</p>
+<ul>
+<li>IPv4 header checksum</li>
+<li>TCP checksum</li>
+</ul>
+<p>The TCP checksum covers a pseudo-header containing IP-layer information, so changing an IP address requires transport checksum adjustment.</p>
+<hr />
+<h2 id="174-7-step-7-packet-is-transmitted-publicly">174.7 Step 7: Packet is transmitted publicly</h2>
+<p>The public server receives:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:61001 → 203.0.113.20:443
+</code></pre></div>
+<p>It does not ordinarily see:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:49152
+</code></pre></div>
+<hr />
+<h2 id="174-8-step-8-server-sends-syn-ack">174.8 Step 8: Server sends SYN-ACK</h2>
+<p>The server replies:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:443 → 198.51.100.25:61001
+</code></pre></div>
+<hr />
+<h2 id="174-9-step-9-nat-device-performs-reverse-translation">174.9 Step 9: NAT device performs reverse translation</h2>
+<p>The router finds the mapping and rewrites:</p>
+<div class="highlight"><pre><span></span><code>Destination IP:
+198.51.100.25 → 192.168.1.10
+
+Destination port:
+61001 → 49152
+</code></pre></div>
+<p>The translated packet is:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:443 → 192.168.1.10:49152
+</code></pre></div>
+<hr />
+<h2 id="174-10-step-10-client-receives-syn-ack">174.10 Step 10: Client receives SYN-ACK</h2>
+<p>The client matches the response to its socket:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:49152 ↔ 203.0.113.20:443
+</code></pre></div>
+<p>From the client's perspective, it is communicating directly with the server.</p>
+<p>It does not normally need to know the public translated port.</p>
+<hr />
+<h2 id="174-11-handshake-diagram">174.11 Handshake diagram</h2>
+<div class="mermaid">sequenceDiagram
+    participant C as Client&lt;br/&gt;192.168.1.10:49152
+    participant N as NAT Router&lt;br/&gt;198.51.100.25
+    participant S as Server&lt;br/&gt;203.0.113.20:443
+
+    C-&gt;&gt;N: SYN&lt;br/&gt;192.168.1.10:49152 → 203.0.113.20:443
+    N-&gt;&gt;N: Create mapping&lt;br/&gt;192.168.1.10:49152 ↔ 198.51.100.25:61001
+    N-&gt;&gt;S: SYN&lt;br/&gt;198.51.100.25:61001 → 203.0.113.20:443
+
+    S--&gt;&gt;N: SYN-ACK&lt;br/&gt;203.0.113.20:443 → 198.51.100.25:61001
+    N--&gt;&gt;C: SYN-ACK&lt;br/&gt;203.0.113.20:443 → 192.168.1.10:49152
+
+    C-&gt;&gt;N: ACK
+    N-&gt;&gt;S: Translated ACK</div>
+<hr />
+<h2 id="questions_3">Questions</h2>
+<ol>
+<li>Which endpoint tuple does the client believe it is using?</li>
+<li>Which source endpoint does the public server observe?</li>
+<li>Why must the TCP checksum be updated during translation?</li>
+<li>Which direction of the reply has its destination rewritten?</li>
+<li>At what point is the translation mapping created?</li>
+</ol>
+<hr />
+<h1 id="175-udp-through-nat">175. UDP Through NAT</h1>
+<h2 id="175-1-udp-has-no-handshake">175.1 UDP has no handshake</h2>
+<p>For TCP, the NAT device can observe:</p>
+<ul>
+<li>SYN</li>
+<li>Established traffic</li>
+<li>FIN</li>
+<li>RST</li>
+</ul>
+<p>These events help determine connection lifetime.</p>
+<p>UDP has no equivalent connection establishment or close sequence.</p>
+<p>The NAT device creates state after observing a datagram.</p>
+<hr />
+<h2 id="175-2-udp-mapping-example">175.2 UDP mapping example</h2>
+<p>Client sends:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:53000 → 192.0.2.53:53
+</code></pre></div>
+<p>NAT translates:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:62020 → 192.0.2.53:53
+</code></pre></div>
+<p>The mapping is retained temporarily.</p>
+<p>When the DNS response returns:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.53:53 → 198.51.100.25:62020
+</code></pre></div>
+<p>the translator restores:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.53:53 → 192.168.1.10:53000
+</code></pre></div>
+<hr />
+<h2 id="175-3-udp-state-timeout">175.3 UDP state timeout</h2>
+<p>Because UDP has no FIN or RST, the NAT device cannot observe a formal close.</p>
+<p>It removes inactive mappings after a timeout.</p>
+<p>If a reply arrives after the mapping has expired:</p>
+<div class="highlight"><pre><span></span><code>No matching translation state
+</code></pre></div>
+<p>The NAT device may discard it because it cannot determine the intended internal destination.</p>
+<hr />
+<h2 id="175-4-long-idle-udp-applications">175.4 Long-idle UDP applications</h2>
+<p>Applications using long-lived logical sessions over UDP may send periodic traffic to keep the mapping active.</p>
+<p>Examples can include:</p>
+<ul>
+<li>Voice communication</li>
+<li>Interactive real-time applications</li>
+<li>QUIC connections</li>
+<li>Tunnels</li>
+</ul>
+<p>The keepalive frequency must balance:</p>
+<ul>
+<li>Mapping lifetime</li>
+<li>Network traffic</li>
+<li>Device power consumption</li>
+<li>Server processing</li>
+</ul>
+<hr />
+<h2 id="175-5-udp-endpoint-behavior-can-vary">175.5 UDP endpoint behavior can vary</h2>
+<p>Different NAT implementations may create and reuse UDP mappings differently.</p>
+<p>A mapping may depend on some combination of:</p>
+<ul>
+<li>Internal source IP</li>
+<li>Internal source port</li>
+<li>Remote destination IP</li>
+<li>Remote destination port</li>
+<li>Protocol</li>
+</ul>
+<p>Applications that expect unsolicited UDP traffic must account for the translator's behavior.</p>
+<p>Detailed NAT traversal algorithms are beyond the current scope.</p>
+<hr />
+<h2 id="questions_4">Questions</h2>
+<ol>
+<li>Why does a NAT device need timeouts for UDP state?</li>
+<li>What happens when a delayed UDP reply arrives after the mapping expires?</li>
+<li>Why might a real-time application send periodic keepalives?</li>
+<li>Which packet event creates an ordinary outbound UDP translation?</li>
+<li>Why is NAT state lifetime easier to infer for TCP than UDP?</li>
+</ol>
+<hr />
+<h1 id="176-translation-state-lifetimes">176. Translation State Lifetimes</h1>
+<h2 id="176-1-why-state-cannot-remain-forever">176.1 Why state cannot remain forever</h2>
+<p>A NAT device has finite memory and a finite translated port space.</p>
+<p>If every mapping remained permanently:</p>
+<div class="highlight"><pre><span></span><code>Translation table grows continuously
+        │
+        ▼
+Memory and port resources are exhausted
+</code></pre></div>
+<p>Mappings are removed based on protocol state and inactivity.</p>
+<hr />
+<h2 id="176-2-tcp-lifetime-observations">176.2 TCP lifetime observations</h2>
+<p>A translator may distinguish states such as:</p>
+<div class="highlight"><pre><span></span><code>SYN sent
+Established
+Closing
+Reset
+Idle
+</code></pre></div>
+<p>A clean FIN exchange or RST can allow state to be removed sooner than a long idle timeout.</p>
+<p>Exact timeout values vary by implementation.</p>
+<hr />
+<h2 id="176-3-udp-lifetime-observations">176.3 UDP lifetime observations</h2>
+<p>UDP state usually relies heavily on inactivity timers because there is no protocol close signal.</p>
+<hr />
+<h2 id="176-4-icmp-translation-state">176.4 ICMP translation state</h2>
+<p>Some NAT systems also track ICMP exchanges.</p>
+<p>For Echo Request and Echo Reply, identifiers may help associate responses.</p>
+<p>NAT behavior for ICMP error messages is more complex because the ICMP payload commonly contains part of the original packet that triggered the error.</p>
+<p>The translator may need to rewrite both:</p>
+<ul>
+<li>Outer packet addressing</li>
+<li>Embedded original-packet information</li>
+</ul>
+<hr />
+<h2 id="176-5-table-pressure">176.5 Table pressure</h2>
+<p>A heavily used NAT device can experience:</p>
+<ul>
+<li>Too many simultaneous mappings</li>
+<li>Public port exhaustion</li>
+<li>Memory pressure</li>
+<li>Slow state lookup</li>
+<li>Premature state removal</li>
+</ul>
+<p>Symptoms can include:</p>
+<ul>
+<li>New connections fail</li>
+<li>Existing connections continue</li>
+<li>Some destinations work intermittently</li>
+<li>UDP replies disappear after idle periods</li>
+</ul>
+<hr />
+<h1 id="177-port-space-limits">177. Port-Space Limits</h1>
+<h2 id="177-1-a-public-address-has-a-finite-port-space">177.1 A public address has a finite port space</h2>
+<p>A translated public address has TCP and UDP port values from:</p>
+<div class="highlight"><pre><span></span><code>0 through 65535
+</code></pre></div>
+<p>Not every port is necessarily usable for dynamic translation.</p>
+<p>Some may be:</p>
+<ul>
+<li>Reserved</li>
+<li>Used by services on the translator</li>
+<li>Excluded by policy</li>
+<li>Already assigned to other mappings</li>
+</ul>
+<hr />
+<h2 id="177-2-why-one-public-address-still-supports-many-connections">177.2 Why one public address still supports many connections</h2>
+<p>Mappings are distinguished by more than the translated source port in many implementations.</p>
+<p>The complete state can include:</p>
+<div class="highlight"><pre><span></span><code>Translated source address and port
+Remote destination address and port
+Protocol
+</code></pre></div>
+<p>A device may therefore reuse a translated port under some conditions involving different remote endpoints.</p>
+<p>Behavior depends on implementation.</p>
+<hr />
+<h2 id="177-3-port-exhaustion">177.3 Port exhaustion</h2>
+<p>Port exhaustion occurs when the translator cannot allocate suitable translated endpoint state.</p>
+<p>Possible causes:</p>
+<ul>
+<li>Very high connection volume</li>
+<li>Large number of clients</li>
+<li>Excessive short-lived connections</li>
+<li>Long state timeouts</li>
+<li>Applications opening many parallel connections</li>
+<li>Insufficient public address pool</li>
+</ul>
+<p>Symptoms:</p>
+<div class="highlight"><pre><span></span><code>Existing connections work
+New connections intermittently fail
+</code></pre></div>
+<hr />
+<h2 id="177-4-client-side-ephemeral-exhaustion-versus-nat-exhaustion">177.4 Client-side ephemeral exhaustion versus NAT exhaustion</h2>
+<p>These are separate limits.</p>
+<h3 id="client-ephemeral-port-exhaustion">Client ephemeral-port exhaustion</h3>
+<p>The client cannot allocate a local source port.</p>
+<h3 id="nat-translated-port-exhaustion">NAT translated-port exhaustion</h3>
+<p>The edge translator cannot allocate a public mapping.</p>
+<p>Both can cause new connection failures, but they occur on different devices.</p>
+<hr />
+<h2 id="questions_5">Questions</h2>
+<ol>
+<li>Why can existing connections remain healthy during NAT port exhaustion?</li>
+<li>How does client ephemeral-port exhaustion differ from NAT exhaustion?</li>
+<li>Why must inactive mappings eventually be removed?</li>
+<li>How can excessive short-lived connections increase translation pressure?</li>
+<li>Why is the number 65,536 not the exact usable mapping capacity of a public address?</li>
+</ol>
+<hr />
+<h1 id="178-destination-nat">178. Destination NAT</h1>
+<h2 id="178-1-what-destination-nat-does">178.1 What destination NAT does</h2>
+<p>Destination NAT modifies the destination address or port.</p>
+<p>Original incoming packet:</p>
+<div class="highlight"><pre><span></span><code>Source:
+203.0.113.80:53000
+
+Destination:
+198.51.100.25:8443
+</code></pre></div>
+<p>Translated packet:</p>
+<div class="highlight"><pre><span></span><code>Source:
+203.0.113.80:53000
+
+Destination:
+192.168.1.50:443
+</code></pre></div>
+<p>This allows a public endpoint to represent an internal service.</p>
+<hr />
+<h2 id="178-2-port-forwarding">178.2 Port forwarding</h2>
+<p>A common destination-NAT rule is:</p>
+<div class="highlight"><pre><span></span><code>Public:
+198.51.100.25:8443
+
+Internal:
+192.168.1.50:443
+</code></pre></div>
+<p>Traffic sent to the public endpoint is forwarded to the private server.</p>
+<hr />
+<h2 id="178-3-why-translation-state-is-still-needed">178.3 Why translation state is still needed</h2>
+<p>When the internal server replies:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.50:443 → 203.0.113.80:53000
+</code></pre></div>
+<p>the NAT device must make the response appear to originate from:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:8443
+</code></pre></div>
+<p>Otherwise, the client would receive a response from an unexpected endpoint.</p>
+<hr />
+<h2 id="178-4-complete-flow">178.4 Complete flow</h2>
+<div class="mermaid">sequenceDiagram
+    participant C as Public Client&lt;br/&gt;203.0.113.80:53000
+    participant N as NAT Router&lt;br/&gt;198.51.100.25:8443
+    participant S as Private Server&lt;br/&gt;192.168.1.50:443
+
+    C-&gt;&gt;N: SYN to 198.51.100.25:8443
+    N-&gt;&gt;S: Rewrite destination&lt;br/&gt;SYN to 192.168.1.50:443
+    S--&gt;&gt;N: SYN-ACK from 192.168.1.50:443
+    N--&gt;&gt;C: Rewrite source&lt;br/&gt;SYN-ACK from 198.51.100.25:8443</div>
+<hr />
+<h2 id="178-5-routing-requirement">178.5 Routing requirement</h2>
+<p>Destination translation alone is insufficient.</p>
+<p>The NAT device must also have:</p>
+<ul>
+<li>A route to the private server</li>
+<li>Link-layer reachability to the next hop</li>
+<li>A return path that brings server replies through the translator</li>
+<li>Appropriate translation state</li>
+</ul>
+<p>If the server replies through another router, reverse translation may not occur.</p>
+<hr />
+<h2 id="178-6-server-default-gateway">178.6 Server default gateway</h2>
+<p>A private server commonly uses the NAT router or a path through it as the return route for public clients.</p>
+<p>If the server sends replies through a different gateway:</p>
+<div class="highlight"><pre><span></span><code>Incoming path:
+Client → NAT router → server
+
+Return path:
+Server → different router → client
+</code></pre></div>
+<p>the return traffic may bypass the translation state.</p>
+<p>The external client then fails to receive a valid response.</p>
+<hr />
+<h2 id="178-7-internal-service-binding">178.7 Internal service binding</h2>
+<p>The internal server must listen on:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.50:443
+</code></pre></div>
+<p>or an appropriate wildcard address.</p>
+<p>If it listens only on:</p>
+<div class="highlight"><pre><span></span><code>127.0.0.1:443
+</code></pre></div>
+<p>translated packets arriving through its network interface will not match the listener.</p>
+<hr />
+<h2 id="questions_6">Questions</h2>
+<ol>
+<li>Which fields does a port-forwarding rule change on the incoming packet?</li>
+<li>Why must the server reply through the translating path?</li>
+<li>Why does destination translation require corresponding source translation on replies?</li>
+<li>Can port forwarding make a loopback-only server remotely reachable?</li>
+<li>What lower-layer checks remain necessary after configuring a translation rule?</li>
+</ol>
+<hr />
+<h1 id="179-one-to-one-nat">179. One-to-One NAT</h1>
+<h2 id="179-1-basic-model">179.1 Basic model</h2>
+<p>A one-to-one mapping may associate:</p>
+<div class="highlight"><pre><span></span><code>Public:
+198.51.100.50
+
+Private:
+192.168.1.50
+</code></pre></div>
+<p>Incoming destination translation:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.50 → 192.168.1.50
+</code></pre></div>
+<p>Outgoing source translation:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.50 → 198.51.100.50
+</code></pre></div>
+<hr />
+<h2 id="179-2-port-preservation">179.2 Port preservation</h2>
+<p>A one-to-one mapping may preserve transport ports:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.50:443
+    ↔ 192.168.1.50:443
+</code></pre></div>
+<p>This differs from forwarding one selected public port to one internal service.</p>
+<hr />
+<h2 id="179-3-address-requirements">179.3 Address requirements</h2>
+<p>Each one-to-one public mapping requires a public address assigned or routed to the translating device.</p>
+<p>This consumes more public address space than many-to-one PAT.</p>
+<hr />
+<h1 id="180-hairpin-nat">180. Hairpin NAT</h1>
+<h2 id="180-1-the-problem">180.1 The problem</h2>
+<p>An internal client attempts to reach an internal server using the server's public address.</p>
+<p>Topology:</p>
+<div class="highlight"><pre><span></span><code>Client:
+192.168.1.10
+
+Server:
+192.168.1.50
+
+Public mapping:
+198.51.100.25:8443 → 192.168.1.50:443
+</code></pre></div>
+<p>Client connects to:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:8443
+</code></pre></div>
+<p>even though both systems are on the private network.</p>
+<hr />
+<h2 id="180-2-hairpin-translation">180.2 Hairpin translation</h2>
+<p>The router may accept the internal packet and apply destination translation:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:8443
+    → 192.168.1.50:443
+</code></pre></div>
+<p>It may also need source translation so that the server's reply returns through the router rather than directly to the client.</p>
+<hr />
+<h2 id="180-3-why-source-translation-can-be-necessary">180.3 Why source translation can be necessary</h2>
+<p>Without source translation, the server sees:</p>
+<div class="highlight"><pre><span></span><code>Source:
+192.168.1.10
+
+Destination:
+192.168.1.50
+</code></pre></div>
+<p>Because the client is local, the server may reply directly:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.50 → 192.168.1.10
+</code></pre></div>
+<p>The reply bypasses the NAT router.</p>
+<p>The client initiated a connection to:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:8443
+</code></pre></div>
+<p>but receives a packet from:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.50:443
+</code></pre></div>
+<p>The endpoint tuple does not match.</p>
+<p>With suitable source translation, the reply returns through the router, which restores the expected public endpoint.</p>
+<hr />
+<h2 id="180-4-when-hairpin-nat-is-noticed">180.4 When hairpin NAT is noticed</h2>
+<p>Symptoms:</p>
+<ul>
+<li>Public users can reach the service</li>
+<li>Internal users using the public hostname cannot</li>
+<li>Internal users can reach the private IP directly</li>
+<li>DNS returns the same public address to internal and external clients</li>
+</ul>
+<p>Possible solutions include:</p>
+<ul>
+<li>Hairpin NAT</li>
+<li>Different internal DNS answer</li>
+<li>Direct internal service addressing</li>
+</ul>
+<p>Detailed network design choices remain outside this intermediate section.</p>
+<hr />
+<h2 id="questions_7">Questions</h2>
+<ol>
+<li>Why might an internal server reply directly to an internal client?</li>
+<li>Why can that direct reply break a NATed connection tuple?</li>
+<li>What symptom suggests missing hairpin NAT?</li>
+<li>How could internal DNS avoid the hairpin path?</li>
+<li>Why may both destination and source translation be needed?</li>
+</ol>
+<hr />
+<h1 id="181-nat-and-icmp">181. NAT and ICMP</h1>
+<h2 id="181-1-icmp-error-association">181.1 ICMP error association</h2>
+<p>Suppose a translated TCP packet is too large for a downstream link.</p>
+<p>An intermediate router returns an ICMP error to:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25
+</code></pre></div>
+<p>The error includes part of the translated packet:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:61001 → 203.0.113.20:443
+</code></pre></div>
+<p>The NAT device must associate this with:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:49152 → 203.0.113.20:443
+</code></pre></div>
+<p>and deliver a meaningful error to the internal client.</p>
+<hr />
+<h2 id="181-2-embedded-packet-rewriting">181.2 Embedded packet rewriting</h2>
+<p>An ICMP error has:</p>
+<ul>
+<li>Outer IP header</li>
+<li>ICMP header</li>
+<li>Embedded portion of the original packet</li>
+</ul>
+<p>The translator may need to modify addressing and transport information inside the embedded packet as well as the outer packet.</p>
+<p>Otherwise, the internal host may not associate the error with its socket.</p>
+<hr />
+<h2 id="181-3-why-icmp-still-matters-through-nat">181.3 Why ICMP still matters through NAT</h2>
+<p>Suppressing necessary ICMP can affect:</p>
+<ul>
+<li>Path MTU Discovery</li>
+<li>Unreachable reporting</li>
+<li>Traceroute</li>
+<li>Error localization</li>
+</ul>
+<p>NAT does not remove the need for ICMP.</p>
+<p>It makes correct association and translation more involved.</p>
+<hr />
+<h2 id="181-4-ping-through-nat">181.4 Ping through NAT</h2>
+<p>An outbound ICMP Echo Request can often be translated.</p>
+<p>The translator may use:</p>
+<ul>
+<li>Source address</li>
+<li>ICMP identifier</li>
+<li>Destination</li>
+<li>Protocol state</li>
+</ul>
+<p>to match the returning Echo Reply.</p>
+<p>The ICMP identifier plays a role somewhat analogous to a port for this purpose, though ICMP is not a transport protocol.</p>
+<hr />
+<h2 id="questions_8">Questions</h2>
+<ol>
+<li>Why must a translator inspect the embedded packet inside an ICMP error?</li>
+<li>How can NAT interfere with Path MTU Discovery if ICMP handling is incorrect?</li>
+<li>What ICMP field can help distinguish simultaneous Echo exchanges?</li>
+<li>Why does NAT not make ICMP unnecessary?</li>
+<li>Which address receives an Internet-side ICMP error before reverse translation?</li>
+</ol>
+<hr />
+<h1 id="182-nat-and-dns-observations">182. NAT and DNS Observations</h1>
+<h2 id="182-1-dns-server-sees-the-translated-source">182.1 DNS server sees the translated source</h2>
+<p>Internal query:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:53000 → 192.0.2.53:53
+</code></pre></div>
+<p>Public-side query:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:62020 → 192.0.2.53:53
+</code></pre></div>
+<p>The external DNS resolver sees the public translated endpoint.</p>
+<hr />
+<h2 id="182-2-many-clients-appear-as-one-source-address">182.2 Many clients appear as one source address</h2>
+<p>From the resolver's perspective:</p>
+<div class="highlight"><pre><span></span><code>Client A
+Client B
+Client C
+</code></pre></div>
+<p>may all appear to originate from:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25
+</code></pre></div>
+<p>Their translated source ports distinguish active queries.</p>
+<hr />
+<h2 id="182-3-dns-answer-does-not-reveal-the-private-client">182.3 DNS answer does not reveal the private client</h2>
+<p>The DNS response is sent to:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:translated-port
+</code></pre></div>
+<p>Only the NAT device knows which internal client owns the mapping.</p>
+<hr />
+<h2 id="182-4-resolver-logging-implication">182.4 Resolver logging implication</h2>
+<p>A public service log may identify the edge public address, not the individual private host.</p>
+<p>To correlate a connection with an internal client, an operator may need:</p>
+<ul>
+<li>NAT translation logs or state</li>
+<li>Accurate timestamps</li>
+<li>Source and destination ports</li>
+<li>Protocol</li>
+<li>Internal addressing records</li>
+</ul>
+<p>A public source IP alone may represent many devices.</p>
+<hr />
+<h1 id="183-nat-and-server-logs">183. NAT and Server Logs</h1>
+<h2 id="183-1-what-the-server-records">183.1 What the server records</h2>
+<p>A public web server may log:</p>
+<div class="highlight"><pre><span></span><code>Remote address:
+198.51.100.25
+
+Remote source port:
+61001
+</code></pre></div>
+<p>It does not ordinarily know that the original client used:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:49152
+</code></pre></div>
+<hr />
+<h2 id="183-2-application-provided-client-information">183.2 Application-provided client information</h2>
+<p>In architectures involving application proxies, an application-layer header may communicate an earlier client address.</p>
+<p>This is separate from NAT and depends on trusted intermediary configuration.</p>
+<p>A server must not blindly trust client-supplied address headers.</p>
+<p>Detailed proxy trust and security policy are outside this scope.</p>
+<hr />
+<h2 id="183-3-timestamp-accuracy">183.3 Timestamp accuracy</h2>
+<p>Because translated ports are reused over time, correlation requires accurate timestamps.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>10:00:
+198.51.100.25:61001 maps to Client A
+
+10:30:
+Same translated port maps to Client B
+</code></pre></div>
+<p>Without time context, the public tuple is insufficient.</p>
+<hr />
+<h1 id="184-carrier-grade-nat">184. Carrier-Grade NAT</h1>
+<h2 id="184-1-what-cgnat-is">184.1 What CGNAT is</h2>
+<p>Carrier-Grade NAT, or CGNAT, is address translation performed within a service provider's network.</p>
+<p>A customer's router may not receive a unique public IPv4 address.</p>
+<p>Instead, it receives an address used inside the provider network and shares an external public address with other customers.</p>
+<hr />
+<h2 id="184-2-multiple-translation-layers">184.2 Multiple translation layers</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Laptop:
+192.168.1.10
+
+Home router outside address:
+100.64.10.20
+
+Provider public address:
+198.51.100.25
+</code></pre></div>
+<p>Translations:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10
+    ↓ Home NAT
+100.64.10.20
+    ↓ Provider CGNAT
+198.51.100.25
+</code></pre></div>
+<p>This is sometimes called double NAT.</p>
+<hr />
+<h2 id="184-3-shared-address-space">184.3 Shared address space</h2>
+<p>The range:</p>
+<div class="highlight"><pre><span></span><code>100.64.0.0/10
+</code></pre></div>
+<p>is designated as shared address space commonly used between providers and customer networks for CGNAT-related deployments.</p>
+<p>It is not one of the three RFC1918 private ranges.</p>
+<hr />
+<h2 id="184-4-consequences">184.4 Consequences</h2>
+<p>CGNAT can make inbound hosting difficult because:</p>
+<ul>
+<li>The customer does not control the provider's public mapping</li>
+<li>Port forwarding on the home router affects only the first translation</li>
+<li>Unsolicited incoming traffic still stops at the provider translation</li>
+</ul>
+<p>Other possible effects include:</p>
+<ul>
+<li>More complex troubleshooting</li>
+<li>Public-address sharing between customers</li>
+<li>Additional translation-state limits</li>
+<li>Harder source correlation</li>
+<li>Application-specific traversal challenges</li>
+</ul>
+<hr />
+<h2 id="184-5-detecting-possible-cgnat">184.5 Detecting possible CGNAT</h2>
+<p>Compare:</p>
+<div class="highlight"><pre><span></span><code>Address configured on router's external interface
+</code></pre></div>
+<p>with:</p>
+<div class="highlight"><pre><span></span><code>Public source address observed by an Internet service
+</code></pre></div>
+<p>If they differ, another translation may exist upstream.</p>
+<p>This does not prove CGNAT specifically; other upstream routing or proxy mechanisms can also alter observed addressing.</p>
+<hr />
+<h2 id="184-6-public-address-observation">184.6 Public-address observation</h2>
+<p>A client can query an external service that returns the observed source address.</p>
+<p>For example, using an authorized public endpoint:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-4<span class="w"> </span>https://example-address-service.invalid/
+</code></pre></div>
+<p>The hostname above is intentionally not a real service.</p>
+<p>In practice, use a trusted service or inspect the provider/router status.</p>
+<p>Avoid treating the result as secret; it is the public address visible to that service.</p>
+<hr />
+<h2 id="questions_9">Questions</h2>
+<ol>
+<li>How does CGNAT differ from NAT on a home router?</li>
+<li>Why does home-router port forwarding not solve provider-side CGNAT?</li>
+<li>What is the purpose of <code>100.64.0.0/10</code>?</li>
+<li>How can an upstream translation be inferred?</li>
+<li>Why can many unrelated customers appear under one public IPv4 address?</li>
+</ol>
+<hr />
+<h1 id="185-double-nat">185. Double NAT</h1>
+<h2 id="185-1-basic-topology">185.1 Basic topology</h2>
+<div class="mermaid">flowchart LR
+    C[Client&lt;br/&gt;192.168.1.10]
+    R1[Router 1&lt;br/&gt;192.168.1.1 / 10.0.0.2]
+    R2[Router 2&lt;br/&gt;10.0.0.1 / 198.51.100.25]
+    I[Internet]
+    S[Server&lt;br/&gt;203.0.113.20]
+
+    C --&gt; R1 --&gt; R2 --&gt; I --&gt; S</div>
+<p>Outbound flow undergoes two translations:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:49152
+    ↓
+10.0.0.2:61001
+    ↓
+198.51.100.25:62001
+</code></pre></div>
+<hr />
+<h2 id="185-2-why-outbound-access-can-still-work">185.2 Why outbound access can still work</h2>
+<p>Each translating layer creates state for the outbound connection.</p>
+<p>Replies traverse the layers in reverse:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:62001
+    ↓
+10.0.0.2:61001
+    ↓
+192.168.1.10:49152
+</code></pre></div>
+<hr />
+<h2 id="185-3-why-inbound-access-becomes-harder">185.3 Why inbound access becomes harder</h2>
+<p>To expose an internal server, mappings may be needed at both routers.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Router 2:
+198.51.100.25:8443 → 10.0.0.2:8443
+
+Router 1:
+10.0.0.2:8443 → 192.168.1.50:443
+</code></pre></div>
+<p>Failure at either translation prevents access.</p>
+<hr />
+<h2 id="185-4-troubleshooting-clue">185.4 Troubleshooting clue</h2>
+<p>A router's outside interface has:</p>
+<div class="highlight"><pre><span></span><code>10.0.0.2
+</code></pre></div>
+<p>rather than a public address.</p>
+<p>This indicates another private network exists upstream.</p>
+<hr />
+<h2 id="questions_10">Questions</h2>
+<ol>
+<li>Why can outbound connections cross two NAT devices successfully?</li>
+<li>How many inbound forwarding rules may be required in the example?</li>
+<li>What clue suggests that a router is behind another NAT device?</li>
+<li>Why does double NAT increase state and troubleshooting complexity?</li>
+<li>Which tuple does the public server observe?</li>
+</ol>
+<hr />
+<h1 id="186-nat-and-ipv6">186. NAT and IPv6</h1>
+<h2 id="186-1-ipv6-does-not-require-ipv4-style-address-sharing">186.1 IPv6 does not require IPv4-style address sharing</h2>
+<p>IPv6 provides a very large address space.</p>
+<p>Ordinary IPv6 deployments can assign globally unique addresses without many-to-one address sharing.</p>
+<p>This restores a more direct addressing model:</p>
+<div class="highlight"><pre><span></span><code>Client global IPv6
+    ↔
+Server global IPv6
+</code></pre></div>
+<p>Routers forward without ordinary source-address translation.</p>
+<hr />
+<h2 id="186-2-no-nat-does-not-mean-unrestricted-access">186.2 No NAT does not mean unrestricted access</h2>
+<p>A globally addressed IPv6 host is not automatically reachable from everywhere.</p>
+<p>Reachability still depends on:</p>
+<ul>
+<li>Routes</li>
+<li>Host state</li>
+<li>Listening service</li>
+<li>Network policy</li>
+<li>Application behavior</li>
+</ul>
+<p>Address uniqueness and permission to communicate are separate concepts.</p>
+<hr />
+<h2 id="186-3-ipv6-private-addressing">186.3 IPv6 private addressing</h2>
+<p>Unique local addresses can be used internally:</p>
+<div class="highlight"><pre><span></span><code>fd12:3456:789a::/48
+</code></pre></div>
+<p>They are not normally public Internet destinations.</p>
+<p>A host may have both:</p>
+<div class="highlight"><pre><span></span><code>Global IPv6 address
+Unique local IPv6 address
+Link-local IPv6 address
+</code></pre></div>
+<hr />
+<h2 id="186-4-translation-can-still-exist-with-ipv6">186.4 Translation can still exist with IPv6</h2>
+<p>IPv6-related translation mechanisms exist for specific interoperability and network-design cases.</p>
+<p>However, ordinary many-to-one IPv4-style PAT is not required merely to conserve IPv6 addresses.</p>
+<p>Detailed IPv6 translation mechanisms are outside the present intermediate scope.</p>
+<hr />
+<h2 id="186-5-dual-stack-edge">186.5 Dual-stack edge</h2>
+<p>A client may use:</p>
+<div class="highlight"><pre><span></span><code>IPv4 through NAT
+IPv6 through ordinary routing
+</code></pre></div>
+<p>for the same hostname.</p>
+<p>Example DNS response:</p>
+<div class="highlight"><pre><span></span><code>A:
+203.0.113.20
+
+AAAA:
+2001:db8:9999::20
+</code></pre></div>
+<p>The IPv4 and IPv6 paths can therefore have different:</p>
+<ul>
+<li>Source addresses</li>
+<li>Edge behavior</li>
+<li>Route quality</li>
+<li>Failure modes</li>
+</ul>
+<hr />
+<h2 id="questions_11">Questions</h2>
+<ol>
+<li>Why is many-to-one address sharing generally unnecessary for ordinary IPv6?</li>
+<li>Why does a global IPv6 address not guarantee inbound reachability?</li>
+<li>Can one application use NATed IPv4 and directly routed IPv6?</li>
+<li>Which IPv6 address type serves private internal routing?</li>
+<li>Why must IPv4 and IPv6 edge behavior be troubleshot separately?</li>
+</ol>
+<hr />
+<h1 id="187-observing-nat-from-the-client">187. Observing NAT from the Client</h1>
+<p>A normal client may not have direct access to the translator's state table.</p>
+<p>It can still collect useful evidence.</p>
+<hr />
+<h2 id="187-1-inspect-local-address">187.1 Inspect local address</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>address
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>eth0 UP 192.168.1.10/24
+</code></pre></div>
+<p>This identifies the private client address.</p>
+<hr />
+<h2 id="187-2-inspect-default-route">187.2 Inspect default route</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>default via 192.168.1.1 dev eth0
+</code></pre></div>
+<p>This identifies the local edge gateway.</p>
+<hr />
+<h2 id="187-3-inspect-selected-route">187.3 Inspect selected route</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">203</span>.0.113.20
+</code></pre></div>
+<p>Conceptual output:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20 via 192.168.1.1 dev eth0 src 192.168.1.10
+</code></pre></div>
+<p>The client expects to send with source:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10
+</code></pre></div>
+<p>Translation occurs after the packet reaches the edge.</p>
+<hr />
+<h2 id="187-4-observe-local-socket">187.4 Observe local socket</h2>
+<p>During a connection:</p>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-tn
+</code></pre></div>
+<p>Conceptual entry:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:49152 203.0.113.20:443
+</code></pre></div>
+<p>The client socket retains the private local address and original local port.</p>
+<p>It does not normally display:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:61001
+</code></pre></div>
+<p>because that endpoint exists at the translator.</p>
+<hr />
+<h2 id="187-5-capture-the-private-side-packet">187.5 Capture the private-side packet</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host 203.0.113.20 and tcp port 443'</span>
+</code></pre></div>
+<p>The client-side capture shows:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:49152 → 203.0.113.20:443
+</code></pre></div>
+<p>A capture on the translator's public interface would show the translated tuple.</p>
+<hr />
+<h2 id="187-6-compare-two-observation-points">187.6 Compare two observation points</h2>
+<p>Private side:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:49152 → 203.0.113.20:443
+</code></pre></div>
+<p>Public side:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:61001 → 203.0.113.20:443
+</code></pre></div>
+<p>Matching:</p>
+<ul>
+<li>Sequence numbers</li>
+<li>Timing</li>
+<li>Payload lengths</li>
+<li>TCP flags</li>
+</ul>
+<p>can demonstrate that these are the same logical connection across translation.</p>
+<hr />
+<h2 id="187-7-observe-public-source-address">187.7 Observe public source address</h2>
+<p>A remote server controlled by the operator can record the client's observed public address.</p>
+<p>For HTTP, a simple controlled server can log:</p>
+<ul>
+<li>Remote IP</li>
+<li>Remote source port</li>
+<li>Request timestamp</li>
+</ul>
+<p>The client can compare this with its local socket.</p>
+<p>Avoid relying on untrusted public services for sensitive diagnostics.</p>
+<hr />
+<h2 id="questions_12">Questions</h2>
+<ol>
+<li>Why does <code>ss</code> on the client show the private rather than translated endpoint?</li>
+<li>At which capture point can the translated source be observed?</li>
+<li>Which packet properties can correlate private-side and public-side captures?</li>
+<li>Why does the client route lookup not display the public NAT address?</li>
+<li>What information must a controlled remote server log to aid translation correlation?</li>
+</ol>
+<hr />
+<h1 id="188-observing-connection-tracking-on-linux">188. Observing Connection Tracking on Linux</h1>
+<h2 id="188-1-connection-tracking-concept">188.1 Connection tracking concept</h2>
+<p>Linux can maintain connection-tracking state for flows.</p>
+<p>NAT commonly relies on this state.</p>
+<p>The state can include:</p>
+<ul>
+<li>Original tuple</li>
+<li>Reply tuple</li>
+<li>Protocol</li>
+<li>Connection status</li>
+<li>Timeout</li>
+<li>Packet and byte counters</li>
+</ul>
+<hr />
+<h2 id="188-2-conntrack-utility">188.2 <code>conntrack</code> utility</h2>
+<p>If the connection-tracking tools are installed and the user has sufficient privileges:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>conntrack<span class="w"> </span>-L
+</code></pre></div>
+<h3 id="what-it-does">What it does</h3>
+<p>Lists connection-tracking entries known to the kernel.</p>
+<h3 id="why-it-is-useful">Why it is useful</h3>
+<p>On a Linux router, it may expose both original and reply directions of translated flows.</p>
+<p>Conceptual output could include information corresponding to:</p>
+<div class="highlight"><pre><span></span><code>Original:
+src=192.168.1.10 dst=203.0.113.20
+sport=49152 dport=443
+
+Reply:
+src=203.0.113.20 dst=198.51.100.25
+sport=443 dport=61001
+</code></pre></div>
+<p>Exact formatting varies.</p>
+<hr />
+<h2 id="188-3-filter-by-protocol">188.3 Filter by protocol</h2>
+<p>Common examples may include:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>conntrack<span class="w"> </span>-L<span class="w"> </span>-p<span class="w"> </span>tcp
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>conntrack<span class="w"> </span>-L<span class="w"> </span>-p<span class="w"> </span>udp
+</code></pre></div>
+<p>Check local help:</p>
+<div class="highlight"><pre><span></span><code>conntrack<span class="w"> </span>--help
+</code></pre></div>
+<hr />
+<h2 id="188-4-safety-and-scope">188.4 Safety and scope</h2>
+<p>Listing state is observational, but it can expose:</p>
+<ul>
+<li>Internal client addresses</li>
+<li>External destinations</li>
+<li>Ports</li>
+<li>Connection states</li>
+<li>Traffic patterns</li>
+</ul>
+<p>It also normally requires elevated privileges.</p>
+<p>Do not delete or modify connection-tracking state on a production router during ordinary observation.</p>
+<p>Commands that flush state can immediately break active connections.</p>
+<hr />
+<h2 id="188-5-availability">188.5 Availability</h2>
+<p>The utility may not be installed.</p>
+<p>The host must also be the device performing or tracking the relevant traffic.</p>
+<p>Running it on an ordinary client will not reveal mappings performed by a separate home router.</p>
+<hr />
+<h2 id="questions_13">Questions</h2>
+<ol>
+<li>Why must NAT maintain connection-tracking state?</li>
+<li>Why will <code>conntrack</code> on a laptop not reveal a mapping created by a separate router?</li>
+<li>What information connects the original and translated tuples?</li>
+<li>Why are connection-tracking flush commands dangerous?</li>
+<li>Why should state output be treated as sensitive?</li>
+</ol>
+<hr />
+<h1 id="189-nat-failure-scenarios">189. NAT Failure Scenarios</h1>
+<h2 id="189-1-no-outbound-translation">189.1 No outbound translation</h2>
+<p>Private packet reaches the edge but leaves publicly with source:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10
+</code></pre></div>
+<p>Likely result:</p>
+<ul>
+<li>Upstream network discards it</li>
+<li>Return routing fails</li>
+<li>Connection times out</li>
+</ul>
+<p>Possible causes:</p>
+<ul>
+<li>Translation rule absent</li>
+<li>Traffic uses an unexpected outgoing interface</li>
+<li>Source prefix not matched</li>
+<li>Packet bypasses intended translator</li>
+</ul>
+<hr />
+<h2 id="189-2-mapping-created-but-no-return-packet">189.2 Mapping created, but no return packet</h2>
+<p>Private-side capture:</p>
+<div class="highlight"><pre><span></span><code>SYN leaves client
+</code></pre></div>
+<p>Public-side capture:</p>
+<div class="highlight"><pre><span></span><code>Translated SYN leaves router
+</code></pre></div>
+<p>No reply appears publicly.</p>
+<p>Possible causes:</p>
+<ul>
+<li>Remote host unavailable</li>
+<li>Remote service silently unreachable</li>
+<li>Internet routing issue</li>
+<li>Wrong destination</li>
+<li>Return packet lost before router</li>
+</ul>
+<p>Translation itself may be functioning.</p>
+<hr />
+<h2 id="189-3-reply-reaches-public-interface-but-not-private-client">189.3 Reply reaches public interface but not private client</h2>
+<p>Public-side capture:</p>
+<div class="highlight"><pre><span></span><code>SYN-ACK reaches 198.51.100.25:61001
+</code></pre></div>
+<p>Private-side capture:</p>
+<div class="highlight"><pre><span></span><code>No translated SYN-ACK
+</code></pre></div>
+<p>Possible causes:</p>
+<ul>
+<li>Translation state missing or expired</li>
+<li>Wrong mapping</li>
+<li>Internal route failure</li>
+<li>Internal interface problem</li>
+<li>Translator overload</li>
+<li>Reply does not match expected tuple</li>
+</ul>
+<hr />
+<h2 id="189-4-tcp-mapping-expires-during-long-idle-period">189.4 TCP mapping expires during long idle period</h2>
+<p>Application maintains an apparently open but idle TCP connection.</p>
+<p>NAT removes state after inactivity.</p>
+<p>Later traffic fails or triggers reset behavior.</p>
+<p>Possible symptoms:</p>
+<ul>
+<li>Long-idle sessions break</li>
+<li>Immediate activity works</li>
+<li>Periodic keepalives reduce failure</li>
+<li>Client socket still appears established temporarily</li>
+</ul>
+<hr />
+<h2 id="189-5-udp-mapping-expires">189.5 UDP mapping expires</h2>
+<p>A delayed UDP response reaches the public address after the translation entry is gone.</p>
+<p>The translator cannot deliver it to the original private client.</p>
+<hr />
+<h2 id="189-6-port-exhaustion">189.6 Port exhaustion</h2>
+<p>Symptoms:</p>
+<ul>
+<li>Established flows continue</li>
+<li>New flows fail intermittently</li>
+<li>Failure increases under load</li>
+<li>Multiple internal clients are affected</li>
+<li>Reducing connection churn temporarily helps</li>
+</ul>
+<p>Inspect translation-table utilization and public address capacity on the edge device.</p>
+<hr />
+<h2 id="189-7-incorrect-port-forwarding">189.7 Incorrect port forwarding</h2>
+<p>Public connection reaches the NAT device but not the intended internal service.</p>
+<p>Possible causes:</p>
+<ul>
+<li>Wrong internal IP</li>
+<li>Wrong internal port</li>
+<li>Wrong transport protocol</li>
+<li>Server address changed</li>
+<li>Server not listening</li>
+<li>Internal route missing</li>
+<li>Reply bypasses translator</li>
+</ul>
+<hr />
+<h2 id="189-8-tcp-udp-protocol-mismatch">189.8 TCP/UDP protocol mismatch</h2>
+<p>Configured rule:</p>
+<div class="highlight"><pre><span></span><code>TCP 8443 → 192.168.1.50:443
+</code></pre></div>
+<p>Application sends UDP to public port <code>8443</code>.</p>
+<p>The rule does not match.</p>
+<p>The numeric port alone is insufficient; transport protocol must match.</p>
+<hr />
+<h2 id="189-9-internal-server-uses-wrong-default-gateway">189.9 Internal server uses wrong default gateway</h2>
+<p>Incoming translated SYN reaches the server.</p>
+<p>The server sends SYN-ACK through another router.</p>
+<p>The NAT device never sees the reply.</p>
+<p>From the public client's perspective:</p>
+<div class="highlight"><pre><span></span><code>Repeated SYN
+No SYN-ACK
+</code></pre></div>
+<p>From the server capture:</p>
+<div class="highlight"><pre><span></span><code>SYN arrives
+SYN-ACK leaves through wrong path
+</code></pre></div>
+<hr />
+<h2 id="189-10-hairpin-failure">189.10 Hairpin failure</h2>
+<p>External clients succeed.</p>
+<p>Internal clients using public hostname fail.</p>
+<p>Internal clients using private address succeed.</p>
+<p>Likely boundary:</p>
+<ul>
+<li>Hairpin translation</li>
+<li>Internal DNS choice</li>
+<li>Return path through translator</li>
+</ul>
+<hr />
+<h2 id="189-11-double-nat-forwarding-failure">189.11 Double-NAT forwarding failure</h2>
+<p>A port-forward rule exists on the inner router but not the outer router.</p>
+<p>Traffic reaches only the outer public device.</p>
+<p>The internal server sees nothing.</p>
+<hr />
+<h2 id="189-12-cgnat-inbound-limitation">189.12 CGNAT inbound limitation</h2>
+<p>Home-router forwarding is correct, but the provider does not deliver unsolicited inbound traffic to the customer's router.</p>
+<p>The router's outside address is not the public address observed on the Internet.</p>
+<hr />
+<h2 id="questions_14">Questions</h2>
+<ol>
+<li>What evidence proves that outbound source translation occurred?</li>
+<li>How can you distinguish remote nonresponse from failed reverse translation?</li>
+<li>Why may a long-idle connection fail despite remaining established in the client process?</li>
+<li>Which misconfiguration causes a server reply to bypass the NAT device?</li>
+<li>Why must a port-forwarding rule specify TCP or UDP?</li>
+<li>What pattern suggests hairpin NAT failure?</li>
+<li>Why can CGNAT prevent inbound hosting despite correct home-router configuration?</li>
+</ol>
+<hr />
+<h1 id="190-nat-troubleshooting-workflow">190. NAT Troubleshooting Workflow</h1>
+<p>Assume a private client cannot reach:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:443
+</code></pre></div>
+<hr />
+<h2 id="step-1-verify-local-configuration">Step 1: Verify local configuration</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>address
+ip<span class="w"> </span>route
+</code></pre></div>
+<p>Confirm:</p>
+<ul>
+<li>Private address</li>
+<li>Correct prefix</li>
+<li>Default gateway</li>
+</ul>
+<hr />
+<h2 id="step-2-verify-route-selection">Step 2: Verify route selection</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">203</span>.0.113.20
+</code></pre></div>
+<p>Confirm:</p>
+<ul>
+<li>Correct local source</li>
+<li>Correct interface</li>
+<li>Correct gateway</li>
+</ul>
+<hr />
+<h2 id="step-3-verify-gateway-neighbor-resolution">Step 3: Verify gateway neighbor resolution</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>neighbor<span class="w"> </span>show
+</code></pre></div>
+<p>The client's next-hop gateway must be reachable before NAT is relevant.</p>
+<hr />
+<h2 id="step-4-observe-client-syn">Step 4: Observe client SYN</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host 203.0.113.20 and tcp port 443'</span>
+</code></pre></div>
+<p>Expected:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:49152 → 203.0.113.20:443
+</code></pre></div>
+<hr />
+<h2 id="step-5-observe-public-side-packet">Step 5: Observe public-side packet</h2>
+<p>On a controlled translating Linux router:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>external0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host 203.0.113.20 and tcp port 443'</span>
+</code></pre></div>
+<p>Expected translated form:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:61001 → 203.0.113.20:443
+</code></pre></div>
+<p>Use the real outside interface name.</p>
+<hr />
+<h2 id="step-6-compare-private-and-public-captures">Step 6: Compare private and public captures</h2>
+<h3 id="packet-appears-privately-but-not-publicly">Packet appears privately but not publicly</h3>
+<p>Investigate:</p>
+<ul>
+<li>Router forwarding</li>
+<li>Translation rule matching</li>
+<li>Outgoing route</li>
+<li>Interface state</li>
+</ul>
+<h3 id="packet-appears-publicly-with-private-source">Packet appears publicly with private source</h3>
+<p>Source NAT is missing or not applied.</p>
+<h3 id="packet-appears-publicly-with-translated-source">Packet appears publicly with translated source</h3>
+<p>Outbound translation succeeded.</p>
+<hr />
+<h2 id="step-7-observe-public-reply">Step 7: Observe public reply</h2>
+<p>Look for:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:443 → 198.51.100.25:61001
+</code></pre></div>
+<p>If absent, investigate the external path or server.</p>
+<hr />
+<h2 id="step-8-observe-private-translated-reply">Step 8: Observe private translated reply</h2>
+<p>Look for:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:443 → 192.168.1.10:49152
+</code></pre></div>
+<p>If the public reply exists but private reply does not, investigate reverse translation and internal forwarding.</p>
+<hr />
+<h2 id="step-9-inspect-connection-state">Step 9: Inspect connection state</h2>
+<p>On a Linux translator:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>conntrack<span class="w"> </span>-L<span class="w"> </span>-p<span class="w"> </span>tcp
+</code></pre></div>
+<p>Look for the original and reply tuples.</p>
+<p>Do not alter state during observation.</p>
+<hr />
+<h2 id="step-10-continue-to-application-layer">Step 10: Continue to application layer</h2>
+<p>If TCP handshake completes:</p>
+<div class="highlight"><pre><span></span><code>SYN
+SYN-ACK
+ACK
+</code></pre></div>
+<p>NAT successfully handled the connection establishment.</p>
+<p>Move to:</p>
+<ul>
+<li>TLS</li>
+<li>HTTP</li>
+<li>Application processing</li>
+</ul>
+<hr />
+<h1 id="191-inbound-port-forward-troubleshooting">191. Inbound Port-Forward Troubleshooting</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Public endpoint:
+198.51.100.25:8443
+
+Internal service:
+192.168.1.50:443
+</code></pre></div>
+<hr />
+<h2 id="step-1-verify-public-addressing">Step 1: Verify public addressing</h2>
+<p>Confirm the public address is actually assigned or routed to the translating device.</p>
+<p>An address displayed by an external website may differ from the router's interface due to upstream NAT.</p>
+<hr />
+<h2 id="step-2-verify-public-route-reaches-the-translator">Step 2: Verify public route reaches the translator</h2>
+<p>Capture on the outside interface:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>external0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'tcp port 8443'</span>
+</code></pre></div>
+<p>If no SYN arrives, the problem is before local destination translation.</p>
+<hr />
+<h2 id="step-3-verify-translated-packet-on-inside-interface">Step 3: Verify translated packet on inside interface</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>internal0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host 192.168.1.50 and tcp port 443'</span>
+</code></pre></div>
+<p>Expected:</p>
+<div class="highlight"><pre><span></span><code>Public client → 192.168.1.50:443
+</code></pre></div>
+<hr />
+<h2 id="step-4-verify-internal-listener">Step 4: Verify internal listener</h2>
+<p>On the server:</p>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-ltnp<span class="w"> </span><span class="s1">'sport = :443'</span>
+</code></pre></div>
+<p>Confirm appropriate binding.</p>
+<hr />
+<h2 id="step-5-verify-server-reply-route">Step 5: Verify server reply route</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span>PUBLIC_CLIENT_ADDRESS
+</code></pre></div>
+<p>The reply should return through the translating path.</p>
+<hr />
+<h2 id="step-6-compare-all-three-points">Step 6: Compare all three points</h2>
+<h3 id="outside-syn-absent">Outside SYN absent</h3>
+<p>Upstream path, public addressing, or CGNAT issue.</p>
+<h3 id="outside-syn-present-inside-syn-absent">Outside SYN present; inside SYN absent</h3>
+<p>Destination translation or internal routing issue.</p>
+<h3 id="inside-syn-present-server-sends-no-response">Inside SYN present; server sends no response</h3>
+<p>Listener or server application issue.</p>
+<h3 id="server-sends-syn-ack-outside-reply-absent">Server sends SYN-ACK; outside reply absent</h3>
+<p>Reverse path or source translation issue.</p>
+<h3 id="handshake-completes-application-fails">Handshake completes; application fails</h3>
+<p>Move above transport.</p>
+<hr />
+<h1 id="192-nat-misconceptions">192. NAT Misconceptions</h1>
+<h2 id="misconception-1-nat-is-a-firewall">Misconception 1: NAT is a firewall</h2>
+<p>NAT changes addressing and often creates state.</p>
+<p>A firewall applies traffic-permission policy.</p>
+<p>The functions may exist on the same device, but they are conceptually distinct.</p>
+<p>A translation rule can expose a service rather than protect it.</p>
+<hr />
+<h2 id="misconception-2-private-addressing-encrypts-traffic">Misconception 2: Private addressing encrypts traffic</h2>
+<p>Private addresses do not encrypt packet contents.</p>
+<p>Traffic can still be observed on local or routed private networks.</p>
+<hr />
+<h2 id="misconception-3-nat-makes-hosts-anonymous">Misconception 3: NAT makes hosts anonymous</h2>
+<p>A public service still sees:</p>
+<ul>
+<li>Public source address</li>
+<li>Source port</li>
+<li>Timing</li>
+<li>Application identity</li>
+<li>Account information</li>
+<li>Cookies or protocol identifiers</li>
+</ul>
+<p>NAT only changes network addressing.</p>
+<hr />
+<h2 id="misconception-4-the-server-can-see-the-client-s-private-ip">Misconception 4: The server can see the client's private IP</h2>
+<p>The public server normally sees the translated source.</p>
+<p>Application intermediaries may add separate metadata, but that is not ordinary NAT behavior.</p>
+<hr />
+<h2 id="misconception-5-a-port-number-is-globally-unique">Misconception 5: A port number is globally unique</h2>
+<p>The same port can exist:</p>
+<ul>
+<li>On many hosts</li>
+<li>For TCP and UDP separately</li>
+<li>On private and public sides of translation</li>
+<li>In multiple simultaneous connection tuples</li>
+</ul>
+<hr />
+<h2 id="misconception-6-port-forwarding-creates-a-server">Misconception 6: Port forwarding creates a server</h2>
+<p>It only translates and routes traffic.</p>
+<p>The internal application must still listen and respond.</p>
+<hr />
+<h2 id="misconception-7-nat-solves-routing-automatically">Misconception 7: NAT solves routing automatically</h2>
+<p>The translator still needs:</p>
+<ul>
+<li>Inside routes</li>
+<li>Outside routes</li>
+<li>Neighbor reachability</li>
+<li>Return paths</li>
+</ul>
+<hr />
+<h2 id="misconception-8-outbound-traffic-never-needs-stored-state">Misconception 8: Outbound traffic never needs stored state</h2>
+<p>Many-to-one PAT depends on state to reverse the translation for replies.</p>
+<hr />
+<h2 id="misconception-9-ipv6-means-every-service-must-be-publicly-accessible">Misconception 9: IPv6 means every service must be publicly accessible</h2>
+<p>IPv6 removes ordinary address scarcity but does not eliminate access policy or routing requirements.</p>
+<hr />
+<h2 id="misconception-10-one-public-ip-means-one-user">Misconception 10: One public IP means one user</h2>
+<p>A public address may represent:</p>
+<ul>
+<li>One host</li>
+<li>One household</li>
+<li>One company</li>
+<li>One mobile network</li>
+<li>Many provider customers behind CGNAT</li>
+</ul>
+<hr />
+<h1 id="193-nat-security-and-performance-considerations-at-this-level">193. NAT Security and Performance Considerations at This Level</h1>
+<h2 id="193-1-state-consumption">193.1 State consumption</h2>
+<p>Every active mapping consumes resources.</p>
+<p>High connection rates can pressure:</p>
+<ul>
+<li>Memory</li>
+<li>Port space</li>
+<li>CPU</li>
+<li>State lookup structures</li>
+</ul>
+<p>This is an operational capacity issue.</p>
+<hr />
+<h2 id="193-2-translation-processing">193.2 Translation processing</h2>
+<p>A translator may need to:</p>
+<ul>
+<li>Parse packet headers</li>
+<li>Perform state lookup</li>
+<li>Rewrite addresses and ports</li>
+<li>Update checksums</li>
+<li>Create or expire mappings</li>
+</ul>
+<p>This adds processing compared with ordinary routing.</p>
+<p>On typical small networks the effect may be negligible, but heavily loaded translators require sufficient capacity.</p>
+<hr />
+<h2 id="193-3-logging-requirements">193.3 Logging requirements</h2>
+<p>Because ports are reused, accurate correlation requires:</p>
+<ul>
+<li>Original source address and port</li>
+<li>Translated address and port</li>
+<li>Destination address and port</li>
+<li>Protocol</li>
+<li>Start and end timestamps</li>
+</ul>
+<p>Incomplete logs may not identify which internal client produced a public connection.</p>
+<hr />
+<h2 id="193-4-inbound-exposure">193.4 Inbound exposure</h2>
+<p>Destination NAT can make an internal service reachable externally.</p>
+<p>The server must still be:</p>
+<ul>
+<li>Correctly configured</li>
+<li>Updated</li>
+<li>Authenticated where appropriate</li>
+<li>Monitored</li>
+<li>Intended for public access</li>
+</ul>
+<p>Detailed defensive configuration is outside this non-advanced course.</p>
+<hr />
+<h2 id="193-5-protocol-assumptions">193.5 Protocol assumptions</h2>
+<p>Some application protocols carry IP addresses or ports inside application payloads.</p>
+<p>Simple header translation may not be sufficient for such protocols.</p>
+<p>Modern application designs often avoid embedding assumptions that fail across NAT, or use explicit traversal mechanisms.</p>
+<p>Detailed application gateways and traversal protocols are outside this scope.</p>
+<hr />
+<h1 id="194-nat-data-flow-review">194. NAT Data-Flow Review</h1>
+<h2 id="194-1-outbound-tcp">194.1 Outbound TCP</h2>
+<div class="highlight"><pre><span></span><code>Client socket:
+192.168.1.10:49152 ↔ 203.0.113.20:443
+
+Private-side packet:
+192.168.1.10:49152 → 203.0.113.20:443
+
+Public-side packet:
+198.51.100.25:61001 → 203.0.113.20:443
+
+Server reply:
+203.0.113.20:443 → 198.51.100.25:61001
+
+Private translated reply:
+203.0.113.20:443 → 192.168.1.10:49152
+</code></pre></div>
+<hr />
+<h2 id="194-2-outbound-udp">194.2 Outbound UDP</h2>
+<div class="highlight"><pre><span></span><code>Client datagram:
+192.168.1.10:53000 → 192.0.2.53:53
+
+Translated datagram:
+198.51.100.25:62020 → 192.0.2.53:53
+
+Reply:
+192.0.2.53:53 → 198.51.100.25:62020
+
+Translated reply:
+192.0.2.53:53 → 192.168.1.10:53000
+</code></pre></div>
+<hr />
+<h2 id="194-3-inbound-port-forwarding">194.3 Inbound port forwarding</h2>
+<div class="highlight"><pre><span></span><code>Public client:
+203.0.113.80:53000 → 198.51.100.25:8443
+
+Translated request:
+203.0.113.80:53000 → 192.168.1.50:443
+
+Internal reply:
+192.168.1.50:443 → 203.0.113.80:53000
+
+Translated reply:
+198.51.100.25:8443 → 203.0.113.80:53000
+</code></pre></div>
+<hr />
+<h2 id="194-4-identifier-changes">194.4 Identifier changes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identifier</th>
+<th>Outbound NAT behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client MAC</td>
+<td>Used only on private local link</td>
+</tr>
+<tr>
+<td>Router private MAC</td>
+<td>Client's Ethernet destination</td>
+</tr>
+<tr>
+<td>Router public MAC</td>
+<td>Used on public local link</td>
+</tr>
+<tr>
+<td>Private source IP</td>
+<td>Replaced</td>
+</tr>
+<tr>
+<td>Public translated source IP</td>
+<td>Added by NAT</td>
+</tr>
+<tr>
+<td>Client source port</td>
+<td>May be replaced</td>
+</tr>
+<tr>
+<td>Server destination IP</td>
+<td>Normally unchanged</td>
+</tr>
+<tr>
+<td>Server destination port</td>
+<td>Normally unchanged</td>
+</tr>
+<tr>
+<td>TCP sequence numbers</td>
+<td>Normally unchanged</td>
+</tr>
+<tr>
+<td>Application data</td>
+<td>Normally unchanged</td>
+</tr>
+<tr>
+<td>Checksums</td>
+<td>Updated as required</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="195-nat-recall-and-diagnostic-questions">195. NAT Recall and Diagnostic Questions</h1>
+<ol>
+<li>
+<p>Define NAT without using the phrase “sharing Internet.”</p>
+</li>
+<li>
+<p>Why are private IPv4 addresses unsuitable as ordinary public Internet source addresses?</p>
+</li>
+<li>
+<p>Distinguish:</p>
+</li>
+</ol>
+<ul>
+<li>Source NAT</li>
+<li>Destination NAT</li>
+<li>Port Address Translation</li>
+<li>Port forwarding</li>
+<li>One-to-one NAT</li>
+<li>Hairpin NAT</li>
+<li>Carrier-Grade NAT</li>
+</ul>
+<ol start="4">
+<li>Trace this connection through a translator:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>192.168.1.10:49152 → 203.0.113.20:443
+</code></pre></div>
+<ol start="5">
+<li>
+<p>Which tuple does the client use?</p>
+</li>
+<li>
+<p>Which tuple does the server observe?</p>
+</li>
+<li>
+<p>Why does the translator alter the source port?</p>
+</li>
+<li>
+<p>How can two internal clients use the same source port simultaneously?</p>
+</li>
+<li>
+<p>Why must TCP and UDP translation state be separate?</p>
+</li>
+<li>
+<p>Why must transport checksums be updated?</p>
+</li>
+<li>
+<p>What happens when a UDP reply arrives after translation state expires?</p>
+</li>
+<li>
+<p>How does TCP state allow more informed expiration than UDP?</p>
+</li>
+<li>
+<p>Why can port exhaustion affect new connections while established connections continue?</p>
+</li>
+<li>
+<p>Distinguish client ephemeral-port exhaustion from translator port exhaustion.</p>
+</li>
+<li>
+<p>Explain the reverse translation of:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>203.0.113.20:443 → 198.51.100.25:61001
+</code></pre></div>
+<ol start="16">
+<li>
+<p>Why does destination NAT require reply-path rewriting?</p>
+</li>
+<li>
+<p>What happens when an internal server replies through a different router?</p>
+</li>
+<li>
+<p>Why does a loopback-only listener remain unreachable through port forwarding?</p>
+</li>
+<li>
+<p>What is hairpin NAT, and why may source translation be required?</p>
+</li>
+<li>
+<p>Why can external clients reach a service while internal clients using the public hostname cannot?</p>
+</li>
+<li>
+<p>How can internal DNS avoid a hairpin path?</p>
+</li>
+<li>
+<p>Why must a NAT device process embedded packet information in ICMP errors?</p>
+</li>
+<li>
+<p>How can incorrect ICMP translation break Path MTU Discovery?</p>
+</li>
+<li>
+<p>Why does a public server log the edge address rather than the private client address?</p>
+</li>
+<li>
+<p>What fields are needed to correlate a public connection to an internal client accurately?</p>
+</li>
+<li>
+<p>How does CGNAT create another translation layer?</p>
+</li>
+<li>
+<p>Why does home-router port forwarding usually fail behind provider CGNAT?</p>
+</li>
+<li>
+<p>What does an external address in <code>100.64.0.0/10</code> suggest?</p>
+</li>
+<li>
+<p>How does double NAT affect inbound service publication?</p>
+</li>
+<li>
+<p>Why does IPv6 not ordinarily require many-to-one PAT?</p>
+</li>
+<li>
+<p>Why can a globally addressed IPv6 service still be unreachable?</p>
+</li>
+<li>
+<p>Explain why NAT and firewall policy are distinct.</p>
+</li>
+<li>
+<p>Why is NAT not encryption, authentication, or anonymity?</p>
+</li>
+<li>
+<p>What does a private-side packet capture show?</p>
+</li>
+<li>
+<p>What does a public-side packet capture show?</p>
+</li>
+<li>
+<p>How can matching TCP sequence numbers correlate the two captures?</p>
+</li>
+<li>
+<p>Why can <code>conntrack</code> on a client fail to show the home router's mappings?</p>
+</li>
+<li>
+<p>Design a two-interface capture procedure to prove that source translation occurs.</p>
+</li>
+<li>
+<p>Design a three-point diagnostic procedure for inbound port forwarding:</p>
+</li>
+</ol>
+<ul>
+<li>Public interface</li>
+<li>Private interface</li>
+<li>Internal server</li>
+</ul>
+<ol start="40">
+<li>Diagnose each pattern:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Private SYN exists, public SYN absent
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Public SYN exists with private source
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Translated public SYN exists, no public reply
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Public reply exists, no private reply
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Internal server receives SYN, reply bypasses translator
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>External access works, internal public-name access fails
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Home port forwarding is correct, but no public SYN reaches the router
+</code></pre></div>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch03-09-common-application-protocols-and-service-discovery.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Part 9 — Common Application Protocols and Service Discovery</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+          <a class="pager-card next" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Part 11 — Integrated Network Troubleshooting and Packet Analysis</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch03-09-common-application-protocols-and-service-discovery.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+  <script type="module">
+    try {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          darkMode: true,
+          background: '#0d0d0d',
+          primaryColor: '#1a1a1a',
+          primaryTextColor: '#f4f4f4',
+          primaryBorderColor: '#454545',
+          lineColor: '#a1a1aa',
+          secondaryColor: '#161616',
+          tertiaryColor: '#121212',
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '14px'
+        }
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+      if (window.ekbEnhanceDiagrams) window.ekbEnhanceDiagrams();
+    } catch (_) {}
+  </script>
+</body>
+</html>

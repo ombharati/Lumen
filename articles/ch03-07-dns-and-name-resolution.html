@@ -1,0 +1,2695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Part 7 — DNS and Name Resolution | Chapter III: Computer Networking">
+  <title>Part 7 — DNS and Name Resolution | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch03-07-dns-and-name-resolution.html" data-article-title="Part 7 — DNS and Name Resolution" data-chapter-numeral="Chapter III" data-chapter-title="Computer Networking">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter III</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch03-07-dns-and-name-resolution.html" aria-current="page">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-3">Chapter III: Computer Networking</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="part-7-dns-and-name-resolution">Part 7 — DNS and Name Resolution</h1>
+<h1 id="104-why-name-resolution-exists">104. Why Name Resolution Exists</h1>
+<h2 id="104-1-the-problem-dns-solves">104.1 The problem DNS solves</h2>
+<p>Network communication ultimately uses IP addresses:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+2001:db8:9999:20::80
+</code></pre></div>
+<p>Humans and applications often prefer stable names:</p>
+<div class="highlight"><pre><span></span><code>www.example.com
+</code></pre></div>
+<p>The Domain Name System, or <strong>DNS</strong>, maps names to information such as:</p>
+<ul>
+<li>IPv4 addresses</li>
+<li>IPv6 addresses</li>
+<li>Mail servers</li>
+<li>Authoritative name servers</li>
+<li>Service metadata</li>
+<li>Reverse mappings</li>
+</ul>
+<p>A simplified lookup is:</p>
+<div class="highlight"><pre><span></span><code>www.example.com
+        │
+        ▼
+DNS resolution
+        │
+        ├── IPv4: 203.0.113.20
+        └── IPv6: 2001:db8:9999:20::80
+</code></pre></div>
+<hr />
+<h2 id="104-2-why-applications-do-not-normally-store-fixed-ip-addresses">104.2 Why applications do not normally store fixed IP addresses</h2>
+<p>A service's IP addresses may change because of:</p>
+<ul>
+<li>Server migration</li>
+<li>Provider changes</li>
+<li>Multiple server locations</li>
+<li>Load distribution</li>
+<li>IPv4 and IPv6 coexistence</li>
+<li>Temporary failures</li>
+<li>Capacity changes</li>
+</ul>
+<p>A hostname provides an abstraction:</p>
+<div class="highlight"><pre><span></span><code>Application depends on:
+www.example.com
+
+DNS decides:
+which current addresses represent that service
+</code></pre></div>
+<p>The name can remain stable while the underlying network changes.</p>
+<hr />
+<h2 id="104-3-dns-is-broader-than-hostname-to-address-conversion">104.3 DNS is broader than hostname-to-address conversion</h2>
+<p>DNS can store many kinds of records.</p>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>A       Hostname → IPv4 address
+AAAA    Hostname → IPv6 address
+MX      Domain → mail server
+NS      Zone → authoritative name server
+PTR     Address-derived name → hostname
+TXT     Textual metadata
+CNAME   Alias → canonical name
+</code></pre></div>
+<p>DNS is a distributed database, not merely an Internet phone book.</p>
+<hr />
+<h2 id="104-4-dns-does-not-establish-connectivity">104.4 DNS does not establish connectivity</h2>
+<p>A successful lookup proves only that DNS returned information.</p>
+<p>It does not prove:</p>
+<ul>
+<li>The destination is online</li>
+<li>A route exists</li>
+<li>The application port is reachable</li>
+<li>TCP or UDP works end to end</li>
+<li>The service accepts the request</li>
+<li>The returned address is correct for the user's intended service</li>
+</ul>
+<p>Keep these stages separate:</p>
+<div class="highlight"><pre><span></span><code>Name resolution
+        │
+        ▼
+Address selection
+        │
+        ▼
+Route lookup
+        │
+        ▼
+Transport connection
+        │
+        ▼
+Application protocol
+</code></pre></div>
+<hr />
+<h2 id="questions">Questions</h2>
+<ol>
+<li>Why is a hostname more stable for applications than a fixed IP address?</li>
+<li>What does successful DNS resolution prove?</li>
+<li>Why can a hostname map to several addresses?</li>
+<li>Which DNS record types are relevant to IPv4 and IPv6 address lookup?</li>
+<li>Why should DNS failure be diagnosed separately from TCP failure?</li>
+</ol>
+<hr />
+<h1 id="105-dns-namespace">105. DNS Namespace</h1>
+<h2 id="105-1-hierarchical-names">105.1 Hierarchical names</h2>
+<p>DNS names are hierarchical.</p>
+<p>Consider:</p>
+<div class="highlight"><pre><span></span><code>www.example.com
+</code></pre></div>
+<p>Read from right to left:</p>
+<div class="highlight"><pre><span></span><code>.             DNS root
+com           Top-level domain
+example       Domain under com
+www           Name within example.com
+</code></pre></div>
+<p>Fully written with the root label:</p>
+<div class="highlight"><pre><span></span><code>www.example.com.
+</code></pre></div>
+<p>The final dot represents the DNS root.</p>
+<p>Most user interfaces omit it.</p>
+<hr />
+<h2 id="105-2-labels">105.2 Labels</h2>
+<p>Each portion separated by a dot is a <strong>label</strong>.</p>
+<div class="highlight"><pre><span></span><code>www.example.com
+│      │      │
+label  label  label
+</code></pre></div>
+<p>DNS names are subject to length limits:</p>
+<ul>
+<li>Each label can contain at most 63 octets in ordinary DNS wire representation.</li>
+<li>A full domain name is limited to 255 octets in wire representation, including separators and root termination.</li>
+</ul>
+<p>Human-readable conventions may impose additional restrictions depending on use.</p>
+<hr />
+<h2 id="105-3-fully-qualified-domain-name">105.3 Fully qualified domain name</h2>
+<p>A fully qualified domain name, or <strong>FQDN</strong>, identifies a name relative to the DNS root.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>www.example.com.
+</code></pre></div>
+<p>The trailing dot makes the root explicit.</p>
+<p>Without the dot:</p>
+<div class="highlight"><pre><span></span><code>www.example.com
+</code></pre></div>
+<p>software may still treat the name as absolute, but local search-domain rules can affect interpretation.</p>
+<hr />
+<h2 id="105-4-relative-names-and-search-domains">105.4 Relative names and search domains</h2>
+<p>Suppose the resolver configuration contains:</p>
+<div class="highlight"><pre><span></span><code>search university.example
+</code></pre></div>
+<p>An application asks for:</p>
+<div class="highlight"><pre><span></span><code>printer
+</code></pre></div>
+<p>The resolver may try:</p>
+<div class="highlight"><pre><span></span><code>printer.university.example
+</code></pre></div>
+<p>A short name may therefore produce several DNS queries.</p>
+<p>Exact behavior depends on:</p>
+<ul>
+<li>Resolver implementation</li>
+<li>Search-domain list</li>
+<li>Number of dots in the query</li>
+<li>Resolver options</li>
+<li>Application behavior</li>
+</ul>
+<hr />
+<h2 id="105-5-why-the-hierarchy-exists">105.5 Why the hierarchy exists</h2>
+<p>A single central server cannot practically manage every Internet name.</p>
+<p>DNS delegates responsibility.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Root
+└── com
+    └── example.com
+        ├── www.example.com
+        ├── api.example.com
+        └── mail.example.com
+</code></pre></div>
+<p>Each level can delegate part of the namespace to another administrative authority.</p>
+<hr />
+<h2 id="questions_1">Questions</h2>
+<ol>
+<li>Why is DNS read hierarchically from right to left?</li>
+<li>What does the trailing dot in <code>www.example.com.</code> represent?</li>
+<li>Why can resolving <code>printer</code> generate more than one DNS query?</li>
+<li>How does delegation make DNS scalable?</li>
+<li>Why can relative-name behavior differ between operating systems?</li>
+</ol>
+<hr />
+<h1 id="106-dns-components">106. DNS Components</h1>
+<h2 id="106-1-stub-resolver">106.1 Stub resolver</h2>
+<p>The <strong>stub resolver</strong> is the client-side component used by an application or operating-system library.</p>
+<p>Its responsibilities commonly include:</p>
+<ul>
+<li>Accepting a hostname from an application</li>
+<li>Consulting local configuration</li>
+<li>Consulting local caches or files</li>
+<li>Sending a query to a configured recursive resolver</li>
+<li>Returning answers to the application</li>
+</ul>
+<p>The stub resolver usually does not contact the DNS root directly.</p>
+<hr />
+<h2 id="106-2-recursive-resolver">106.2 Recursive resolver</h2>
+<p>A recursive resolver accepts a question from a client and obtains the final answer on the client's behalf.</p>
+<p>Examples include resolvers operated by:</p>
+<ul>
+<li>Home routers</li>
+<li>Internet providers</li>
+<li>Organizations</li>
+<li>Public resolver services</li>
+<li>Local operating-system services</li>
+</ul>
+<p>The recursive resolver may:</p>
+<ul>
+<li>Answer from cache</li>
+<li>Contact authoritative infrastructure</li>
+<li>Validate response relationships</li>
+<li>Cache positive and negative answers</li>
+<li>Return the final response to the client</li>
+</ul>
+<hr />
+<h2 id="106-3-root-name-servers">106.3 Root name servers</h2>
+<p>Root name servers are authoritative for the DNS root zone.</p>
+<p>They do not usually return the final address of:</p>
+<div class="highlight"><pre><span></span><code>www.example.com
+</code></pre></div>
+<p>Instead, they provide information about the relevant top-level-domain servers.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Question:
+Where is www.example.com?
+
+Root response:
+Ask the servers responsible for com.
+</code></pre></div>
+<hr />
+<h2 id="106-4-top-level-domain-name-servers">106.4 Top-level-domain name servers</h2>
+<p>Top-level-domain servers handle zones such as:</p>
+<div class="highlight"><pre><span></span><code>com
+org
+net
+in
+</code></pre></div>
+<p>A <code>.com</code> server may respond:</p>
+<div class="highlight"><pre><span></span><code>Ask the authoritative servers for example.com.
+</code></pre></div>
+<p>It normally does not need to know the final <code>www</code> address itself.</p>
+<hr />
+<h2 id="106-5-authoritative-name-server">106.5 Authoritative name server</h2>
+<p>An authoritative name server provides DNS data for a zone it serves.</p>
+<p>For <code>example.com</code>, it may know records such as:</p>
+<div class="highlight"><pre><span></span><code>www.example.com.  A     203.0.113.20
+www.example.com.  AAAA  2001:db8:9999:20::80
+</code></pre></div>
+<p>It is the source of authority for that zone's data.</p>
+<hr />
+<h2 id="106-6-resolver-hierarchy-diagram">106.6 Resolver hierarchy diagram</h2>
+<div class="mermaid">flowchart LR
+    APP[Application]
+    STUB[Stub Resolver]
+    REC[Recursive Resolver]
+    ROOT[Root Server]
+    TLD[Top-Level-Domain Server]
+    AUTH[Authoritative Server]
+
+    APP --&gt; STUB
+    STUB --&gt; REC
+    REC --&gt; ROOT
+    ROOT --&gt; REC
+    REC --&gt; TLD
+    TLD --&gt; REC
+    REC --&gt; AUTH
+    AUTH --&gt; REC
+    REC --&gt; STUB
+    STUB --&gt; APP</div>
+<p>The recursive resolver may skip external queries when the answer is already cached.</p>
+<hr />
+<h2 id="106-7-recursive-versus-iterative-queries">106.7 Recursive versus iterative queries</h2>
+<h3 id="recursive-request">Recursive request</h3>
+<p>The client asks:</p>
+<blockquote>
+<p>Return the final answer or an error.</p>
+</blockquote>
+<p>The stub commonly makes this request to a recursive resolver.</p>
+<h3 id="iterative-resolution">Iterative resolution</h3>
+<p>The resolver asks a server for the best information it has.</p>
+<p>A server may respond with a referral:</p>
+<blockquote>
+<p>I do not have the final address, but ask these servers next.</p>
+</blockquote>
+<p>The recursive resolver follows referrals until it reaches an authoritative answer.</p>
+<hr />
+<h2 id="questions_2">Questions</h2>
+<ol>
+<li>Why does a normal client not query root servers directly?</li>
+<li>What is the difference between a recursive resolver and an authoritative server?</li>
+<li>What does a root server usually return for <code>www.example.com</code>?</li>
+<li>How does an iterative referral differ from a final answer?</li>
+<li>Which component normally caches answers for many clients?</li>
+</ol>
+<hr />
+<h1 id="107-dns-record-structure">107. DNS Record Structure</h1>
+<h2 id="107-1-resource-records">107.1 Resource records</h2>
+<p>DNS data is stored as <strong>resource records</strong>.</p>
+<p>A record conceptually contains:</p>
+<div class="highlight"><pre><span></span><code>Name
+Type
+Class
+TTL
+Record data
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>www.example.com.  300  IN  A  203.0.113.20
+</code></pre></div>
+<p>Interpretation:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td><code>www.example.com.</code></td>
+<td>Owner name</td>
+</tr>
+<tr>
+<td>TTL</td>
+<td><code>300</code></td>
+<td>Cache lifetime in seconds</td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>IN</code></td>
+<td>Internet class</td>
+</tr>
+<tr>
+<td>Type</td>
+<td><code>A</code></td>
+<td>IPv4 address record</td>
+</tr>
+<tr>
+<td>Data</td>
+<td><code>203.0.113.20</code></td>
+<td>Record value</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="107-2-a-record">107.2 A record</h2>
+<p>An <code>A</code> record maps a name to an IPv4 address.</p>
+<div class="highlight"><pre><span></span><code>www.example.com.  300  IN  A  203.0.113.20
+</code></pre></div>
+<p>A name can have multiple A records:</p>
+<div class="highlight"><pre><span></span><code>www.example.com.  300  IN  A  203.0.113.20
+www.example.com.  300  IN  A  198.51.100.40
+</code></pre></div>
+<p>The client or application may try one or more returned addresses.</p>
+<hr />
+<h2 id="107-3-aaaa-record">107.3 AAAA record</h2>
+<p>An <code>AAAA</code> record maps a name to an IPv6 address.</p>
+<div class="highlight"><pre><span></span><code>www.example.com.  300  IN  AAAA  2001:db8:9999:20::80
+</code></pre></div>
+<p>The name “AAAA” reflects that an IPv6 address is four times the size of an IPv4 address.</p>
+<hr />
+<h2 id="107-4-cname-record">107.4 CNAME record</h2>
+<p>A <code>CNAME</code> record makes one name an alias of another name.</p>
+<div class="highlight"><pre><span></span><code>www.example.com.  300  IN  CNAME  web-service.example.net.
+</code></pre></div>
+<p>The resolver must then obtain relevant records for:</p>
+<div class="highlight"><pre><span></span><code>web-service.example.net
+</code></pre></div>
+<p>Conceptual chain:</p>
+<div class="highlight"><pre><span></span><code>www.example.com
+        │ CNAME
+        ▼
+web-service.example.net
+        │ A/AAAA
+        ▼
+203.0.113.20
+</code></pre></div>
+<hr />
+<h2 id="107-5-cname-is-not-an-http-redirect">107.5 CNAME is not an HTTP redirect</h2>
+<p>A DNS alias changes name-resolution behavior.</p>
+<p>It does not tell the browser to request another URL.</p>
+<p>Differences:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>CNAME</th>
+<th>HTTP redirect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Occurs during DNS resolution</td>
+<td>Occurs after HTTP connection</td>
+</tr>
+<tr>
+<td>Browser may still use original hostname</td>
+<td>Browser receives a new URL</td>
+</tr>
+<tr>
+<td>No HTTP status code</td>
+<td>Uses status such as 301 or 302</td>
+</tr>
+<tr>
+<td>Does not change URL path</td>
+<td>Can change scheme, host, path, or query</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="107-6-ns-record">107.6 NS record</h2>
+<p>An <code>NS</code> record identifies a name server responsible for a zone.</p>
+<div class="highlight"><pre><span></span><code>example.com.  86400  IN  NS  ns1.example.net.
+example.com.  86400  IN  NS  ns2.example.net.
+</code></pre></div>
+<p>These records support delegation and authoritative service.</p>
+<hr />
+<h2 id="107-7-mx-record">107.7 MX record</h2>
+<p>An <code>MX</code> record identifies mail exchangers for a domain.</p>
+<div class="highlight"><pre><span></span><code>example.com.  3600  IN  MX  10 mail1.example.com.
+example.com.  3600  IN  MX  20 mail2.example.com.
+</code></pre></div>
+<p>The numeric preference is evaluated with lower values preferred.</p>
+<p>DNS does not itself deliver email. It identifies the systems that mail software should contact.</p>
+<hr />
+<h2 id="107-8-txt-record">107.8 TXT record</h2>
+<p>A <code>TXT</code> record stores textual data.</p>
+<div class="highlight"><pre><span></span><code>example.com.  3600  IN  TXT  "example metadata"
+</code></pre></div>
+<p>TXT records are used by many protocols and verification systems.</p>
+<p>The record type alone does not define the meaning of the text.</p>
+<p>The consuming application or protocol defines it.</p>
+<hr />
+<h2 id="107-9-ptr-record">107.9 PTR record</h2>
+<p>A <code>PTR</code> record supports reverse mapping from an address-derived DNS name to a hostname.</p>
+<p>For IPv4, the address octets are reversed under:</p>
+<div class="highlight"><pre><span></span><code>in-addr.arpa
+</code></pre></div>
+<p>Example address:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+</code></pre></div>
+<p>Reverse-query name:</p>
+<div class="highlight"><pre><span></span><code>20.113.0.203.in-addr.arpa.
+</code></pre></div>
+<p>A PTR record might return:</p>
+<div class="highlight"><pre><span></span><code>server.example.com.
+</code></pre></div>
+<p>Reverse DNS does not automatically prove that the forward record maps back to the same address.</p>
+<hr />
+<h2 id="107-10-soa-record">107.10 SOA record</h2>
+<p>The <strong>Start of Authority</strong>, or SOA, record contains zone-management information.</p>
+<p>It includes values such as:</p>
+<ul>
+<li>Primary authoritative server</li>
+<li>Administrative contact representation</li>
+<li>Zone serial number</li>
+<li>Refresh timing</li>
+<li>Retry timing</li>
+<li>Expiration timing</li>
+<li>Negative-caching information</li>
+</ul>
+<p>A simplified display might be:</p>
+<div class="highlight"><pre><span></span><code>example.com. IN SOA ns1.example.com. hostmaster.example.com. (
+    2026073101
+    3600
+    900
+    1209600
+    300
+)
+</code></pre></div>
+<p>Exact interpretation belongs mainly to authoritative-zone administration.</p>
+<p>At this level, recognize that SOA helps describe the zone's authority and timing.</p>
+<hr />
+<h2 id="107-11-record-type-comparison">107.11 Record-type comparison</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Main purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A</code></td>
+<td>Name to IPv4</td>
+</tr>
+<tr>
+<td><code>AAAA</code></td>
+<td>Name to IPv6</td>
+</tr>
+<tr>
+<td><code>CNAME</code></td>
+<td>Alias to canonical name</td>
+</tr>
+<tr>
+<td><code>NS</code></td>
+<td>Zone's name server</td>
+</tr>
+<tr>
+<td><code>MX</code></td>
+<td>Mail exchanger</td>
+</tr>
+<tr>
+<td><code>TXT</code></td>
+<td>Protocol-defined text</td>
+</tr>
+<tr>
+<td><code>PTR</code></td>
+<td>Reverse mapping</td>
+</tr>
+<tr>
+<td><code>SOA</code></td>
+<td>Zone authority and timing</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="questions_3">Questions</h2>
+<ol>
+<li>What is the difference between an A and AAAA record?</li>
+<li>Why can one hostname have several address records?</li>
+<li>Why is a CNAME not equivalent to an HTTP redirect?</li>
+<li>What does the numeric value in an MX record control?</li>
+<li>Why does a PTR record not guarantee a matching forward record?</li>
+<li>What role does the TTL play in a resource record?</li>
+<li>Why can TXT records have different meanings for different protocols?</li>
+</ol>
+<hr />
+<h1 id="108-dns-query-and-response-format">108. DNS Query and Response Format</h1>
+<h2 id="108-1-dns-message-structure">108.1 DNS message structure</h2>
+<p>A DNS message contains sections such as:</p>
+<div class="highlight"><pre><span></span><code>Header
+Question
+Answer
+Authority
+Additional
+</code></pre></div>
+<p>Not every response uses every section.</p>
+<hr />
+<h2 id="108-2-header-fields">108.2 Header fields</h2>
+<p>Important conceptual header fields include:</p>
+<ul>
+<li>Transaction identifier</li>
+<li>Query or response indication</li>
+<li>Operation code</li>
+<li>Recursion desired</li>
+<li>Recursion available</li>
+<li>Authoritative answer</li>
+<li>Truncated response</li>
+<li>Response code</li>
+<li>Record counts</li>
+</ul>
+<hr />
+<h2 id="108-3-transaction-identifier">108.3 Transaction identifier</h2>
+<p>A client sends a transaction ID in the query.</p>
+<p>The response repeats it.</p>
+<p>This helps match a response to the outstanding query.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Query ID:    0x4a31
+Response ID: 0x4a31
+</code></pre></div>
+<p>Ports and connection context also help associate responses.</p>
+<hr />
+<h2 id="108-4-question-section">108.4 Question section</h2>
+<p>The question states:</p>
+<div class="highlight"><pre><span></span><code>Name:  www.example.com.
+Type:  A
+Class: IN
+</code></pre></div>
+<p>An A query and an AAAA query are separate questions.</p>
+<p>A resolver may send them independently or in parallel.</p>
+<hr />
+<h2 id="108-5-answer-section">108.5 Answer section</h2>
+<p>A successful response may contain:</p>
+<div class="highlight"><pre><span></span><code>www.example.com.  300  IN  A  203.0.113.20
+</code></pre></div>
+<p>A CNAME response may contain both:</p>
+<div class="highlight"><pre><span></span><code>www.example.com.          CNAME  web.example.net.
+web.example.net.          A      203.0.113.20
+</code></pre></div>
+<p>The exact response depends on server data, resolver behavior, and packet size.</p>
+<hr />
+<h2 id="108-6-authority-section">108.6 Authority section</h2>
+<p>The authority section may identify relevant name servers or zone authority.</p>
+<p>In a referral, it often contains NS records for the delegated zone.</p>
+<hr />
+<h2 id="108-7-additional-section">108.7 Additional section</h2>
+<p>The additional section may contain records useful for following the response.</p>
+<p>For example, it may contain address records for listed name servers.</p>
+<p>These addresses are sometimes called <strong>glue records</strong> when required to make delegation resolvable.</p>
+<hr />
+<h2 id="108-8-response-codes">108.8 Response codes</h2>
+<p>Common DNS response codes include:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Code name</th>
+<th>General meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NOERROR</code></td>
+<td>Query processed without that class of error</td>
+</tr>
+<tr>
+<td><code>FORMERR</code></td>
+<td>Query format error</td>
+</tr>
+<tr>
+<td><code>SERVFAIL</code></td>
+<td>Server could not complete processing</td>
+</tr>
+<tr>
+<td><code>NXDOMAIN</code></td>
+<td>Queried domain name does not exist</td>
+</tr>
+<tr>
+<td><code>REFUSED</code></td>
+<td>Server declined the operation</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>NOERROR</code> does not always mean the requested record exists.</p>
+<p>A name can exist while having no record of the requested type.</p>
+<hr />
+<h2 id="108-9-nxdomain-versus-empty-answer">108.9 NXDOMAIN versus empty answer</h2>
+<h3 id="nxdomain">NXDOMAIN</h3>
+<div class="highlight"><pre><span></span><code>The queried name does not exist.
+</code></pre></div>
+<h3 id="noerror-with-no-relevant-answer">NOERROR with no relevant answer</h3>
+<div class="highlight"><pre><span></span><code>The name exists, but no record of this requested type was found.
+</code></pre></div>
+<p>Example:</p>
+<ul>
+<li><code>host.example.com</code> has an A record</li>
+<li>It has no AAAA record</li>
+<li>AAAA query may return <code>NOERROR</code> with no AAAA answer</li>
+</ul>
+<p>This distinction matters in debugging.</p>
+<hr />
+<h2 id="questions_4">Questions</h2>
+<ol>
+<li>How does a client associate a DNS response with its query?</li>
+<li>What is the difference between the answer and authority sections?</li>
+<li>Why might the additional section contain address records?</li>
+<li>How does NXDOMAIN differ from an empty NOERROR answer?</li>
+<li>Why are A and AAAA lookups separate DNS questions?</li>
+<li>What does the truncated-response flag indicate?</li>
+</ol>
+<hr />
+<h1 id="109-complete-recursive-resolution-walkthrough">109. Complete Recursive Resolution Walkthrough</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Client:              192.0.2.10
+Configured resolver: 192.0.2.53
+Query:               A record for www.example.com.
+</code></pre></div>
+<p>The recursive resolver has no cached answer.</p>
+<hr />
+<h2 id="109-1-step-1-application-asks-the-operating-system">109.1 Step 1: Application asks the operating system</h2>
+<p>The browser requests address information for:</p>
+<div class="highlight"><pre><span></span><code>www.example.com
+</code></pre></div>
+<p>Conceptually, an application may use a system API such as:</p>
+<div class="highlight"><pre><span></span><code>getaddrinfo("www.example.com", "443")
+</code></pre></div>
+<p>The function can request addresses suitable for the intended service.</p>
+<hr />
+<h2 id="109-2-step-2-local-name-service-rules-are-checked">109.2 Step 2: Local name-service rules are checked</h2>
+<p>The operating system may consult sources such as:</p>
+<ul>
+<li>Local host mappings</li>
+<li>Local resolver cache</li>
+<li>DNS</li>
+<li>Other configured name-service mechanisms</li>
+</ul>
+<p>On Linux, the order can be influenced by:</p>
+<div class="highlight"><pre><span></span><code>/etc/nsswitch.conf
+</code></pre></div>
+<p>A line might resemble:</p>
+<div class="highlight"><pre><span></span><code>hosts: files dns
+</code></pre></div>
+<p>Meaning conceptually:</p>
+<ol>
+<li>Check local files.</li>
+<li>Query DNS if needed.</li>
+</ol>
+<p>Actual systems may include additional resolver modules.</p>
+<hr />
+<h2 id="109-3-step-3-stub-sends-query-to-recursive-resolver">109.3 Step 3: Stub sends query to recursive resolver</h2>
+<p>The client creates a UDP datagram:</p>
+<div class="highlight"><pre><span></span><code>Source IP:          192.0.2.10
+Destination IP:     192.0.2.53
+Source UDP port:    temporary port
+Destination port:   53
+DNS question:       www.example.com. A
+</code></pre></div>
+<p>Because <code>192.0.2.53</code> is local, the client resolves the resolver's MAC address directly.</p>
+<hr />
+<h2 id="109-4-step-4-recursive-resolver-checks-cache">109.4 Step 4: Recursive resolver checks cache</h2>
+<p>If the answer is absent or expired, resolution continues.</p>
+<p>If a valid cached answer exists, the resolver can immediately return it without contacting authoritative infrastructure.</p>
+<hr />
+<h2 id="109-5-step-5-resolver-queries-a-root-server">109.5 Step 5: Resolver queries a root server</h2>
+<p>Conceptual question:</p>
+<div class="highlight"><pre><span></span><code>A www.example.com.
+</code></pre></div>
+<p>The root does not usually provide the final A record.</p>
+<p>It returns a referral for <code>.com</code>:</p>
+<div class="highlight"><pre><span></span><code>Ask these com name servers.
+</code></pre></div>
+<hr />
+<h2 id="109-6-step-6-resolver-queries-a-com-server">109.6 Step 6: Resolver queries a <code>.com</code> server</h2>
+<p>The resolver asks:</p>
+<div class="highlight"><pre><span></span><code>A www.example.com.
+</code></pre></div>
+<p>The <code>.com</code> server returns a delegation:</p>
+<div class="highlight"><pre><span></span><code>The authoritative servers for example.com are:
+ns1.example.net
+ns2.example.net
+</code></pre></div>
+<p>Additional address information may be included where appropriate.</p>
+<hr />
+<h2 id="109-7-step-7-resolver-queries-an-authoritative-server">109.7 Step 7: Resolver queries an authoritative server</h2>
+<p>The resolver sends:</p>
+<div class="highlight"><pre><span></span><code>A www.example.com.
+</code></pre></div>
+<p>The authoritative server returns:</p>
+<div class="highlight"><pre><span></span><code>www.example.com. 300 IN A 203.0.113.20
+</code></pre></div>
+<hr />
+<h2 id="109-8-step-8-recursive-resolver-caches-the-answer">109.8 Step 8: Recursive resolver caches the answer</h2>
+<p>The resolver stores the record for up to the permitted TTL.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>www.example.com A 203.0.113.20
+Remaining TTL: 300 seconds
+</code></pre></div>
+<hr />
+<h2 id="109-9-step-9-resolver-replies-to-the-client">109.9 Step 9: Resolver replies to the client</h2>
+<p>The response uses:</p>
+<div class="highlight"><pre><span></span><code>Source IP:          192.0.2.53
+Destination IP:     192.0.2.10
+Source UDP port:    53
+Destination port:   client's temporary port
+</code></pre></div>
+<p>The DNS response contains the A record.</p>
+<hr />
+<h2 id="109-10-step-10-stub-returns-address-to-browser">109.10 Step 10: Stub returns address to browser</h2>
+<p>The operating system returns:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+</code></pre></div>
+<p>The browser can now request a TCP connection to:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:443
+</code></pre></div>
+<hr />
+<h2 id="109-11-sequence-diagram">109.11 Sequence diagram</h2>
+<div class="mermaid">sequenceDiagram
+    participant B as Browser
+    participant ST as Stub Resolver
+    participant R as Recursive Resolver
+    participant ROOT as Root Server
+    participant TLD as .com Server
+    participant AUTH as example.com Authoritative Server
+
+    B-&gt;&gt;ST: Resolve www.example.com
+    ST-&gt;&gt;R: DNS query: A www.example.com
+    R-&gt;&gt;R: Cache miss
+
+    R-&gt;&gt;ROOT: Query A www.example.com
+    ROOT--&gt;&gt;R: Referral to .com servers
+
+    R-&gt;&gt;TLD: Query A www.example.com
+    TLD--&gt;&gt;R: Referral to example.com servers
+
+    R-&gt;&gt;AUTH: Query A www.example.com
+    AUTH--&gt;&gt;R: A 203.0.113.20, TTL 300
+
+    R-&gt;&gt;R: Cache answer
+    R--&gt;&gt;ST: A 203.0.113.20
+    ST--&gt;&gt;B: Return address</div>
+<hr />
+<h2 id="109-12-what-changes-between-dns-stages">109.12 What changes between DNS stages</h2>
+<p>The recursive resolver sends separate DNS queries to different servers.</p>
+<p>These are not one DNS packet forwarded unchanged through the hierarchy.</p>
+<p>Each exchange has:</p>
+<ul>
+<li>Its own source and destination IP</li>
+<li>Its own UDP or TCP transport state</li>
+<li>Its own DNS query and response</li>
+<li>Its own transaction identifier</li>
+<li>Its own routing path</li>
+</ul>
+<p>The logical question may be similar, but each network exchange is distinct.</p>
+<hr />
+<h2 id="questions_5">Questions</h2>
+<ol>
+<li>Which component follows referrals from root to authoritative server?</li>
+<li>Why is each hierarchical DNS exchange a separate network conversation?</li>
+<li>At what point is the answer cached?</li>
+<li>How does the client DNS query differ from the resolver's root-server query?</li>
+<li>What happens after the browser receives the final IP address?</li>
+<li>Why can the recursive resolver answer much faster on a second lookup?</li>
+</ol>
+<hr />
+<h1 id="110-dns-caching">110. DNS Caching</h1>
+<h2 id="110-1-why-caching-exists">110.1 Why caching exists</h2>
+<p>Without caching, every query could require several external lookups.</p>
+<p>Caching reduces:</p>
+<ul>
+<li>Lookup latency</li>
+<li>Traffic to authoritative servers</li>
+<li>Load on root and top-level-domain infrastructure</li>
+<li>Repeated work</li>
+<li>Dependence on immediate authoritative availability</li>
+</ul>
+<hr />
+<h2 id="110-2-ttl">110.2 TTL</h2>
+<p>Each record includes a Time To Live value.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>www.example.com. 300 IN A 203.0.113.20
+</code></pre></div>
+<p>A resolver may cache the answer for up to 300 seconds, subject to implementation and policy.</p>
+<p>The remaining TTL decreases over time.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Initial TTL: 300
+After 100 seconds: 200
+After 250 seconds: 50
+</code></pre></div>
+<hr />
+<h2 id="110-3-ttl-is-not-packet-lifetime">110.3 TTL is not packet lifetime</h2>
+<p>DNS TTL and IP TTL are unrelated.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DNS TTL</td>
+<td>How long a DNS record may be cached</td>
+</tr>
+<tr>
+<td>IPv4 TTL</td>
+<td>How many router hops remain</td>
+</tr>
+<tr>
+<td>IPv6 Hop Limit</td>
+<td>How many router hops remain</td>
+</tr>
+</tbody>
+</table></div>
+<p>The shared word “TTL” does not mean the mechanisms are the same.</p>
+<hr />
+<h2 id="110-4-multiple-cache-layers">110.4 Multiple cache layers</h2>
+<p>A result may be cached in several places:</p>
+<div class="highlight"><pre><span></span><code>Application cache
+        │
+        ▼
+Operating-system resolver cache
+        │
+        ▼
+Local forwarding resolver
+        │
+        ▼
+Recursive resolver cache
+</code></pre></div>
+<p>Changing an authoritative record does not necessarily update all clients immediately.</p>
+<hr />
+<h2 id="110-5-cache-expiration">110.5 Cache expiration</h2>
+<p>When the cached record expires, the resolver normally performs fresh resolution.</p>
+<p>Expiration does not actively push a new value to the client.</p>
+<p>It means the next relevant lookup should no longer rely on that expired entry.</p>
+<hr />
+<h2 id="110-6-why-dns-changes-are-not-instantaneous">110.6 Why DNS changes are not instantaneous</h2>
+<p>Suppose an authoritative record changes from:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+</code></pre></div>
+<p>to:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.40
+</code></pre></div>
+<p>Resolvers with a valid cached old record may continue returning the old address until its cache lifetime expires.</p>
+<p>Different clients may temporarily receive different answers because their caches were populated at different times.</p>
+<hr />
+<h2 id="110-7-low-ttl-tradeoff">110.7 Low TTL tradeoff</h2>
+<p>A low TTL can make changes visible sooner.</p>
+<p>Costs include:</p>
+<ul>
+<li>More queries</li>
+<li>Higher resolver and authoritative load</li>
+<li>Greater dependence on DNS availability</li>
+<li>Less caching benefit</li>
+</ul>
+<hr />
+<h2 id="110-8-high-ttl-tradeoff">110.8 High TTL tradeoff</h2>
+<p>A high TTL reduces query volume and latency.</p>
+<p>Costs include:</p>
+<ul>
+<li>Slower propagation of changes</li>
+<li>Longer persistence of incorrect data</li>
+<li>Harder emergency migration</li>
+</ul>
+<hr />
+<h2 id="110-9-negative-caching">110.9 Negative caching</h2>
+<p>Resolvers can cache negative responses.</p>
+<p>Examples:</p>
+<ul>
+<li>Name does not exist</li>
+<li>Requested record type is absent</li>
+</ul>
+<p>This prevents repeated queries for the same nonexistent data.</p>
+<p>Negative caching means that creating a previously nonexistent name may not become visible immediately to every resolver.</p>
+<hr />
+<h2 id="110-10-cache-flush-limitations">110.10 Cache flush limitations</h2>
+<p>Flushing the local operating-system cache does not clear:</p>
+<ul>
+<li>Browser-specific cache</li>
+<li>Recursive resolver cache</li>
+<li>Upstream resolver cache</li>
+<li>Another device's cache</li>
+</ul>
+<p>A local cache flush may therefore fail to change the returned answer.</p>
+<hr />
+<h2 id="questions_6">Questions</h2>
+<ol>
+<li>Why can two clients receive different DNS answers shortly after a record change?</li>
+<li>How does DNS TTL differ from IPv4 TTL?</li>
+<li>Why does a low TTL increase authoritative-server load?</li>
+<li>What is negative caching?</li>
+<li>Why may flushing the local cache not retrieve a newly changed record?</li>
+<li>Which cache layer is shared by many client systems?</li>
+</ol>
+<hr />
+<h1 id="111-dns-over-udp-and-tcp">111. DNS over UDP and TCP</h1>
+<h2 id="111-1-traditional-transport">111.1 Traditional transport</h2>
+<p>Traditional DNS commonly uses:</p>
+<div class="highlight"><pre><span></span><code>UDP port 53
+TCP port 53
+</code></pre></div>
+<p>UDP is often used for ordinary queries because it has low overhead and no connection handshake.</p>
+<p>TCP is used when needed.</p>
+<hr />
+<h2 id="111-2-normal-udp-query">111.2 Normal UDP query</h2>
+<p>A typical exchange:</p>
+<div class="highlight"><pre><span></span><code>Client temporary UDP port → Resolver UDP port 53
+Resolver UDP port 53 → Client temporary UDP port
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:53000 → 192.0.2.53:53
+192.0.2.53:53 → 192.0.2.10:53000
+</code></pre></div>
+<p>The client matches the response using information including:</p>
+<ul>
+<li>Source and destination endpoints</li>
+<li>Transaction ID</li>
+<li>Query content</li>
+</ul>
+<hr />
+<h2 id="111-3-udp-loss-behavior">111.3 UDP loss behavior</h2>
+<p>UDP itself does not retransmit.</p>
+<p>The DNS client or resolver implements timeout and retry logic.</p>
+<p>Possible behavior:</p>
+<div class="highlight"><pre><span></span><code>Send query
+Wait
+No response
+Retry same server
+Try another configured server
+Return error
+</code></pre></div>
+<p>Exact retry behavior depends on the resolver implementation.</p>
+<hr />
+<h2 id="111-4-response-truncation">111.4 Response truncation</h2>
+<p>If a UDP response cannot fit within the supported DNS message size, the server can set the <strong>TC</strong>, or truncated, flag.</p>
+<p>The client may retry using TCP.</p>
+<p>Flow:</p>
+<div class="mermaid">sequenceDiagram
+    participant C as DNS Client
+    participant S as DNS Server
+
+    C-&gt;&gt;S: DNS query over UDP
+    S--&gt;&gt;C: Truncated UDP response, TC=1
+    C-&gt;&gt;S: TCP connection to port 53
+    S--&gt;&gt;C: Complete DNS response over TCP</div>
+<hr />
+<h2 id="111-5-edns">111.5 EDNS</h2>
+<p>Extension Mechanisms for DNS, commonly called <strong>EDNS</strong>, allow DNS messages to advertise capabilities such as a larger supported UDP payload size.</p>
+<p>This reduces unnecessary TCP fallback for responses larger than the original basic DNS UDP limit.</p>
+<p>A simplified query may indicate:</p>
+<div class="highlight"><pre><span></span><code>Client supports UDP DNS responses up to a stated size.
+</code></pre></div>
+<p>The actual usable size must still fit the network path safely.</p>
+<hr />
+<h2 id="111-6-large-udp-dns-responses-and-fragmentation">111.6 Large UDP DNS responses and fragmentation</h2>
+<p>A large UDP DNS response can encounter:</p>
+<ul>
+<li>IPv4 fragmentation</li>
+<li>IPv6 source fragmentation</li>
+<li>Path MTU issues</li>
+<li>Fragment loss</li>
+<li>Middlebox incompatibilities</li>
+</ul>
+<p>Modern DNS implementations often choose conservative response sizing or use TCP fallback.</p>
+<hr />
+<h2 id="111-7-tcp-dns-framing">111.7 TCP DNS framing</h2>
+<p>TCP is a byte stream, so DNS messages need explicit framing.</p>
+<p>Each DNS-over-TCP message is preceded by a two-byte length field.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>2-byte DNS message length
+DNS message bytes
+</code></pre></div>
+<p>Without the length prefix, the receiver would not know where one DNS message ends and another begins in the TCP stream.</p>
+<hr />
+<h2 id="111-8-dns-is-not-always-udp">111.8 DNS is not always UDP</h2>
+<p>Misconception:</p>
+<blockquote>
+<p>DNS uses UDP only.</p>
+</blockquote>
+<p>Incorrect.</p>
+<p>DNS uses TCP for cases including:</p>
+<ul>
+<li>Truncated-response fallback</li>
+<li>Some large responses</li>
+<li>Zone transfers</li>
+<li>Resolver implementation decisions</li>
+<li>Persistent DNS connections in some deployments</li>
+</ul>
+<hr />
+<h2 id="questions_7">Questions</h2>
+<ol>
+<li>Why must DNS implement its own retry behavior over UDP?</li>
+<li>What does the DNS truncated flag tell the client?</li>
+<li>Why does DNS over TCP need a length prefix?</li>
+<li>How does EDNS reduce TCP fallback?</li>
+<li>Why can large UDP DNS responses be unreliable on some paths?</li>
+<li>What endpoints identify a normal client-to-resolver DNS query?</li>
+</ol>
+<hr />
+<h1 id="112-local-name-resolution-on-linux">112. Local Name Resolution on Linux</h1>
+<h2 id="112-1-name-service-switch">112.1 Name-service switch</h2>
+<p>Linux applications commonly use library functions such as:</p>
+<div class="highlight"><pre><span></span><code>getaddrinfo()
+</code></pre></div>
+<p>The source order for hostname lookup can be configured in:</p>
+<div class="highlight"><pre><span></span><code>/etc/nsswitch.conf
+</code></pre></div>
+<p>Example conceptual entry:</p>
+<div class="highlight"><pre><span></span><code>hosts: files dns
+</code></pre></div>
+<p>This means:</p>
+<ol>
+<li>Consult local files.</li>
+<li>Use DNS if no suitable local result exists.</li>
+</ol>
+<p>Real systems may include modules such as:</p>
+<ul>
+<li><code>resolve</code></li>
+<li><code>myhostname</code></li>
+<li><code>mdns</code></li>
+<li>Other distribution-specific mechanisms</li>
+</ul>
+<hr />
+<h2 id="112-2-etc-hosts">112.2 <code>/etc/hosts</code></h2>
+<p>A local mapping file commonly exists at:</p>
+<div class="highlight"><pre><span></span><code>/etc/hosts
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>127.0.0.1       localhost
+192.0.2.20      test-server.example
+</code></pre></div>
+<p>Applications using the normal operating-system resolver may receive this mapping without sending a DNS packet.</p>
+<hr />
+<h2 id="112-3-why-etc-hosts-matters-in-debugging">112.3 Why <code>/etc/hosts</code> matters in debugging</h2>
+<p>A hostname may resolve unexpectedly because of a local override.</p>
+<p>Symptoms:</p>
+<ul>
+<li><code>dig</code> returns one address</li>
+<li>Application connects to another address</li>
+<li>Only one computer experiences the problem</li>
+</ul>
+<p>Reason:</p>
+<div class="highlight"><pre><span></span><code>dig queries DNS directly
+Application uses system name-service rules
+</code></pre></div>
+<p>The application may consult <code>/etc/hosts</code> before DNS.</p>
+<hr />
+<h2 id="112-4-getent">112.4 <code>getent</code></h2>
+<div class="highlight"><pre><span></span><code>getent<span class="w"> </span>hosts<span class="w"> </span>www.example.com
+</code></pre></div>
+<h3 id="what-it-does">What it does</h3>
+<p>Queries the system's configured name-service sources for host information.</p>
+<h3 id="why-it-is-useful">Why it is useful</h3>
+<p>It more closely reflects what many normal applications see than a direct DNS-only tool.</p>
+<p>It can include:</p>
+<ul>
+<li><code>/etc/hosts</code></li>
+<li>DNS</li>
+<li>Resolver services</li>
+<li>Other name-service modules</li>
+</ul>
+<h3 id="output-meaning">Output meaning</h3>
+<p>Conceptual output:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20  www.example.com
+</code></pre></div>
+<p>The exact ordering and address family depend on system configuration.</p>
+<hr />
+<h2 id="112-5-getent-ahosts">112.5 <code>getent ahosts</code></h2>
+<div class="highlight"><pre><span></span><code>getent<span class="w"> </span>ahosts<span class="w"> </span>www.example.com
+</code></pre></div>
+<h3 id="what-it-does_1">What it does</h3>
+<p>Requests address information suitable for socket use.</p>
+<p>It may show multiple IPv4 and IPv6 results with socket-type indications.</p>
+<h3 id="why-it-is-useful_1">Why it is useful</h3>
+<p>Use it to inspect what address choices an application may receive through the system resolver.</p>
+<hr />
+<h2 id="112-6-etc-resolv-conf">112.6 <code>/etc/resolv.conf</code></h2>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>/etc/resolv.conf
+</code></pre></div>
+<p>This file may contain entries such as:</p>
+<div class="highlight"><pre><span></span><code>nameserver 192.0.2.53
+search lab.example
+options timeout:2 attempts:3
+</code></pre></div>
+<p>Possible fields:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nameserver</code></td>
+<td>Resolver address</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>Search-domain list</td>
+</tr>
+<tr>
+<td><code>options</code></td>
+<td>Resolver behavior controls</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="112-7-resolver-file-caution">112.7 Resolver-file caution</h2>
+<p>On modern Linux systems, <code>/etc/resolv.conf</code> may point to a local stub:</p>
+<div class="highlight"><pre><span></span><code>nameserver 127.0.0.53
+</code></pre></div>
+<p>This does not necessarily mean the actual upstream DNS server is local-only.</p>
+<p>It can mean:</p>
+<div class="highlight"><pre><span></span><code>Application
+    │
+    ▼
+Local resolver service at 127.0.0.53
+    │
+    ▼
+Upstream DNS server learned from network configuration
+</code></pre></div>
+<p>Inspect resolver-manager state to find the upstream servers.</p>
+<hr />
+<h2 id="112-8-resolvectl">112.8 <code>resolvectl</code></h2>
+<p>On systems using <code>systemd-resolved</code>:</p>
+<div class="highlight"><pre><span></span><code>resolvectl<span class="w"> </span>status
+</code></pre></div>
+<h3 id="what-it-does_2">What it does</h3>
+<p>Displays:</p>
+<ul>
+<li>Per-interface DNS servers</li>
+<li>Search domains</li>
+<li>Default DNS route</li>
+<li>Resolver protocols</li>
+<li>Current resolver state</li>
+</ul>
+<p>Query a name:</p>
+<div class="highlight"><pre><span></span><code>resolvectl<span class="w"> </span>query<span class="w"> </span>www.example.com
+</code></pre></div>
+<h3 id="why-it-is-useful_2">Why it is useful</h3>
+<p>It tests through the system resolver service rather than bypassing it.</p>
+<p>The command is not authoritative on systems that do not use <code>systemd-resolved</code>.</p>
+<hr />
+<h2 id="questions_8">Questions</h2>
+<ol>
+<li>Why can <code>dig</code> and an application return different addresses?</li>
+<li>What role does <code>/etc/nsswitch.conf</code> play?</li>
+<li>Why can <code>/etc/resolv.conf</code> list <code>127.0.0.53</code> rather than the upstream DNS server?</li>
+<li>When is <code>getent</code> more representative than a direct DNS query?</li>
+<li>How can a local <code>/etc/hosts</code> entry create a machine-specific failure?</li>
+<li>Why must the active resolver manager be identified before interpreting DNS configuration?</li>
+</ol>
+<hr />
+<h1 id="113-querying-dns-with-dig">113. Querying DNS with <code>dig</code></h1>
+<p><code>dig</code> is a DNS diagnostic tool commonly provided by BIND utilities.</p>
+<p>It performs DNS queries and displays protocol-level information.</p>
+<hr />
+<h2 id="113-1-basic-a-query">113.1 Basic A query</h2>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>www.example.com<span class="w"> </span>A
+</code></pre></div>
+<h3 id="what-it-does_3">What it does</h3>
+<p>Requests the A record for <code>www.example.com</code>.</p>
+<h3 id="why-it-is-useful_3">Why it is useful</h3>
+<p>It shows:</p>
+<ul>
+<li>Response status</li>
+<li>Flags</li>
+<li>Answer records</li>
+<li>TTL</li>
+<li>Responding server</li>
+<li>Query time</li>
+<li>Message size</li>
+</ul>
+<hr />
+<h2 id="113-2-aaaa-query">113.2 AAAA query</h2>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>www.example.com<span class="w"> </span>AAAA
+</code></pre></div>
+<p>This requests IPv6 address records.</p>
+<p>An empty answer does not necessarily mean the name does not exist.</p>
+<p>Check the response status.</p>
+<hr />
+<h2 id="113-3-compact-answer-output">113.3 Compact answer output</h2>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>+short<span class="w"> </span>www.example.com<span class="w"> </span>A
+</code></pre></div>
+<h3 id="what-it-does_4">What it does</h3>
+<p>Prints a compact answer without most diagnostic metadata.</p>
+<p>Conceptual output:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+</code></pre></div>
+<h3 id="caution">Caution</h3>
+<p><code>+short</code> hides important information such as:</p>
+<ul>
+<li>Response status</li>
+<li>Authority section</li>
+<li>Server used</li>
+<li>Flags</li>
+<li>Whether an alias chain exists</li>
+</ul>
+<p>Use full output when troubleshooting.</p>
+<hr />
+<h2 id="113-4-query-a-specific-resolver">113.4 Query a specific resolver</h2>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>@192.0.2.53<span class="w"> </span>www.example.com<span class="w"> </span>A
+</code></pre></div>
+<h3 id="what-it-does_5">What it does</h3>
+<p>Sends the query directly to DNS server <code>192.0.2.53</code>.</p>
+<h3 id="why-it-is-useful_4">Why it is useful</h3>
+<p>It allows comparison between resolvers.</p>
+<p>Example questions:</p>
+<ul>
+<li>Does the local resolver answer?</li>
+<li>Does another resolver return a different result?</li>
+<li>Is one cache stale?</li>
+<li>Is the intended server reachable?</li>
+</ul>
+<h3 id="important-distinction">Important distinction</h3>
+<p>This bypasses some normal system name-service behavior, such as <code>/etc/hosts</code>.</p>
+<hr />
+<h2 id="113-5-disable-recursion-request">113.5 Disable recursion request</h2>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>+norecurse<span class="w"> </span>@192.0.2.53<span class="w"> </span>www.example.com<span class="w"> </span>A
+</code></pre></div>
+<h3 id="what-it-does_6">What it does</h3>
+<p>Sends a query without requesting recursive resolution.</p>
+<h3 id="why-it-is-useful_5">Why it is useful</h3>
+<p>It helps determine whether the server:</p>
+<ul>
+<li>Has a cached answer</li>
+<li>Is authoritative</li>
+<li>Returns a referral</li>
+<li>Refuses non-recursive use</li>
+</ul>
+<p>Do not expect every recursive resolver to provide useful non-recursive responses to arbitrary clients.</p>
+<hr />
+<h2 id="113-6-trace-delegation">113.6 Trace delegation</h2>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>+trace<span class="w"> </span>www.example.com<span class="w"> </span>A
+</code></pre></div>
+<h3 id="what-it-does_7">What it does</h3>
+<p>Performs iterative-style resolution starting from root information.</p>
+<p>It displays the sequence through:</p>
+<ul>
+<li>Root</li>
+<li>Top-level domain</li>
+<li>Authoritative servers</li>
+</ul>
+<h3 id="why-it-is-useful_6">Why it is useful</h3>
+<p>It can help locate delegation or authoritative-data problems.</p>
+<h3 id="important-limitations">Important limitations</h3>
+<p><code>+trace</code>:</p>
+<ul>
+<li>Bypasses the normal recursive resolver path</li>
+<li>May behave differently from applications</li>
+<li>Requires direct DNS reachability to authoritative infrastructure</li>
+<li>Can fail where the normal recursive resolver still works</li>
+</ul>
+<p>Therefore, failure of <code>dig +trace</code> does not automatically prove normal client resolution is broken.</p>
+<hr />
+<h2 id="113-7-use-tcp">113.7 Use TCP</h2>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>+tcp<span class="w"> </span>www.example.com<span class="w"> </span>A
+</code></pre></div>
+<h3 id="what-it-does_8">What it does</h3>
+<p>Forces the DNS query over TCP port 53.</p>
+<h3 id="why-it-is-useful_7">Why it is useful</h3>
+<p>It helps compare UDP and TCP DNS behavior.</p>
+<p>Possible diagnosis:</p>
+<div class="highlight"><pre><span></span><code>UDP query fails
+TCP query succeeds
+</code></pre></div>
+<p>This may indicate:</p>
+<ul>
+<li>UDP path problem</li>
+<li>Large-response issue</li>
+<li>Resolver-specific behavior</li>
+<li>Packet-size or fragmentation problem</li>
+</ul>
+<hr />
+<h2 id="113-8-reverse-lookup">113.8 Reverse lookup</h2>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>-x<span class="w"> </span><span class="m">203</span>.0.113.20
+</code></pre></div>
+<h3 id="what-it-does_9">What it does</h3>
+<p>Constructs and queries the reverse DNS name.</p>
+<p>It requests a PTR record under <code>in-addr.arpa</code>.</p>
+<h3 id="why-it-is-useful_8">Why it is useful</h3>
+<p>It shows reverse-DNS configuration.</p>
+<p>It does not prove forward and reverse records match.</p>
+<hr />
+<h2 id="113-9-show-only-selected-sections">113.9 Show only selected sections</h2>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>www.example.com<span class="w"> </span>A<span class="w"> </span>+noall<span class="w"> </span>+answer
+</code></pre></div>
+<h3 id="what-it-does_10">What it does</h3>
+<p>Suppresses most output and prints the answer section.</p>
+<p>This retains more record context than <code>+short</code>, including TTL and record type.</p>
+<hr />
+<h2 id="113-10-understanding-common-dig-fields">113.10 Understanding common <code>dig</code> fields</h2>
+<p>Conceptual output:</p>
+<div class="highlight"><pre><span></span><code>;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NOERROR, id: 19254
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1
+
+;; QUESTION SECTION:
+;www.example.com.       IN      A
+
+;; ANSWER SECTION:
+www.example.com. 300    IN      A       203.0.113.20
+
+;; Query time: 18 msec
+;; SERVER: 192.0.2.53#53
+</code></pre></div>
+<p>Interpretation:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status: NOERROR</code></td>
+<td>Query processed successfully</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>DNS transaction identifier</td>
+</tr>
+<tr>
+<td><code>qr</code></td>
+<td>This is a response</td>
+</tr>
+<tr>
+<td><code>rd</code></td>
+<td>Recursion desired</td>
+</tr>
+<tr>
+<td><code>ra</code></td>
+<td>Recursion available</td>
+</tr>
+<tr>
+<td><code>ANSWER: 1</code></td>
+<td>One answer record</td>
+</tr>
+<tr>
+<td><code>300</code></td>
+<td>Remaining TTL</td>
+</tr>
+<tr>
+<td><code>Query time</code></td>
+<td>Tool-observed lookup duration</td>
+</tr>
+<tr>
+<td><code>SERVER</code></td>
+<td>Resolver that answered</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="113-11-safety">113.11 Safety</h2>
+<p>Ordinary single DNS queries are low impact.</p>
+<p>Avoid:</p>
+<ul>
+<li>High-rate automated queries</li>
+<li>Large-scale enumeration</li>
+<li>Querying systems without authorization</li>
+<li>Treating DNS data as proof of service ownership</li>
+</ul>
+<hr />
+<h2 id="questions_9">Questions</h2>
+<ol>
+<li>What does <code>dig @server</code> bypass?</li>
+<li>Why is <code>+short</code> insufficient for many failures?</li>
+<li>What does <code>+tcp</code> help isolate?</li>
+<li>Why can <code>dig +trace</code> fail when normal application resolution works?</li>
+<li>What is the difference between <code>NOERROR</code> and having an answer record?</li>
+<li>Which field shows the resolver that answered the query?</li>
+<li>Why should reverse lookup results not be treated as proof of identity?</li>
+</ol>
+<hr />
+<h1 id="114-capturing-dns-traffic">114. Capturing DNS Traffic</h1>
+<h2 id="114-1-basic-dns-capture">114.1 Basic DNS capture</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>eth0<span class="w"> </span><span class="s1">'port 53'</span>
+</code></pre></div>
+<h3 id="what-it-does_11">What it does</h3>
+<p>Captures UDP and TCP traffic using port 53.</p>
+<h3 id="why-it-is-useful_9">Why it is useful</h3>
+<p>It can show:</p>
+<ul>
+<li>Query destination</li>
+<li>Query type</li>
+<li>Response status</li>
+<li>Answer records</li>
+<li>UDP retries</li>
+<li>TCP fallback</li>
+</ul>
+<hr />
+<h2 id="114-2-udp-only-capture">114.2 UDP-only capture</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>eth0<span class="w"> </span><span class="s1">'udp port 53'</span>
+</code></pre></div>
+<p>This is useful for ordinary stub-to-resolver queries.</p>
+<hr />
+<h2 id="114-3-tcp-only-capture">114.3 TCP-only capture</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>eth0<span class="w"> </span><span class="s1">'tcp port 53'</span>
+</code></pre></div>
+<p>This can reveal:</p>
+<ul>
+<li>TCP handshake</li>
+<li>DNS query over TCP</li>
+<li>Complete response</li>
+<li>Connection closure</li>
+</ul>
+<hr />
+<h2 id="114-4-verbose-capture">114.4 Verbose capture</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span><span class="s1">'port 53'</span>
+</code></pre></div>
+<p>The <code>-v</code> flag requests more DNS detail.</p>
+<p>Conceptual output:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10.53000 &gt; 192.0.2.53.53:
+12345+ A? www.example.com.
+
+192.0.2.53.53 &gt; 192.0.2.10.53000:
+12345 1/0/0 A 203.0.113.20
+</code></pre></div>
+<p>Interpretation:</p>
+<div class="highlight"><pre><span></span><code>12345
+</code></pre></div>
+<p>Transaction identifier.</p>
+<div class="highlight"><pre><span></span><code>+
+</code></pre></div>
+<p>Recursion desired in common <code>tcpdump</code> display conventions.</p>
+<div class="highlight"><pre><span></span><code>A?
+</code></pre></div>
+<p>A-record question.</p>
+<div class="highlight"><pre><span></span><code>1/0/0
+</code></pre></div>
+<p>Counts corresponding to response sections in the tool's display.</p>
+<p>Exact formatting varies.</p>
+<hr />
+<h2 id="114-5-capture-on-the-correct-interface">114.5 Capture on the correct interface</h2>
+<p>If the system uses a local stub resolver at:</p>
+<div class="highlight"><pre><span></span><code>127.0.0.53
+</code></pre></div>
+<p>the application-to-stub query travels over loopback.</p>
+<p>The stub-to-upstream query travels over a physical or virtual network interface.</p>
+<p>You may need separate captures:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>lo<span class="w"> </span><span class="s1">'port 53'</span>
+</code></pre></div>
+<p>and:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>eth0<span class="w"> </span><span class="s1">'port 53'</span>
+</code></pre></div>
+<p>A capture on only <code>eth0</code> may not show the application's direct query to the local stub.</p>
+<hr />
+<h2 id="114-6-capture-across-linux-interfaces">114.6 Capture across Linux interfaces</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>any<span class="w"> </span><span class="s1">'port 53'</span>
+</code></pre></div>
+<h3 id="why-it-is-useful_10">Why it is useful</h3>
+<p>It observes DNS traffic across multiple interfaces.</p>
+<h3 id="limitation">Limitation</h3>
+<p>The Linux <code>any</code> capture interface does not present ordinary Ethernet framing in exactly the same way as capturing a specific Ethernet interface.</p>
+<p>Use a specific interface when link-layer details matter.</p>
+<hr />
+<h2 id="114-7-save-a-dns-capture">114.7 Save a DNS capture</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>any<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-w<span class="w"> </span>dns-test.pcap<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'port 53'</span>
+</code></pre></div>
+<p>Read it:</p>
+<div class="highlight"><pre><span></span><code>tcpdump<span class="w"> </span>-nr<span class="w"> </span>dns-test.pcap
+</code></pre></div>
+<h3 id="safety">Safety</h3>
+<p>DNS captures expose:</p>
+<ul>
+<li>Hostnames users access</li>
+<li>Internal domain names</li>
+<li>Resolver addresses</li>
+<li>Timing and query patterns</li>
+<li>Service-discovery information</li>
+</ul>
+<p>Treat DNS captures as sensitive metadata.</p>
+<hr />
+<h1 id="115-dns-failure-categories">115. DNS Failure Categories</h1>
+<h2 id="115-1-no-configured-resolver">115.1 No configured resolver</h2>
+<p>Symptoms:</p>
+<ul>
+<li>Direct IP connections work</li>
+<li>Hostname lookup fails immediately or after local attempts</li>
+<li>Resolver configuration contains no usable DNS server</li>
+</ul>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>/etc/resolv.conf
+resolvectl<span class="w"> </span>status
+</code></pre></div>
+<p>Use whichever resolver manager applies.</p>
+<hr />
+<h2 id="115-2-configured-resolver-is-unreachable">115.2 Configured resolver is unreachable</h2>
+<p>Example configuration:</p>
+<div class="highlight"><pre><span></span><code>nameserver 192.0.2.53
+</code></pre></div>
+<p>But route lookup fails:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">192</span>.0.2.53
+</code></pre></div>
+<p>or neighbor resolution remains incomplete.</p>
+<p>Result:</p>
+<div class="highlight"><pre><span></span><code>DNS query cannot reach resolver
+</code></pre></div>
+<p>This is a routing or local-link failure affecting DNS, not necessarily a DNS protocol failure.</p>
+<hr />
+<h2 id="115-3-query-leaves-no-response-returns">115.3 Query leaves, no response returns</h2>
+<p>Packet capture:</p>
+<div class="highlight"><pre><span></span><code>Client → resolver: query
+Client → resolver: retry
+No response
+</code></pre></div>
+<p>Possible causes:</p>
+<ul>
+<li>Resolver offline</li>
+<li>Wrong resolver address</li>
+<li>Forward path loss</li>
+<li>Return path loss</li>
+<li>Resolver not listening</li>
+<li>UDP path problem</li>
+<li>Resolver overloaded</li>
+<li>Query silently discarded</li>
+</ul>
+<p>Test TCP separately:</p>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>+tcp<span class="w"> </span>@192.0.2.53<span class="w"> </span>www.example.com<span class="w"> </span>A
+</code></pre></div>
+<hr />
+<h2 id="115-4-servfail">115.4 SERVFAIL</h2>
+<p>A response contains:</p>
+<div class="highlight"><pre><span></span><code>status: SERVFAIL
+</code></pre></div>
+<p>This means the server could not complete the query.</p>
+<p>Possible causes include:</p>
+<ul>
+<li>Upstream resolution failure</li>
+<li>Broken delegation</li>
+<li>Authoritative server failure</li>
+<li>Validation failure</li>
+<li>Resolver internal error</li>
+<li>Timeout contacting required servers</li>
+</ul>
+<p>SERVFAIL differs from NXDOMAIN.</p>
+<p>The server is not saying that the name definitely does not exist.</p>
+<hr />
+<h2 id="115-5-nxdomain">115.5 NXDOMAIN</h2>
+<p>Response:</p>
+<div class="highlight"><pre><span></span><code>status: NXDOMAIN
+</code></pre></div>
+<p>Meaning:</p>
+<div class="highlight"><pre><span></span><code>The queried name does not exist according to DNS.
+</code></pre></div>
+<p>Possible reasons:</p>
+<ul>
+<li>Typo</li>
+<li>Missing record owner name</li>
+<li>Incorrect search-domain expansion</li>
+<li>Stale negative cache</li>
+<li>Wrong DNS view or resolver environment</li>
+<li>Domain configuration error</li>
+</ul>
+<p>At this level, check the exact FQDN being queried.</p>
+<hr />
+<h2 id="115-6-empty-answer">115.6 Empty answer</h2>
+<p>Response:</p>
+<div class="highlight"><pre><span></span><code>status: NOERROR
+ANSWER: 0
+</code></pre></div>
+<p>Possible interpretation:</p>
+<ul>
+<li>The name exists</li>
+<li>Requested record type does not exist</li>
+</ul>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>A record exists
+AAAA record absent
+</code></pre></div>
+<p>Do not label every empty answer as NXDOMAIN.</p>
+<hr />
+<h2 id="115-7-stale-cache">115.7 Stale cache</h2>
+<p>One resolver returns:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+</code></pre></div>
+<p>Another returns:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.40
+</code></pre></div>
+<p>Possible causes:</p>
+<ul>
+<li>Different cache ages</li>
+<li>Authoritative record recently changed</li>
+<li>Different resolver policies</li>
+<li>Multiple valid records</li>
+<li>Different DNS data sources</li>
+</ul>
+<p>Compare:</p>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>@resolver1<span class="w"> </span>name<span class="w"> </span>A
+dig<span class="w"> </span>@resolver2<span class="w"> </span>name<span class="w"> </span>A
+dig<span class="w"> </span>@authoritative-server<span class="w"> </span>name<span class="w"> </span>A
+</code></pre></div>
+<p>Only query authoritative servers where appropriate and authorized.</p>
+<hr />
+<h2 id="115-8-local-override">115.8 Local override</h2>
+<p>Symptoms:</p>
+<div class="highlight"><pre><span></span><code>dig returns expected IP
+Application uses another IP
+</code></pre></div>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>getent<span class="w"> </span>ahosts<span class="w"> </span>name
+grep<span class="w"> </span>-n<span class="w"> </span><span class="s1">'name'</span><span class="w"> </span>/etc/hosts
+</code></pre></div>
+<p>The application may use <code>/etc/hosts</code> or another name-service source.</p>
+<hr />
+<h2 id="115-9-search-domain-surprise">115.9 Search-domain surprise</h2>
+<p>Application requests:</p>
+<div class="highlight"><pre><span></span><code>server
+</code></pre></div>
+<p>Resolver tries:</p>
+<div class="highlight"><pre><span></span><code>server.lab.example
+server.department.example
+</code></pre></div>
+<p>The wrong short-name result may be returned.</p>
+<p>Use the full name:</p>
+<div class="highlight"><pre><span></span><code>server.example.com.
+</code></pre></div>
+<p>when exact behavior matters.</p>
+<hr />
+<h2 id="115-10-udp-fails-tcp-succeeds">115.10 UDP fails, TCP succeeds</h2>
+<p>Observation:</p>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>@192.0.2.53<span class="w"> </span>name<span class="w"> </span>A
+</code></pre></div>
+<p>fails, but:</p>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>+tcp<span class="w"> </span>@192.0.2.53<span class="w"> </span>name<span class="w"> </span>A
+</code></pre></div>
+<p>succeeds.</p>
+<p>Possible causes:</p>
+<ul>
+<li>UDP packet loss</li>
+<li>UDP port 53 path issue</li>
+<li>Fragmentation or response-size problem</li>
+<li>Resolver or network handling difference</li>
+<li>EDNS incompatibility</li>
+</ul>
+<p>This is a transport-path distinction, not a name-data distinction.</p>
+<hr />
+<h2 id="115-11-resolution-succeeds-connection-fails">115.11 Resolution succeeds, connection fails</h2>
+<p>DNS returns:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+</code></pre></div>
+<p>But TCP connection times out.</p>
+<p>The DNS stage succeeded.</p>
+<p>Continue with:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">203</span>.0.113.20
+nc<span class="w"> </span>-vz<span class="w"> </span><span class="m">203</span>.0.113.20<span class="w"> </span><span class="m">443</span>
+sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>eth0<span class="w"> </span><span class="s1">'host 203.0.113.20 and tcp port 443'</span>
+</code></pre></div>
+<p>Do not repeatedly change DNS settings when the transport path is the failing stage.</p>
+<hr />
+<h2 id="115-12-one-address-family-fails">115.12 One address family fails</h2>
+<p>DNS returns:</p>
+<div class="highlight"><pre><span></span><code>A:    203.0.113.20
+AAAA: 2001:db8:9999:20::80
+</code></pre></div>
+<p>IPv6 path is broken but IPv4 works.</p>
+<p>Symptoms may include delay before IPv4 fallback.</p>
+<p>Test explicitly:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-4<span class="w"> </span>-v<span class="w"> </span>https://www.example.com/
+curl<span class="w"> </span>-6<span class="w"> </span>-v<span class="w"> </span>https://www.example.com/
+</code></pre></div>
+<p>This is an address-selection or connectivity issue after DNS returned valid records.</p>
+<hr />
+<h2 id="questions_10">Questions</h2>
+<ol>
+<li>What evidence distinguishes resolver unreachability from NXDOMAIN?</li>
+<li>Why does SERVFAIL not mean the domain definitely does not exist?</li>
+<li>How can a local hosts-file entry override a correct DNS response?</li>
+<li>What does UDP failure with TCP success suggest?</li>
+<li>Why can valid A and AAAA records still produce slow application startup?</li>
+<li>How do you distinguish an empty answer from NXDOMAIN?</li>
+<li>Why should the exact queried FQDN be inspected when search domains are configured?</li>
+</ol>
+<hr />
+<h1 id="116-dns-troubleshooting-workflow">116. DNS Troubleshooting Workflow</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>The browser reports that www.example.com cannot be reached.
+</code></pre></div>
+<p>Do not begin by assuming DNS is responsible.</p>
+<p>Follow the data flow.</p>
+<hr />
+<h2 id="step-1-check-system-level-resolution">Step 1: Check system-level resolution</h2>
+<div class="highlight"><pre><span></span><code>getent<span class="w"> </span>ahosts<span class="w"> </span>www.example.com
+</code></pre></div>
+<h3 id="possible-result">Possible result</h3>
+<p>Addresses appear.</p>
+<p>This indicates the system resolver returned address information.</p>
+<p>Move to route and transport testing.</p>
+<h3 id="no-result">No result</h3>
+<p>Continue into resolver diagnosis.</p>
+<hr />
+<h2 id="step-2-check-local-name-service-configuration">Step 2: Check local name-service configuration</h2>
+<div class="highlight"><pre><span></span><code>grep<span class="w"> </span><span class="s1">'^hosts:'</span><span class="w"> </span>/etc/nsswitch.conf
+</code></pre></div>
+<p>Then inspect local overrides:</p>
+<div class="highlight"><pre><span></span><code>grep<span class="w"> </span>-n<span class="w"> </span><span class="s1">'www\.example\.com'</span><span class="w"> </span>/etc/hosts
+</code></pre></div>
+<h3 id="safety_1">Safety</h3>
+<p>These commands only read configuration.</p>
+<hr />
+<h2 id="step-3-inspect-resolver-configuration">Step 3: Inspect resolver configuration</h2>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>/etc/resolv.conf
+</code></pre></div>
+<p>On <code>systemd-resolved</code> systems:</p>
+<div class="highlight"><pre><span></span><code>resolvectl<span class="w"> </span>status
+</code></pre></div>
+<p>Identify:</p>
+<ul>
+<li>Resolver address</li>
+<li>Interface</li>
+<li>Search domains</li>
+<li>Whether a local stub is used</li>
+</ul>
+<hr />
+<h2 id="step-4-test-the-configured-resolver-directly">Step 4: Test the configured resolver directly</h2>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>@192.0.2.53<span class="w"> </span>www.example.com<span class="w"> </span>A
+dig<span class="w"> </span>@192.0.2.53<span class="w"> </span>www.example.com<span class="w"> </span>AAAA
+</code></pre></div>
+<p>Replace the address with the actual configured resolver.</p>
+<p>Classify:</p>
+<ul>
+<li><code>NOERROR</code> with answers</li>
+<li><code>NOERROR</code> without requested records</li>
+<li><code>NXDOMAIN</code></li>
+<li><code>SERVFAIL</code></li>
+<li>Timeout</li>
+<li>Connection error</li>
+</ul>
+<hr />
+<h2 id="step-5-verify-route-to-resolver">Step 5: Verify route to resolver</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">192</span>.0.2.53
+</code></pre></div>
+<p>For IPv6 resolver:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">2001</span>:db8:1234:10::53
+</code></pre></div>
+<p>Confirm:</p>
+<ul>
+<li>Outgoing interface</li>
+<li>Source address</li>
+<li>Next hop</li>
+</ul>
+<hr />
+<h2 id="step-6-verify-local-neighbor-resolution">Step 6: Verify local neighbor resolution</h2>
+<p>For a directly connected IPv4 resolver:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>neighbor<span class="w"> </span>show<span class="w"> </span><span class="m">192</span>.0.2.53
+</code></pre></div>
+<p>For IPv6:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>neighbor<span class="w"> </span>show<span class="w"> </span><span class="m">2001</span>:db8:1234:10::53
+</code></pre></div>
+<p>An incomplete entry means DNS packets cannot reach the local resolver at the link layer.</p>
+<hr />
+<h2 id="step-7-capture-the-query">Step 7: Capture the query</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>any<span class="w"> </span><span class="s1">'port 53'</span>
+</code></pre></div>
+<p>Run the lookup again.</p>
+<p>Observe:</p>
+<h3 id="no-query-appears">No query appears</h3>
+<p>Possible causes:</p>
+<ul>
+<li>Application cache</li>
+<li>Local hosts-file answer</li>
+<li>Application did not perform lookup</li>
+<li>Capture filter/interface mismatch</li>
+<li>Different resolver transport</li>
+</ul>
+<h3 id="query-appears-no-response">Query appears, no response</h3>
+<p>Investigate resolver reachability and return path.</p>
+<h3 id="error-response-appears">Error response appears</h3>
+<p>Interpret DNS response code.</p>
+<h3 id="valid-response-appears">Valid response appears</h3>
+<p>The failure is later in the application flow.</p>
+<hr />
+<h2 id="step-8-compare-udp-and-tcp">Step 8: Compare UDP and TCP</h2>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>@192.0.2.53<span class="w"> </span>www.example.com<span class="w"> </span>A
+dig<span class="w"> </span>+tcp<span class="w"> </span>@192.0.2.53<span class="w"> </span>www.example.com<span class="w"> </span>A
+</code></pre></div>
+<p>This isolates transport-specific behavior.</p>
+<hr />
+<h2 id="step-9-compare-system-resolver-and-direct-dns">Step 9: Compare system resolver and direct DNS</h2>
+<div class="highlight"><pre><span></span><code>getent<span class="w"> </span>ahosts<span class="w"> </span>www.example.com
+dig<span class="w"> </span>www.example.com<span class="w"> </span>A
+dig<span class="w"> </span>www.example.com<span class="w"> </span>AAAA
+</code></pre></div>
+<p>Different results suggest:</p>
+<ul>
+<li>Local override</li>
+<li>Resolver-manager cache</li>
+<li>Search-domain behavior</li>
+<li>Application-specific cache</li>
+<li>Different lookup APIs</li>
+</ul>
+<hr />
+<h2 id="step-10-continue-after-successful-resolution">Step 10: Continue after successful resolution</h2>
+<p>Suppose DNS returns:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+</code></pre></div>
+<p>Check route:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">203</span>.0.113.20
+</code></pre></div>
+<p>Check TCP:</p>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-vz<span class="w"> </span><span class="m">203</span>.0.113.20<span class="w"> </span><span class="m">443</span>
+</code></pre></div>
+<p>Check full application flow:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>https://www.example.com/
+</code></pre></div>
+<hr />
+<h1 id="117-worked-failure-scenarios">117. Worked Failure Scenarios</h1>
+<h2 id="117-1-scenario-ip-works-hostname-fails">117.1 Scenario: IP works, hostname fails</h2>
+<p>Observation:</p>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">203</span>.0.113.20
+</code></pre></div>
+<p>succeeds.</p>
+<div class="highlight"><pre><span></span><code>getent<span class="w"> </span>hosts<span class="w"> </span>www.example.com
+</code></pre></div>
+<p>fails.</p>
+<p>Interpretation:</p>
+<ul>
+<li>Some IP connectivity exists</li>
+<li>Name resolution fails</li>
+<li>Investigate resolver configuration, route to DNS server, and DNS responses</li>
+</ul>
+<p>Do not conclude that all networking works merely because one IP responds.</p>
+<hr />
+<h2 id="117-2-scenario-dns-query-receives-nxdomain">117.2 Scenario: DNS query receives NXDOMAIN</h2>
+<p>Capture:</p>
+<div class="highlight"><pre><span></span><code>Client → Resolver: A www.exmaple.com
+Resolver → Client: NXDOMAIN
+</code></pre></div>
+<p>Notice the typo:</p>
+<div class="highlight"><pre><span></span><code>exmaple
+</code></pre></div>
+<p>The resolver is reachable and responded correctly.</p>
+<p>The failure is in the queried name or authoritative data.</p>
+<hr />
+<h2 id="117-3-scenario-dns-response-arrives-browser-still-times-out">117.3 Scenario: DNS response arrives, browser still times out</h2>
+<p>Capture:</p>
+<div class="highlight"><pre><span></span><code>DNS response:
+www.example.com A 203.0.113.20
+
+Then:
+Repeated TCP SYN to 203.0.113.20:443
+No SYN-ACK
+</code></pre></div>
+<p>Interpretation:</p>
+<ul>
+<li>DNS succeeded</li>
+<li>Browser selected <code>203.0.113.20</code></li>
+<li>TCP connection failed</li>
+</ul>
+<p>Investigate routing, path, destination, or service reachability.</p>
+<hr />
+<h2 id="117-4-scenario-dig-works-application-fails">117.4 Scenario: <code>dig</code> works, application fails</h2>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>www.example.com<span class="w"> </span>A
+</code></pre></div>
+<p>returns an address.</p>
+<p>Application reports name-resolution failure.</p>
+<p>Possible causes:</p>
+<ul>
+<li>Application uses another resolver API</li>
+<li>Application sandbox has different network access</li>
+<li>Local name-service rules differ</li>
+<li>Application cached an earlier failure</li>
+<li>Application requests AAAA only or uses another hostname</li>
+<li>Proxy configuration changes the lookup path</li>
+</ul>
+<p>Capture and inspect the exact name requested by the application.</p>
+<hr />
+<h2 id="117-5-scenario-delayed-web-connection">117.5 Scenario: delayed web connection</h2>
+<p>DNS returns both:</p>
+<div class="highlight"><pre><span></span><code>AAAA 2001:db8:9999:20::80
+A    203.0.113.20
+</code></pre></div>
+<p>IPv6 connection attempt stalls.</p>
+<p>IPv4 later succeeds.</p>
+<p>Evidence:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-6<span class="w"> </span>-v<span class="w"> </span>https://www.example.com/
+</code></pre></div>
+<p>fails or delays.</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-4<span class="w"> </span>-v<span class="w"> </span>https://www.example.com/
+</code></pre></div>
+<p>succeeds.</p>
+<p>The problem is not necessarily DNS. DNS correctly provided both addresses.</p>
+<p>Investigate IPv6 routing and path health.</p>
+<hr />
+<h2 id="117-6-scenario-recent-record-change-appears-inconsistent">117.6 Scenario: recent record change appears inconsistent</h2>
+<p>Authoritative data now contains:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.40
+</code></pre></div>
+<p>Some clients still receive:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+</code></pre></div>
+<p>Check remaining TTL:</p>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>www.example.com<span class="w"> </span>A
+</code></pre></div>
+<p>Compare resolvers:</p>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>@resolver1<span class="w"> </span>www.example.com<span class="w"> </span>A
+dig<span class="w"> </span>@resolver2<span class="w"> </span>www.example.com<span class="w"> </span>A
+</code></pre></div>
+<p>Likely cause:</p>
+<ul>
+<li>Valid caches populated before the change</li>
+</ul>
+<p>Wait for expiration or apply an appropriate migration strategy rather than repeatedly flushing one client.</p>
+<hr />
+<h2 id="117-7-scenario-large-dns-response-fails">117.7 Scenario: large DNS response fails</h2>
+<p>Small A query succeeds.</p>
+<p>A larger query times out over UDP.</p>
+<p>TCP query succeeds:</p>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>+tcp<span class="w"> </span>name.example<span class="w"> </span>TYPE
+</code></pre></div>
+<p>Possible causes:</p>
+<ul>
+<li>UDP response fragmentation</li>
+<li>Path MTU issue</li>
+<li>EDNS handling problem</li>
+<li>Large UDP response loss</li>
+</ul>
+<p>Capture:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>any<span class="w"> </span><span class="s1">'port 53 or icmp or icmp6'</span>
+</code></pre></div>
+<p>Look for:</p>
+<ul>
+<li>Truncation</li>
+<li>Fragments</li>
+<li>ICMP fragmentation-needed</li>
+<li>ICMPv6 Packet Too Big</li>
+<li>Repeated queries</li>
+</ul>
+<hr />
+<h2 id="questions_11">Questions</h2>
+<ol>
+<li>Which scenario proves that the recursive resolver is reachable?</li>
+<li>Why is an NXDOMAIN response often more informative than a timeout?</li>
+<li>How can DNS succeed while a browser remains unable to connect?</li>
+<li>Why can a correct AAAA record expose a broken IPv6 path?</li>
+<li>What evidence supports a stale-cache explanation after a DNS change?</li>
+<li>Why should large-response failures be tested with TCP?</li>
+<li>How can application caching hide DNS packets from a capture?</li>
+</ol>
+<hr />
+<h1 id="118-reverse-dns">118. Reverse DNS</h1>
+<h2 id="118-1-forward-versus-reverse-lookup">118.1 Forward versus reverse lookup</h2>
+<h3 id="forward-lookup">Forward lookup</h3>
+<div class="highlight"><pre><span></span><code>Name → Address
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>server.example.com → 203.0.113.20
+</code></pre></div>
+<h3 id="reverse-lookup">Reverse lookup</h3>
+<div class="highlight"><pre><span></span><code>Address-derived DNS name → Hostname
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20 → server.example.com
+</code></pre></div>
+<p>These mappings are configured independently.</p>
+<hr />
+<h2 id="118-2-ipv4-reverse-namespace">118.2 IPv4 reverse namespace</h2>
+<p>IPv4 reverse queries use:</p>
+<div class="highlight"><pre><span></span><code>in-addr.arpa
+</code></pre></div>
+<p>Address:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+</code></pre></div>
+<p>Query name:</p>
+<div class="highlight"><pre><span></span><code>20.113.0.203.in-addr.arpa.
+</code></pre></div>
+<p>The octets are reversed because DNS hierarchy is organized from least specific to most specific when read right to left.</p>
+<hr />
+<h2 id="118-3-ipv6-reverse-namespace">118.3 IPv6 reverse namespace</h2>
+<p>IPv6 reverse queries use:</p>
+<div class="highlight"><pre><span></span><code>ip6.arpa
+</code></pre></div>
+<p>Each hexadecimal nibble is reversed and separated by dots.</p>
+<p>For a full IPv6 address, this produces a long reverse-query name.</p>
+<p>Tools such as <code>dig -x</code> construct it automatically.</p>
+<hr />
+<h2 id="118-4-forward-confirmed-reverse-dns">118.4 Forward-confirmed reverse DNS</h2>
+<p>A reverse lookup may return a hostname:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20 → server.example.com
+</code></pre></div>
+<p>A forward lookup can then check:</p>
+<div class="highlight"><pre><span></span><code>server.example.com → 203.0.113.20
+</code></pre></div>
+<p>Matching results provide stronger consistency evidence than PTR alone.</p>
+<p>They still do not authenticate the service.</p>
+<hr />
+<h2 id="118-5-uses-of-reverse-dns">118.5 Uses of reverse DNS</h2>
+<p>Reverse DNS may be used for:</p>
+<ul>
+<li>Log presentation</li>
+<li>Diagnostics</li>
+<li>Service policy</li>
+<li>Mail-system reputation checks</li>
+<li>Human-readable host identification</li>
+</ul>
+<p>It should not be treated as a secure identity mechanism.</p>
+<hr />
+<h2 id="questions_12">Questions</h2>
+<ol>
+<li>Why are forward and reverse DNS configured independently?</li>
+<li>Why are IPv4 octets reversed under <code>in-addr.arpa</code>?</li>
+<li>What does forward-confirmed reverse DNS check?</li>
+<li>Why does matching forward and reverse DNS not authenticate a server?</li>
+<li>Which command can construct a reverse query automatically?</li>
+</ol>
+<hr />
+<h1 id="119-dns-and-application-address-selection">119. DNS and Application Address Selection</h1>
+<h2 id="119-1-resolver-returns-candidates">119.1 Resolver returns candidates</h2>
+<p>Suppose DNS returns:</p>
+<div class="highlight"><pre><span></span><code>A records:
+203.0.113.20
+198.51.100.40
+
+AAAA records:
+2001:db8:9999:20::80
+2001:db8:9999:30::80
+</code></pre></div>
+<p>The resolver has returned possible destination addresses.</p>
+<p>It has not chosen the final successful connection.</p>
+<hr />
+<h2 id="119-2-application-or-system-chooses-an-address">119.2 Application or system chooses an address</h2>
+<p>Selection may consider:</p>
+<ul>
+<li>IPv4 versus IPv6</li>
+<li>Address ordering policy</li>
+<li>Route availability</li>
+<li>Previous connection success</li>
+<li>Connection timing</li>
+<li>Application behavior</li>
+<li>Resolver order</li>
+<li>Per-address failures</li>
+</ul>
+<p>The first record displayed by a DNS tool is not guaranteed to be the first or only address used by the application.</p>
+<hr />
+<h2 id="119-3-multiple-address-attempts">119.3 Multiple address attempts</h2>
+<p>A connection process may behave conceptually as:</p>
+<div class="highlight"><pre><span></span><code>Receive IPv6 and IPv4 candidates
+        │
+        ├── Try IPv6 candidate
+        ├── Start IPv4 candidate after controlled delay
+        └── Use the connection that succeeds suitably
+</code></pre></div>
+<p>This reduces long delays when one address family is partially broken.</p>
+<p>Exact behavior varies.</p>
+<hr />
+<h2 id="119-4-dns-round-robin-misconception">119.4 DNS round-robin misconception</h2>
+<p>When several records are returned, their order may vary.</p>
+<p>This can distribute some clients across addresses, but it does not guarantee:</p>
+<ul>
+<li>Equal load</li>
+<li>Server health checking</li>
+<li>Session persistence</li>
+<li>Geographic optimization</li>
+<li>Immediate failure avoidance</li>
+</ul>
+<p>DNS supplies records. Application and infrastructure behavior determine how they are used.</p>
+<hr />
+<h2 id="119-5-dns-record-versus-connection-endpoint">119.5 DNS record versus connection endpoint</h2>
+<p>A name may resolve through a CNAME chain:</p>
+<div class="highlight"><pre><span></span><code>www.example.com
+        │
+        ▼
+service.example.net
+        │
+        ▼
+203.0.113.20
+</code></pre></div>
+<p>The browser may connect to:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:443
+</code></pre></div>
+<p>while still treating the application hostname as:</p>
+<div class="highlight"><pre><span></span><code>www.example.com
+</code></pre></div>
+<p>This distinction matters for protocols that carry the original hostname at the application layer.</p>
+<hr />
+<h2 id="questions_13">Questions</h2>
+<ol>
+<li>Why is the first DNS address not guaranteed to be the address an application ultimately uses?</li>
+<li>What happens when IPv6 is returned but the IPv6 path is impaired?</li>
+<li>Why does rotating DNS record order not guarantee balanced server load?</li>
+<li>How can the connection IP differ from the application hostname?</li>
+<li>Which layer decides whether a returned address is actually reachable?</li>
+</ol>
+<hr />
+<h1 id="120-dns-security-and-privacy-considerations-at-this-level">120. DNS Security and Privacy Considerations at This Level</h1>
+<p>Advanced DNS security architecture is outside the requested scope, but several foundational limits must be understood.</p>
+<h2 id="120-1-traditional-dns-is-normally-unencrypted">120.1 Traditional DNS is normally unencrypted</h2>
+<p>Traditional DNS over UDP or TCP port 53 does not inherently encrypt the query.</p>
+<p>Observers on relevant network paths may learn:</p>
+<ul>
+<li>Queried domain names</li>
+<li>Resolver addresses</li>
+<li>Query timing</li>
+<li>Response data</li>
+</ul>
+<p>Application payload encryption does not automatically hide all prior DNS activity.</p>
+<hr />
+<h2 id="120-2-dns-answers-are-data-not-authentication">120.2 DNS answers are data, not authentication</h2>
+<p>A DNS answer associates a name with records.</p>
+<p>It does not by itself prove:</p>
+<ul>
+<li>The server controls the intended application</li>
+<li>The response was not altered</li>
+<li>The application connection is encrypted</li>
+<li>The returned service is trustworthy</li>
+</ul>
+<p>Higher-layer mechanisms may provide authentication and encryption.</p>
+<hr />
+<h2 id="120-3-encrypted-dns-transports">120.3 Encrypted DNS transports</h2>
+<p>DNS can be carried through encrypted mechanisms such as:</p>
+<ul>
+<li>DNS over TLS</li>
+<li>DNS over HTTPS</li>
+</ul>
+<p>These protect transport between the client and the chosen resolver.</p>
+<p>They do not remove the need for the resolver to perform DNS resolution.</p>
+<p>Detailed policy and deployment are outside this scope.</p>
+<hr />
+<h2 id="120-4-privacy-boundary-changes">120.4 Privacy boundary changes</h2>
+<p>With traditional DNS:</p>
+<div class="highlight"><pre><span></span><code>Local network may observe client DNS queries
+</code></pre></div>
+<p>With an encrypted resolver transport:</p>
+<div class="highlight"><pre><span></span><code>Local network sees encrypted connection to resolver
+Resolver still sees queries
+</code></pre></div>
+<p>Encryption changes who can observe the queries; it does not make resolution anonymous.</p>
+<hr />
+<h2 id="120-5-cache-poisoning-concept">120.5 Cache poisoning concept</h2>
+<p>A resolver must associate responses with legitimate outstanding queries.</p>
+<p>Incorrectly accepted forged data could place false records in cache.</p>
+<p>Modern resolvers use multiple matching and validation techniques.</p>
+<p>Detailed attack mechanics and DNSSEC are outside the requested non-advanced scope.</p>
+<p>The practical lesson is:</p>
+<div class="highlight"><pre><span></span><code>A cached answer can affect many later clients.
+</code></pre></div>
+<hr />
+<h2 id="120-6-performance-considerations">120.6 Performance considerations</h2>
+<p>DNS performance depends on:</p>
+<ul>
+<li>Cache hit versus cache miss</li>
+<li>Resolver latency</li>
+<li>Number of CNAME steps</li>
+<li>UDP retries</li>
+<li>TCP fallback</li>
+<li>IPv4/IPv6 resolver reachability</li>
+<li>Authoritative-server response time</li>
+<li>Search-domain expansion</li>
+</ul>
+<p>A slow DNS lookup can delay application startup before any TCP connection begins.</p>
+<hr />
+<h1 id="121-complete-dns-to-tcp-website-walkthrough">121. Complete DNS-to-TCP Website Walkthrough</h1>
+<p>Assume the user enters:</p>
+<div class="highlight"><pre><span></span><code>https://www.example.com/
+</code></pre></div>
+<p>Client state:</p>
+<div class="highlight"><pre><span></span><code>Client IP:       192.0.2.10/24
+Gateway:         192.0.2.1
+DNS resolver:    192.0.2.53
+Resolver MAC:    52:54:00:00:00:53
+Gateway MAC:     52:54:00:00:00:01
+Web server IP:   203.0.113.20
+</code></pre></div>
+<hr />
+<h2 id="stage-1-browser-parses-the-url">Stage 1: Browser parses the URL</h2>
+<p>The browser identifies:</p>
+<div class="highlight"><pre><span></span><code>Scheme:   https
+Hostname: www.example.com
+Port:     443 by scheme default
+Path:     /
+</code></pre></div>
+<p>At this point, it has a hostname but may not have an IP address.</p>
+<hr />
+<h2 id="stage-2-browser-asks-the-resolver">Stage 2: Browser asks the resolver</h2>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>getaddrinfo("www.example.com", "443")
+</code></pre></div>
+<p>The operating system checks configured name-service sources.</p>
+<hr />
+<h2 id="stage-3-local-file-and-cache-checks">Stage 3: Local file and cache checks</h2>
+<p>Possible outcomes:</p>
+<h3 id="local-mapping-found">Local mapping found</h3>
+<p>No DNS packet is needed.</p>
+<h3 id="cached-resolver-answer-found">Cached resolver answer found</h3>
+<p>No external recursive lookup may be needed.</p>
+<h3 id="no-local-answer">No local answer</h3>
+<p>A DNS query is sent.</p>
+<hr />
+<h2 id="stage-4-route-to-dns-resolver">Stage 4: Route to DNS resolver</h2>
+<p>Destination:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.53
+</code></pre></div>
+<p>Because the client is:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10/24
+</code></pre></div>
+<p>the resolver is local.</p>
+<p>The client resolves:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.53 → 52:54:00:00:00:53
+</code></pre></div>
+<hr />
+<h2 id="stage-5-dns-query-is-encapsulated">Stage 5: DNS query is encapsulated</h2>
+<div class="highlight"><pre><span></span><code>Ethernet:
+Source MAC:      client MAC
+Destination MAC: DNS resolver MAC
+
+IPv4:
+Source:          192.0.2.10
+Destination:     192.0.2.53
+Protocol:        UDP
+
+UDP:
+Source port:     temporary client port
+Destination:     53
+
+DNS:
+Question:        A/AAAA www.example.com
+</code></pre></div>
+<hr />
+<h2 id="stage-6-recursive-resolution-occurs">Stage 6: Recursive resolution occurs</h2>
+<p>The resolver either:</p>
+<ul>
+<li>Answers from cache, or</li>
+<li>Queries root, TLD, and authoritative servers</li>
+</ul>
+<p>It obtains:</p>
+<div class="highlight"><pre><span></span><code>A 203.0.113.20
+</code></pre></div>
+<p>Possibly also:</p>
+<div class="highlight"><pre><span></span><code>AAAA 2001:db8:9999:20::80
+</code></pre></div>
+<hr />
+<h2 id="stage-7-dns-response-returns">Stage 7: DNS response returns</h2>
+<p>The client validates the response context and returns address candidates to the browser.</p>
+<p>The browser or operating system selects an address.</p>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+</code></pre></div>
+<hr />
+<h2 id="stage-8-route-lookup-for-web-server">Stage 8: Route lookup for web server</h2>
+<p>The destination is remote.</p>
+<p>The client selects:</p>
+<div class="highlight"><pre><span></span><code>default via 192.0.2.1
+</code></pre></div>
+<p>It uses the gateway MAC:</p>
+<div class="highlight"><pre><span></span><code>52:54:00:00:00:01
+</code></pre></div>
+<p>Notice the change:</p>
+<div class="highlight"><pre><span></span><code>DNS packet destination MAC:
+DNS resolver MAC
+
+Web TCP packet destination MAC:
+Default gateway MAC
+</code></pre></div>
+<hr />
+<h2 id="stage-9-tcp-connection-begins">Stage 9: TCP connection begins</h2>
+<div class="highlight"><pre><span></span><code>192.0.2.10:49152 → 203.0.113.20:443
+</code></pre></div>
+<p>The client sends SYN.</p>
+<p>The server returns SYN-ACK.</p>
+<p>The client sends ACK.</p>
+<p>TCP becomes established.</p>
+<hr />
+<h2 id="stage-10-higher-application-protocols-begin">Stage 10: Higher application protocols begin</h2>
+<p>The browser sends TLS and then HTTP protocol data through the TCP byte stream.</p>
+<p>DNS is no longer needed for every packet in that connection.</p>
+<p>The selected IP address is already part of the TCP endpoint.</p>
+<hr />
+<h2 id="stage-11-dns-cache-remains">Stage 11: DNS cache remains</h2>
+<p>The DNS answer can be reused for later connections until its cache lifetime expires.</p>
+<p>An existing TCP connection does not automatically change destination when the DNS record later changes.</p>
+<hr />
+<h2 id="stage-12-data-flow-diagram">Stage 12: Data-flow diagram</h2>
+<div class="mermaid">flowchart TD
+    URL[User enters URL]
+    PARSE[Browser parses hostname]
+    API[System resolver API]
+    LOCAL{Local answer available?}
+    DNS[Query recursive DNS resolver]
+    ANSWER[Receive A and AAAA records]
+    SELECT[Select destination address]
+    ROUTE[Perform IP route lookup]
+    NEIGH[Resolve next-hop MAC]
+    TCP[Perform TCP handshake]
+    APP[Begin TLS and HTTP]
+
+    URL --&gt; PARSE --&gt; API --&gt; LOCAL
+    LOCAL --&gt;|Yes| SELECT
+    LOCAL --&gt;|No| DNS --&gt; ANSWER --&gt; SELECT
+    SELECT --&gt; ROUTE --&gt; NEIGH --&gt; TCP --&gt; APP</div>
+<hr />
+<h2 id="questions_14">Questions</h2>
+<ol>
+<li>Which component first separates the hostname from the URL?</li>
+<li>Why can DNS use the resolver's MAC while TCP uses the gateway's MAC?</li>
+<li>At what stage is the remote server IP selected?</li>
+<li>Why does a later DNS record change not move an existing TCP connection?</li>
+<li>Which identifiers are used during:</li>
+</ol>
+<ul>
+<li>DNS socket lookup</li>
+<li>Ethernet delivery to resolver</li>
+<li>TCP connection to server
+6. What happens if DNS returns both A and AAAA records?
+7. Which stages can complete successfully before the server application fails?</li>
+</ul>
+<hr />
+<h1 id="122-dns-recall-and-diagnostic-questions">122. DNS Recall and Diagnostic Questions</h1>
+<ol>
+<li>
+<p>Trace <code>www.example.com</code> from the browser's resolver call to an authoritative answer.</p>
+</li>
+<li>
+<p>Distinguish:</p>
+</li>
+</ol>
+<ul>
+<li>Stub resolver</li>
+<li>Recursive resolver</li>
+<li>Root server</li>
+<li>TLD server</li>
+<li>Authoritative server</li>
+</ul>
+<ol start="3">
+<li>
+<p>Why does a root server return a referral rather than the web server's address?</p>
+</li>
+<li>
+<p>What is the difference between recursive and iterative resolution?</p>
+</li>
+<li>
+<p>Explain every field in:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>www.example.com. 300 IN A 203.0.113.20
+</code></pre></div>
+<ol start="6">
+<li>
+<p>Why can one name have multiple A and AAAA records?</p>
+</li>
+<li>
+<p>How does a CNAME chain affect resolution?</p>
+</li>
+<li>
+<p>Why is CNAME behavior different from an HTTP redirect?</p>
+</li>
+<li>
+<p>What does <code>NXDOMAIN</code> mean?</p>
+</li>
+<li>
+<p>How does <code>NXDOMAIN</code> differ from <code>NOERROR</code> with zero answers?</p>
+</li>
+<li>
+<p>What does <code>SERVFAIL</code> mean, and why is it not equivalent to NXDOMAIN?</p>
+</li>
+<li>
+<p>Why does DNS use transaction identifiers?</p>
+</li>
+<li>
+<p>Why does the client use a temporary source port for a UDP DNS query?</p>
+</li>
+<li>
+<p>What happens when a UDP DNS response is truncated?</p>
+</li>
+<li>
+<p>Why does DNS over TCP require a two-byte message-length prefix?</p>
+</li>
+<li>
+<p>How does EDNS affect UDP response sizing?</p>
+</li>
+<li>
+<p>Why can a large DNS response fail when a small A query succeeds?</p>
+</li>
+<li>
+<p>Compare:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>getent<span class="w"> </span>ahosts<span class="w"> </span>www.example.com
+</code></pre></div>
+<p>with:</p>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>www.example.com
+</code></pre></div>
+<ol start="19">
+<li>
+<p>Why can these commands produce different results?</p>
+</li>
+<li>
+<p>What does <code>/etc/nsswitch.conf</code> control?</p>
+</li>
+<li>
+<p>How can <code>/etc/hosts</code> override DNS?</p>
+</li>
+<li>
+<p>Why can <code>/etc/resolv.conf</code> point to a loopback resolver?</p>
+</li>
+<li>
+<p>How would you identify the actual upstream DNS server on a <code>systemd-resolved</code> system?</p>
+</li>
+<li>
+<p>What does:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>@192.0.2.53<span class="w"> </span>www.example.com<span class="w"> </span>A
+</code></pre></div>
+<p>test?</p>
+<ol start="25">
+<li>What does:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>+tcp<span class="w"> </span>www.example.com<span class="w"> </span>A
+</code></pre></div>
+<p>isolate?</p>
+<ol start="26">
+<li>
+<p>Why can <code>dig +trace</code> fail while ordinary application lookup succeeds?</p>
+</li>
+<li>
+<p>How do DNS caches improve performance?</p>
+</li>
+<li>
+<p>Why can caches delay a record change?</p>
+</li>
+<li>
+<p>What is negative caching?</p>
+</li>
+<li>
+<p>Why does flushing one client cache not clear a recursive resolver's cache?</p>
+</li>
+<li>
+<p>What information does a PTR record provide?</p>
+</li>
+<li>
+<p>Why is reverse DNS not secure identity verification?</p>
+</li>
+<li>
+<p>A capture shows:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>DNS query
+DNS response with A record
+Repeated TCP SYN
+</code></pre></div>
+<p>Which stage is failing?</p>
+<ol start="34">
+<li>
+<p>A capture shows repeated DNS queries with no response. Which layers must be checked?</p>
+</li>
+<li>
+<p>A resolver returns both IPv4 and IPv6 addresses. Why might the application still take several seconds to connect?</p>
+</li>
+<li>
+<p>Why does DNS success not prove HTTP success?</p>
+</li>
+<li>
+<p>Why can DNS latency affect webpage startup even when the web server is fast?</p>
+</li>
+<li>
+<p>Follow all address changes during a complete lookup:</p>
+</li>
+</ol>
+<ul>
+<li>Client-to-recursive-resolver packet</li>
+<li>Resolver-to-root query</li>
+<li>Resolver-to-TLD query</li>
+<li>Resolver-to-authoritative query</li>
+<li>Client-to-web-server TCP connection</li>
+</ul>
+<ol start="39">
+<li>
+<p>Which data remains logical application context, and which packet headers change for every separate exchange?</p>
+</li>
+<li>
+<p>Construct a troubleshooting decision path for:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Hostname fails
+IP address works
+</code></pre></div>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch03-06-transport-layer-ports-udp-and-tcp.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Part 6 — Transport Layer, Ports, UDP, and TCP</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+          <a class="pager-card next" href="ch03-08-application-protocols-and-http.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Part 8 — Application Protocols and HTTP</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch03-06-transport-layer-ports-udp-and-tcp.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch03-08-application-protocols-and-http.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+  <script type="module">
+    try {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          darkMode: true,
+          background: '#0d0d0d',
+          primaryColor: '#1a1a1a',
+          primaryTextColor: '#f4f4f4',
+          primaryBorderColor: '#454545',
+          lineColor: '#a1a1aa',
+          secondaryColor: '#161616',
+          tertiaryColor: '#121212',
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '14px'
+        }
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+      if (window.ekbEnhanceDiagrams) window.ekbEnhanceDiagrams();
+    } catch (_) {}
+  </script>
+</body>
+</html>

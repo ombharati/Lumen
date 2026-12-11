@@ -1,0 +1,2623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Distributed Transactions | Chapter V: Database Internals">
+  <title>Distributed Transactions | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch05-14-distributed-transactions.html" data-article-title="Distributed Transactions" data-chapter-numeral="Chapter V" data-chapter-title="Database Internals">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter V</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch05-14-distributed-transactions.html" aria-current="page">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-5">Chapter V: Database Internals</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="chapter-13-distributed-transactions">Chapter 13: Distributed Transactions</h1>
+<h2 id="1-why-distributed-transactions-are-hard">1. Why Distributed Transactions Are Hard</h2>
+<h3 id="core-idea">Core idea</h3>
+<p>A local transaction already contains many internal steps.</p>
+<p>A distributed transaction adds:</p>
+<ul>
+<li>Multiple storage nodes</li>
+<li>Independent failures</li>
+<li>Network delays</li>
+<li>Partial communication</li>
+<li>Cross-node visibility</li>
+<li>Global commit or rollback</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Local transaction:
+operations on one node
+    ↓
+local concurrency control and recovery
+
+Distributed transaction:
+operations on several nodes
+    ↓
+coordination + distributed commit + distributed recovery
+</code></pre></div>
+<p>Single-partition concurrency-control mechanisms do not by themselves solve multipartition atomicity. </p>
+<h3 id="mental-model">Mental model</h3>
+<p>A distributed transaction must make several independently executing systems behave as though they performed one indivisible state transition:</p>
+<div class="highlight"><pre><span></span><code>Global state A
+    ↓
+transaction executes across partitions
+    ↓
+Global state B
+
+Allowed outcomes:
+A or B
+
+Forbidden:
+partly A and partly B
+</code></pre></div>
+<h3 id="why-atomic-visibility-is-difficult">Why atomic visibility is difficult</h3>
+<p>Even one logical write may involve:</p>
+<ol>
+<li>Receiving a request</li>
+<li>Parsing it</li>
+<li>Locating data</li>
+<li>Updating memory</li>
+<li>Writing logs</li>
+<li>Writing storage pages</li>
+<li>Sending acknowledgments</li>
+</ol>
+<p>A multipartition transaction repeats such work on several independent nodes.</p>
+<h3 id="required-guarantees">Required guarantees</h3>
+<ul>
+<li>Every participant commits, or every participant aborts.</li>
+<li>Failed participants learn the final decision after recovery.</li>
+<li>Intermediate results remain hidden.</li>
+<li>Rollback restores the previous logical state.</li>
+<li>Node-local durability agrees with global transaction visibility.</li>
+</ul>
+<h3 id="common-mistakes">Common mistakes</h3>
+<ul>
+<li>Treating several individually atomic writes as one atomic transaction.</li>
+<li>Making one participant’s result visible before the global decision.</li>
+<li>Assuming a timeout means no participant executed its operation.</li>
+<li>Coordinating commit without coordinating recovery.</li>
+<li>Confusing serializable local execution with distributed atomic commitment.</li>
+</ul>
+<h3 id="quick-example">Quick example</h3>
+<p>Transfer £100 between accounts stored on different partitions:</p>
+<div class="highlight"><pre><span></span><code>Partition A:
+debit £100
+
+Partition B:
+credit £100
+</code></pre></div>
+<p>Valid outcomes:</p>
+<ul>
+<li>Both changes commit.</li>
+<li>Neither change commits.</li>
+</ul>
+<p>Invalid outcome:</p>
+<ul>
+<li>Debit commits while credit aborts.</li>
+</ul>
+<h3 id="recall-questions">Recall questions</h3>
+<ol>
+<li>Why does local serializability not guarantee distributed atomicity?</li>
+<li>Which additional failure states appear when two partitions participate?</li>
+<li>Why must transaction results remain hidden until a global decision exists?</li>
+<li>What recovery information must a failed participant retrieve?</li>
+</ol>
+<hr />
+<h2 id="2-atomic-commitment">2. Atomic Commitment</h2>
+<h3 id="core-idea_1">Core idea</h3>
+<p><strong>Atomic commitment</strong> decides whether every participant should apply or reject one proposed transaction.</p>
+<div class="highlight"><pre><span></span><code>Coordinator proposes transaction T
+    ↓
+Participants vote
+    ↓
+Global decision:
+COMMIT or ABORT
+</code></pre></div>
+<p>A participant cannot replace the proposed transaction with an alternative. It can only vote whether it is willing to commit the given transaction. </p>
+<h3 id="unanimity-rule">Unanimity rule</h3>
+<div class="highlight"><pre><span></span><code>All participants vote YES
+    → transaction may commit
+
+Any participant votes NO
+    → transaction aborts
+</code></pre></div>
+<h3 id="mental-model_1">Mental model</h3>
+<p>Atomic commitment asks:</p>
+<blockquote>
+<p>“Will everyone perform this exact transaction?”</p>
+</blockquote>
+<p>Consensus asks a broader question:</p>
+<blockquote>
+<p>“Which proposed value should everyone choose?”</p>
+</blockquote>
+<h3 id="roles">Roles</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Coordinator</strong></td>
+<td>Starts the protocol, gathers votes and announces the decision</td>
+</tr>
+<tr>
+<td><strong>Cohort/participant</strong></td>
+<td>Executes its local transaction portion and votes</td>
+</tr>
+<tr>
+<td><strong>Transaction manager</strong></td>
+<td>Schedules, coordinates, tracks and recovers distributed transactions</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="implementation-specific-responsibilities">Implementation-specific responsibilities</h3>
+<p>The commitment protocol does not define exactly:</p>
+<ul>
+<li>How local data is prepared</li>
+<li>When changes become durable</li>
+<li>How commit becomes visible</li>
+<li>How rollback is implemented</li>
+<li>Which locks or versions are retained</li>
+</ul>
+<p>Those are storage-engine and transaction-manager decisions. </p>
+<h3 id="important-exception">Important exception</h3>
+<p>Classical atomic commitment assumes participants follow the protocol.</p>
+<p>It does not tolerate Byzantine participants that lie, make arbitrary decisions or report contradictory state. </p>
+<h3 id="common-mistakes_1">Common mistakes</h3>
+<ul>
+<li>Allowing one cohort to commit after another voted to abort.</li>
+<li>Treating a missing vote as a positive vote.</li>
+<li>Assuming commitment automatically provides transaction isolation.</li>
+<li>Assuming participants can modify the proposed transaction.</li>
+<li>Applying crash-fault atomic commitment to Byzantine participants.</li>
+</ul>
+<h3 id="recall-questions_1">Recall questions</h3>
+<ol>
+<li>Why does atomic commitment require unanimity?</li>
+<li>What choice is a cohort allowed to make?</li>
+<li>Which local transaction details are outside the commitment protocol?</li>
+<li>How does atomic commitment differ from general consensus?</li>
+</ol>
+<hr />
+<h1 id="two-phase-commit">Two-Phase Commit</h1>
+<h2 id="3-2pc-roles-and-state">3. 2PC Roles and State</h2>
+<h3 id="core-idea_2">Core idea</h3>
+<p>Two-phase commit uses one coordinator and several cohorts.</p>
+<p>Every participant durably records its protocol state so it can recover after failure. </p>
+<h3 id="roles_1">Roles</h3>
+<div class="highlight"><pre><span></span><code>             Coordinator
+          /       |       \
+     Cohort A  Cohort B  Cohort C
+</code></pre></div>
+<p>Cohorts commonly represent:</p>
+<ul>
+<li>Data partitions</li>
+<li>Database shards</li>
+<li>Independent resource managers</li>
+<li>External transactional systems</li>
+</ul>
+<h3 id="coordinator-selection">Coordinator selection</h3>
+<p>The coordinator may be:</p>
+<ul>
+<li>The request-receiving node</li>
+<li>A fixed node</li>
+<li>An elected node</li>
+<li>A randomly selected participant</li>
+<li>A role transferred for reliability</li>
+</ul>
+<h3 id="durable-state">Durable state</h3>
+<p>The coordinator records:</p>
+<ul>
+<li>Transaction identifier</li>
+<li>Participants</li>
+<li>Votes</li>
+<li>Final decision</li>
+</ul>
+<p>Each cohort records:</p>
+<ul>
+<li>Local transaction state</li>
+<li>Its vote</li>
+<li>Prepared changes</li>
+<li>Final commit or abort result</li>
+</ul>
+<h3 id="common-mistakes_2">Common mistakes</h3>
+<ul>
+<li>Keeping protocol state only in memory.</li>
+<li>Losing the participant list after coordinator restart.</li>
+<li>Reusing transaction identifiers.</li>
+<li>Assuming the coordinator role itself guarantees fault tolerance.</li>
+</ul>
+<h3 id="recall-questions_2">Recall questions</h3>
+<ol>
+<li>Which information must the coordinator recover after restart?</li>
+<li>Why must cohorts persist their votes?</li>
+<li>Can the coordinator role move between processes?</li>
+<li>Why is a unique distributed transaction identifier necessary?</li>
+</ol>
+<hr />
+<h2 id="4-phase-1-prepare">4. Phase 1: Prepare</h2>
+<h3 id="core-idea_3">Core idea</h3>
+<p>The coordinator asks every cohort whether it can commit.</p>
+<div class="highlight"><pre><span></span><code>Coordinator → cohorts:
+PROPOSE / PREPARE transaction T
+
+Each cohort:
+execute or validate local part
+persist prepared state
+vote YES or NO
+</code></pre></div>
+<h3 id="cohort-response">Cohort response</h3>
+<h4 id="vote-yes">Vote YES</h4>
+<p>The cohort promises:</p>
+<ul>
+<li>Its local changes are ready.</li>
+<li>Required state is durable.</li>
+<li>It can commit later without further application-level validation.</li>
+<li>It will not independently reverse the decision.</li>
+<li>It will wait for the coordinator’s final instruction.</li>
+</ul>
+<h4 id="vote-no">Vote NO</h4>
+<p>The cohort cannot safely commit because of conditions such as:</p>
+<ul>
+<li>Constraint violation</li>
+<li>Lock conflict</li>
+<li>Validation failure</li>
+<li>Local storage failure</li>
+<li>Transaction timeout</li>
+<li>Missing required data</li>
+</ul>
+<h3 id="prepared-state">Prepared state</h3>
+<p>A prepared transaction is commonly:</p>
+<ul>
+<li>Durably recorded</li>
+<li>Not yet publicly visible</li>
+<li>Holding required locks or reservations</li>
+<li>Capable of quickly committing or aborting</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Executed locally
+    +
+durably prepared
+    +
+not yet visible
+    =
+in-doubt / precommitted transaction
+</code></pre></div>
+<p>By the time a transaction is ready for final commit, its contents have normally been durably stored at all cohorts. </p>
+<h3 id="why-preparation-matters">Why preparation matters</h3>
+<p>The second phase should ideally be a small publication operation:</p>
+<div class="highlight"><pre><span></span><code>Prepared state
+    ↓ commit decision
+Make existing durable changes visible
+</code></pre></div>
+<h3 id="common-mistakes_3">Common mistakes</h3>
+<ul>
+<li>Voting YES before local durability requirements are satisfied.</li>
+<li>Releasing required locks immediately after voting.</li>
+<li>Exposing prepared values to normal readers.</li>
+<li>Re-running validation after promising readiness without a defined rule.</li>
+<li>Allowing a prepared cohort to abort independently.</li>
+</ul>
+<h3 id="recall-questions_3">Recall questions</h3>
+<ol>
+<li>What promise does a YES vote represent?</li>
+<li>Why should transaction contents be durable before voting YES?</li>
+<li>Which resources may remain held while a cohort is prepared?</li>
+<li>Why are prepared values normally hidden?</li>
+</ol>
+<hr />
+<h2 id="5-phase-2-commit-or-abort">5. Phase 2: Commit or Abort</h2>
+<h3 id="decision-rule">Decision rule</h3>
+<div class="highlight"><pre><span></span><code>Votes = YES from every cohort
+    → coordinator records COMMIT
+    → coordinator broadcasts COMMIT
+
+Any NO or required vote missing
+    → coordinator records ABORT
+    → coordinator broadcasts ABORT
+</code></pre></div>
+<h3 id="commit-path">Commit path</h3>
+<div class="highlight"><pre><span></span><code>All YES votes
+    ↓
+Persist global commit decision
+    ↓
+Send COMMIT
+    ↓
+Cohorts publish local changes
+    ↓
+Release locks/resources
+</code></pre></div>
+<h3 id="abort-path">Abort path</h3>
+<div class="highlight"><pre><span></span><code>At least one NO
+    ↓
+Persist abort decision
+    ↓
+Send ABORT
+    ↓
+Cohorts roll back prepared changes
+    ↓
+Release resources
+</code></pre></div>
+<h3 id="durability-ordering-rule">Durability ordering rule</h3>
+<p>The coordinator must durably record the final decision before announcing it.</p>
+<p>Otherwise:</p>
+<div class="highlight"><pre><span></span><code>Coordinator sends COMMIT
+    ↓
+crashes before recording decision
+    ↓
+recovery cannot determine what was announced
+</code></pre></div>
+<p>Every protocol transition must be recoverable from durable local logs. </p>
+<h3 id="common-mistakes_4">Common mistakes</h3>
+<ul>
+<li>Sending commit before persisting the decision.</li>
+<li>Committing with a majority rather than unanimity.</li>
+<li>Forgetting cohorts that did not answer.</li>
+<li>Releasing resources before the final decision.</li>
+<li>Treating prepare as equivalent to commit.</li>
+</ul>
+<h3 id="recall-questions_4">Recall questions</h3>
+<ol>
+<li>Which vote pattern permits commit?</li>
+<li>Why must the decision be logged before being sent?</li>
+<li>What is the difference between prepared and committed?</li>
+<li>When can cohorts release transaction locks?</li>
+</ol>
+<hr />
+<h2 id="6-2pc-message-flow">6. 2PC Message Flow</h2>
+<h3 id="successful-transaction">Successful transaction</h3>
+<div class="highlight"><pre><span></span><code>Coordinator                Cohorts
+     |                         |
+     |------ PREPARE ---------&gt;|
+     |&lt;------- YES ------------|
+     |                         |
+     |--- durable COMMIT ------|
+     |------ COMMIT ----------&gt;|
+     |&lt;------- ACK ------------|
+</code></pre></div>
+<h3 id="aborted-transaction">Aborted transaction</h3>
+<div class="highlight"><pre><span></span><code>Coordinator                Cohorts
+     |------ PREPARE ---------&gt;|
+     |&lt;--- YES / NO -----------|
+     |                         |
+     |---- durable ABORT ------|
+     |------ ABORT -----------&gt;|
+</code></pre></div>
+<h3 id="cost-model">Cost model</h3>
+<p>A successful round normally requires:</p>
+<ul>
+<li>Prepare request</li>
+<li>Vote response</li>
+<li>Commit message</li>
+<li>Optional acknowledgment</li>
+<li>Durable logging at coordinator and cohorts</li>
+<li>Local transaction execution</li>
+</ul>
+<h3 id="why-2pc-remains-common">Why 2PC remains common</h3>
+<ul>
+<li>Conceptually simple</li>
+<li>Easy to reason about</li>
+<li>Relatively few protocol rounds</li>
+<li>Clear commit and abort states</li>
+<li>Integrates with local transaction systems</li>
+</ul>
+<p>Its simplicity does not eliminate its failure and availability costs. </p>
+<h3 id="recall-questions_5">Recall questions</h3>
+<ol>
+<li>How many decision phases does 2PC contain?</li>
+<li>Which messages belong to each phase?</li>
+<li>Which operations add durable-storage latency beyond network latency?</li>
+<li>Why can a simple protocol still have difficult recovery behaviour?</li>
+</ol>
+<hr />
+<h1 id="2pc-failure-scenarios">2PC Failure Scenarios</h1>
+<h2 id="7-cohort-failure-before-voting">7. Cohort Failure Before Voting</h2>
+<h3 id="pattern">Pattern</h3>
+<div class="highlight"><pre><span></span><code>Coordinator sends PREPARE
+    ↓
+One cohort crashes or becomes unreachable
+    ↓
+Coordinator cannot collect every YES
+    ↓
+Transaction aborts
+</code></pre></div>
+<p>A single unavailable required cohort prevents successful commit. </p>
+<h3 id="why-availability-falls">Why availability falls</h3>
+<p>2PC requires every participant to be ready.</p>
+<div class="highlight"><pre><span></span><code>Transaction availability
+    ≤
+availability of least-available required cohort
+</code></pre></div>
+<p>Increasing the number of participants increases the chance that one is unavailable.</p>
+<h3 id="timeout-behaviour">Timeout behaviour</h3>
+<p>If a cohort does not answer during prepare:</p>
+<ul>
+<li>The coordinator may time out.</li>
+<li>It can safely choose abort.</li>
+<li>Cohorts that prepared must later receive the abort decision.</li>
+</ul>
+<h3 id="common-mistakes_5">Common mistakes</h3>
+<ul>
+<li>Interpreting silence as YES.</li>
+<li>Committing with the responding participants only.</li>
+<li>Omitting the failed cohort from the transaction after execution began.</li>
+<li>Assuming replicas automatically make a cohort highly available.</li>
+</ul>
+<h3 id="recall-questions_6">Recall questions</h3>
+<ol>
+<li>Why can the coordinator safely abort after a missing prepare vote?</li>
+<li>Why can it not safely commit?</li>
+<li>How does transaction participant count affect availability?</li>
+<li>How can replication improve cohort availability?</li>
+</ol>
+<hr />
+<h2 id="8-cohort-failure-after-voting-yes">8. Cohort Failure After Voting YES</h2>
+<h3 id="core-idea_4">Core idea</h3>
+<p>After voting YES, a cohort has promised to follow the coordinator’s final decision.</p>
+<p>It cannot safely decide independently. </p>
+<h3 id="recovery-problem">Recovery problem</h3>
+<div class="highlight"><pre><span></span><code>Cohort votes YES
+    ↓
+Cohort crashes
+    ↓
+Other cohorts may commit or abort
+    ↓
+Cohort recovers in prepared state
+    ↓
+Must discover final decision
+</code></pre></div>
+<p>The recovering cohort cannot serve affected values correctly until it knows whether the transaction committed.</p>
+<h3 id="recovery-sources">Recovery sources</h3>
+<ul>
+<li>Coordinator decision log</li>
+<li>Backup coordinator</li>
+<li>Peer transaction logs</li>
+<li>Replicated transaction-manager state</li>
+</ul>
+<h3 id="why-the-cohort-cannot-guess">Why the cohort cannot guess</h3>
+<p>Other participants may have:</p>
+<ul>
+<li>Voted NO</li>
+<li>Timed out</li>
+<li>Caused coordinator abort</li>
+<li>Received a commit decision before the failure</li>
+</ul>
+<h3 id="common-mistakes_6">Common mistakes</h3>
+<ul>
+<li>Automatically committing every recovered prepared transaction.</li>
+<li>Automatically aborting after a positive vote.</li>
+<li>Serving affected rows before resolving the decision.</li>
+<li>Discarding prepared state during restart.</li>
+</ul>
+<h3 id="recall-questions_7">Recall questions</h3>
+<ol>
+<li>Why is a recovered YES-voting cohort in an uncertain state?</li>
+<li>Which participant owns the final decision?</li>
+<li>What durable evidence can resolve the uncertainty?</li>
+<li>Why may the cohort need to withhold affected data?</li>
+</ol>
+<hr />
+<h2 id="9-coordinator-failure-before-final-decision">9. Coordinator Failure Before Final Decision</h2>
+<h3 id="core-idea_5">Core idea</h3>
+<p>If the coordinator fails before deciding, cohorts may remain prepared but unable to determine whether to commit or abort.</p>
+<div class="highlight"><pre><span></span><code>Cohorts vote YES
+    ↓
+Coordinator crashes before final decision
+    ↓
+Cohorts hold prepared state
+    ↓
+No participant can safely choose alone
+</code></pre></div>
+<h3 id="blocking-property">Blocking property</h3>
+<p>2PC is a <strong>blocking protocol</strong> because prepared participants may wait indefinitely for the coordinator or a replacement capable of reconstructing the decision.</p>
+<h3 id="why-peer-communication-may-be-insufficient">Why peer communication may be insufficient</h3>
+<p>A cohort knowing that it voted YES does not know:</p>
+<ul>
+<li>Whether every other cohort voted YES</li>
+<li>Whether the coordinator recorded commit</li>
+<li>Whether another cohort received the final decision</li>
+<li>Whether an abort condition occurred</li>
+</ul>
+<h3 id="replacement-coordinator">Replacement coordinator</h3>
+<p>A replacement may need to:</p>
+<ul>
+<li>Recover the original coordinator’s durable log</li>
+<li>Query every participant</li>
+<li>Reconstruct votes</li>
+<li>Resolve any already-recorded decision</li>
+<li>Repeat safe portions of the protocol</li>
+</ul>
+<h3 id="resource-consequences">Resource consequences</h3>
+<p>Prepared cohorts may continue holding:</p>
+<ul>
+<li>Locks</li>
+<li>Memory</li>
+<li>Version metadata</li>
+<li>Log records</li>
+<li>Capacity reservations</li>
+</ul>
+<p>A prolonged coordinator outage can therefore block unrelated work.</p>
+<h3 id="common-mistakes_7">Common mistakes</h3>
+<ul>
+<li>Assuming cohorts can use majority voting to infer the 2PC decision.</li>
+<li>Releasing prepared locks because the coordinator timed out.</li>
+<li>Choosing abort when another cohort may already have committed.</li>
+<li>Ignoring transactions stuck in prepared state.</li>
+</ul>
+<h3 id="recall-questions_8">Recall questions</h3>
+<ol>
+<li>Why is 2PC described as blocking?</li>
+<li>What information is missing from one prepared cohort’s local state?</li>
+<li>Which resources may remain unavailable while the transaction is in doubt?</li>
+<li>How can replicated coordinator state reduce blocking risk?</li>
+</ol>
+<hr />
+<h2 id="10-coordinator-failure-after-recording-a-decision">10. Coordinator Failure After Recording a Decision</h2>
+<h3 id="core-idea_6">Core idea</h3>
+<p>The coordinator may durably decide but fail before every cohort receives the result.</p>
+<div class="highlight"><pre><span></span><code>Coordinator records COMMIT
+    ↓
+Some cohorts receive COMMIT
+    ↓
+Coordinator crashes
+    ↓
+Other cohorts remain prepared
+</code></pre></div>
+<p>The missing decision can safely be replayed from durable logs or replicated coordinator state. </p>
+<h3 id="why-replay-is-safe">Why replay is safe</h3>
+<p>The final decision is immutable:</p>
+<div class="highlight"><pre><span></span><code>Recorded COMMIT
+    → every cohort must eventually commit
+
+Recorded ABORT
+    → every cohort must eventually abort
+</code></pre></div>
+<h3 id="recovery-distinction">Recovery distinction</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure point</th>
+<th>Recoverability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before durable decision</td>
+<td>Cohorts may remain uncertain</td>
+</tr>
+<tr>
+<td>After durable decision</td>
+<td>Decision can be replayed</td>
+</tr>
+<tr>
+<td>After every cohort completes</td>
+<td>Normal cleanup remains</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_8">Common mistakes</h3>
+<ul>
+<li>Re-running the whole transaction instead of replaying the decision.</li>
+<li>Changing a durable commit into abort after restart.</li>
+<li>Assuming message loss changed the decision.</li>
+<li>Deleting coordinator logs before every participant learns the outcome.</li>
+</ul>
+<h3 id="recall-questions_9">Recall questions</h3>
+<ol>
+<li>Why is a logged decision safe to replay?</li>
+<li>How does this failure differ from failure before the decision?</li>
+<li>When can the coordinator’s decision record be removed?</li>
+</ol>
+<hr />
+<h2 id="11-replicated-cohorts-and-coordinators">11. Replicated Cohorts and Coordinators</h2>
+<h3 id="core-idea_7">Core idea</h3>
+<p>A participant can represent a replicated consensus group rather than one physical node.</p>
+<div class="highlight"><pre><span></span><code>2PC cohort
+    =
+replica group with one logical decision
+</code></pre></div>
+<p>If the group retains a quorum, the cohort remains available despite individual-node failures.</p>
+<h3 id="example-relationship">Example relationship</h3>
+<div class="highlight"><pre><span></span><code>Cross-shard atomicity:
+2PC between shard groups
+
+Within one shard:
+consensus replicates the shard’s state
+</code></pre></div>
+<p>The book notes that systems such as Spanner run 2PC across Paxos groups rather than individual nodes to improve availability. </p>
+<h3 id="benefits">Benefits</h3>
+<ul>
+<li>Cohort survives minority replica failures</li>
+<li>Prepared state is replicated</li>
+<li>Coordinator decision can survive node loss</li>
+<li>Leadership can transfer within the group</li>
+</ul>
+<h3 id="cost">Cost</h3>
+<ul>
+<li>Every 2PC step may itself require consensus</li>
+<li>More messages</li>
+<li>More durable log replication</li>
+<li>Higher latency</li>
+<li>More complex recovery</li>
+</ul>
+<h3 id="mental-model_2">Mental model</h3>
+<div class="highlight"><pre><span></span><code>2PC solves:
+all-or-nothing across shards
+
+Consensus solves:
+one durable shard decision despite replica failures
+</code></pre></div>
+<h3 id="common-mistakes_9">Common mistakes</h3>
+<ul>
+<li>Treating consensus and 2PC as interchangeable.</li>
+<li>Running 2PC over one nonreplicated coordinator and assuming cohorts alone provide fault tolerance.</li>
+<li>Forgetting that consensus adds another coordination layer.</li>
+<li>Assuming replication removes partition-related unavailability.</li>
+</ul>
+<h3 id="recall-questions_10">Recall questions</h3>
+<ol>
+<li>Which problem does consensus solve inside a cohort?</li>
+<li>Which problem does 2PC solve across cohorts?</li>
+<li>How can a Paxos group remain available after one node fails?</li>
+<li>Why does this design increase transaction latency?</li>
+</ol>
+<hr />
+<h1 id="three-phase-commit">Three-Phase Commit</h1>
+<h2 id="12-why-add-a-third-phase">12. Why Add a Third Phase?</h2>
+<h3 id="core-idea_8">Core idea</h3>
+<p>Three-phase commit adds an intermediate prepared state so cohorts can sometimes make a deterministic decision after coordinator failure.</p>
+<div class="highlight"><pre><span></span><code>2PC:
+vote → final decision
+
+3PC:
+vote → globally prepared state → final decision
+</code></pre></div>
+<h3 id="goal">Goal</h3>
+<p>Avoid the 2PC state where:</p>
+<ul>
+<li>Cohorts voted YES</li>
+<li>Coordinator disappeared</li>
+<li>No cohort knows whether commit was decided</li>
+</ul>
+<h3 id="critical-assumption">Critical assumption</h3>
+<p>3PC assumes a synchronous environment with reliable communication bounds and no network partition.</p>
+<p>Without that assumption, its nonblocking guarantees do not hold. </p>
+<h3 id="common-mistakes_10">Common mistakes</h3>
+<ul>
+<li>Applying 3PC in an asynchronous partitionable network and claiming nonblocking safety.</li>
+<li>Treating the extra phase as sufficient without time bounds.</li>
+<li>Assuming more phases always improve fault tolerance.</li>
+<li>Ignoring contradictory decisions across partitions.</li>
+</ul>
+<h3 id="recall-questions_11">Recall questions</h3>
+<ol>
+<li>Which uncertain 2PC state is 3PC designed to avoid?</li>
+<li>What timing assumption does 3PC require?</li>
+<li>Why does the extra phase expose more global state?</li>
+</ol>
+<hr />
+<h2 id="13-3pc-phases">13. 3PC Phases</h2>
+<h3 id="phase-1-propose">Phase 1: Propose</h3>
+<div class="highlight"><pre><span></span><code>Coordinator proposes transaction
+    ↓
+Cohorts validate and vote
+</code></pre></div>
+<p>Any NO vote leads to abort.</p>
+<h3 id="phase-2-prepare">Phase 2: Prepare</h3>
+<p>If every vote is positive:</p>
+<div class="highlight"><pre><span></span><code>Coordinator sends PREPARE
+    ↓
+Every cohort enters prepared-to-commit state
+    ↓
+Cohorts acknowledge
+</code></pre></div>
+<p>This communicates that all participants voted positively.</p>
+<h3 id="phase-3-commit">Phase 3: Commit</h3>
+<div class="highlight"><pre><span></span><code>All prepare acknowledgments received
+    ↓
+Coordinator sends COMMIT
+    ↓
+Cohorts publish changes
+</code></pre></div>
+<h3 id="state-mental-model">State mental model</h3>
+<div class="highlight"><pre><span></span><code>Initial
+  ↓
+Proposed
+  ↓
+Prepared-to-commit
+  ↓
+Committed
+</code></pre></div>
+<p>The middle state helps cohorts infer which timeout decision is safe under the synchronous assumptions.</p>
+<h3 id="timeout-rules">Timeout rules</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cohort state</th>
+<th>Timeout action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before prepared state</td>
+<td>Abort</td>
+</tr>
+<tr>
+<td>Fully prepared state</td>
+<td>Commit may be forced</td>
+</tr>
+<tr>
+<td>Final decision known</td>
+<td>Follow recorded decision</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_11">Common mistakes</h3>
+<ul>
+<li>Committing after timeout before all participants reached prepared state.</li>
+<li>Aborting after the protocol has established universal preparation.</li>
+<li>Confusing 3PC prepare with 2PC prepare.</li>
+<li>Failing to persist each phase transition.</li>
+</ul>
+<h3 id="recall-questions_12">Recall questions</h3>
+<ol>
+<li>What new knowledge does the prepare phase provide?</li>
+<li>When may a cohort abort on timeout?</li>
+<li>When may a cohort commit despite coordinator failure?</li>
+<li>Why must all cohorts advance phase by phase?</li>
+</ol>
+<hr />
+<h2 id="14-3pc-coordinator-failure">14. 3PC Coordinator Failure</h2>
+<h3 id="before-prepare-completes">Before prepare completes</h3>
+<div class="highlight"><pre><span></span><code>Coordinator fails
+    ↓
+Not every cohort is known to be prepared
+    ↓
+Cohorts time out
+    ↓
+Abort
+</code></pre></div>
+<h3 id="after-every-cohort-is-prepared">After every cohort is prepared</h3>
+<div class="highlight"><pre><span></span><code>Coordinator fails
+    ↓
+All cohorts share prepared state
+    ↓
+Cohorts time out
+    ↓
+Commit
+</code></pre></div>
+<p>This avoids indefinite blocking under the protocol’s synchrony assumptions. </p>
+<h3 id="why-the-state-matters">Why the state matters</h3>
+<div class="highlight"><pre><span></span><code>Before prepared:
+commit safety not established
+
+After prepared:
+all participants have agreed readiness
+</code></pre></div>
+<h3 id="common-mistakes_12">Common mistakes</h3>
+<ul>
+<li>Deciding solely from elapsed time without current protocol state.</li>
+<li>Assuming one cohort’s prepared state proves every cohort is prepared.</li>
+<li>Allowing participants to skip phases.</li>
+<li>Using inconsistent timeout thresholds.</li>
+</ul>
+<h3 id="recall-questions_13">Recall questions</h3>
+<ol>
+<li>Which state determines the timeout decision?</li>
+<li>Why can a cohort commit after universal preparation?</li>
+<li>Why does synchrony matter for inferring other cohorts’ state?</li>
+</ol>
+<hr />
+<h2 id="15-3pc-and-network-partitions">15. 3PC and Network Partitions</h2>
+<h3 id="core-idea_9">Core idea</h3>
+<p>A network partition can cause different groups to take different valid timeout actions.</p>
+<div class="highlight"><pre><span></span><code>Group A reached prepared state
+    → times out and commits
+
+Group B did not reach prepared state
+    → times out and aborts
+</code></pre></div>
+<p>The result is split brain and violated atomicity. </p>
+<h3 id="cause-and-effect">Cause and effect</h3>
+<div class="highlight"><pre><span></span><code>Timeout-based autonomous progress
+    +
+incomplete communication
+    ↓
+different groups infer different safe states
+    ↓
+contradictory decisions
+</code></pre></div>
+<h3 id="practical-trade-off">Practical trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>2PC</th>
+<th>3PC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can block after coordinator failure</td>
+<td>Can progress under synchrony assumptions</td>
+</tr>
+<tr>
+<td>Fewer messages</td>
+<td>More messages</td>
+</tr>
+<tr>
+<td>Preserves one decision while waiting</td>
+<td>May split under partition</td>
+</tr>
+<tr>
+<td>Widely used</td>
+<td>Less common</td>
+</tr>
+</tbody>
+</table></div>
+<p>The protocol’s extra message cost and partition vulnerability limit its practical use. </p>
+<h3 id="common-mistakes_13">Common mistakes</h3>
+<ul>
+<li>Calling 3PC nonblocking without stating the no-partition assumption.</li>
+<li>Preferring availability over atomicity without acknowledging the contradiction risk.</li>
+<li>Using local timeouts as a substitute for quorum agreement.</li>
+<li>Assuming all participants enter the same phase simultaneously.</li>
+</ul>
+<h3 id="recall-questions_14">Recall questions</h3>
+<ol>
+<li>How can two 3PC groups reach opposite decisions?</li>
+<li>Which system assumption was violated?</li>
+<li>Why is blocking sometimes safer than autonomous timeout progress?</li>
+<li>Why is 3PC uncommon despite reducing some 2PC blocking?</li>
+</ol>
+<hr />
+<h1 id="deterministic-transactions-with-calvin">Deterministic Transactions with Calvin</h1>
+<h2 id="16-calvin-s-core-idea">16. Calvin’s Core Idea</h2>
+<h3 id="core-idea_10">Core idea</h3>
+<p>Calvin establishes a deterministic global transaction order before execution.</p>
+<div class="highlight"><pre><span></span><code>Receive transactions
+    ↓
+Agree on order
+    ↓
+Replicate ordered input
+    ↓
+Acquire data and execute
+</code></pre></div>
+<p>This shifts coordination from execution time to sequencing time. </p>
+<h3 id="traditional-execution">Traditional execution</h3>
+<div class="highlight"><pre><span></span><code>Start transaction
+    ↓
+discover conflicts dynamically
+    ↓
+coordinate locks or validation
+    ↓
+possibly abort and retry
+</code></pre></div>
+<h3 id="calvin-execution">Calvin execution</h3>
+<div class="highlight"><pre><span></span><code>Predetermine order
+    ↓
+every replica receives same ordered inputs
+    ↓
+execute consistently
+</code></pre></div>
+<h3 id="mental-model_3">Mental model</h3>
+<p>Instead of allowing transactions to race and deciding the winner afterward, Calvin fixes the race result before the runners start.</p>
+<h3 id="why-it-matters">Why it matters</h3>
+<ul>
+<li>Lock acquisition order is predetermined.</li>
+<li>Replicas execute equivalent input.</li>
+<li>Execution requires less cross-replica ordering coordination.</li>
+<li>Failure recovery can replay the same ordered transactions.</li>
+<li>Some aborts caused by timing races are avoided.</li>
+</ul>
+<h3 id="common-mistakes_14">Common mistakes</h3>
+<ul>
+<li>Assuming deterministic execution requires no consensus.</li>
+<li>Changing transaction input after sequencing.</li>
+<li>Allowing replicas to choose different execution orders.</li>
+<li>Treating deterministic order as equivalent to no locking.</li>
+<li>Ignoring transactions whose read and write sets cannot be known early.</li>
+</ul>
+<h3 id="recall-questions_15">Recall questions</h3>
+<ol>
+<li>Which coordination is performed before execution?</li>
+<li>Why do replicas produce equivalent outputs?</li>
+<li>How can predetermined order reduce transaction aborts?</li>
+<li>Which workload characteristic makes Calvin difficult to use?</li>
+</ol>
+<hr />
+<h2 id="17-sequencer-and-epochs">17. Sequencer and Epochs</h2>
+<h3 id="sequencer">Sequencer</h3>
+<p>The sequencer:</p>
+<ul>
+<li>Receives transaction requests</li>
+<li>Assigns global order</li>
+<li>Groups transactions into batches</li>
+<li>Establishes transaction boundaries</li>
+<li>Replicates the ordered input</li>
+</ul>
+<h3 id="epochs">Epochs</h3>
+<p>Transactions are grouped into short time windows called <strong>epochs</strong>.</p>
+<div class="highlight"><pre><span></span><code>Epoch 1: T1, T2, T3
+Epoch 2: T4, T5
+Epoch 3: T6, T7, T8
+</code></pre></div>
+<p>Epochs serve as:</p>
+<ul>
+<li>Batching units</li>
+<li>Ordering boundaries</li>
+<li>Replication units</li>
+<li>Scheduling inputs</li>
+</ul>
+<h3 id="why-batching-helps">Why batching helps</h3>
+<div class="highlight"><pre><span></span><code>Many small transactions
+    ↓
+one ordered replicated batch
+    ↓
+amortised consensus and messaging
+</code></pre></div>
+<h3 id="trade-off">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Short epoch</th>
+<th>Long epoch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lower batching delay</td>
+<td>Better amortisation</td>
+</tr>
+<tr>
+<td>Smaller batches</td>
+<td>More scheduling opportunities</td>
+</tr>
+<tr>
+<td>More replication rounds</td>
+<td>Higher queueing latency</td>
+</tr>
+<tr>
+<td>Faster individual start</td>
+<td>Coarser failure recovery unit</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_15">Common mistakes</h3>
+<ul>
+<li>Executing an epoch before its ordered input is safely replicated.</li>
+<li>Treating transaction arrival time as final execution order without sequencing.</li>
+<li>Making epochs so long that batching dominates latency.</li>
+<li>Allowing different sequencers to produce conflicting epoch contents.</li>
+</ul>
+<h3 id="recall-questions_16">Recall questions</h3>
+<ol>
+<li>What does the sequencer determine?</li>
+<li>Why can an epoch be used as a replication unit?</li>
+<li>How does epoch length trade latency against throughput?</li>
+<li>Which mechanism makes sequencers agree on epoch contents?</li>
+</ol>
+<hr />
+<h2 id="18-calvin-scheduler-and-workers">18. Calvin Scheduler and Workers</h2>
+<h3 id="execution-flow">Execution flow</h3>
+<p>Once a batch is replicated:</p>
+<ol>
+<li>The scheduler preserves the sequencer’s serial order.</li>
+<li>Independent transaction parts execute in parallel.</li>
+<li>Workers determine local read and write dependencies.</li>
+<li>Required read values are exchanged.</li>
+<li>Active participant nodes execute and persist their writes.</li>
+</ol>
+<h3 id="read-set">Read set</h3>
+<p>Data required to calculate transaction results.</p>
+<h3 id="write-set">Write set</h3>
+<p>Data the transaction may modify.</p>
+<div class="highlight"><pre><span></span><code>Read set
+    → determines required inputs
+
+Write set
+    → determines active participants
+</code></pre></div>
+<h3 id="worker-process">Worker process</h3>
+<div class="highlight"><pre><span></span><code>Analyse read/write sets
+    ↓
+Collect local read values
+    ↓
+Forward values to active participants
+    ↓
+Receive remote inputs
+    ↓
+Execute transaction in fixed order
+    ↓
+Persist local output
+</code></pre></div>
+<h3 id="why-outputs-need-not-be-copied">Why outputs need not be copied</h3>
+<p>Each replica receives:</p>
+<ul>
+<li>The same transaction</li>
+<li>The same ordering</li>
+<li>The same required inputs</li>
+</ul>
+<p>Therefore deterministic execution should generate equivalent outputs locally.</p>
+<h3 id="important-limitation">Important limitation</h3>
+<p>Calvin does not naturally support transactions whose later reads dynamically determine additional read or write sets. </p>
+<h3 id="common-mistakes_16">Common mistakes</h3>
+<ul>
+<li>Omitting a possible write from the declared write set.</li>
+<li>Allowing nondeterministic code such as uncontrolled local time or randomness.</li>
+<li>Executing a later ordered transaction before an earlier conflicting transaction.</li>
+<li>Assuming identical transaction text guarantees identical output when inputs differ.</li>
+<li>Using Calvin for highly interactive transactions without adaptation.</li>
+</ul>
+<h3 id="recall-questions_17">Recall questions</h3>
+<ol>
+<li>Why must read and write sets be known before execution?</li>
+<li>Which participants receive remote read values?</li>
+<li>How can transaction parts execute in parallel while preserving serial order?</li>
+<li>Which sources of nondeterminism must be controlled?</li>
+</ol>
+<hr />
+<h2 id="19-calvin-replication-and-failure-recovery">19. Calvin Replication and Failure Recovery</h2>
+<h3 id="core-idea_11">Core idea</h3>
+<p>Sequencers must agree on exactly which transactions belong to an epoch.</p>
+<p>Possible mechanisms include:</p>
+<ul>
+<li>Paxos consensus</li>
+<li>Leader-based replication</li>
+</ul>
+<h3 id="consensus-based-input-log">Consensus-based input log</h3>
+<div class="highlight"><pre><span></span><code>Sequencers agree on batch
+    ↓
+batch becomes durable ordered history
+    ↓
+failed replica can replay history
+</code></pre></div>
+<h3 id="leader-based-sequencing">Leader-based sequencing</h3>
+<p><strong>Benefit</strong></p>
+<ul>
+<li>Lower normal latency</li>
+<li>Simpler ordering path</li>
+</ul>
+<p><strong>Cost</strong></p>
+<ul>
+<li>Leader state must be reconstructed after failure</li>
+<li>Progress depends on leader recovery or replacement</li>
+<li>Stale leaders must be fenced</li>
+</ul>
+<h3 id="failure-model">Failure model</h3>
+<p>Because execution order and input are replicated, a failed worker can recover by replaying the deterministic history rather than forcing every transaction to abort.</p>
+<h3 id="common-mistakes_17">Common mistakes</h3>
+<ul>
+<li>Replicating execution results but not transaction order.</li>
+<li>Recovering from unordered client requests.</li>
+<li>Allowing a replacement leader to reuse stale sequence positions.</li>
+<li>Assuming deterministic execution makes storage durability unnecessary.</li>
+</ul>
+<h3 id="recall-questions_18">Recall questions</h3>
+<ol>
+<li>Which state must survive a sequencer failure?</li>
+<li>How does replay avoid aborting transactions after a worker failure?</li>
+<li>Why can leader-based sequencing improve latency?</li>
+<li>What additional recovery cost follows leader failure?</li>
+</ol>
+<hr />
+<h1 id="distributed-transactions-with-spanner">Distributed Transactions with Spanner</h1>
+<h2 id="20-spanner-s-core-model">20. Spanner’s Core Model</h2>
+<h3 id="core-idea_12">Core idea</h3>
+<p>Spanner combines different mechanisms for different responsibilities:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Paxos</strong></td>
+<td>Replicate each shard’s state and log</td>
+</tr>
+<tr>
+<td><strong>Two-phase commit</strong></td>
+<td>Atomic commit across shards</td>
+</tr>
+<tr>
+<td><strong>Two-phase locking</strong></td>
+<td>Isolation for read-write transactions</td>
+</tr>
+<tr>
+<td><strong>TrueTime</strong></td>
+<td>Globally meaningful timestamp ordering</td>
+</tr>
+<tr>
+<td><strong>MVCC versions</strong></td>
+<td>Snapshot and timestamp reads</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="mental-model_4">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Within each shard:
+consensus + leader + replicated log
+
+Across shards:
+2PC among shard leaders
+
+Across time:
+timestamp ordering with uncertainty bounds
+</code></pre></div>
+<h3 id="operation-types">Operation types</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Main behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Read-write transaction</strong></td>
+<td>Locks, leader participation and distributed commit</td>
+</tr>
+<tr>
+<td><strong>Read-only transaction</strong></td>
+<td>Lock-free consistent snapshot</td>
+</tr>
+<tr>
+<td><strong>Snapshot read</strong></td>
+<td>Read immutable versions at a chosen timestamp</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_18">Common mistakes</h3>
+<ul>
+<li>Treating Spanner as one global Paxos group.</li>
+<li>Assuming TrueTime alone provides transaction atomicity.</li>
+<li>Assuming 2PC alone provides replica fault tolerance.</li>
+<li>Taking locks for historical immutable snapshot reads.</li>
+<li>Treating all reads as leader-dependent.</li>
+</ul>
+<h3 id="recall-questions_19">Recall questions</h3>
+<ol>
+<li>Which mechanism handles cross-shard atomicity?</li>
+<li>Which mechanism replicates a shard?</li>
+<li>Why can historical reads avoid locks?</li>
+<li>Which operations require a shard leader?</li>
+</ol>
+<hr />
+<h2 id="21-paxos-groups-and-shard-leaders">21. Paxos Groups and Shard Leaders</h2>
+<h3 id="architecture">Architecture</h3>
+<ul>
+<li>Data is divided into tablets or shards.</li>
+<li>Replicas for one shard form a Paxos group.</li>
+<li>Each group has a long-lived leader.</li>
+<li>Multishard transactions coordinate through group leaders.</li>
+</ul>
+<h3 id="write-path">Write path</h3>
+<div class="highlight"><pre><span></span><code>Client write
+    ↓
+Shard leader
+    ↓
+Paxos replication inside group
+    ↓
+Apply write
+</code></pre></div>
+<h3 id="lock-table">Lock table</h3>
+<p>The group leader maintains:</p>
+<ul>
+<li>Transaction locks</li>
+<li>Write conflict state</li>
+<li>Transaction-manager information</li>
+</ul>
+<p>Read-write operations acquire locks.</p>
+<p>Snapshot reads can access immutable timestamped versions directly.</p>
+<h3 id="why-group-leaders-help-2pc-availability">Why group leaders help 2PC availability</h3>
+<p>A physical cohort node may fail while the logical Paxos group continues.</p>
+<div class="highlight"><pre><span></span><code>One replica fails
+    ↓
+group retains quorum
+    ↓
+new or surviving leader represents cohort
+    ↓
+2PC continues
+</code></pre></div>
+<h3 id="common-mistakes_19">Common mistakes</h3>
+<ul>
+<li>Contacting arbitrary replicas as independent 2PC cohorts.</li>
+<li>Allowing a minority replica to represent the group.</li>
+<li>Serving a latest read from a stale replica without validation.</li>
+<li>Failing to transfer lock-table or transaction state after leadership change.</li>
+</ul>
+<h3 id="recall-questions_20">Recall questions</h3>
+<ol>
+<li>What is the logical 2PC participant in Spanner?</li>
+<li>How can one physical node fail without making the cohort unavailable?</li>
+<li>Which state must transfer to a new shard leader?</li>
+<li>Why can an old snapshot be read from a nonleader replica?</li>
+</ol>
+<hr />
+<h2 id="22-spanner-commit-timestamps">22. Spanner Commit Timestamps</h2>
+<h3 id="core-idea_13">Core idea</h3>
+<p>A read-write transaction receives a commit timestamp greater than:</p>
+<ul>
+<li>Earlier committed transaction timestamps</li>
+<li>Every participant’s prepare timestamp</li>
+</ul>
+<h3 id="simplified-commit-path">Simplified commit path</h3>
+<div class="highlight"><pre><span></span><code>Shard leaders acquire locks
+    ↓
+Each Paxos group records PREPARE
+    ↓
+Coordinator collects prepare timestamps
+    ↓
+Choose greater commit timestamp
+    ↓
+Record COMMIT through Paxos
+    ↓
+Wait until timestamp is definitely in the past
+    ↓
+Publish result and release locks
+</code></pre></div>
+<h3 id="commit-wait">Commit wait</h3>
+<p>TrueTime returns an uncertainty interval rather than pretending the current physical time is exact.</p>
+<p>The system waits until it can prove:</p>
+<div class="highlight"><pre><span></span><code>real time &gt; chosen commit timestamp
+</code></pre></div>
+<p>This prevents clients from observing a transaction whose timestamp appears to be in the future.</p>
+<h3 id="external-consistency">External consistency</h3>
+<p>If:</p>
+<div class="highlight"><pre><span></span><code>T1 commits before T2 starts
+</code></pre></div>
+<p>then:</p>
+<div class="highlight"><pre><span></span><code>timestamp(T1) &lt; timestamp(T2)
+</code></pre></div>
+<p>This provides real-time transaction ordering analogous to linearizability. </p>
+<h3 id="trade-off_1">Trade-off</h3>
+<div class="highlight"><pre><span></span><code>Smaller clock uncertainty
+    → shorter commit wait
+
+Larger clock uncertainty
+    → longer latency
+</code></pre></div>
+<h3 id="common-mistakes_20">Common mistakes</h3>
+<ul>
+<li>Using unsynchronised wall-clock timestamps as commit order.</li>
+<li>Releasing locks before the commit decision is replicated.</li>
+<li>Returning before the uncertainty interval has passed.</li>
+<li>Assuming timestamp ordering removes the need for 2PC.</li>
+<li>Confusing snapshot timestamp with transaction start wall time.</li>
+</ul>
+<h3 id="recall-questions_21">Recall questions</h3>
+<ol>
+<li>Why must the commit timestamp exceed every prepare timestamp?</li>
+<li>What purpose does commit wait serve?</li>
+<li>How does clock uncertainty affect latency?</li>
+<li>What real-time property does external consistency provide?</li>
+</ol>
+<hr />
+<h2 id="23-single-shard-vs-multishard-transactions">23. Single-Shard vs Multishard Transactions</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Single shard</th>
+<th>Multiple shards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One Paxos group</td>
+<td>Several Paxos groups</td>
+</tr>
+<tr>
+<td>Local lock table</td>
+<td>Locks across leaders</td>
+</tr>
+<tr>
+<td>No cross-shard 2PC</td>
+<td>Requires 2PC</td>
+</tr>
+<tr>
+<td>Lower latency</td>
+<td>Extra network and logging rounds</td>
+</tr>
+<tr>
+<td>One failure domain</td>
+<td>More participant availability dependencies</td>
+</tr>
+</tbody>
+</table></div>
+<p>A single-shard transaction can use one shard’s consensus log and lock table without consulting a cross-partition transaction manager. </p>
+<h3 id="cause-and-effect_1">Cause and effect</h3>
+<div class="highlight"><pre><span></span><code>More shards touched
+    → more leaders
+    → more locks
+    → more network messages
+    → greater abort and failure exposure
+</code></pre></div>
+<h3 id="design-rule">Design rule</h3>
+<p>Keep frequently co-transacted records in the same shard when practical.</p>
+<h3 id="common-mistakes_21">Common mistakes</h3>
+<ul>
+<li>Partitioning related records without considering transaction boundaries.</li>
+<li>Treating one-row operations as single-shard without checking indexes or constraints.</li>
+<li>Ignoring secondary-index shards.</li>
+<li>Assuming distributed transaction cost grows only with data size.</li>
+</ul>
+<h3 id="recall-questions_22">Recall questions</h3>
+<ol>
+<li>Why does a single-shard transaction avoid 2PC?</li>
+<li>How can data placement reduce transaction cost?</li>
+<li>Which hidden structures may turn a simple write into a multishard operation?</li>
+<li>Why does participant count affect failure probability?</li>
+</ol>
+<hr />
+<h1 id="database-partitioning">Database Partitioning</h1>
+<h2 id="24-partitioning-and-sharding">24. Partitioning and Sharding</h2>
+<h3 id="core-idea_14">Core idea</h3>
+<p>Partitioning divides a large logical dataset into smaller independently managed ranges or groups.</p>
+<div class="highlight"><pre><span></span><code>Complete dataset
+    ↓
+Shard A: subset
+Shard B: subset
+Shard C: subset
+</code></pre></div>
+<p>A replica set becomes the authoritative owner for each subset. </p>
+<h3 id="routing-key">Routing key</h3>
+<p>A routing key determines the target shard.</p>
+<p>Examples:</p>
+<ul>
+<li>Customer ID</li>
+<li>Tenant ID</li>
+<li>Account ID</li>
+<li>Hashed record key</li>
+<li>Geographic region</li>
+</ul>
+<h3 id="request-path">Request path</h3>
+<div class="highlight"><pre><span></span><code>Client/query coordinator
+    ↓ derive routing key
+Partition map
+    ↓
+Target replica group
+</code></pre></div>
+<h3 id="why-partition">Why partition</h3>
+<ul>
+<li>Exceed one node’s storage capacity</li>
+<li>Spread write throughput</li>
+<li>Spread read load</li>
+<li>Isolate failure domains</li>
+<li>Move hot ranges independently</li>
+<li>Scale horizontally</li>
+</ul>
+<h3 id="common-mistakes_22">Common mistakes</h3>
+<ul>
+<li>Selecting a routing key unrelated to access patterns.</li>
+<li>Requiring full-cluster scans for common queries.</li>
+<li>Ignoring transactions spanning partition keys.</li>
+<li>Treating replicas as separate shards.</li>
+<li>Assuming equal key ranges contain equal data or load.</li>
+</ul>
+<h3 id="recall-questions_23">Recall questions</h3>
+<ol>
+<li>What determines the target shard?</li>
+<li>Why can equal-size key ranges have unequal load?</li>
+<li>How does partition choice affect distributed transactions?</li>
+<li>What is the difference between a shard and one of its replicas?</li>
+</ol>
+<hr />
+<h2 id="25-partition-sizing-and-hotspots">25. Partition Sizing and Hotspots</h2>
+<h3 id="core-idea_15">Core idea</h3>
+<p>Partitions should be sized according to:</p>
+<ul>
+<li>Data volume</li>
+<li>Read rate</li>
+<li>Write rate</li>
+<li>Key distribution</li>
+<li>Transaction locality</li>
+</ul>
+<p>A dense or frequently accessed range may need smaller partitions. </p>
+<h3 id="range-hotspot">Range hotspot</h3>
+<p>Sequential or nearby keys often target one range:</p>
+<div class="highlight"><pre><span></span><code>new key 1001
+new key 1002
+new key 1003
+    ↓
+same range partition
+    ↓
+write hotspot
+</code></pre></div>
+<h3 id="uneven-distribution">Uneven distribution</h3>
+<p>A routing key such as postcode may divide the key space evenly while population and activity remain uneven.</p>
+<h3 id="mitigations">Mitigations</h3>
+<ul>
+<li>Split hot ranges</li>
+<li>Merge cold ranges</li>
+<li>Hash the routing key</li>
+<li>Add salting or buckets</li>
+<li>Use workload-aware placement</li>
+<li>Redesign the partition key</li>
+</ul>
+<h3 id="trade-off_2">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Smaller partitions</th>
+<th>Larger partitions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fine-grained load movement</td>
+<td>Less metadata</td>
+</tr>
+<tr>
+<td>Better hotspot isolation</td>
+<td>Fewer cross-partition operations</td>
+</tr>
+<tr>
+<td>More routing entries</td>
+<td>Simpler management</td>
+</tr>
+<tr>
+<td>More possible participants</td>
+<td>Larger movement units</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_23">Common mistakes</h3>
+<ul>
+<li>Measuring only stored bytes and ignoring request rate.</li>
+<li>Waiting for a partition to overload before collecting split metrics.</li>
+<li>Splitting a hot partition along a boundary that preserves the hotspot.</li>
+<li>Creating very small partitions that increase metadata and transaction overhead.</li>
+</ul>
+<h3 id="recall-questions_24">Recall questions</h3>
+<ol>
+<li>Why can a small partition still be overloaded?</li>
+<li>How does range partitioning create right-edge hotspots?</li>
+<li>Which metrics should drive partition splitting?</li>
+<li>How can smaller partitions increase transaction cost?</li>
+</ol>
+<hr />
+<h2 id="26-repartitioning">26. Repartitioning</h2>
+<h3 id="core-idea_16">Core idea</h3>
+<p>When nodes join, leave or become imbalanced, ownership must move.</p>
+<p>Safe ordering:</p>
+<div class="highlight"><pre><span></span><code>Copy or stream data to new owner
+    ↓
+Verify new owner is ready
+    ↓
+Atomically update partition metadata
+    ↓
+Route new requests to new owner
+    ↓
+Retire old copy when safe
+</code></pre></div>
+<p>The book emphasises moving data before routing metadata changes. </p>
+<h3 id="why-metadata-first-movement-fails">Why metadata-first movement fails</h3>
+<div class="highlight"><pre><span></span><code>Routing points to new owner
+    ↓
+new owner lacks complete data
+    ↓
+false absence or lost writes
+</code></pre></div>
+<h3 id="movement-concerns">Movement concerns</h3>
+<ul>
+<li>Writes arriving during migration</li>
+<li>Snapshot consistency</li>
+<li>Duplicate ownership</li>
+<li>Catch-up logs</li>
+<li>Client routing caches</li>
+<li>Failed transfers</li>
+<li>Old-reader lifetimes</li>
+</ul>
+<h3 id="common-mistakes_24">Common mistakes</h3>
+<ul>
+<li>Switching ownership before transfer completion.</li>
+<li>Accepting writes independently at both owners without reconciliation.</li>
+<li>Deleting the old copy immediately after metadata publication.</li>
+<li>Ignoring cached old routing information.</li>
+<li>Moving too many partitions simultaneously.</li>
+</ul>
+<h3 id="recall-questions_25">Recall questions</h3>
+<ol>
+<li>Why should data movement precede routing publication?</li>
+<li>How can writes be captured while a partition is copied?</li>
+<li>Why may the old owner remain temporarily accessible?</li>
+<li>Which state must be atomically updated?</li>
+</ol>
+<hr />
+<h2 id="27-modulo-hash-partitioning">27. Modulo Hash Partitioning</h2>
+<h3 id="rule">Rule</h3>
+<p>For <code>N</code> nodes:</p>
+<div class="highlight"><pre><span></span><code>target = hash(key) mod N
+</code></pre></div>
+<h3 id="benefit">Benefit</h3>
+<ul>
+<li>Simple</li>
+<li>Fast</li>
+<li>Often distributes keys evenly</li>
+<li>Reduces natural-key range hotspots</li>
+</ul>
+<h3 id="main-problem">Main problem</h3>
+<p>Changing cluster size changes the result for many keys.</p>
+<div class="highlight"><pre><span></span><code>hash(key) mod N
+    ≠
+hash(key) mod (N + 1)
+</code></pre></div>
+<p>Therefore, adding or removing one node may relocate most records. </p>
+<h3 id="common-mistakes_25">Common mistakes</h3>
+<ul>
+<li>Using cluster size directly in a placement function expected to scale elastically.</li>
+<li>Assuming uniform hashing prevents every load hotspot.</li>
+<li>Ignoring hot individual keys.</li>
+<li>Recalculating placement without planning bulk migration.</li>
+</ul>
+<h3 id="recall-questions_26">Recall questions</h3>
+<ol>
+<li>Why does modulo hashing distribute ordered keys?</li>
+<li>What happens when <code>N</code> changes?</li>
+<li>Can good key distribution prevent a single hot-key bottleneck?</li>
+<li>Which property is missing for elastic resizing?</li>
+</ol>
+<hr />
+<h2 id="28-consistent-hashing">28. Consistent Hashing</h2>
+<h3 id="core-idea_17">Core idea</h3>
+<p>Consistent hashing maps both keys and nodes onto a circular hash space.</p>
+<div class="highlight"><pre><span></span><code>0 ───────────── hash ring ──────────── max
+↑                                      |
+└──────────────────────────────────────┘
+</code></pre></div>
+<p>Each node owns a range between ring positions.</p>
+<p>When membership changes, only nearby ranges need to move. </p>
+<h3 id="mental-model_5">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Key hash
+    ↓
+move clockwise around ring
+    ↓
+first responsible node
+</code></pre></div>
+<h3 id="membership-change">Membership change</h3>
+<h4 id="node-joins">Node joins</h4>
+<ul>
+<li>Takes responsibility for part of a neighbour’s range.</li>
+<li>Only affected range moves.</li>
+</ul>
+<h4 id="node-leaves">Node leaves</h4>
+<ul>
+<li>Its range moves to the next responsible node.</li>
+<li>Most other keys retain placement.</li>
+</ul>
+<h3 id="movement-property">Movement property</h3>
+<p>With <code>K</code> keys and <code>n</code> nodes, resizing ideally relocates roughly a fraction near:</p>
+<div class="highlight"><pre><span></span><code>K / n
+</code></pre></div>
+<p>rather than most keys.</p>
+<h3 id="trade-off_3">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Benefit</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Limited movement</td>
+<td>Ring metadata</td>
+</tr>
+<tr>
+<td>Elastic membership</td>
+<td>Load may remain uneven</td>
+</tr>
+<tr>
+<td>Decentralised placement</td>
+<td>Virtual-node management</td>
+</tr>
+<tr>
+<td>Reduced range hotspots</td>
+<td>Natural range scans become distributed</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="important-exception_1">Important exception</h3>
+<p>Basic consistent hashing does not guarantee equal load.</p>
+<p>Implementations often use:</p>
+<ul>
+<li>Virtual nodes</li>
+<li>Weighted positions</li>
+<li>Explicit token allocation</li>
+<li>Load-aware movement</li>
+</ul>
+<h3 id="common-mistakes_26">Common mistakes</h3>
+<ul>
+<li>Assigning one ring point per physical node and expecting perfect balance.</li>
+<li>Confusing consistent hashing with replica consistency.</li>
+<li>Assuming nearby logical keys remain colocated.</li>
+<li>Ignoring replication placement around the ring.</li>
+<li>Moving data without changing ownership metadata safely.</li>
+</ul>
+<h3 id="recall-questions_27">Recall questions</h3>
+<ol>
+<li>Why does ring placement reduce movement after membership changes?</li>
+<li>What range does a joining node take?</li>
+<li>Why are virtual nodes useful?</li>
+<li>Which query type becomes harder after hashing destroys natural order?</li>
+</ol>
+<hr />
+<h1 id="percolator">Percolator</h1>
+<h2 id="29-snapshot-isolation-review">29. Snapshot Isolation Review</h2>
+<h3 id="core-idea_18">Core idea</h3>
+<p>Snapshot isolation gives each transaction a stable view containing values committed before its start timestamp.</p>
+<div class="highlight"><pre><span></span><code>Transaction starts at TS
+    ↓
+All reads use versions committed before TS
+</code></pre></div>
+<p>Concurrent transactions writing the same cell conflict; usually one commits and the other aborts.</p>
+<h3 id="prevented-behaviour">Prevented behaviour</h3>
+<ul>
+<li>Dirty reads</li>
+<li>Nonrepeatable reads</li>
+<li>Read skew from mixing incompatible committed states</li>
+<li>Direct lost updates on the same cell</li>
+</ul>
+<h3 id="remaining-anomaly">Remaining anomaly</h3>
+<p>Snapshot isolation is not serializable.</p>
+<p>Two transactions can update disjoint records while jointly violating an invariant:</p>
+<div class="highlight"><pre><span></span><code>T1 reads A and B, writes A
+T2 reads A and B, writes B
+</code></pre></div>
+<p>No same-cell write conflict occurs, so both may commit.</p>
+<h3 id="why-reads-are-efficient">Why reads are efficient</h3>
+<p>Snapshot versions are immutable.</p>
+<p>Readers do not require locks merely to prevent concurrent writers from changing their chosen version.</p>
+<h3 id="common-mistakes_27">Common mistakes</h3>
+<ul>
+<li>Calling snapshot isolation serializable.</li>
+<li>Checking only direct write/write conflicts.</li>
+<li>Reading the newest committed value instead of the transaction snapshot.</li>
+<li>Reclaiming versions still visible to active snapshots.</li>
+<li>Assuming lock-free reads mean write transactions use no locks.</li>
+</ul>
+<h3 id="recall-questions_28">Recall questions</h3>
+<ol>
+<li>Why does snapshot isolation prevent read skew?</li>
+<li>Which conflict causes first-committer-wins?</li>
+<li>Why can write skew still occur?</li>
+<li>How does immutable versioning permit lock-free reads?</li>
+</ol>
+<hr />
+<h2 id="30-percolator-architecture">30. Percolator Architecture</h2>
+<h3 id="core-idea_19">Core idea</h3>
+<p>Percolator builds distributed transactions on top of Bigtable using:</p>
+<ul>
+<li>Timestamped data versions</li>
+<li>Write metadata</li>
+<li>Lock columns</li>
+<li>Conditional atomic mutations</li>
+<li>Client-driven two-phase commit</li>
+</ul>
+<h3 id="stored-information">Stored information</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column group</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data</strong></td>
+<td>Timestamped record versions</td>
+</tr>
+<tr>
+<td><strong>Write metadata</strong></td>
+<td>Points to committed versions</td>
+</tr>
+<tr>
+<td><strong>Locks</strong></td>
+<td>Tracks in-progress transactions</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="timestamp-oracle">Timestamp oracle</h3>
+<p>Each transaction obtains:</p>
+<ol>
+<li>Start timestamp</li>
+<li>Commit timestamp</li>
+</ol>
+<p>The oracle supplies monotonically increasing cluster-wide timestamps.</p>
+<h3 id="why-conditional-mutation-matters">Why conditional mutation matters</h3>
+<p>A conditional read-modify-write operation can atomically:</p>
+<ul>
+<li>Check expected state</li>
+<li>Install a lock</li>
+<li>Reject conflicting state</li>
+</ul>
+<p>This prevents races that would occur across multiple independent RPCs.</p>
+<h3 id="common-mistakes_28">Common mistakes</h3>
+<ul>
+<li>Using unsynchronised client clocks as transaction timestamps.</li>
+<li>Acquiring a lock through separate non-atomic read and write calls.</li>
+<li>Storing data without corresponding write metadata.</li>
+<li>Assuming the timestamp oracle performs the complete transaction.</li>
+</ul>
+<h3 id="recall-questions_29">Recall questions</h3>
+<ol>
+<li>Which information does the timestamp oracle provide?</li>
+<li>Why are data and write metadata separate?</li>
+<li>How does conditional mutation avoid lock races?</li>
+<li>Which component drives the transaction protocol?</li>
+</ol>
+<hr />
+<h2 id="31-percolator-phase-1-prewrite">31. Percolator Phase 1: Prewrite</h2>
+<h3 id="core-idea_20">Core idea</h3>
+<p>The transaction attempts to lock and prepare every cell it will write.</p>
+<div class="highlight"><pre><span></span><code>For each write:
+check conflicts
+    ↓
+install lock
+    ↓
+store pending value
+</code></pre></div>
+<h3 id="conflict-checks">Conflict checks</h3>
+<p>A prewrite fails if:</p>
+<ul>
+<li>A newer committed value already exists.</li>
+<li>Another unreleased lock conflicts.</li>
+<li>Transaction assumptions are invalid.</li>
+</ul>
+<h3 id="primary-lock">Primary lock</h3>
+<p>One lock is selected as the <strong>primary</strong>.</p>
+<div class="highlight"><pre><span></span><code>Transaction status
+    ≈
+status of primary lock
+</code></pre></div>
+<p>The primary acts as the recovery and commit reference for secondary writes.</p>
+<h3 id="mental-model_6">Mental model</h3>
+<p>The primary lock is the transaction’s decision record.</p>
+<p>Other cells can inspect it to determine whether the transaction:</p>
+<ul>
+<li>Is still running</li>
+<li>Committed</li>
+<li>Aborted</li>
+<li>Needs cleanup</li>
+</ul>
+<h3 id="common-mistakes_29">Common mistakes</h3>
+<ul>
+<li>Installing secondary locks before establishing a recoverable primary relationship.</li>
+<li>Ignoring a newer committed timestamp.</li>
+<li>Treating an abandoned lock as a permanent conflict.</li>
+<li>Making prewritten values visible.</li>
+</ul>
+<h3 id="recall-questions_30">Recall questions</h3>
+<ol>
+<li>Which conflicts are checked during prewrite?</li>
+<li>What role does the primary lock play?</li>
+<li>Are prewritten values committed?</li>
+<li>Why must lock installation be atomic?</li>
+</ol>
+<hr />
+<h2 id="32-percolator-phase-2-commit">32. Percolator Phase 2: Commit</h2>
+<h3 id="core-idea_21">Core idea</h3>
+<p>After all writes are successfully prewritten:</p>
+<ol>
+<li>Obtain commit timestamp.</li>
+<li>Commit the primary lock.</li>
+<li>Replace its lock with write metadata.</li>
+<li>Commit or clean secondary locks.</li>
+<li>Expose the transaction versions.</li>
+</ol>
+<h3 id="publication-rule">Publication rule</h3>
+<div class="highlight"><pre><span></span><code>Primary committed
+    → transaction is considered committed
+    → secondaries can be completed
+</code></pre></div>
+<h3 id="client-failure-recovery">Client failure recovery</h3>
+<p>A client may crash midway.</p>
+<p>A later transaction encountering a leftover lock:</p>
+<ol>
+<li>Checks the primary lock.</li>
+<li>Primary committed → finish committing the secondary.</li>
+<li>Primary absent/aborted → roll back the secondary.</li>
+<li>Clean stale lock state.</li>
+</ol>
+<h3 id="cooperative-recovery">Cooperative recovery</h3>
+<p>Transactions encountering incomplete state help finish or remove it.</p>
+<div class="highlight"><pre><span></span><code>Incomplete metadata
+    → not necessarily permanent blocking
+    → next observer can resolve it
+</code></pre></div>
+<h3 id="common-mistakes_30">Common mistakes</h3>
+<ul>
+<li>Committing secondary records before the primary decision.</li>
+<li>Deleting a primary lock without leaving commit evidence.</li>
+<li>Treating every old lock as aborted.</li>
+<li>Allowing two recovery workers to perform non-atomic conflicting transitions.</li>
+<li>Returning prewritten data before commit metadata exists.</li>
+</ul>
+<h3 id="recall-questions_31">Recall questions</h3>
+<ol>
+<li>Which event defines transaction commitment?</li>
+<li>How does a secondary determine whether it should commit?</li>
+<li>Why can another transaction safely help with recovery?</li>
+<li>What metadata replaces a committed lock?</li>
+</ol>
+<hr />
+<h2 id="33-percolator-trade-offs">33. Percolator Trade-Offs</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Benefit</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Snapshot-isolated distributed transactions</td>
+<td>Not fully serializable</td>
+</tr>
+<tr>
+<td>Lock-free snapshot reads</td>
+<td>Version storage</td>
+</tr>
+<tr>
+<td>Client-driven protocol</td>
+<td>Client-failure cleanup</td>
+</tr>
+<tr>
+<td>Atomic per-cell mutations</td>
+<td>Multiple RPCs</td>
+</tr>
+<tr>
+<td>Cooperative recovery</td>
+<td>Stale-lock detection</td>
+</tr>
+<tr>
+<td>Bigtable-based implementation</td>
+<td>Timestamp-oracle dependency</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="key-relationship">Key relationship</h3>
+<div class="highlight"><pre><span></span><code>Per-cell atomic primitive
+    +
+timestamps
+    +
+distributed locks
+    +
+primary-based recovery
+    =
+multipartition snapshot isolation
+</code></pre></div>
+<h3 id="common-mistakes_31">Common mistakes</h3>
+<ul>
+<li>Expecting serializable cross-record invariants.</li>
+<li>Ignoring the timestamp oracle’s availability.</li>
+<li>Allowing long transactions to retain old versions indefinitely.</li>
+<li>Failing to periodically resolve abandoned locks.</li>
+</ul>
+<h3 id="applied-recall-questions">Applied recall questions</h3>
+<ol>
+<li>A transaction prewrites all cells but crashes before committing the primary. How should later readers recover?</li>
+<li>The primary is committed, but one secondary still has a lock. Is the transaction committed?</li>
+<li>Why can first-committer-wins prevent same-cell lost updates but not write skew?</li>
+<li>Which state must remain available for cooperative recovery?</li>
+</ol>
+<hr />
+<h1 id="coordination-avoidance">Coordination Avoidance</h1>
+<h2 id="34-invariant-confluence">34. Invariant Confluence</h2>
+<h3 id="core-idea_22">Core idea</h3>
+<p>Coordination can be avoided when independently valid states can always merge into another valid state.</p>
+<p>This property is called <strong>invariant confluence</strong>, or <strong>I-confluence</strong>. </p>
+<h3 id="formal-mental-model">Formal mental model</h3>
+<p>Given invariant-valid states <code>S1</code> and <code>S2</code>:</p>
+<div class="highlight"><pre><span></span><code>valid(S1) = true
+valid(S2) = true
+
+I-confluence requires:
+valid(merge(S1, S2)) = true
+</code></pre></div>
+<h3 id="why-it-matters_1">Why it matters</h3>
+<p>If merging independently committed states cannot violate the invariant:</p>
+<ul>
+<li>Partitions can process transactions locally.</li>
+<li>Transactions need not synchronously coordinate.</li>
+<li>Diverged states can later converge safely.</li>
+<li>Availability and scalability improve.</li>
+</ul>
+<h3 id="example-grow-only-set">Example: grow-only set</h3>
+<p>Invariant:</p>
+<div class="highlight"><pre><span></span><code>Every stored element must be valid individually.
+</code></pre></div>
+<p>Two nodes independently add valid elements.</p>
+<p>Union preserves the invariant, so coordination is unnecessary.</p>
+<h3 id="counterexample-unique-username">Counterexample: unique username</h3>
+<div class="highlight"><pre><span></span><code>Node A assigns username "om"
+Node B assigns username "om"
+</code></pre></div>
+<p>Each local state is valid, but merging creates duplicate ownership.</p>
+<p>The operation is not I-confluent without additional design.</p>
+<h3 id="important-rule">Important rule</h3>
+<p>Coordination need depends on the combination of:</p>
+<ul>
+<li>Operation</li>
+<li>Invariant</li>
+<li>Merge function</li>
+</ul>
+<p>It is not simply a property of the database system.</p>
+<h3 id="common-mistakes_32">Common mistakes</h3>
+<ul>
+<li>Declaring an operation coordination-free without defining the invariant.</li>
+<li>Checking local validity but not merge validity.</li>
+<li>Assuming deterministic merge always preserves business rules.</li>
+<li>Using last-write-wins to hide an invariant violation.</li>
+<li>Treating every commutative operation as I-confluent.</li>
+</ul>
+<h3 id="recall-questions_32">Recall questions</h3>
+<ol>
+<li>What must be true after merging two valid states?</li>
+<li>Why is uniqueness difficult to preserve without coordination?</li>
+<li>Can one operation be I-confluent for one invariant but not another?</li>
+<li>What three elements must be analysed together?</li>
+</ol>
+<hr />
+<h2 id="35-coordination-avoiding-system-properties">35. Coordination-Avoiding System Properties</h2>
+<p>A coordination-avoiding model should provide:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Global validity</strong></td>
+<td>Committed and merged states always satisfy invariants</td>
+</tr>
+<tr>
+<td><strong>Availability</strong></td>
+<td>Reachable local participants can commit or reject based on invariants</td>
+</tr>
+<tr>
+<td><strong>Convergence</strong></td>
+<td>Replicas eventually reach the same state after updates and partitions stop</td>
+</tr>
+<tr>
+<td><strong>Coordination freedom</strong></td>
+<td>Local transaction progress does not depend on concurrent remote execution</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="mental-model_7">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Execute locally
+    +
+preserve invariant
+    +
+merge safely
+    =
+coordination avoided
+</code></pre></div>
+<h3 id="important-exception_2">Important exception</h3>
+<p>A transaction may still require remote data to be copied locally before execution.</p>
+<p>Coordination avoidance means avoiding synchronous conflict coordination during local execution, not ignoring required input data.</p>
+<h3 id="trade-off_4">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Less coordination</th>
+<th>Required cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lower latency</td>
+<td>More metadata</td>
+</tr>
+<tr>
+<td>Greater partition availability</td>
+<td>Merge logic</td>
+</tr>
+<tr>
+<td>More concurrency</td>
+<td>Restricted invariant class</td>
+</tr>
+<tr>
+<td>Better scalability</td>
+<td>Possible repair reads</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_33">Common mistakes</h3>
+<ul>
+<li>Calling local-only execution available when required data is unreachable.</li>
+<li>Accepting locally valid changes whose merge is invalid.</li>
+<li>Assuming eventual convergence implies global validity.</li>
+<li>Omitting a deterministic merge procedure.</li>
+</ul>
+<h3 id="recall-questions_33">Recall questions</h3>
+<ol>
+<li>How does global validity differ from convergence?</li>
+<li>Does coordination freedom mean remote state is never needed?</li>
+<li>Which property ensures local transactions do not stall one another?</li>
+<li>Why are some invariants inherently coordination-requiring?</li>
+</ol>
+<hr />
+<h1 id="ramp-transactions">RAMP Transactions</h1>
+<h2 id="36-read-atomicity">36. Read Atomicity</h2>
+<h3 id="core-idea_23">Core idea</h3>
+<p>Read-Atomic Multi-Partition transactions ensure readers see either all or none of another transaction’s writes.</p>
+<div class="highlight"><pre><span></span><code>Writer updates A and B
+
+Allowed read:
+old A + old B
+
+Allowed read:
+new A + new B
+
+Forbidden:
+new A + old B
+</code></pre></div>
+<p>The forbidden result is a <strong>fractured read</strong>. </p>
+<h3 id="what-read-atomicity-prevents">What read atomicity prevents</h3>
+<ul>
+<li>Uncommitted values</li>
+<li>Aborted values</li>
+<li>Partial transaction visibility</li>
+<li>Fractured reads</li>
+</ul>
+<h3 id="what-it-does-not-necessarily-provide">What it does not necessarily provide</h3>
+<ul>
+<li>Full serializability</li>
+<li>Real-time ordering</li>
+<li>Prevention of every write skew</li>
+<li>One global transaction order</li>
+<li>Mutual exclusion</li>
+</ul>
+<h3 id="mental-model_8">Mental model</h3>
+<p>Read atomicity protects transaction boundaries in the read result, not every possible transaction dependency.</p>
+<h3 id="common-mistakes_34">Common mistakes</h3>
+<ul>
+<li>Treating read atomicity as serializability.</li>
+<li>Returning each key’s individually newest version without considering transaction membership.</li>
+<li>Assuming atomic visibility requires locks.</li>
+<li>Ignoring transaction metadata during multi-key reads.</li>
+</ul>
+<h3 id="recall-questions_34">Recall questions</h3>
+<ol>
+<li>What is a fractured read?</li>
+<li>Which combinations of old and new values are allowed?</li>
+<li>Why is read atomicity weaker than serializability?</li>
+<li>Can read atomicity be implemented without mutual exclusion?</li>
+</ol>
+<hr />
+<h2 id="37-ramp-independence-properties">37. RAMP Independence Properties</h2>
+<h3 id="synchronisation-independence">Synchronisation independence</h3>
+<p>One client’s transaction should not force another client’s transaction to:</p>
+<ul>
+<li>Block</li>
+<li>Abort</li>
+<li>Wait</li>
+<li>Stall</li>
+</ul>
+<h3 id="partition-independence">Partition independence</h3>
+<p>A client contacts only partitions containing values involved in its transaction. </p>
+<h3 id="mental-model_9">Mental model</h3>
+<div class="highlight"><pre><span></span><code>No shared data
+    → no shared coordination
+
+Data on partitions A and B
+    → do not contact unrelated C and D
+</code></pre></div>
+<h3 id="why-it-matters_2">Why it matters</h3>
+<p>System-wide coordination makes every transaction depend on:</p>
+<ul>
+<li>Unrelated nodes</li>
+<li>Slow participants</li>
+<li>Global membership</li>
+<li>Broad failure domains</li>
+</ul>
+<p>RAMP limits the transaction’s coordination scope.</p>
+<h3 id="common-mistakes_35">Common mistakes</h3>
+<ul>
+<li>Contacting every partition for a transaction involving two keys.</li>
+<li>Requiring a global lock manager for read atomicity.</li>
+<li>Assuming partition independence means no cross-partition messages.</li>
+<li>Allowing unrelated transactions to share a global commit bottleneck.</li>
+</ul>
+<h3 id="recall-questions_35">Recall questions</h3>
+<ol>
+<li>Which dependency does synchronisation independence remove?</li>
+<li>Which nodes does partition independence permit the client to contact?</li>
+<li>Why does limiting transaction scope improve availability?</li>
+</ol>
+<hr />
+<h2 id="38-ramp-metadata-and-repair-reads">38. RAMP Metadata and Repair Reads</h2>
+<h3 id="core-idea_24">Core idea</h3>
+<p>RAMP attaches metadata identifying which writes belong to the same transaction.</p>
+<p>A reader that sees one transaction version can determine whether sibling writes are missing.</p>
+<div class="highlight"><pre><span></span><code>Read A from transaction T
+    ↓
+Metadata says T also wrote B
+    ↓
+Read returned old B
+    ↓
+Fetch T’s version of B
+</code></pre></div>
+<h3 id="read-path">Read path</h3>
+<ol>
+<li>Read requested keys.</li>
+<li>Inspect transaction metadata.</li>
+<li>Detect partial visibility.</li>
+<li>Fetch missing sibling versions in another round.</li>
+<li>Return an atomic transaction view.</li>
+</ol>
+<h3 id="trade-off_5">Trade-off</h3>
+<div class="highlight"><pre><span></span><code>No blocking coordination
+    → possible additional read round
+</code></pre></div>
+<p>RAMP moves cost from write-time exclusion to read-time detection and repair.</p>
+<h3 id="required-metadata">Required metadata</h3>
+<p>Depending on the variant:</p>
+<ul>
+<li>Transaction identifier</li>
+<li>Complete write set</li>
+<li>Version identifiers</li>
+<li>Commit status</li>
+<li>Related partition locations</li>
+</ul>
+<h3 id="common-mistakes_36">Common mistakes</h3>
+<ul>
+<li>Omitting one write from the transaction metadata.</li>
+<li>Returning before repairing a detected fractured view.</li>
+<li>Deleting old versions while an in-progress read may require them.</li>
+<li>Treating extra read rounds as protocol failure.</li>
+<li>Assuming metadata alone makes unprepared writes visible.</li>
+</ul>
+<h3 id="recall-questions_36">Recall questions</h3>
+<ol>
+<li>How does a reader detect a fractured result?</li>
+<li>Why may an extra communication round be necessary?</li>
+<li>Which versions must remain available during concurrent reads?</li>
+<li>Where has RAMP shifted the coordination cost?</li>
+</ol>
+<hr />
+<h2 id="39-ramp-write-publication">39. RAMP Write Publication</h2>
+<h3 id="simplified-phases">Simplified phases</h3>
+<h4 id="prepare">Prepare</h4>
+<div class="highlight"><pre><span></span><code>Write new versions to target partitions
+    ↓
+Keep them invisible
+    ↓
+Attach transaction metadata
+</code></pre></div>
+<h4 id="commit-abort">Commit/abort</h4>
+<div class="highlight"><pre><span></span><code>Commit:
+publish all transaction versions
+
+Abort:
+discard or mark prepared versions invalid
+</code></pre></div>
+<h3 id="global-visibility-requirement">Global visibility requirement</h3>
+<p>By the time one transaction write is visible in one partition, sibling writes must be discoverable and visible to readers in every other involved partition. </p>
+<h3 id="version-retention">Version retention</h3>
+<p>RAMP may maintain:</p>
+<ul>
+<li>Latest committed version</li>
+<li>In-flight uncommitted version</li>
+<li>Older overwritten versions</li>
+</ul>
+<p>Old versions remain until concurrent readers that might require them have completed. </p>
+<h3 id="mental-model_10">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Keep enough history
+    → reconstruct a whole transaction view
+    → reclaim after old readers finish
+</code></pre></div>
+<h3 id="common-mistakes_37">Common mistakes</h3>
+<ul>
+<li>Exposing one partition’s write before sibling versions are recoverable.</li>
+<li>Reclaiming stale versions based only on latest commit time.</li>
+<li>Making prepared writes visible to normal reads.</li>
+<li>Treating 2PC publication as necessarily involving locks.</li>
+</ul>
+<h3 id="recall-questions_37">Recall questions</h3>
+<ol>
+<li>Why are prepared writes initially invisible?</li>
+<li>Which condition allows one transaction version to become visible?</li>
+<li>Why must stale versions survive active reads?</li>
+<li>How does version retention replace some blocking?</li>
+</ol>
+<hr />
+<h2 id="40-ramp-trade-offs">40. RAMP Trade-Offs</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Benefit</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atomic visibility across partitions</td>
+<td>Transaction metadata</td>
+</tr>
+<tr>
+<td>Readers and writers need not block</td>
+<td>Extra read round on fractures</td>
+</tr>
+<tr>
+<td>Unrelated partitions remain uninvolved</td>
+<td>Write-set tracking</td>
+</tr>
+<tr>
+<td>Concurrent versions are supported</td>
+<td>Storage and garbage collection</td>
+</tr>
+<tr>
+<td>No mutual exclusion requirement</td>
+<td>Weaker than full serializability</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="best-fit">Best fit</h3>
+<p>RAMP is useful when:</p>
+<ul>
+<li>Atomic visibility matters.</li>
+<li>Full serializability is unnecessary.</li>
+<li>High concurrency is required.</li>
+<li>Transactions touch known partitions.</li>
+<li>Occasional additional reads are acceptable.</li>
+</ul>
+<h3 id="common-mistakes_38">Common mistakes</h3>
+<ul>
+<li>Using RAMP where cross-transaction invariants require serializability.</li>
+<li>Assuming nonblocking means communication-free.</li>
+<li>Ignoring metadata size for very large write sets.</li>
+<li>Using a version-retention policy unaware of slow readers.</li>
+</ul>
+<h3 id="applied-recall-questions_1">Applied recall questions</h3>
+<ol>
+<li>A reader gets new <code>A</code> and old <code>B</code>, both written by transaction <code>T</code>. What should it do?</li>
+<li>Why can a RAMP transaction avoid locking unrelated writers?</li>
+<li>Which anomaly can still occur even though fractured reads are prevented?</li>
+<li>How do transaction size and metadata size relate?</li>
+</ol>
+<hr />
+<h1 id="chapter-13-design-summary">Chapter 13 Design Summary</h1>
+<h2 id="41-atomic-commitment-vs-consensus">41. Atomic Commitment vs Consensus</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Atomic commitment</th>
+<th>Consensus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decide commit or abort for one fixed transaction</td>
+<td>Choose one value from proposals</td>
+</tr>
+<tr>
+<td>Participants vote willingness</td>
+<td>Participants may influence selected value</td>
+</tr>
+<tr>
+<td>Commonly requires unanimity</td>
+<td>Commonly uses intersecting quorums</td>
+</tr>
+<tr>
+<td>2PC can block on coordinator failure</td>
+<td>Replicated decision can outlive proposer</td>
+</tr>
+<tr>
+<td>Solves cross-resource atomicity</td>
+<td>Solves replicated agreement and ordering</td>
+</tr>
+</tbody>
+</table></div>
+<p>The chapter notes that modern systems often combine commitment protocols with consensus because consensus has stronger fault-tolerance properties and separates the decision from one initiator. </p>
+<h3 id="mental-model_11">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Consensus:
+“What is the durable group decision?”
+
+2PC:
+“Did every transaction participant agree to commit?”
+</code></pre></div>
+<hr />
+<h2 id="42-distributed-transaction-approaches">42. Distributed Transaction Approaches</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Core technique</th>
+<th>Main benefit</th>
+<th>Main cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2PC</strong></td>
+<td>Unanimous prepare and decision</td>
+<td>Simple atomic commit</td>
+<td>Blocking and low availability</td>
+</tr>
+<tr>
+<td><strong>3PC</strong></td>
+<td>Extra prepared state and timeouts</td>
+<td>Progress after some coordinator failures</td>
+<td>Unsafe under partitions</td>
+</tr>
+<tr>
+<td><strong>Calvin</strong></td>
+<td>Determine order before execution</td>
+<td>Less execution-time coordination</td>
+<td>Requires known dependencies</td>
+</tr>
+<tr>
+<td><strong>Spanner</strong></td>
+<td>Paxos groups + 2PC + TrueTime</td>
+<td>Externally consistent transactions</td>
+<td>Several coordination layers</td>
+</tr>
+<tr>
+<td><strong>Percolator</strong></td>
+<td>Timestamped locks and primary-based 2PC</td>
+<td>Snapshot-isolated transactions over Bigtable</td>
+<td>Client recovery and lock cleanup</td>
+</tr>
+<tr>
+<td><strong>I-confluence</strong></td>
+<td>Merge-valid invariants</td>
+<td>Avoid unnecessary coordination</td>
+<td>Limited invariant classes</td>
+</tr>
+<tr>
+<td><strong>RAMP</strong></td>
+<td>Metadata-assisted atomic reads</td>
+<td>Nonblocking atomic visibility</td>
+<td>Read repair and version storage</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="43-core-relationships">43. Core Relationships</h2>
+<h3 id="coordination-placement">Coordination placement</h3>
+<div class="highlight"><pre><span></span><code>2PC:
+coordinate at commit
+
+Calvin:
+coordinate ordering before execution
+
+Spanner:
+coordinate replication within shards
++
+coordinate commit across shards
+
+RAMP:
+avoid mutual exclusion
++
+repair partial visibility during reads
+</code></pre></div>
+<h3 id="fault-tolerance-relationship">Fault-tolerance relationship</h3>
+<div class="highlight"><pre><span></span><code>Nonreplicated coordinator
+    → single recovery dependency
+
+Replicated consensus group
+    → decision survives node failures
+
+But:
+network partition without quorum
+    → progress may still stop
+</code></pre></div>
+<h3 id="data-placement-relationship">Data-placement relationship</h3>
+<div class="highlight"><pre><span></span><code>Good transaction locality
+    → fewer shards
+    → fewer participants
+    → lower latency and failure exposure
+</code></pre></div>
+<h3 id="versioning-relationship">Versioning relationship</h3>
+<div class="highlight"><pre><span></span><code>More nonblocking reads
+    → retain more historical versions
+    → more reclamation work
+</code></pre></div>
+<hr />
+<h2 id="44-rules-to-retain">44. Rules to Retain</h2>
+<ul>
+<li>Distributed atomicity requires every participant to reach the same commit or abort result.</li>
+<li>Voting YES in 2PC is a durable promise.</li>
+<li>A prepared cohort cannot safely decide independently.</li>
+<li>2PC blocks when the decision cannot be reconstructed.</li>
+<li>Replicating cohorts improves node-failure tolerance but adds consensus cost.</li>
+<li>3PC avoids some blocking only under strong timing and communication assumptions.</li>
+<li>Network partitions can make 3PC participants commit and abort independently.</li>
+<li>Calvin shifts coordination into deterministic pre-execution ordering.</li>
+<li>Calvin works best when read and write sets are known before execution.</li>
+<li>Spanner uses consensus within shards and 2PC across shards.</li>
+<li>TrueTime uncertainty creates explicit commit-wait latency.</li>
+<li>Cross-shard transactions cost more than single-shard transactions.</li>
+<li>Safe repartitioning moves data before publishing new routing metadata.</li>
+<li>Modulo hashing causes widespread movement when membership changes.</li>
+<li>Consistent hashing limits movement but does not guarantee perfect balance.</li>
+<li>Snapshot isolation prevents direct write conflicts but not write skew.</li>
+<li>Percolator uses a primary lock as the transaction recovery reference.</li>
+<li>I-confluence identifies operations that preserve invariants without coordination.</li>
+<li>RAMP prevents fractured reads but does not provide full serializability.</li>
+<li>Reducing coordination usually increases metadata, versioning or repair work.</li>
+</ul>
+<hr />
+<h2 id="45-common-conceptual-mistakes">45. Common Conceptual Mistakes</h2>
+<ul>
+<li>Confusing two-phase commit with two-phase locking.</li>
+<li>Treating prepare as final commit.</li>
+<li>Assuming a timeout creates knowledge of the global decision.</li>
+<li>Using 3PC without stating its synchrony assumptions.</li>
+<li>Assuming deterministic execution eliminates replication.</li>
+<li>Treating consensus as a replacement for cross-shard atomic commitment.</li>
+<li>Ignoring shard placement when designing transaction-heavy schemas.</li>
+<li>Claiming snapshot isolation prevents every anomaly.</li>
+<li>Treating local invariant validity as proof of merge validity.</li>
+<li>Calling atomic visibility serializability.</li>
+<li>Reclaiming historical versions while active readers may need them.</li>
+<li>Evaluating transaction latency without including logging, consensus and lock wait.</li>
+</ul>
+<hr />
+<h2 id="46-applied-recall-questions">46. Applied Recall Questions</h2>
+<ol>
+<li>A cohort voted YES, crashed and recovered. Why can it neither commit nor abort from local state alone?</li>
+<li>The 2PC coordinator recorded COMMIT but failed before notifying one cohort. What recovery action is safe?</li>
+<li>Why can replacing each cohort with a consensus group improve availability without removing 2PC?</li>
+<li>A 3PC partition leaves one group prepared and another unprepared. What contradictory timeout actions can occur?</li>
+<li>A Calvin transaction discovers a new write key halfway through execution. Which core assumption has failed?</li>
+<li>Why do deterministic replicas still need identical external inputs such as timestamps and random values?</li>
+<li>A Spanner transaction modifies one shard. Which cross-shard protocol can it avoid?</li>
+<li>How does TrueTime uncertainty become user-visible commit latency?</li>
+<li>A range-partitioned database receives monotonically increasing IDs. Which hotspot is likely?</li>
+<li>Why does modulo hashing trigger widespread movement after adding one node?</li>
+<li>A Percolator client crashes after committing the primary but before committing secondary locks. How should another transaction recover them?</li>
+<li>Two locally valid states assign the same unique username to different users. Why is the operation not I-confluent?</li>
+<li>A RAMP reader observes only one of three writes from another transaction. Which metadata and repair action are required?</li>
+<li>How does RAMP trade blocking write coordination for read amplification?</li>
+<li>Which approach is preferable when read and write sets are known, deterministic ordering is acceptable and execution-time coordination is expensive?</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch05-13-anti-entropy-and-dissemination.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Anti-Entropy and Dissemination</span>
+  <span class="pager-sub">Chapter V: Database Internals</span>
+</a>
+          <a class="pager-card next" href="ch05-15-consensus.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Consensus</span>
+  <span class="pager-sub">Chapter V: Database Internals</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch05-13-anti-entropy-and-dissemination.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch05-15-consensus.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

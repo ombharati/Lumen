@@ -1,0 +1,2925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Part 13 — Bridges, VLANs, and Linux Virtual Networking | Chapter III: Computer Networking">
+  <title>Part 13 — Bridges, VLANs, and Linux Virtual Networking | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch03-13-bridges-vlans-and-linux-virtual-networking.html" data-article-title="Part 13 — Bridges, VLANs, and Linux Virtual Networking" data-chapter-numeral="Chapter III" data-chapter-title="Computer Networking">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter III</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html" aria-current="page">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-3">Chapter III: Computer Networking</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="part-13-bridges-vlans-and-linux-virtual-networking">Part 13 — Bridges, VLANs, and Linux Virtual Networking</h1>
+<h1 id="265-broadcast-domains">265. Broadcast Domains</h1>
+<h2 id="265-1-what-a-broadcast-domain-is">265.1 What a broadcast domain is</h2>
+<p>A broadcast domain is the set of link-layer interfaces that can receive a broadcast frame originating from one member of that domain.</p>
+<p>For IPv4 Ethernet, an ARP request commonly uses the destination MAC address:</p>
+<div class="highlight"><pre><span></span><code>ff:ff:ff:ff:ff:ff
+</code></pre></div>
+<p>A switch floods that broadcast through the relevant Layer 2 network.</p>
+<p>Example:</p>
+<div class="mermaid">flowchart LR
+    A[Host A]
+    S[Ethernet Switch]
+    B[Host B]
+    C[Host C]
+    R[Router]
+
+    A --&gt; S
+    B --&gt; S
+    C --&gt; S
+    S --&gt; R</div>
+<p>If Host A sends an Ethernet broadcast:</p>
+<ul>
+<li>Host B can receive it.</li>
+<li>Host C can receive it.</li>
+<li>The router interface can receive it.</li>
+<li>The router does not ordinarily forward the broadcast into another IP network.</li>
+</ul>
+<hr />
+<h2 id="265-2-why-broadcast-domain-boundaries-matter">265.2 Why broadcast-domain boundaries matter</h2>
+<p>Broadcast domains determine the scope of protocols such as:</p>
+<ul>
+<li>ARP</li>
+<li>DHCPv4 discovery</li>
+<li>Some service-discovery protocols</li>
+<li>Certain IPv6 multicast operations</li>
+<li>Unknown-unicast flooding by a switch</li>
+</ul>
+<p>A host normally expects directly connected IP neighbors to exist within its local link or broadcast domain.</p>
+<hr />
+<h2 id="265-3-routers-separate-broadcast-domains">265.3 Routers separate broadcast domains</h2>
+<p>Consider:</p>
+<div class="highlight"><pre><span></span><code>Network A: 192.0.2.0/24
+Network B: 198.51.100.0/24
+</code></pre></div>
+<p>A router connects the two networks:</p>
+<div class="mermaid">flowchart LR
+    A1[Host A&lt;br/&gt;192.0.2.10]
+    S1[Switch A]
+    R[Router&lt;br/&gt;192.0.2.1 / 198.51.100.1]
+    S2[Switch B]
+    B1[Host B&lt;br/&gt;198.51.100.20]
+
+    A1 --&gt; S1 --&gt; R --&gt; S2 --&gt; B1</div>
+<p>An ARP request sent by Host A does not cross the router into Network B.</p>
+<p>Host A resolves the router's MAC address, not Host B's MAC address.</p>
+<hr />
+<h2 id="265-4-one-ip-subnet-commonly-maps-to-one-broadcast-domain">265.4 One IP subnet commonly maps to one broadcast domain</h2>
+<p>A common design is:</p>
+<div class="highlight"><pre><span></span><code>One IPv4 subnet
+        ↔
+One Layer 2 broadcast domain
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>VLAN or LAN segment: 192.0.2.0/24
+</code></pre></div>
+<p>All ordinary hosts in that subnet can resolve one another directly through ARP.</p>
+<p>This is a design convention rather than an absolute physical law, but violating it without intentional mechanisms causes difficult failures.</p>
+<hr />
+<h2 id="265-5-extending-a-broadcast-domain">265.5 Extending a broadcast domain</h2>
+<p>A Layer 2 bridge can join multiple interfaces into one broadcast domain.</p>
+<p>Example:</p>
+<div class="mermaid">flowchart LR
+    A[Host A]
+    S1[Switch 1]
+    B[Bridge]
+    S2[Switch 2]
+    C[Host C]
+
+    A --&gt; S1 --&gt; B --&gt; S2 --&gt; C</div>
+<p>Host A and Host C can behave as if they share one Ethernet segment, despite crossing several devices.</p>
+<hr />
+<h2 id="questions">Questions</h2>
+<ol>
+<li>Which common IPv4 protocol depends on link-layer broadcasts?</li>
+<li>Why does a router stop ordinary Ethernet broadcasts?</li>
+<li>Which MAC address represents an Ethernet broadcast?</li>
+<li>Why should directly connected IP neighbors normally share a Layer 2 domain?</li>
+<li>How can several switches form one broadcast domain?</li>
+</ol>
+<hr />
+<h1 id="266-collision-domains">266. Collision Domains</h1>
+<h2 id="266-1-historical-shared-ethernet">266.1 Historical shared Ethernet</h2>
+<p>Older Ethernet hubs repeated incoming signals to all attached interfaces.</p>
+<p>All connected devices shared one transmission medium.</p>
+<p>Simultaneous transmissions could collide.</p>
+<p>The entire hub-connected segment formed one collision domain.</p>
+<hr />
+<h2 id="266-2-switched-ethernet">266.2 Switched Ethernet</h2>
+<p>A switch creates separate point-to-point link segments.</p>
+<p>Each switch port is normally its own collision domain.</p>
+<p>Modern full-duplex Ethernet links do not use ordinary collision detection because each direction has dedicated communication capacity.</p>
+<hr />
+<h2 id="266-3-collision-domain-versus-broadcast-domain">266.3 Collision domain versus broadcast domain</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Typical boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Collision domain</td>
+<td>Individual switched Ethernet port</td>
+</tr>
+<tr>
+<td>Broadcast domain</td>
+<td>VLAN or bridged Layer 2 segment</td>
+</tr>
+<tr>
+<td>IP routing domain</td>
+<td>Connected IP network and routing topology</td>
+</tr>
+</tbody>
+</table></div>
+<p>A switch separates collision domains but ordinarily preserves the broadcast domain unless VLAN separation is configured.</p>
+<p>A router separates broadcast domains.</p>
+<hr />
+<h2 id="266-4-wi-fi-comparison">266.4 Wi-Fi comparison</h2>
+<p>Wi-Fi is a shared radio medium and uses contention and collision-avoidance behavior.</p>
+<p>It should not be modeled exactly like modern full-duplex switched Ethernet.</p>
+<hr />
+<h2 id="questions_1">Questions</h2>
+<ol>
+<li>How did an Ethernet hub differ from a switch?</li>
+<li>Does a basic switch separate broadcast domains by default?</li>
+<li>Why are collisions largely absent on modern full-duplex Ethernet links?</li>
+<li>How does Wi-Fi medium access differ from switched Ethernet?</li>
+<li>Which device normally creates an IP routing boundary?</li>
+</ol>
+<hr />
+<h1 id="267-ethernet-bridges">267. Ethernet Bridges</h1>
+<h2 id="267-1-what-a-bridge-is">267.1 What a bridge is</h2>
+<p>A bridge forwards Ethernet frames between Layer 2 interfaces.</p>
+<p>A modern Ethernet switch is effectively a multiport hardware bridge.</p>
+<p>A Linux software bridge performs similar logic in the operating-system kernel.</p>
+<hr />
+<h2 id="267-2-bridge-forwarding-decision">267.2 Bridge forwarding decision</h2>
+<p>A bridge examines the destination MAC address.</p>
+<p>It may:</p>
+<ul>
+<li>Forward the frame through one known interface</li>
+<li>Flood it through several interfaces</li>
+<li>Deliver it locally</li>
+<li>Drop it</li>
+<li>Learn from the source MAC address</li>
+</ul>
+<hr />
+<h2 id="267-3-learning-table">267.3 Learning table</h2>
+<p>A bridge learns:</p>
+<div class="highlight"><pre><span></span><code>Source MAC address
+        ↓
+Incoming bridge port
+</code></pre></div>
+<p>Example table:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>MAC address</th>
+<th>Learned port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>52:54:00:00:00:10</code></td>
+<td>Port 1</td>
+</tr>
+<tr>
+<td><code>52:54:00:00:00:20</code></td>
+<td>Port 2</td>
+</tr>
+<tr>
+<td><code>52:54:00:00:00:30</code></td>
+<td>Port 3</td>
+</tr>
+</tbody>
+</table></div>
+<p>If a frame is destined for:</p>
+<div class="highlight"><pre><span></span><code>52:54:00:00:00:20
+</code></pre></div>
+<p>the bridge forwards it through Port 2.</p>
+<hr />
+<h2 id="267-4-unknown-unicast">267.4 Unknown unicast</h2>
+<p>If the destination MAC is not in the table, the bridge does not know the correct port.</p>
+<p>It normally floods the frame through applicable ports other than the incoming port.</p>
+<p>When the destination replies, the bridge learns its source location.</p>
+<hr />
+<h2 id="267-5-broadcast">267.5 Broadcast</h2>
+<p>A broadcast frame is flooded throughout the relevant bridge domain.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Destination MAC:
+ff:ff:ff:ff:ff:ff
+</code></pre></div>
+<hr />
+<h2 id="267-6-multicast">267.6 Multicast</h2>
+<p>Basic bridging may flood multicast through relevant ports.</p>
+<p>More capable bridges can use multicast-awareness mechanisms to limit unnecessary delivery.</p>
+<p>Detailed multicast control is beyond this intermediate scope.</p>
+<hr />
+<h2 id="267-7-aging">267.7 Aging</h2>
+<p>Learned MAC entries are not permanent.</p>
+<p>If an address is not observed for some period, the bridge can remove it.</p>
+<p>This allows the network to adapt when devices move.</p>
+<hr />
+<h2 id="267-8-bridge-versus-router">267.8 Bridge versus router</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bridge</th>
+<th>Router</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forwards frames</td>
+<td>Forwards IP packets</td>
+</tr>
+<tr>
+<td>Uses MAC addresses</td>
+<td>Uses IP prefixes</td>
+</tr>
+<tr>
+<td>Extends Layer 2 domain</td>
+<td>Connects IP networks</td>
+</tr>
+<tr>
+<td>Floods broadcasts</td>
+<td>Does not ordinarily forward Layer 2 broadcasts</td>
+</tr>
+<tr>
+<td>Learns source MAC locations</td>
+<td>Uses routing table</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="questions_2">Questions</h2>
+<ol>
+<li>Which field does a bridge use for its forwarding decision?</li>
+<li>What causes a bridge to learn a MAC address?</li>
+<li>Why is an unknown unicast flooded?</li>
+<li>Why must learned entries age out?</li>
+<li>How does a bridge differ from a router?</li>
+</ol>
+<hr />
+<h1 id="268-layer-2-loops">268. Layer 2 Loops</h1>
+<h2 id="268-1-how-a-loop-forms">268.1 How a loop forms</h2>
+<p>Consider two switches connected by two parallel links:</p>
+<div class="mermaid">flowchart LR
+    S1[Switch 1]
+    S2[Switch 2]
+
+    S1 --&gt;|Link A| S2
+    S2 --&gt;|Link B| S1</div>
+<p>Without a loop-prevention mechanism, a broadcast can circulate repeatedly.</p>
+<hr />
+<h2 id="268-2-ethernet-frames-have-no-router-style-ttl">268.2 Ethernet frames have no router-style TTL</h2>
+<p>IPv4 packets contain TTL.</p>
+<p>IPv6 packets contain Hop Limit.</p>
+<p>Ordinary Ethernet frames do not contain an equivalent field that every bridge decrements.</p>
+<p>A frame in a Layer 2 loop can continue circulating until topology or bridge state changes.</p>
+<hr />
+<h2 id="268-3-broadcast-amplification">268.3 Broadcast amplification</h2>
+<p>Suppose a switch receives one broadcast and floods it over two paths.</p>
+<p>Other switches may receive multiple copies and flood each copy again.</p>
+<p>The result can be:</p>
+<ul>
+<li>Rapid traffic growth</li>
+<li>Link saturation</li>
+<li>Switch CPU pressure</li>
+<li>MAC-table instability</li>
+<li>Severe packet loss</li>
+<li>Network-wide disruption</li>
+</ul>
+<p>This is commonly called a broadcast storm.</p>
+<hr />
+<h2 id="268-4-mac-flapping">268.4 MAC flapping</h2>
+<p>A switch may repeatedly learn the same source MAC on different ports:</p>
+<div class="highlight"><pre><span></span><code>MAC 52:54:00:00:00:10 seen on Port 1
+MAC 52:54:00:00:00:10 seen on Port 2
+MAC 52:54:00:00:00:10 seen on Port 1
+</code></pre></div>
+<p>This indicates that frames from the same source are arriving through changing paths.</p>
+<p>A physical or logical loop is one possible cause.</p>
+<hr />
+<h2 id="268-5-loop-prevention">268.5 Loop prevention</h2>
+<p>Production switched networks use mechanisms that prevent arbitrary forwarding loops by selecting a loop-free active topology.</p>
+<p>Detailed spanning-tree protocol operation belongs to a more advanced switching section and is not developed here.</p>
+<p>The practical rule is:</p>
+<blockquote>
+<p>Do not add redundant Layer 2 links unless the network is designed to manage them.</p>
+</blockquote>
+<hr />
+<h2 id="268-6-linux-bridge-loop-caution">268.6 Linux bridge loop caution</h2>
+<p>Connecting two Linux bridge ports back into the same Layer 2 network can create a loop.</p>
+<p>Before adding interfaces to a bridge, understand:</p>
+<ul>
+<li>Existing physical connections</li>
+<li>Virtual links</li>
+<li>Upstream switch topology</li>
+<li>Whether loop management is active</li>
+</ul>
+<hr />
+<h2 id="questions_3">Questions</h2>
+<ol>
+<li>Why can an Ethernet frame circulate longer than an IP packet in a loop?</li>
+<li>What is a broadcast storm?</li>
+<li>What does MAC flapping indicate?</li>
+<li>Why are unmanaged redundant links dangerous?</li>
+<li>Can a software bridge create the same type of loop as a physical switch?</li>
+</ol>
+<hr />
+<h1 id="269-why-vlans-exist">269. Why VLANs Exist</h1>
+<h2 id="269-1-physical-network-limitation">269.1 Physical network limitation</h2>
+<p>Without VLANs, one physical switch is commonly one Layer 2 broadcast domain.</p>
+<p>Suppose an organization needs separate networks for:</p>
+<div class="highlight"><pre><span></span><code>Users
+Servers
+Laboratory devices
+Guest devices
+</code></pre></div>
+<p>One option is to use separate physical switches and cabling for each network.</p>
+<p>VLANs allow logical separation over shared switching infrastructure.</p>
+<hr />
+<h2 id="269-2-what-a-vlan-is">269.2 What a VLAN is</h2>
+<p>A Virtual LAN, or VLAN, is a logical Layer 2 broadcast domain.</p>
+<p>Two interfaces in different VLANs behave as though they belong to different Ethernet networks, even when connected to the same physical switch.</p>
+<hr />
+<h2 id="269-3-example">269.3 Example</h2>
+<p>One physical switch:</p>
+<div class="highlight"><pre><span></span><code>Ports 1–8:   VLAN 10
+Ports 9–16:  VLAN 20
+Ports 17–20: VLAN 30
+</code></pre></div>
+<p>Logical networks:</p>
+<div class="highlight"><pre><span></span><code>VLAN 10 → 192.0.2.0/24
+VLAN 20 → 198.51.100.0/24
+VLAN 30 → 203.0.113.0/24
+</code></pre></div>
+<p>A broadcast in VLAN 10 is not ordinarily flooded into VLAN 20 or VLAN 30.</p>
+<hr />
+<h2 id="269-4-vlans-separate-layer-2-domains">269.4 VLANs separate Layer 2 domains</h2>
+<p>A VLAN boundary separates:</p>
+<ul>
+<li>Ethernet broadcasts</li>
+<li>ARP scope</li>
+<li>Unknown-unicast flooding</li>
+<li>Basic Layer 2 neighbor relationships</li>
+</ul>
+<p>Communication between VLANs requires Layer 3 forwarding.</p>
+<hr />
+<h2 id="269-5-vlan-id">269.5 VLAN ID</h2>
+<p>IEEE 802.1Q VLAN tagging uses a VLAN identifier.</p>
+<p>Common usable VLAN IDs generally fall within:</p>
+<div class="highlight"><pre><span></span><code>1 through 4094
+</code></pre></div>
+<p>Some values are reserved or treated specially.</p>
+<p>Operational conventions around VLAN 1 vary and deserve caution, but detailed enterprise design is outside this scope.</p>
+<hr />
+<h2 id="269-6-vlan-is-not-an-ip-subnet">269.6 VLAN is not an IP subnet</h2>
+<p>A VLAN is a Layer 2 construct.</p>
+<p>An IP subnet is a Layer 3 addressing construct.</p>
+<p>They are commonly mapped one-to-one:</p>
+<div class="highlight"><pre><span></span><code>VLAN 10 ↔ 192.0.2.0/24
+</code></pre></div>
+<p>but they are not the same object.</p>
+<hr />
+<h2 id="questions_4">Questions</h2>
+<ol>
+<li>What problem do VLANs solve?</li>
+<li>Does a VLAN operate at Layer 2 or Layer 3?</li>
+<li>Why can two hosts on one physical switch still be in different broadcast domains?</li>
+<li>Is a VLAN ID the same as an IP subnet number?</li>
+<li>What is required for communication between different VLANs?</li>
+</ol>
+<hr />
+<h1 id="270-access-ports">270. Access Ports</h1>
+<h2 id="270-1-what-an-access-port-is">270.1 What an access port is</h2>
+<p>An access port connects an endpoint to one VLAN.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Switch Port 5
+Access VLAN 10
+</code></pre></div>
+<p>A laptop connected to Port 5 sends and receives ordinary Ethernet frames without needing to insert an 802.1Q VLAN tag.</p>
+<hr />
+<h2 id="270-2-ingress-behavior">270.2 Ingress behavior</h2>
+<p>An untagged frame arrives on an access port.</p>
+<p>The switch internally associates it with the configured VLAN.</p>
+<div class="highlight"><pre><span></span><code>Untagged frame on Port 5
+        ↓
+Classified into VLAN 10
+</code></pre></div>
+<hr />
+<h2 id="270-3-egress-behavior">270.3 Egress behavior</h2>
+<p>A frame belonging to VLAN 10 leaves the access port as an ordinary untagged Ethernet frame.</p>
+<p>The endpoint does not normally know that the switch internally used VLAN 10.</p>
+<hr />
+<h2 id="270-4-endpoint-perspective">270.4 Endpoint perspective</h2>
+<p>The laptop sees:</p>
+<div class="highlight"><pre><span></span><code>Ethernet
+IPv4 or IPv6
+Transport
+Application
+</code></pre></div>
+<p>It does not need a VLAN subinterface for an ordinary access connection.</p>
+<hr />
+<h2 id="270-5-incorrect-access-vlan">270.5 Incorrect access VLAN</h2>
+<p>Suppose the DHCP server for users exists in VLAN 10, but the laptop's switch port is assigned to VLAN 20.</p>
+<p>Symptoms may include:</p>
+<ul>
+<li>Wrong DHCP address</li>
+<li>No DHCP response</li>
+<li>Wrong default gateway</li>
+<li>Correct physical link but incorrect network access</li>
+<li>Inability to reach expected local systems</li>
+</ul>
+<hr />
+<h2 id="questions_5">Questions</h2>
+<ol>
+<li>Does an ordinary endpoint on an access port send tagged frames?</li>
+<li>How does the switch assign an incoming untagged frame to a VLAN?</li>
+<li>What happens to the tag when a frame leaves an access port?</li>
+<li>Why can an access-VLAN error look like DHCP failure?</li>
+<li>Does a laptop normally need to know its switch port's access VLAN ID?</li>
+</ol>
+<hr />
+<h1 id="271-trunk-links">271. Trunk Links</h1>
+<h2 id="271-1-why-trunks-exist">271.1 Why trunks exist</h2>
+<p>Suppose two switches carry VLANs 10, 20, and 30.</p>
+<p>Using one physical link per VLAN would require three links.</p>
+<p>A trunk can carry frames for multiple VLANs over one physical link.</p>
+<hr />
+<h2 id="271-2-trunk-topology">271.2 Trunk topology</h2>
+<div class="mermaid">flowchart LR
+    H1[Host A&lt;br/&gt;VLAN 10]
+    H2[Host B&lt;br/&gt;VLAN 20]
+    S1[Switch 1]
+    S2[Switch 2]
+    H3[Host C&lt;br/&gt;VLAN 10]
+    H4[Host D&lt;br/&gt;VLAN 20]
+
+    H1 --&gt; S1
+    H2 --&gt; S1
+    S1 == "802.1Q trunk&lt;br/&gt;VLANs 10 and 20" ==&gt; S2
+    S2 --&gt; H3
+    S2 --&gt; H4</div>
+<p>VLAN 10 traffic remains logically separate from VLAN 20 traffic across the shared link.</p>
+<hr />
+<h2 id="271-3-tagged-frames">271.3 Tagged frames</h2>
+<p>A trunk commonly inserts an 802.1Q tag into the Ethernet frame.</p>
+<p>The tag identifies the frame's VLAN.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Destination MAC
+Source MAC
+802.1Q tag containing VLAN information
+EtherType
+Payload
+Frame check sequence
+</code></pre></div>
+<hr />
+<h2 id="271-4-why-tagging-is-necessary">271.4 Why tagging is necessary</h2>
+<p>Without a VLAN identifier, the receiving switch would not know whether an incoming trunk frame belongs to:</p>
+<ul>
+<li>VLAN 10</li>
+<li>VLAN 20</li>
+<li>VLAN 30</li>
+</ul>
+<p>The tag preserves logical separation across the shared physical link.</p>
+<hr />
+<h2 id="271-5-allowed-vlan-list">271.5 Allowed VLAN list</h2>
+<p>A trunk may be configured to carry only selected VLANs.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Allowed:
+VLAN 10
+VLAN 20
+
+Not allowed:
+VLAN 30
+</code></pre></div>
+<p>If VLAN 30 is missing from the allowed set, hosts in VLAN 30 cannot communicate across that trunk.</p>
+<hr />
+<h2 id="271-6-untagged-traffic-on-a-trunk">271.6 Untagged traffic on a trunk</h2>
+<p>Some trunk designs assign untagged frames to a particular VLAN.</p>
+<p>Terminology and behavior vary by equipment, with terms such as:</p>
+<ul>
+<li>Native VLAN</li>
+<li>Untagged VLAN</li>
+<li>Port VLAN ID</li>
+</ul>
+<p>Mismatched untagged-VLAN configuration across two ends can place frames into different logical networks.</p>
+<p>For clarity, treat untagged trunk behavior as explicit configuration, not an assumption.</p>
+<hr />
+<h2 id="questions_6">Questions</h2>
+<ol>
+<li>Why is a trunk more efficient than one physical link per VLAN?</li>
+<li>What information does the 802.1Q tag carry?</li>
+<li>Why must both ends agree on VLAN handling?</li>
+<li>What happens when a required VLAN is not allowed on a trunk?</li>
+<li>Why can mismatched untagged-VLAN settings cause unexpected connectivity?</li>
+</ol>
+<hr />
+<h1 id="272-ieee-802-1q-tag-structure">272. IEEE 802.1Q Tag Structure</h1>
+<h2 id="272-1-tag-placement">272.1 Tag placement</h2>
+<p>A basic Ethernet frame without a VLAN tag:</p>
+<div class="highlight"><pre><span></span><code>Destination MAC
+Source MAC
+EtherType
+Payload
+Frame Check Sequence
+</code></pre></div>
+<p>With an 802.1Q tag:</p>
+<div class="highlight"><pre><span></span><code>Destination MAC
+Source MAC
+Tag Protocol Identifier
+Tag Control Information
+Original EtherType
+Payload
+Frame Check Sequence
+</code></pre></div>
+<p>The VLAN tag adds four bytes to the Ethernet header area.</p>
+<hr />
+<h2 id="272-2-tag-protocol-identifier">272.2 Tag Protocol Identifier</h2>
+<p>The Tag Protocol Identifier indicates that VLAN tag information follows.</p>
+<p>A commonly observed value is:</p>
+<div class="highlight"><pre><span></span><code>0x8100
+</code></pre></div>
+<hr />
+<h2 id="272-3-tag-control-information">272.3 Tag Control Information</h2>
+<p>The tag control information contains fields including:</p>
+<ul>
+<li>Priority information</li>
+<li>Drop-eligibility indication</li>
+<li>VLAN identifier</li>
+</ul>
+<p>At this intermediate level, the VLAN identifier is the primary focus.</p>
+<hr />
+<h2 id="272-4-vlan-identifier-size">272.4 VLAN identifier size</h2>
+<p>The VLAN identifier field is 12 bits.</p>
+<p>This provides 4096 possible values:</p>
+<div class="highlight"><pre><span></span><code>0 through 4095
+</code></pre></div>
+<p>Some are reserved, leaving commonly usable IDs:</p>
+<div class="highlight"><pre><span></span><code>1 through 4094
+</code></pre></div>
+<hr />
+<h2 id="272-5-tagging-and-frame-size">272.5 Tagging and frame size</h2>
+<p>The 802.1Q tag increases the frame by four bytes.</p>
+<p>Network devices that support VLANs account for this.</p>
+<p>Problems can arise with devices or paths that do not correctly support tagged frame sizes or VLAN interpretation.</p>
+<hr />
+<h1 id="273-end-to-end-vlan-frame-walkthrough">273. End-to-End VLAN Frame Walkthrough</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Host A:
+VLAN 10 on Switch 1, Port 1
+
+Host B:
+VLAN 10 on Switch 2, Port 3
+
+Switch interconnection:
+Trunk carrying VLAN 10
+</code></pre></div>
+<hr />
+<h2 id="273-1-host-a-sends-an-untagged-frame">273.1 Host A sends an untagged frame</h2>
+<p>Host A creates:</p>
+<div class="highlight"><pre><span></span><code>Destination MAC:
+Host B MAC
+
+Source MAC:
+Host A MAC
+
+Payload:
+IPv4 packet
+</code></pre></div>
+<p>The frame is untagged because Host A uses an access port.</p>
+<hr />
+<h2 id="273-2-switch-1-classifies-the-frame">273.2 Switch 1 classifies the frame</h2>
+<p>Port 1 belongs to VLAN 10.</p>
+<p>Switch 1 internally records:</p>
+<div class="highlight"><pre><span></span><code>Frame belongs to VLAN 10.
+</code></pre></div>
+<hr />
+<h2 id="273-3-switch-1-learns-host-a">273.3 Switch 1 learns Host A</h2>
+<p>It learns:</p>
+<div class="highlight"><pre><span></span><code>Host A MAC
+        ↓
+Port 1 in VLAN 10
+</code></pre></div>
+<p>MAC learning is VLAN-aware.</p>
+<p>The same MAC value can conceptually appear in separate VLAN contexts.</p>
+<hr />
+<h2 id="273-4-frame-exits-trunk">273.4 Frame exits trunk</h2>
+<p>Switch 1 sends the frame through the trunk with an 802.1Q VLAN 10 tag.</p>
+<div class="highlight"><pre><span></span><code>Host A frame
+        +
+VLAN ID 10
+</code></pre></div>
+<hr />
+<h2 id="273-5-switch-2-receives-tagged-frame">273.5 Switch 2 receives tagged frame</h2>
+<p>Switch 2 reads the VLAN tag and processes the frame within VLAN 10.</p>
+<p>It learns Host A's MAC through the trunk port in VLAN 10.</p>
+<hr />
+<h2 id="273-6-switch-2-forwards-to-host-b">273.6 Switch 2 forwards to Host B</h2>
+<p>Port 3 is an access port in VLAN 10.</p>
+<p>Switch 2 removes the VLAN tag and sends an ordinary untagged Ethernet frame to Host B.</p>
+<hr />
+<h2 id="273-7-data-flow-diagram">273.7 Data-flow diagram</h2>
+<div class="mermaid">sequenceDiagram
+    participant A as Host A
+    participant S1 as Switch 1
+    participant S2 as Switch 2
+    participant B as Host B
+
+    A-&gt;&gt;S1: Untagged frame on VLAN 10 access port
+    S1-&gt;&gt;S2: Tagged frame, VLAN ID 10
+    S2-&gt;&gt;B: Untagged frame on VLAN 10 access port</div>
+<hr />
+<h2 id="questions_7">Questions</h2>
+<ol>
+<li>At which points is the frame tagged?</li>
+<li>Why does Host B receive an untagged frame?</li>
+<li>How does Switch 2 know that the trunk frame belongs to VLAN 10?</li>
+<li>Is MAC learning maintained independently per VLAN?</li>
+<li>Which packet headers inside the Ethernet payload normally remain unchanged?</li>
+</ol>
+<hr />
+<h1 id="274-vlans-and-ip-subnets">274. VLANs and IP Subnets</h1>
+<h2 id="274-1-common-mapping">274.1 Common mapping</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>VLAN 10:
+192.0.2.0/24
+
+VLAN 20:
+198.51.100.0/24
+</code></pre></div>
+<p>Hosts:</p>
+<div class="highlight"><pre><span></span><code>Host A:
+192.0.2.10/24 in VLAN 10
+
+Host B:
+198.51.100.20/24 in VLAN 20
+</code></pre></div>
+<hr />
+<h2 id="274-2-different-vlans-cannot-exchange-arp-directly">274.2 Different VLANs cannot exchange ARP directly</h2>
+<p>Host A determines that Host B is remote because:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10/24
+198.51.100.20
+</code></pre></div>
+<p>do not share the same <code>/24</code>.</p>
+<p>Host A sends the packet to its default gateway.</p>
+<p>It does not ARP for Host B.</p>
+<hr />
+<h2 id="274-3-same-subnet-placed-across-different-vlans">274.3 Same subnet placed across different VLANs</h2>
+<p>Suppose:</p>
+<div class="highlight"><pre><span></span><code>Host A:
+192.0.2.10/24 in VLAN 10
+
+Host B:
+192.0.2.20/24 in VLAN 20
+</code></pre></div>
+<p>Host A believes Host B is local.</p>
+<p>It broadcasts:</p>
+<div class="highlight"><pre><span></span><code>Who has 192.0.2.20?
+</code></pre></div>
+<p>But the ARP broadcast remains inside VLAN 10.</p>
+<p>Host B never receives it.</p>
+<p>The hosts cannot communicate normally despite being configured in the same IP prefix.</p>
+<p>This is a Layer 2 and Layer 3 mismatch.</p>
+<hr />
+<h2 id="274-4-different-subnets-in-one-vlan">274.4 Different subnets in one VLAN</h2>
+<p>Suppose one VLAN contains:</p>
+<div class="highlight"><pre><span></span><code>Host A:
+192.0.2.10/24
+
+Host B:
+198.51.100.20/24
+</code></pre></div>
+<p>They share a broadcast domain but consider one another remote by IP calculation.</p>
+<p>They ordinarily communicate through a router, even though they are physically adjacent at Layer 2.</p>
+<p>This may be intentional during migration, but it complicates the design.</p>
+<hr />
+<h2 id="274-5-one-to-one-mapping-is-simplest">274.5 One-to-one mapping is simplest</h2>
+<p>The most understandable common design is:</p>
+<div class="highlight"><pre><span></span><code>One VLAN
+        ↔
+One IP subnet
+        ↔
+One default-gateway interface
+</code></pre></div>
+<p>This keeps Layer 2 and Layer 3 boundaries aligned.</p>
+<hr />
+<h2 id="questions_8">Questions</h2>
+<ol>
+<li>Why do hosts in different VLANs need a router?</li>
+<li>What happens when one IP subnet is split across two isolated VLANs?</li>
+<li>Can two IP subnets exist in one VLAN?</li>
+<li>Why is one subnet per VLAN operationally simpler?</li>
+<li>Which protocol reveals a same-subnet/different-VLAN mismatch quickly?</li>
+</ol>
+<hr />
+<h1 id="275-inter-vlan-routing">275. Inter-VLAN Routing</h1>
+<h2 id="275-1-what-inter-vlan-routing-is">275.1 What inter-VLAN routing is</h2>
+<p>Inter-VLAN routing forwards IP packets between VLAN-backed IP networks.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>VLAN 10:
+192.0.2.0/24
+
+VLAN 20:
+198.51.100.0/24
+</code></pre></div>
+<p>A router has interfaces in both networks:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.1
+198.51.100.1
+</code></pre></div>
+<hr />
+<h2 id="275-2-packet-flow">275.2 Packet flow</h2>
+<p>Host A:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10/24
+Gateway 192.0.2.1
+</code></pre></div>
+<p>Host B:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.20/24
+Gateway 198.51.100.1
+</code></pre></div>
+<p>Host A sends:</p>
+<div class="highlight"><pre><span></span><code>Source IP:
+192.0.2.10
+
+Destination IP:
+198.51.100.20
+</code></pre></div>
+<p>Because the destination is remote, Host A uses the gateway's MAC in VLAN 10.</p>
+<hr />
+<h2 id="275-3-router-processing">275.3 Router processing</h2>
+<p>The router:</p>
+<ol>
+<li>Receives the frame in VLAN 10.</li>
+<li>Removes Layer 2 framing.</li>
+<li>Reads destination IP <code>198.51.100.20</code>.</li>
+<li>Selects its connected route for VLAN 20.</li>
+<li>Decrements TTL.</li>
+<li>Resolves Host B's MAC in VLAN 20.</li>
+<li>Creates a new Ethernet frame in VLAN 20.</li>
+<li>Forwards the packet.</li>
+</ol>
+<hr />
+<h2 id="275-4-header-changes">275.4 Header changes</h2>
+<p>Across the router:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source IP</td>
+<td>Remains <code>192.0.2.10</code></td>
+</tr>
+<tr>
+<td>Destination IP</td>
+<td>Remains <code>198.51.100.20</code></td>
+</tr>
+<tr>
+<td>TTL</td>
+<td>Decreases</td>
+</tr>
+<tr>
+<td>IPv4 header checksum</td>
+<td>Recomputed</td>
+</tr>
+<tr>
+<td>Source MAC</td>
+<td>Changes to router's VLAN 20 MAC</td>
+</tr>
+<tr>
+<td>Destination MAC</td>
+<td>Changes to Host B's MAC</td>
+</tr>
+<tr>
+<td>VLAN context</td>
+<td>Changes from VLAN 10 to VLAN 20</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="275-5-return-path">275.5 Return path</h2>
+<p>Host B sends the reply to:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.1
+</code></pre></div>
+<p>because Host A is outside Host B's <code>/24</code>.</p>
+<p>The router forwards the reply from VLAN 20 into VLAN 10.</p>
+<hr />
+<h2 id="275-6-diagram">275.6 Diagram</h2>
+<div class="mermaid">flowchart LR
+    A[Host A&lt;br/&gt;192.0.2.10&lt;br/&gt;VLAN 10]
+    S[Switch]
+    R[Router&lt;br/&gt;192.0.2.1 VLAN 10&lt;br/&gt;198.51.100.1 VLAN 20]
+    B[Host B&lt;br/&gt;198.51.100.20&lt;br/&gt;VLAN 20]
+
+    A --&gt; S --&gt; R
+    R --&gt; S --&gt; B</div>
+<hr />
+<h2 id="questions_9">Questions</h2>
+<ol>
+<li>Which MAC address does Host A use for a packet to Host B?</li>
+<li>Which fields remain end to end across the router?</li>
+<li>Which field prevents indefinite IP routing loops?</li>
+<li>Why does the VLAN context change at the router?</li>
+<li>Which address does Host B use as its next hop for the reply?</li>
+</ol>
+<hr />
+<h1 id="276-router-on-a-stick">276. Router-on-a-Stick</h1>
+<h2 id="276-1-the-physical-link-problem">276.1 The physical-link problem</h2>
+<p>A router could use one physical interface per VLAN:</p>
+<div class="highlight"><pre><span></span><code>Router Port 1 → VLAN 10
+Router Port 2 → VLAN 20
+Router Port 3 → VLAN 30
+</code></pre></div>
+<p>This consumes interfaces and cables.</p>
+<hr />
+<h2 id="276-2-one-trunk-to-a-router">276.2 One trunk to a router</h2>
+<p>A router-on-a-stick design uses one physical trunk carrying several VLANs.</p>
+<p>The router creates logical VLAN subinterfaces:</p>
+<div class="highlight"><pre><span></span><code>eth0.10 → VLAN 10
+eth0.20 → VLAN 20
+eth0.30 → VLAN 30
+</code></pre></div>
+<p>Each subinterface has an IP configuration appropriate to its VLAN.</p>
+<hr />
+<h2 id="276-3-example-addressing">276.3 Example addressing</h2>
+<div class="highlight"><pre><span></span><code>eth0.10:
+192.0.2.1/24
+
+eth0.20:
+198.51.100.1/24
+
+eth0.30:
+203.0.113.1/24
+</code></pre></div>
+<p>The connected switch port is a trunk carrying VLANs 10, 20, and 30.</p>
+<hr />
+<h2 id="276-4-packet-path">276.4 Packet path</h2>
+<p>A VLAN 10 host sends a packet for VLAN 20.</p>
+<ol>
+<li>Frame reaches switch untagged on VLAN 10 access port.</li>
+<li>Switch tags it VLAN 10 over the router trunk.</li>
+<li>Router receives it on <code>eth0.10</code>.</li>
+<li>Router routes the IP packet toward <code>eth0.20</code>.</li>
+<li>Router transmits a VLAN 20 tagged frame.</li>
+<li>Switch removes the tag on the destination access port.</li>
+</ol>
+<hr />
+<h2 id="276-5-bottleneck-consideration">276.5 Bottleneck consideration</h2>
+<p>All inter-VLAN traffic crosses the same physical router link.</p>
+<p>The link carries traffic in both directions for multiple VLANs.</p>
+<p>This can become a capacity bottleneck.</p>
+<hr />
+<h2 id="276-6-failure-patterns">276.6 Failure patterns</h2>
+<h3 id="one-vlan-fails-others-work">One VLAN fails, others work</h3>
+<p>Possible causes:</p>
+<ul>
+<li>Missing router subinterface</li>
+<li>Missing VLAN on trunk</li>
+<li>Wrong VLAN ID</li>
+<li>Incorrect subinterface address</li>
+<li>Access-port assignment error</li>
+</ul>
+<h3 id="all-vlans-fail-through-router">All VLANs fail through router</h3>
+<p>Possible causes:</p>
+<ul>
+<li>Physical trunk down</li>
+<li>Router interface down</li>
+<li>Trunk mismatch</li>
+<li>Routing disabled</li>
+<li>Router unavailable</li>
+</ul>
+<hr />
+<h2 id="questions_10">Questions</h2>
+<ol>
+<li>Why is the design called router-on-a-stick?</li>
+<li>What does <code>eth0.20</code> conceptually represent?</li>
+<li>Why must the switch port connected to the router be a trunk?</li>
+<li>How can one missing allowed VLAN affect only one subnet?</li>
+<li>Why can the shared physical link become a bottleneck?</li>
+</ol>
+<hr />
+<h1 id="277-linux-vlan-subinterfaces">277. Linux VLAN Subinterfaces</h1>
+<h2 id="277-1-vlan-aware-host">277.1 VLAN-aware host</h2>
+<p>A Linux host can participate directly in tagged VLANs.</p>
+<p>Suppose physical interface:</p>
+<div class="highlight"><pre><span></span><code>eth0
+</code></pre></div>
+<p>carries a trunk containing VLAN 10 and VLAN 20.</p>
+<p>The host can create:</p>
+<div class="highlight"><pre><span></span><code>eth0.10
+eth0.20
+</code></pre></div>
+<hr />
+<h2 id="277-2-inspect-existing-vlan-interfaces">277.2 Inspect existing VLAN interfaces</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-d<span class="w"> </span>link<span class="w"> </span>show
+</code></pre></div>
+<h3 id="what-it-does">What it does</h3>
+<p>The <code>-d</code> option displays detailed link information, including VLAN identifiers for VLAN devices.</p>
+<p>Conceptual output:</p>
+<div class="highlight"><pre><span></span><code>eth0.10@eth0:
+    vlan protocol 802.1Q id 10
+</code></pre></div>
+<hr />
+<h2 id="277-3-create-a-vlan-subinterface">277.3 Create a VLAN subinterface</h2>
+<p>Controlled test example:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>link<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>name<span class="w"> </span>eth0.10<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nb">type</span><span class="w"> </span>vlan<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>id<span class="w"> </span><span class="m">10</span>
+</code></pre></div>
+<h3 id="what-it-does_1">What it does</h3>
+<p>Creates a VLAN interface named:</p>
+<div class="highlight"><pre><span></span><code>eth0.10
+</code></pre></div>
+<p>linked to:</p>
+<div class="highlight"><pre><span></span><code>eth0
+</code></pre></div>
+<p>using VLAN ID 10.</p>
+<hr />
+<h2 id="277-4-bring-it-up">277.4 Bring it up</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>eth0.10<span class="w"> </span>up
+</code></pre></div>
+<hr />
+<h2 id="277-5-assign-an-address">277.5 Assign an address</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">192</span>.0.2.10/24<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dev<span class="w"> </span>eth0.10
+</code></pre></div>
+<h3 id="safety">Safety</h3>
+<p>These commands alter live network state.</p>
+<p>On a remote system, incorrect VLAN or address changes can disconnect access.</p>
+<p>Use only in a controlled lab or through a persistent network-management configuration appropriate to the host.</p>
+<hr />
+<h2 id="277-6-packet-behavior">277.6 Packet behavior</h2>
+<p>Application sends through:</p>
+<div class="highlight"><pre><span></span><code>eth0.10
+</code></pre></div>
+<p>Kernel creates an Ethernet frame associated with VLAN 10.</p>
+<p>The physical interface transmits it through <code>eth0</code>.</p>
+<p>Depending on hardware offload and capture location, the visible VLAN tag may be represented differently in local packet captures.</p>
+<hr />
+<h2 id="277-7-delete-a-temporary-vlan-device">277.7 Delete a temporary VLAN device</h2>
+<p>In a controlled lab:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>delete<span class="w"> </span>dev<span class="w"> </span>eth0.10
+</code></pre></div>
+<p>This removes the logical interface and its temporary configuration.</p>
+<p>Do not delete an interface carrying active access.</p>
+<hr />
+<h2 id="questions_11">Questions</h2>
+<ol>
+<li>What relationship exists between <code>eth0</code> and <code>eth0.10</code>?</li>
+<li>Which VLAN ID does <code>eth0.10</code> commonly represent by convention?</li>
+<li>Does the interface name itself create the VLAN behavior?</li>
+<li>Which command shows detailed VLAN information?</li>
+<li>Why can deleting a VLAN subinterface disconnect a remote session?</li>
+</ol>
+<hr />
+<h1 id="278-capturing-vlan-traffic">278. Capturing VLAN Traffic</h1>
+<h2 id="278-1-capture-on-the-physical-interface">278.1 Capture on the physical interface</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-envi<span class="w"> </span>eth0<span class="w"> </span>vlan
+</code></pre></div>
+<h3 id="what-it-does_2">What it does</h3>
+<p>Captures frames recognized as carrying VLAN tags.</p>
+<p>The <code>-e</code> flag displays Ethernet-layer information.</p>
+<hr />
+<h2 id="278-2-filter-one-vlan">278.2 Filter one VLAN</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-envi<span class="w"> </span>eth0<span class="w"> </span><span class="s1">'vlan 10'</span>
+</code></pre></div>
+<p>This captures traffic associated with VLAN 10 where the capture environment exposes the tag.</p>
+<hr />
+<h2 id="278-3-filter-vlan-and-protocol">278.3 Filter VLAN and protocol</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-envi<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'vlan 10 and arp'</span>
+</code></pre></div>
+<p>Example question:</p>
+<div class="highlight"><pre><span></span><code>Are VLAN 10 ARP requests leaving the trunk?
+</code></pre></div>
+<hr />
+<h2 id="278-4-capture-on-the-vlan-subinterface">278.4 Capture on the VLAN subinterface</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0.10
+</code></pre></div>
+<p>The capture may show packets after VLAN classification, without displaying the tag as an explicit header.</p>
+<p>This depends on capture point, driver, and offload behavior.</p>
+<hr />
+<h2 id="278-5-offload-caveat">278.5 Offload caveat</h2>
+<p>Hardware VLAN offload can insert or remove tags outside the capture point.</p>
+<p>A local capture may:</p>
+<ul>
+<li>Show a tag on one interface</li>
+<li>Hide it on another</li>
+<li>Represent VLAN metadata separately</li>
+<li>Appear inconsistent with the wire</li>
+</ul>
+<p>A capture on an external switch observation point can better reflect physical wire framing.</p>
+<hr />
+<h2 id="278-6-capture-filter-caution">278.6 Capture-filter caution</h2>
+<p>A filter such as:</p>
+<div class="highlight"><pre><span></span><code>vlan 10 and ip
+</code></pre></div>
+<p>assumes the VLAN tag is visible to the capture engine.</p>
+<p>If offload removed it before capture, the filter may miss traffic.</p>
+<p>Compare physical and VLAN-subinterface captures.</p>
+<hr />
+<h2 id="questions_12">Questions</h2>
+<ol>
+<li>Which option displays Ethernet headers in <code>tcpdump</code>?</li>
+<li>Why can the same packet appear tagged on one capture interface and untagged on another?</li>
+<li>How can VLAN offload affect filters?</li>
+<li>Which capture helps verify VLAN 10 ARP on a trunk?</li>
+<li>Why might an external capture point provide clearer wire-level evidence?</li>
+</ol>
+<hr />
+<h1 id="279-linux-software-bridges">279. Linux Software Bridges</h1>
+<h2 id="279-1-what-a-linux-bridge-does">279.1 What a Linux bridge does</h2>
+<p>A Linux bridge joins multiple interfaces into one Layer 2 forwarding domain.</p>
+<p>Example interfaces:</p>
+<div class="highlight"><pre><span></span><code>eth1
+eth2
+</code></pre></div>
+<p>Bridge:</p>
+<div class="highlight"><pre><span></span><code>br0
+</code></pre></div>
+<p>Topology:</p>
+<div class="mermaid">flowchart LR
+    H1[Host through eth1]
+    B[Linux Bridge br0]
+    H2[Host through eth2]
+
+    H1 --&gt; B --&gt; H2</div>
+<hr />
+<h2 id="279-2-bridge-device-as-a-logical-switch">279.2 Bridge device as a logical switch</h2>
+<p>The bridge:</p>
+<ul>
+<li>Learns source MAC locations</li>
+<li>Forwards known unicast</li>
+<li>Floods broadcasts</li>
+<li>Handles unknown unicast</li>
+<li>Maintains a forwarding database</li>
+</ul>
+<hr />
+<h2 id="279-3-ip-address-placement">279.3 IP address placement</h2>
+<p>When physical interfaces are bridge members, the host's IP address is commonly configured on the bridge device:</p>
+<div class="highlight"><pre><span></span><code>br0
+</code></pre></div>
+<p>rather than independently on each member port.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>eth1 → bridge port
+eth2 → bridge port
+br0  → host's Layer 3 interface
+</code></pre></div>
+<hr />
+<h2 id="279-4-why-address-the-bridge">279.4 Why address the bridge</h2>
+<p>Frames destined for the Linux host itself are delivered through the bridge's logical interface.</p>
+<p>The bridge device represents the host's participation in that Layer 2 domain.</p>
+<hr />
+<h2 id="279-5-inspect-bridges">279.5 Inspect bridges</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span><span class="nb">type</span><span class="w"> </span>bridge
+</code></pre></div>
+<p>Detailed view:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-d<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span><span class="nb">type</span><span class="w"> </span>bridge
+</code></pre></div>
+<hr />
+<h2 id="279-6-inspect-bridge-membership">279.6 Inspect bridge membership</h2>
+<div class="highlight"><pre><span></span><code>bridge<span class="w"> </span>link
+</code></pre></div>
+<p>This shows interfaces acting as bridge ports.</p>
+<hr />
+<h2 id="279-7-inspect-forwarding-database">279.7 Inspect forwarding database</h2>
+<div class="highlight"><pre><span></span><code>bridge<span class="w"> </span>fdb<span class="w"> </span>show
+</code></pre></div>
+<h3 id="what-it-shows">What it shows</h3>
+<p>Potentially:</p>
+<ul>
+<li>Learned MAC addresses</li>
+<li>Associated bridge ports</li>
+<li>Permanent local entries</li>
+<li>VLAN context where applicable</li>
+</ul>
+<hr />
+<h2 id="questions_13">Questions</h2>
+<ol>
+<li>How does a Linux bridge resemble a physical switch?</li>
+<li>Where is the host IP commonly assigned when interfaces join a bridge?</li>
+<li>Which command shows bridge-port membership?</li>
+<li>What is stored in the forwarding database?</li>
+<li>Why should member ports not normally have independent addresses in the same bridged network?</li>
+</ol>
+<hr />
+<h1 id="280-creating-a-linux-bridge-in-a-lab">280. Creating a Linux Bridge in a Lab</h1>
+<p>The following commands modify network configuration.</p>
+<p>Use a local lab, virtual machine, or console-accessible system.</p>
+<p>Do not apply them blindly to the interface carrying remote access.</p>
+<hr />
+<h2 id="280-1-create-the-bridge">280.1 Create the bridge</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>name<span class="w"> </span>br0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nb">type</span><span class="w"> </span>bridge
+</code></pre></div>
+<hr />
+<h2 id="280-2-bring-up-the-bridge">280.2 Bring up the bridge</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>br0<span class="w"> </span>up
+</code></pre></div>
+<hr />
+<h2 id="280-3-add-an-interface">280.3 Add an interface</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>eth1<span class="w"> </span>master<span class="w"> </span>br0
+</code></pre></div>
+<p>This makes <code>eth1</code> a bridge port.</p>
+<hr />
+<h2 id="280-4-add-another-interface">280.4 Add another interface</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>eth2<span class="w"> </span>master<span class="w"> </span>br0
+</code></pre></div>
+<p>Now frames can be bridged between <code>eth1</code> and <code>eth2</code>.</p>
+<hr />
+<h2 id="280-5-assign-the-host-address-to-the-bridge">280.5 Assign the host address to the bridge</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">192</span>.0.2.10/24<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dev<span class="w"> </span>br0
+</code></pre></div>
+<hr />
+<h2 id="280-6-inspect-state">280.6 Inspect state</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>link
+ip<span class="w"> </span>-brief<span class="w"> </span>address
+bridge<span class="w"> </span>link
+bridge<span class="w"> </span>fdb<span class="w"> </span>show
+</code></pre></div>
+<hr />
+<h2 id="280-7-remove-one-port">280.7 Remove one port</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>eth2<span class="w"> </span>nomaster
+</code></pre></div>
+<hr />
+<h2 id="280-8-delete-the-bridge">280.8 Delete the bridge</h2>
+<p>After removing dependencies and in a controlled lab:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>delete<span class="w"> </span>dev<span class="w"> </span>br0
+</code></pre></div>
+<hr />
+<h2 id="280-9-dangerous-migration-sequence">280.9 Dangerous migration sequence</h2>
+<p>Suppose <code>eth1</code> currently has:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10/24
+</code></pre></div>
+<p>Moving that live interface into a bridge while retaining conflicting address state can disrupt connectivity.</p>
+<p>A correct persistent migration usually requires coordinated changes:</p>
+<ol>
+<li>Create bridge.</li>
+<li>Move Layer 3 configuration to bridge.</li>
+<li>Attach physical port.</li>
+<li>Ensure routes and management software are consistent.</li>
+<li>Validate access.</li>
+</ol>
+<p>The exact procedure depends on the network manager.</p>
+<hr />
+<h1 id="281-bridge-troubleshooting">281. Bridge Troubleshooting</h1>
+<h2 id="281-1-member-interface-not-attached">281.1 Member interface not attached</h2>
+<p>Expected:</p>
+<div class="highlight"><pre><span></span><code>eth1 master br0
+</code></pre></div>
+<p>Actual:</p>
+<div class="highlight"><pre><span></span><code>eth1 not attached
+</code></pre></div>
+<p>Result:</p>
+<ul>
+<li>No Layer 2 forwarding through <code>br0</code> for that interface</li>
+<li>Frames remain isolated</li>
+</ul>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>bridge<span class="w"> </span>link
+</code></pre></div>
+<hr />
+<h2 id="281-2-ip-left-on-physical-member">281.2 IP left on physical member</h2>
+<p>Potential state:</p>
+<div class="highlight"><pre><span></span><code>eth1:
+192.0.2.10/24
+
+br0:
+No address
+</code></pre></div>
+<p>or both have addresses.</p>
+<p>Possible symptoms:</p>
+<ul>
+<li>Unexpected source selection</li>
+<li>Duplicate routes</li>
+<li>ARP behavior on wrong interface</li>
+<li>Management confusion</li>
+</ul>
+<hr />
+<h2 id="281-3-bridge-down">281.3 Bridge down</h2>
+<p>Bridge ports may be up, but:</p>
+<div class="highlight"><pre><span></span><code>br0 state DOWN
+</code></pre></div>
+<p>The logical host interface cannot function normally.</p>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>br0
+</code></pre></div>
+<hr />
+<h2 id="281-4-loop-introduced">281.4 Loop introduced</h2>
+<p>Two bridge ports connect back into the same switching domain.</p>
+<p>Symptoms:</p>
+<ul>
+<li>Rapid traffic increase</li>
+<li>MAC flapping</li>
+<li>High CPU</li>
+<li>Packet loss</li>
+<li>Network instability</li>
+</ul>
+<p>Disconnect the unintended redundant path through a controlled recovery method.</p>
+<hr />
+<h2 id="281-5-learned-mac-absent">281.5 Learned MAC absent</h2>
+<p>A destination MAC does not appear in:</p>
+<div class="highlight"><pre><span></span><code>bridge<span class="w"> </span>fdb<span class="w"> </span>show
+</code></pre></div>
+<p>Possible causes:</p>
+<ul>
+<li>No frames received from destination</li>
+<li>Wrong bridge port</li>
+<li>Destination offline</li>
+<li>VLAN mismatch</li>
+<li>Link down</li>
+</ul>
+<p>The bridge may flood unknown unicast until learning occurs.</p>
+<hr />
+<h2 id="questions_14">Questions</h2>
+<ol>
+<li>What happens when an interface is not actually attached to the expected bridge?</li>
+<li>Why can leaving an IP on a member port cause confusing behavior?</li>
+<li>What symptoms suggest a bridge loop?</li>
+<li>Why might a missing FDB entry be normal initially?</li>
+<li>Which command confirms bridge membership?</li>
+</ol>
+<hr />
+<h1 id="282-vlan-aware-linux-bridges">282. VLAN-Aware Linux Bridges</h1>
+<h2 id="282-1-basic-concept">282.1 Basic concept</h2>
+<p>A Linux bridge can be VLAN-aware.</p>
+<p>Instead of creating one separate bridge per VLAN, one bridge can maintain VLAN membership per port.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>br0
+├── Port eth1: VLAN 10 access
+├── Port eth2: VLAN 20 access
+└── Port eth3: VLANs 10 and 20 tagged trunk
+</code></pre></div>
+<hr />
+<h2 id="282-2-enable-vlan-filtering">282.2 Enable VLAN filtering</h2>
+<p>Controlled lab example:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>br0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nb">type</span><span class="w"> </span>bridge<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>vlan_filtering<span class="w"> </span><span class="m">1</span>
+</code></pre></div>
+<p>This changes forwarding behavior and can disrupt connectivity if port VLAN membership is not configured correctly.</p>
+<hr />
+<h2 id="282-3-inspect-bridge-vlan-membership">282.3 Inspect bridge VLAN membership</h2>
+<div class="highlight"><pre><span></span><code>bridge<span class="w"> </span>vlan<span class="w"> </span>show
+</code></pre></div>
+<p>This can display:</p>
+<ul>
+<li>VLAN IDs</li>
+<li>Bridge ports</li>
+<li>Untagged behavior</li>
+<li>Port VLAN ID information</li>
+</ul>
+<hr />
+<h2 id="282-4-add-an-access-style-vlan">282.4 Add an access-style VLAN</h2>
+<p>Conceptual command:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>bridge<span class="w"> </span>vlan<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dev<span class="w"> </span>eth1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>vid<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>pvid<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>untagged
+</code></pre></div>
+<p>Meaning:</p>
+<ul>
+<li>Associate <code>eth1</code> with VLAN 10</li>
+<li>Classify untagged ingress into VLAN 10</li>
+<li>Send VLAN 10 traffic untagged on egress</li>
+</ul>
+<hr />
+<h2 id="282-5-add-trunk-vlans">282.5 Add trunk VLANs</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>bridge<span class="w"> </span>vlan<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dev<span class="w"> </span>eth3<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>vid<span class="w"> </span><span class="m">10</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>bridge<span class="w"> </span>vlan<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dev<span class="w"> </span>eth3<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>vid<span class="w"> </span><span class="m">20</span>
+</code></pre></div>
+<p>Without <code>untagged</code>, these VLANs are ordinarily treated as tagged on the port under the intended configuration.</p>
+<p>Exact behavior should be verified with the system's bridge documentation and capture.</p>
+<hr />
+<h2 id="282-6-failure-warning">282.6 Failure warning</h2>
+<p>Enabling VLAN filtering before creating correct VLAN memberships can immediately isolate ports.</p>
+<p>Use console access in a lab.</p>
+<p>Persistent production configuration should be managed through the system's supported network manager.</p>
+<hr />
+<h1 id="283-virtual-ethernet-pairs">283. Virtual Ethernet Pairs</h1>
+<h2 id="283-1-what-a-veth-pair-is">283.1 What a veth pair is</h2>
+<p>A virtual Ethernet pair consists of two linked virtual interfaces.</p>
+<p>Packets entering one end emerge from the other.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>veth-a  ↔  veth-b
+</code></pre></div>
+<p>It behaves like a virtual cable.</p>
+<hr />
+<h2 id="283-2-why-veth-pairs-exist">283.2 Why veth pairs exist</h2>
+<p>They connect virtual network components such as:</p>
+<ul>
+<li>Network namespaces</li>
+<li>Containers</li>
+<li>Linux bridges</li>
+<li>Virtual routers</li>
+<li>Test environments</li>
+</ul>
+<hr />
+<h2 id="283-3-create-a-pair">283.3 Create a pair</h2>
+<p>Controlled lab example:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>veth-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>peer<span class="w"> </span>name<span class="w"> </span>veth-b
+</code></pre></div>
+<hr />
+<h2 id="283-4-inspect-interfaces">283.4 Inspect interfaces</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>veth-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>veth-b
+</code></pre></div>
+<hr />
+<h2 id="283-5-bring-both-up">283.5 Bring both up</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>veth-a<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>veth-b<span class="w"> </span>up
+</code></pre></div>
+<p>Without appropriate addresses or bridge membership, bringing them up alone does not provide useful IP connectivity.</p>
+<hr />
+<h2 id="283-6-delete-the-pair">283.6 Delete the pair</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>delete<span class="w"> </span>dev<span class="w"> </span>veth-a
+</code></pre></div>
+<p>Deleting one end removes the pair.</p>
+<hr />
+<h2 id="questions_15">Questions</h2>
+<ol>
+<li>What happens to a packet entering one veth endpoint?</li>
+<li>Why is a veth pair described as a virtual cable?</li>
+<li>Which environments commonly use veth pairs?</li>
+<li>Does creating a veth pair automatically configure IP routing?</li>
+<li>What happens to the peer when one end is deleted?</li>
+</ol>
+<hr />
+<h1 id="284-linux-network-namespaces">284. Linux Network Namespaces</h1>
+<h2 id="284-1-what-a-network-namespace-is">284.1 What a network namespace is</h2>
+<p>A Linux network namespace provides an isolated network-stack context.</p>
+<p>It can have its own:</p>
+<ul>
+<li>Interfaces</li>
+<li>IP addresses</li>
+<li>Routes</li>
+<li>Neighbor tables</li>
+<li>Sockets</li>
+<li>Packet-filtering state</li>
+<li>Loopback interface</li>
+</ul>
+<p>A process placed in one namespace sees that namespace's network environment.</p>
+<hr />
+<h2 id="284-2-mental-model">284.2 Mental model</h2>
+<p>Treat each network namespace as a small virtual host:</p>
+<div class="highlight"><pre><span></span><code>Namespace A
+├── Interfaces
+├── Addresses
+├── Routes
+└── Sockets
+
+Namespace B
+├── Different interfaces
+├── Different addresses
+├── Different routes
+└── Different sockets
+</code></pre></div>
+<hr />
+<h2 id="284-3-why-namespaces-are-useful">284.3 Why namespaces are useful</h2>
+<p>They support:</p>
+<ul>
+<li>Container networking</li>
+<li>Virtual labs</li>
+<li>Isolated applications</li>
+<li>Router simulations</li>
+<li>Reproducible tests</li>
+</ul>
+<hr />
+<h2 id="284-4-create-namespaces">284.4 Create namespaces</h2>
+<p>Controlled lab:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>ns-a
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>ns-b
+</code></pre></div>
+<hr />
+<h2 id="284-5-list-namespaces">284.5 List namespaces</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>netns<span class="w"> </span>list
+</code></pre></div>
+<hr />
+<h2 id="284-6-execute-a-command-inside-a-namespace">284.6 Execute a command inside a namespace</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link
+</code></pre></div>
+<p>The output belongs to <code>ns-a</code>, not the default host namespace.</p>
+<hr />
+<h2 id="284-7-loopback-starts-down">284.7 Loopback starts down</h2>
+<p>A new namespace commonly contains a loopback interface that must be enabled:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>lo<span class="w"> </span>up
+</code></pre></div>
+<p>Likewise for <code>ns-b</code>.</p>
+<hr />
+<h2 id="questions_16">Questions</h2>
+<ol>
+<li>Which networking objects are isolated by a network namespace?</li>
+<li>Why is a namespace useful for container networking?</li>
+<li>Does a process in <code>ns-a</code> see the host's full default interface list?</li>
+<li>Which command executes inside a namespace?</li>
+<li>Why should loopback be enabled inside a new namespace?</li>
+</ol>
+<hr />
+<h1 id="285-two-namespace-virtual-ethernet-lab">285. Two-Namespace Virtual Ethernet Lab</h1>
+<h2 id="objective">Objective</h2>
+<p>Create two isolated virtual hosts connected by a virtual Ethernet cable.</p>
+<p>Topology:</p>
+<div class="mermaid">flowchart LR
+    A[Namespace ns-a&lt;br/&gt;192.0.2.10/24]
+    V[veth pair]
+    B[Namespace ns-b&lt;br/&gt;192.0.2.20/24]
+
+    A &lt;--&gt; V &lt;--&gt; B</div>
+<hr />
+<h2 id="285-1-create-namespaces">285.1 Create namespaces</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>ns-a
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>ns-b
+</code></pre></div>
+<hr />
+<h2 id="285-2-create-veth-pair">285.2 Create veth pair</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>veth-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>peer<span class="w"> </span>name<span class="w"> </span>veth-b
+</code></pre></div>
+<hr />
+<h2 id="285-3-move-each-endpoint">285.3 Move each endpoint</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>veth-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>netns<span class="w"> </span>ns-a
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>veth-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>netns<span class="w"> </span>ns-b
+</code></pre></div>
+<p>After moving, the interfaces are no longer visible in the default namespace.</p>
+<hr />
+<h2 id="285-4-configure-addresses">285.4 Configure addresses</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">192</span>.0.2.10/24<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dev<span class="w"> </span>veth-a
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">192</span>.0.2.20/24<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dev<span class="w"> </span>veth-b
+</code></pre></div>
+<hr />
+<h2 id="285-5-enable-interfaces">285.5 Enable interfaces</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>lo<span class="w"> </span>up
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>veth-a<span class="w"> </span>up
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>lo<span class="w"> </span>up
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>veth-b<span class="w"> </span>up
+</code></pre></div>
+<hr />
+<h2 id="285-6-inspect-routes">285.6 Inspect routes</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>route
+</code></pre></div>
+<p>Expected connected route:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.0/24 dev veth-a
+</code></pre></div>
+<p>Equivalent route exists in <code>ns-b</code>.</p>
+<hr />
+<h2 id="285-7-test-connectivity">285.7 Test connectivity</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">192</span>.0.2.20
+</code></pre></div>
+<p>Expected sequence:</p>
+<ol>
+<li><code>ns-a</code> determines destination is local.</li>
+<li><code>ns-a</code> sends ARP request through <code>veth-a</code>.</li>
+<li>Request emerges from <code>veth-b</code>.</li>
+<li><code>ns-b</code> sends ARP reply.</li>
+<li>ICMP Echo Request and Echo Reply follow.</li>
+</ol>
+<hr />
+<h2 id="285-8-inspect-neighbor-tables">285.8 Inspect neighbor tables</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>neighbor
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>neighbor
+</code></pre></div>
+<hr />
+<h2 id="285-9-capture-inside-a-namespace">285.9 Capture inside a namespace</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>veth-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'arp or icmp'</span>
+</code></pre></div>
+<p>Generate another ping from <code>ns-b</code> or another terminal.</p>
+<hr />
+<h2 id="285-10-cleanup">285.10 Cleanup</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>delete<span class="w"> </span>ns-a
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>delete<span class="w"> </span>ns-b
+</code></pre></div>
+<p>Deleting the namespaces removes their contained veth endpoints.</p>
+<h3 id="safety_1">Safety</h3>
+<p>Run this lab only with the exact temporary namespace and interface names shown or with names chosen specifically for the lab.</p>
+<p>Do not delete production namespaces.</p>
+<hr />
+<h2 id="review-questions">Review questions</h2>
+<ol>
+<li>Why does no default route need to be configured?</li>
+<li>Which protocol runs before the first ICMP Echo Request?</li>
+<li>Why is <code>veth-a</code> absent from the default namespace after being moved?</li>
+<li>Which namespace owns <code>192.0.2.20</code>?</li>
+<li>What happens to the veth pair during cleanup?</li>
+</ol>
+<hr />
+<h1 id="286-namespace-to-bridge-lab">286. Namespace-to-Bridge Lab</h1>
+<h2 id="objective_1">Objective</h2>
+<p>Connect two virtual hosts through a Linux bridge.</p>
+<p>Topology:</p>
+<div class="mermaid">flowchart LR
+    A[ns-a&lt;br/&gt;192.0.2.10]
+    VA[veth-a]
+    BA[br-a]
+    BR[Linux bridge br0]
+    BB[br-b]
+    VB[veth-b]
+    B[ns-b&lt;br/&gt;192.0.2.20]
+
+    A --- VA --- BA --- BR --- BB --- VB --- B</div>
+<p>For clarity:</p>
+<ul>
+<li><code>veth-a</code> exists inside <code>ns-a</code>.</li>
+<li><code>br-a</code> exists in the host namespace as a bridge port.</li>
+<li><code>veth-b</code> exists inside <code>ns-b</code>.</li>
+<li><code>br-b</code> exists in the host namespace as another bridge port.</li>
+</ul>
+<hr />
+<h2 id="286-1-create-namespaces-and-bridge">286.1 Create namespaces and bridge</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>ns-a
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>ns-b
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>name<span class="w"> </span>br0<span class="w"> </span><span class="nb">type</span><span class="w"> </span>bridge
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>br0<span class="w"> </span>up
+</code></pre></div>
+<hr />
+<h2 id="286-2-create-first-pair">286.2 Create first pair</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>veth-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>peer<span class="w"> </span>name<span class="w"> </span>br-a
+</code></pre></div>
+<p>Move one end:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>veth-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>netns<span class="w"> </span>ns-a
+</code></pre></div>
+<p>Attach host end to bridge:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>br-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>master<span class="w"> </span>br0
+</code></pre></div>
+<hr />
+<h2 id="286-3-create-second-pair">286.3 Create second pair</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>veth-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>peer<span class="w"> </span>name<span class="w"> </span>br-b
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>veth-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>netns<span class="w"> </span>ns-b
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>br-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>master<span class="w"> </span>br0
+</code></pre></div>
+<hr />
+<h2 id="286-4-bring-host-side-ports-up">286.4 Bring host-side ports up</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>br-a<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>br-b<span class="w"> </span>up
+</code></pre></div>
+<hr />
+<h2 id="286-5-configure-namespace-interfaces">286.5 Configure namespace interfaces</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">192</span>.0.2.10/24<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dev<span class="w"> </span>veth-a
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">192</span>.0.2.20/24<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dev<span class="w"> </span>veth-b
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>lo<span class="w"> </span>up
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>veth-a<span class="w"> </span>up
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>lo<span class="w"> </span>up
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>veth-b<span class="w"> </span>up
+</code></pre></div>
+<hr />
+<h2 id="286-6-test-communication">286.6 Test communication</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">192</span>.0.2.20
+</code></pre></div>
+<p>The Linux bridge forwards:</p>
+<ul>
+<li>ARP broadcasts</li>
+<li>ICMP unicast frames</li>
+<li>Replies</li>
+</ul>
+<hr />
+<h2 id="286-7-inspect-bridge-learning">286.7 Inspect bridge learning</h2>
+<div class="highlight"><pre><span></span><code>bridge<span class="w"> </span>fdb<span class="w"> </span>show<span class="w"> </span>br<span class="w"> </span>br0
+</code></pre></div>
+<p>Look for MAC entries associated with:</p>
+<div class="highlight"><pre><span></span><code>br-a
+br-b
+</code></pre></div>
+<p>Exact command filtering support varies. A general alternative is:</p>
+<div class="highlight"><pre><span></span><code>bridge<span class="w"> </span>fdb<span class="w"> </span>show
+</code></pre></div>
+<hr />
+<h2 id="286-8-capture-on-bridge-ports">286.8 Capture on bridge ports</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvei<span class="w"> </span>br-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'arp or icmp'</span>
+</code></pre></div>
+<p>and:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvei<span class="w"> </span>br-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'arp or icmp'</span>
+</code></pre></div>
+<p>The first ARP request should be visible on both bridge ports because it is broadcast.</p>
+<p>Later ICMP unicast should be forwarded according to learned MAC locations.</p>
+<hr />
+<h2 id="286-9-cleanup">286.9 Cleanup</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>delete<span class="w"> </span>ns-a
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>delete<span class="w"> </span>ns-b
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>delete<span class="w"> </span>dev<span class="w"> </span>br0
+</code></pre></div>
+<p>Deleting namespaces removes their veth ends and normally causes their host-side peers to disappear.</p>
+<p>Verify before deleting the bridge.</p>
+<hr />
+<h2 id="review-questions_1">Review questions</h2>
+<ol>
+<li>Which interfaces act as bridge ports?</li>
+<li>Why does the first ARP request cross both ports?</li>
+<li>How does the bridge learn which port leads to <code>ns-b</code>?</li>
+<li>Does the bridge need an IP address to forward frames?</li>
+<li>Why can the namespaces communicate without an IP configured on <code>br0</code>?</li>
+</ol>
+<hr />
+<h1 id="287-bridge-versus-router-lab-mental-model">287. Bridge Versus Router Lab Mental Model</h1>
+<h2 id="287-1-bridge-experiment">287.1 Bridge experiment</h2>
+<p>Namespaces:</p>
+<div class="highlight"><pre><span></span><code>ns-a: 192.0.2.10/24
+ns-b: 192.0.2.20/24
+</code></pre></div>
+<p>Connected through a bridge.</p>
+<p>Host A considers Host B local.</p>
+<p>It sends ARP directly for <code>192.0.2.20</code>.</p>
+<hr />
+<h2 id="287-2-router-experiment">287.2 Router experiment</h2>
+<p>Namespaces:</p>
+<div class="highlight"><pre><span></span><code>ns-a:
+192.0.2.10/24
+Gateway 192.0.2.1
+
+ns-b:
+198.51.100.20/24
+Gateway 198.51.100.1
+</code></pre></div>
+<p>A router namespace or host routing function connects the networks.</p>
+<p>Host A resolves:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.1
+</code></pre></div>
+<p>not Host B's address.</p>
+<hr />
+<h2 id="287-3-core-contrast">287.3 Core contrast</h2>
+<div class="highlight"><pre><span></span><code>Bridge:
+Preserves one Layer 2 domain
+
+Router:
+Connects separate Layer 2 and IP domains
+</code></pre></div>
+<hr />
+<h2 id="287-4-packet-header-contrast">287.4 Packet-header contrast</h2>
+<h3 id="bridge-forwarding">Bridge forwarding</h3>
+<div class="highlight"><pre><span></span><code>IP source and destination:
+unchanged
+
+Ethernet source and destination:
+normally remain the communicating hosts' MAC addresses
+</code></pre></div>
+<p>The bridge internally moves the frame.</p>
+<h3 id="router-forwarding">Router forwarding</h3>
+<div class="highlight"><pre><span></span><code>IP source and destination:
+normally unchanged
+
+Ethernet source and destination:
+replaced for the next link
+</code></pre></div>
+<hr />
+<h2 id="questions_17">Questions</h2>
+<ol>
+<li>Which device causes the host to ARP for the final destination?</li>
+<li>Which device causes the host to ARP for a gateway?</li>
+<li>Does an ordinary bridge decrement IPv4 TTL?</li>
+<li>Does a router preserve the original Ethernet destination MAC?</li>
+<li>Which topology creates separate broadcast domains?</li>
+</ol>
+<hr />
+<h1 id="288-container-networking-mental-model">288. Container Networking Mental Model</h1>
+<h2 id="288-1-container-as-a-process-with-isolated-networking">288.1 Container as a process with isolated networking</h2>
+<p>A container is not necessarily a virtual machine.</p>
+<p>From a networking perspective, it often involves:</p>
+<ul>
+<li>Process isolation</li>
+<li>Network namespace</li>
+<li>Virtual interface</li>
+<li>Host-side veth peer</li>
+<li>Linux bridge or routed attachment</li>
+<li>IP address</li>
+<li>Default route</li>
+<li>NAT for external IPv4 access</li>
+</ul>
+<hr />
+<h2 id="288-2-common-bridge-based-topology">288.2 Common bridge-based topology</h2>
+<div class="mermaid">flowchart LR
+    C1[Container 1&lt;br/&gt;Namespace&lt;br/&gt;172.18.0.2]
+    C2[Container 2&lt;br/&gt;Namespace&lt;br/&gt;172.18.0.3]
+    B[Host Bridge&lt;br/&gt;172.18.0.1]
+    H[Host Network Stack]
+    N[NAT / Routing]
+    I[External Network]
+
+    C1 --&gt; B
+    C2 --&gt; B
+    B --&gt; H --&gt; N --&gt; I</div>
+<hr />
+<h2 id="288-3-container-default-route">288.3 Container default route</h2>
+<p>Container:</p>
+<div class="highlight"><pre><span></span><code>Address:
+172.18.0.2/16
+
+Default gateway:
+172.18.0.1
+</code></pre></div>
+<p>The gateway is usually an interface or logical function on the host.</p>
+<hr />
+<h2 id="288-4-outbound-flow">288.4 Outbound flow</h2>
+<p>Container sends:</p>
+<div class="highlight"><pre><span></span><code>172.18.0.2:49152 → 203.0.113.20:443
+</code></pre></div>
+<p>The host:</p>
+<ol>
+<li>Receives it through the veth peer.</li>
+<li>Routes it.</li>
+<li>May perform source NAT.</li>
+<li>Sends it through the external interface.</li>
+</ol>
+<hr />
+<h2 id="288-5-inbound-publication">288.5 Inbound publication</h2>
+<p>To expose a container service, a platform may create a mapping:</p>
+<div class="highlight"><pre><span></span><code>Host:
+192.0.2.10:8080
+
+Container:
+172.18.0.2:80
+</code></pre></div>
+<p>This resembles destination NAT or proxy forwarding.</p>
+<p>The exact implementation differs by container platform and configuration.</p>
+<hr />
+<h2 id="288-6-loopback-distinction">288.6 Loopback distinction</h2>
+<p>Inside the container:</p>
+<div class="highlight"><pre><span></span><code>127.0.0.1
+</code></pre></div>
+<p>refers to the container's own network namespace.</p>
+<p>It does not refer to the host's loopback interface.</p>
+<p>Likewise, host loopback does not automatically reach a container service.</p>
+<hr />
+<h2 id="288-7-binding-behavior">288.7 Binding behavior</h2>
+<p>Container application binds:</p>
+<div class="highlight"><pre><span></span><code>127.0.0.1:80
+</code></pre></div>
+<p>It may be reachable only inside the container.</p>
+<p>Binding to:</p>
+<div class="highlight"><pre><span></span><code>0.0.0.0:80
+</code></pre></div>
+<p>allows the service to accept connections arriving through suitable container interfaces, subject to platform networking.</p>
+<hr />
+<h2 id="questions_18">Questions</h2>
+<ol>
+<li>Which Linux feature commonly isolates a container's network stack?</li>
+<li>Why does container <code>127.0.0.1</code> not refer to the host?</li>
+<li>What device commonly connects a container namespace to the host?</li>
+<li>Why may outbound container traffic require NAT?</li>
+<li>How does publishing a container port resemble destination translation?</li>
+</ol>
+<hr />
+<h1 id="289-diagnosing-container-like-network-paths">289. Diagnosing Container-Like Network Paths</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Host:
+192.0.2.10
+
+Container:
+172.18.0.2
+
+Service:
+Container TCP 80
+
+Published endpoint:
+Host TCP 8080
+</code></pre></div>
+<hr />
+<h2 id="step-1-check-inside-container-listener">Step 1: Check inside-container listener</h2>
+<p>Inside the namespace or container:</p>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-ltn
+</code></pre></div>
+<p>Expected:</p>
+<div class="highlight"><pre><span></span><code>0.0.0.0:80
+</code></pre></div>
+<p>or the container interface address.</p>
+<p>If only:</p>
+<div class="highlight"><pre><span></span><code>127.0.0.1:80
+</code></pre></div>
+<p>external publication may fail.</p>
+<hr />
+<h2 id="step-2-test-inside-container">Step 2: Test inside container</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>http://127.0.0.1:80/
+</code></pre></div>
+<p>This tests the application locally in the container namespace.</p>
+<hr />
+<h2 id="step-3-test-container-address-from-host">Step 3: Test container address from host</h2>
+<p>Where the platform permits direct bridge access:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>http://172.18.0.2:80/
+</code></pre></div>
+<p>This tests:</p>
+<ul>
+<li>Host route to container network</li>
+<li>Bridge or veth path</li>
+<li>Container interface binding</li>
+<li>Application</li>
+</ul>
+<hr />
+<h2 id="step-4-test-published-host-port">Step 4: Test published host port</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>http://127.0.0.1:8080/
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>http://192.0.2.10:8080/
+</code></pre></div>
+<p>These may exercise different bind and publication paths.</p>
+<hr />
+<h2 id="step-5-inspect-host-sockets-and-state">Step 5: Inspect host sockets and state</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-ltnp<span class="w"> </span><span class="s1">'sport = :8080'</span>
+</code></pre></div>
+<p>Some platforms use a user-space proxy.</p>
+<p>Others rely primarily on kernel translation and may not display a conventional listening process in the same way.</p>
+<hr />
+<h2 id="step-6-capture-multiple-interfaces">Step 6: Capture multiple interfaces</h2>
+<p>Possible observation points:</p>
+<div class="highlight"><pre><span></span><code>Host external interface
+Host bridge
+Host-side veth
+Container interface
+</code></pre></div>
+<p>Use route and link information to select the correct points.</p>
+<hr />
+<h2 id="step-7-failure-classification">Step 7: Failure classification</h2>
+<h3 id="container-loopback-works-container-ip-fails">Container loopback works, container IP fails</h3>
+<p>Application may bind only to loopback.</p>
+<h3 id="container-ip-works-published-port-fails">Container IP works, published port fails</h3>
+<p>Port-publication or translation problem.</p>
+<h3 id="published-port-works-locally-remote-access-fails">Published port works locally, remote access fails</h3>
+<p>Host external binding, routing, or upstream path problem.</p>
+<h3 id="request-reaches-container-no-response">Request reaches container, no response</h3>
+<p>Application processing or return-path problem.</p>
+<hr />
+<h1 id="290-vlan-failure-patterns">290. VLAN Failure Patterns</h1>
+<h2 id="290-1-host-receives-no-dhcp-response">290.1 Host receives no DHCP response</h2>
+<p>Possible causes:</p>
+<ul>
+<li>Access port assigned to wrong VLAN</li>
+<li>VLAN missing on trunk</li>
+<li>DHCP server exists in another VLAN without relay</li>
+<li>AP maps SSID to wrong VLAN</li>
+<li>Tagged/untagged mismatch</li>
+<li>DHCP server unavailable</li>
+</ul>
+<p>Capture on the endpoint and trunk where authorized.</p>
+<hr />
+<h2 id="290-2-hosts-on-same-switch-cannot-communicate">290.2 Hosts on same switch cannot communicate</h2>
+<p>Possible causes:</p>
+<ul>
+<li>Different VLAN assignments</li>
+<li>Incorrect subnet masks</li>
+<li>Client isolation</li>
+<li>Port down</li>
+<li>MAC-learning issue</li>
+<li>Host configuration error</li>
+</ul>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>Access VLAN
+IP prefix
+ARP requests
+Bridge or switch forwarding state
+</code></pre></div>
+<hr />
+<h2 id="290-3-hosts-on-same-vlan-communicate-locally-but-not-across-switches">290.3 Hosts on same VLAN communicate locally but not across switches</h2>
+<p>Likely boundaries:</p>
+<ul>
+<li>VLAN absent from trunk</li>
+<li>VLAN not allowed</li>
+<li>Trunk link down</li>
+<li>VLAN ID mismatch</li>
+<li>Tagged frame handling issue</li>
+</ul>
+<p>Local access ports may be correct.</p>
+<hr />
+<h2 id="290-4-one-vlan-cannot-reach-its-gateway">290.4 One VLAN cannot reach its gateway</h2>
+<p>Possible causes:</p>
+<ul>
+<li>Router subinterface absent</li>
+<li>Gateway address incorrect</li>
+<li>VLAN missing on router trunk</li>
+<li>Access port in wrong VLAN</li>
+<li>Router interface down</li>
+<li>ARP not reaching the router</li>
+</ul>
+<hr />
+<h2 id="290-5-inter-vlan-traffic-fails-same-vlan-traffic-works">290.5 Inter-VLAN traffic fails, same-VLAN traffic works</h2>
+<p>Likely Layer 3 boundary:</p>
+<ul>
+<li>Routing disabled</li>
+<li>Gateway configuration missing</li>
+<li>Router interface unavailable</li>
+<li>Return route absent</li>
+<li>Host default gateway incorrect</li>
+</ul>
+<p>The switches may be forwarding correctly.</p>
+<hr />
+<h2 id="290-6-same-ip-subnet-split-across-vlans">290.6 Same IP subnet split across VLANs</h2>
+<p>Symptoms:</p>
+<ul>
+<li>Host considers destination local</li>
+<li>ARP requests are sent</li>
+<li>No ARP reply arrives</li>
+<li>Default gateway is not used</li>
+<li>Other remote subnets may work</li>
+</ul>
+<p>Correct either:</p>
+<ul>
+<li>VLAN membership, or</li>
+<li>IP subnet design</li>
+</ul>
+<hr />
+<h2 id="290-7-native-or-untagged-vlan-mismatch">290.7 Native or untagged VLAN mismatch</h2>
+<p>Symptoms can be asymmetric or confusing:</p>
+<ul>
+<li>Untagged control or data enters wrong VLAN</li>
+<li>One direction appears to work</li>
+<li>DHCP gives address from unexpected subnet</li>
+<li>Tagged VLANs work while untagged traffic fails</li>
+</ul>
+<p>Treat each side's untagged handling explicitly.</p>
+<hr />
+<h2 id="290-8-vlan-tag-visible-where-endpoint-expects-untagged-traffic">290.8 VLAN tag visible where endpoint expects untagged traffic</h2>
+<p>An ordinary endpoint connected to a trunk may receive tagged frames it is not configured to process.</p>
+<p>Symptoms:</p>
+<ul>
+<li>Physical link up</li>
+<li>No DHCP</li>
+<li>Packet capture may show VLAN tags</li>
+<li>Creating the correct VLAN subinterface restores connectivity in a lab</li>
+</ul>
+<p>The correct fix depends on whether the port should be access or trunk.</p>
+<hr />
+<h2 id="questions_19">Questions</h2>
+<ol>
+<li>What failure pattern suggests a VLAN is missing from an inter-switch trunk?</li>
+<li>Why can same-VLAN communication work while inter-VLAN traffic fails?</li>
+<li>How does a subnet split across VLANs appear in ARP?</li>
+<li>Why can an untagged-VLAN mismatch produce the wrong DHCP subnet?</li>
+<li>What happens when an unconfigured endpoint receives tagged frames?</li>
+</ol>
+<hr />
+<h1 id="291-vlan-troubleshooting-workflow">291. VLAN Troubleshooting Workflow</h1>
+<p>Assume a host should be in:</p>
+<div class="highlight"><pre><span></span><code>VLAN 20
+198.51.100.0/24
+Gateway 198.51.100.1
+</code></pre></div>
+<p>but cannot communicate.</p>
+<hr />
+<h2 id="step-1-inspect-host-configuration">Step 1: Inspect host configuration</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>link
+ip<span class="w"> </span>-brief<span class="w"> </span>address
+ip<span class="w"> </span>route
+</code></pre></div>
+<p>Confirm:</p>
+<ul>
+<li>Interface up</li>
+<li>Address in <code>198.51.100.0/24</code></li>
+<li>Default route through <code>198.51.100.1</code></li>
+</ul>
+<hr />
+<h2 id="step-2-determine-endpoint-tagging-expectation">Step 2: Determine endpoint tagging expectation</h2>
+<p>Ask:</p>
+<div class="highlight"><pre><span></span><code>Is the endpoint connected to an access port?
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>Is the endpoint expected to create VLAN 20 tags?
+</code></pre></div>
+<p>Do not configure both sides under conflicting assumptions.</p>
+<hr />
+<h2 id="step-3-inspect-host-vlan-device-where-applicable">Step 3: Inspect host VLAN device where applicable</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-d<span class="w"> </span>link<span class="w"> </span>show
+</code></pre></div>
+<p>Expected tagged host:</p>
+<div class="highlight"><pre><span></span><code>VLAN ID 20 on correct parent interface
+</code></pre></div>
+<hr />
+<h2 id="step-4-test-gateway-neighbor-resolution">Step 4: Test gateway neighbor resolution</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>neighbor<span class="w"> </span>show<span class="w"> </span><span class="m">198</span>.51.100.1
+</code></pre></div>
+<p>Generate one controlled request:</p>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">198</span>.51.100.1
+</code></pre></div>
+<p>Then inspect again.</p>
+<hr />
+<h2 id="step-5-capture-arp">Step 5: Capture ARP</h2>
+<p>Access-style endpoint:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvei<span class="w"> </span>eth0<span class="w"> </span>arp
+</code></pre></div>
+<p>Tagged endpoint:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvei<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'vlan 20 and arp'</span>
+</code></pre></div>
+<p>Also capture on:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0.20<span class="w"> </span>arp
+</code></pre></div>
+<p>where applicable.</p>
+<hr />
+<h2 id="step-6-verify-switch-port-classification">Step 6: Verify switch-port classification</h2>
+<p>On infrastructure under your control, confirm:</p>
+<ul>
+<li>Port is access VLAN 20, or</li>
+<li>Port is a trunk allowing VLAN 20</li>
+<li>Untagged expectations match</li>
+<li>Link is operational</li>
+</ul>
+<hr />
+<h2 id="step-7-verify-trunk-propagation">Step 7: Verify trunk propagation</h2>
+<p>If gateway resides across another switch or router trunk, confirm VLAN 20 exists along the complete path.</p>
+<p>A VLAN configured on only one switch does not automatically appear everywhere.</p>
+<hr />
+<h2 id="step-8-verify-gateway-interface">Step 8: Verify gateway interface</h2>
+<p>Confirm the router has:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.1/24
+</code></pre></div>
+<p>in VLAN 20 and is operational.</p>
+<hr />
+<h2 id="step-9-compare-another-working-host">Step 9: Compare another working host</h2>
+<p>Compare:</p>
+<ul>
+<li>Access VLAN</li>
+<li>Address</li>
+<li>Prefix</li>
+<li>Gateway</li>
+<li>BSSID or AP mapping for wireless</li>
+<li>ARP result</li>
+<li>Switch path</li>
+</ul>
+<hr />
+<h2 id="step-10-continue-above-layer-2">Step 10: Continue above Layer 2</h2>
+<p>Once gateway ARP and ping work, proceed to:</p>
+<ul>
+<li>Routing</li>
+<li>DNS</li>
+<li>Transport</li>
+<li>Application</li>
+</ul>
+<hr />
+<h1 id="292-virtual-networking-failure-patterns">292. Virtual Networking Failure Patterns</h1>
+<h2 id="292-1-namespace-interface-down">292.1 Namespace interface down</h2>
+<p>Address exists, but interface is down.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>-brief<span class="w"> </span>link
+</code></pre></div>
+<p>Bring it up in the lab:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>veth-a<span class="w"> </span>up
+</code></pre></div>
+<hr />
+<h2 id="292-2-host-side-veth-down">292.2 Host-side veth down</h2>
+<p>The namespace interface is up, but its host peer is down.</p>
+<p>Traffic enters one side but cannot progress normally through the intended host topology.</p>
+<hr />
+<h2 id="292-3-missing-connected-route">292.3 Missing connected route</h2>
+<p>Address assigned with wrong prefix:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10/32
+</code></pre></div>
+<p>instead of:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10/24
+</code></pre></div>
+<p>The expected connected route may be absent.</p>
+<hr />
+<h2 id="292-4-missing-default-route">292.4 Missing default route</h2>
+<p>A container can reach same-subnet peers but not external destinations.</p>
+<p>Check inside the namespace:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route
+</code></pre></div>
+<hr />
+<h2 id="292-5-bridge-port-missing">292.5 Bridge port missing</h2>
+<p>Host-side veth exists but is not attached to the expected bridge.</p>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>bridge<span class="w"> </span>link
+</code></pre></div>
+<hr />
+<h2 id="292-6-service-bound-to-namespace-loopback">292.6 Service bound to namespace loopback</h2>
+<p>Service works using:</p>
+<div class="highlight"><pre><span></span><code>127.0.0.1
+</code></pre></div>
+<p>inside the namespace but not through the namespace interface address.</p>
+<p>Inspect:</p>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-ltnp
+</code></pre></div>
+<p>inside that namespace.</p>
+<hr />
+<h2 id="292-7-ip-forwarding-disabled-on-router-namespace-or-host">292.7 IP forwarding disabled on router namespace or host</h2>
+<p>Traffic reaches a host acting as a router but is not forwarded.</p>
+<p>The host may need IP forwarding enabled.</p>
+<p>Reading the IPv4 state:</p>
+<div class="highlight"><pre><span></span><code>sysctl<span class="w"> </span>net.ipv4.ip_forward
+</code></pre></div>
+<p>Typical values:</p>
+<div class="highlight"><pre><span></span><code>0 → disabled
+1 → enabled
+</code></pre></div>
+<p>Changing forwarding affects system behavior and should be done only in an intentional lab or router configuration.</p>
+<hr />
+<h2 id="292-8-missing-nat-for-private-virtual-subnet">292.8 Missing NAT for private virtual subnet</h2>
+<p>Container can reach host networks but public replies do not return because its private source is not routed externally.</p>
+<p>Possible solutions include:</p>
+<ul>
+<li>Add a real route for the virtual subnet</li>
+<li>Apply appropriate source translation</li>
+<li>Use another network design</li>
+</ul>
+<hr />
+<h2 id="questions_20">Questions</h2>
+<ol>
+<li>Why can same-subnet namespace communication work without a default route?</li>
+<li>What happens when the host-side veth is not attached to the bridge?</li>
+<li>Why does a loopback-only service fail through a published namespace address?</li>
+<li>Which setting controls IPv4 forwarding on a Linux router?</li>
+<li>Why may a private container subnet require NAT for Internet access?</li>
+</ol>
+<hr />
+<h1 id="293-integrated-virtual-network-packet-walkthrough">293. Integrated Virtual-Network Packet Walkthrough</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Container namespace:
+172.18.0.2/16
+
+Container gateway:
+172.18.0.1
+
+Host external address:
+192.0.2.10
+
+Remote server:
+203.0.113.20:443
+</code></pre></div>
+<hr />
+<h2 id="293-1-application-creates-socket">293.1 Application creates socket</h2>
+<p>Container process opens:</p>
+<div class="highlight"><pre><span></span><code>172.18.0.2:49152 → 203.0.113.20:443
+</code></pre></div>
+<hr />
+<h2 id="293-2-namespace-route-lookup">293.2 Namespace route lookup</h2>
+<p>The destination is remote.</p>
+<p>The namespace selects:</p>
+<div class="highlight"><pre><span></span><code>default via 172.18.0.1
+</code></pre></div>
+<hr />
+<h2 id="293-3-neighbor-resolution">293.3 Neighbor resolution</h2>
+<p>The container resolves the virtual gateway's MAC address through its veth interface.</p>
+<hr />
+<h2 id="293-4-veth-transfer">293.4 veth transfer</h2>
+<p>The Ethernet frame enters the container-side veth.</p>
+<p>It emerges through the host-side peer.</p>
+<hr />
+<h2 id="293-5-host-bridge-or-routing">293.5 Host bridge or routing</h2>
+<p>Depending on topology:</p>
+<ul>
+<li>A bridge delivers the frame to a host gateway interface, or</li>
+<li>The host directly receives it through a routed veth setup</li>
+</ul>
+<p>The host removes the link-layer framing and performs an IP route lookup.</p>
+<hr />
+<h2 id="293-6-source-translation">293.6 Source translation</h2>
+<p>The host may translate:</p>
+<div class="highlight"><pre><span></span><code>172.18.0.2:49152
+</code></pre></div>
+<p>to:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:61001
+</code></pre></div>
+<p>or another external endpoint.</p>
+<hr />
+<h2 id="293-7-external-transmission">293.7 External transmission</h2>
+<p>The host sends the translated packet toward its physical gateway.</p>
+<p>The remote server observes the host's translated source.</p>
+<hr />
+<h2 id="293-8-reply">293.8 Reply</h2>
+<p>The reply returns to:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:61001
+</code></pre></div>
+<p>The host:</p>
+<ol>
+<li>Finds connection-tracking state.</li>
+<li>Restores destination <code>172.18.0.2:49152</code>.</li>
+<li>Routes toward the container network.</li>
+<li>Sends through the host-side veth.</li>
+<li>Delivers into the namespace.</li>
+<li>Matches the container socket.</li>
+</ol>
+<hr />
+<h2 id="293-9-observation-points">293.9 Observation points</h2>
+<div class="highlight"><pre><span></span><code>Container interface:
+172.18.0.2:49152 → 203.0.113.20:443
+
+Host-side veth:
+Same original tuple before NAT
+
+Host external interface:
+192.0.2.10:61001 → 203.0.113.20:443
+
+Remote server:
+Translated tuple
+</code></pre></div>
+<hr />
+<h1 id="294-bridges-vlans-and-routing-comparison">294. Bridges, VLANs, and Routing Comparison</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Bridge</th>
+<th>VLAN</th>
+<th>Router</th>
+<th>NAT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary layer</td>
+<td>Layer 2</td>
+<td>Layer 2</td>
+<td>Layer 3</td>
+<td>Layer 3/4 rewriting</td>
+</tr>
+<tr>
+<td>Main identifier</td>
+<td>MAC address</td>
+<td>VLAN ID and MAC</td>
+<td>IP prefix</td>
+<td>Address, port, protocol state</td>
+</tr>
+<tr>
+<td>Separates broadcasts</td>
+<td>Not within one bridge domain</td>
+<td>Yes, between VLANs</td>
+<td>Yes</td>
+<td>Not its primary purpose</td>
+</tr>
+<tr>
+<td>Changes IP addresses</td>
+<td>No</td>
+<td>No</td>
+<td>Normally no</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Decrements TTL</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Routing component normally does</td>
+</tr>
+<tr>
+<td>Used for</td>
+<td>Extending Ethernet</td>
+<td>Logical Layer 2 separation</td>
+<td>Connecting IP networks</td>
+<td>Address translation</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="294-1-bridge-and-vlan-together">294.1 Bridge and VLAN together</h2>
+<p>A VLAN-aware bridge maintains several logical bridge domains.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>One physical bridge
+├── Logical bridge domain VLAN 10
+├── Logical bridge domain VLAN 20
+└── Logical bridge domain VLAN 30
+</code></pre></div>
+<p>Frames do not cross VLANs without routing.</p>
+<hr />
+<h2 id="294-2-router-and-vlan-together">294.2 Router and VLAN together</h2>
+<p>A router can have one Layer 3 interface in each VLAN.</p>
+<p>It forwards IP packets between them.</p>
+<hr />
+<h2 id="294-3-nat-and-vlan-together">294.3 NAT and VLAN together</h2>
+<p>A router may:</p>
+<ol>
+<li>Receive traffic from an internal VLAN.</li>
+<li>Route it toward an outside network.</li>
+<li>Perform source NAT.</li>
+</ol>
+<p>The VLAN ID is relevant on the local trunk.</p>
+<p>The public Internet path does not carry that private local VLAN tag end to end.</p>
+<hr />
+<h1 id="295-common-layer-2-and-virtual-network-misconceptions">295. Common Layer 2 and Virtual-Network Misconceptions</h1>
+<h2 id="misconception-1-a-switch-always-creates-one-network-per-port">Misconception 1: A switch always creates one network per port</h2>
+<p>A basic switch creates separate collision domains per port but one broadcast domain unless VLANs divide it.</p>
+<hr />
+<h2 id="misconception-2-vlan-20-means-subnet-20-x-x-x">Misconception 2: VLAN 20 means subnet <code>20.x.x.x</code></h2>
+<p>VLAN IDs and IP subnet values are independent administrative choices.</p>
+<hr />
+<h2 id="misconception-3-hosts-in-the-same-ip-subnet-can-always-communicate-directly">Misconception 3: Hosts in the same IP subnet can always communicate directly</h2>
+<p>They also need Layer 2 connectivity within the same broadcast domain.</p>
+<hr />
+<h2 id="misconception-4-hosts-in-different-vlans-can-communicate-through-a-switch-alone">Misconception 4: Hosts in different VLANs can communicate through a switch alone</h2>
+<p>They require Layer 3 routing.</p>
+<hr />
+<h2 id="misconception-5-an-access-port-endpoint-needs-to-add-vlan-tags">Misconception 5: An access-port endpoint needs to add VLAN tags</h2>
+<p>The switch normally assigns and removes the VLAN context.</p>
+<hr />
+<h2 id="misconception-6-a-trunk-forwards-every-vlan-automatically">Misconception 6: A trunk forwards every VLAN automatically</h2>
+<p>The allowed VLAN set and switch configuration determine what crosses the trunk.</p>
+<hr />
+<h2 id="misconception-7-vlan-tags-remain-through-the-internet">Misconception 7: VLAN tags remain through the Internet</h2>
+<p>VLAN tags are local Layer 2 information.</p>
+<p>Routers remove and replace link-layer framing.</p>
+<hr />
+<h2 id="misconception-8-a-linux-bridge-needs-an-ip-address-to-forward-frames">Misconception 8: A Linux bridge needs an IP address to forward frames</h2>
+<p>Layer 2 forwarding can operate without bridge Layer 3 addressing.</p>
+<p>An IP is needed only when the host itself participates at Layer 3.</p>
+<hr />
+<h2 id="misconception-9-container-loopback-refers-to-host-loopback">Misconception 9: Container loopback refers to host loopback</h2>
+<p>Each network namespace has its own loopback interface.</p>
+<hr />
+<h2 id="misconception-10-a-virtual-interface-is-only-a-configuration-label">Misconception 10: A virtual interface is only a configuration label</h2>
+<p>Virtual interfaces participate in actual kernel packet-processing paths.</p>
+<p>They can have addresses, queues, routes, and link state.</p>
+<hr />
+<h1 id="296-practical-troubleshooting-scenarios">296. Practical Troubleshooting Scenarios</h1>
+<h2 id="scenario-1-dhcp-works-on-one-switch-but-not-another">Scenario 1: DHCP works on one switch but not another</h2>
+<p>Topology:</p>
+<div class="highlight"><pre><span></span><code>VLAN 10 spans Switch 1 and Switch 2.
+</code></pre></div>
+<p>Hosts on Switch 1 receive addresses.</p>
+<p>Hosts on Switch 2 do not.</p>
+<p>Likely boundary:</p>
+<div class="highlight"><pre><span></span><code>VLAN 10 trunk propagation between switches
+</code></pre></div>
+<p>Check:</p>
+<ul>
+<li>Trunk operational</li>
+<li>VLAN 10 allowed</li>
+<li>Access ports assigned correctly</li>
+<li>DHCP broadcasts visible on both sides</li>
+</ul>
+<hr />
+<h2 id="scenario-2-two-hosts-have-24-addresses-but-cannot-arp">Scenario 2: Two hosts have <code>/24</code> addresses but cannot ARP</h2>
+<p>Host A:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10/24 in VLAN 10
+</code></pre></div>
+<p>Host B:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.20/24 in VLAN 20
+</code></pre></div>
+<p>Host A repeatedly broadcasts ARP in VLAN 10.</p>
+<p>Host B never sees it.</p>
+<p>Cause:</p>
+<div class="highlight"><pre><span></span><code>Same IP prefix configured across isolated Layer 2 domains
+</code></pre></div>
+<hr />
+<h2 id="scenario-3-gateway-reachable-another-vlan-unreachable">Scenario 3: Gateway reachable, another VLAN unreachable</h2>
+<p>Host can ping:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.1
+</code></pre></div>
+<p>but not:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.20
+</code></pre></div>
+<p>Layer 2 path to local gateway works.</p>
+<p>Investigate:</p>
+<ul>
+<li>Router forwarding</li>
+<li>Destination VLAN interface</li>
+<li>Return path</li>
+<li>Host B configuration</li>
+</ul>
+<hr />
+<h2 id="scenario-4-tagged-host-gets-no-dhcp">Scenario 4: Tagged host gets no DHCP</h2>
+<p>Linux host creates:</p>
+<div class="highlight"><pre><span></span><code>eth0.20
+</code></pre></div>
+<p>but switch port is an access port in VLAN 20.</p>
+<p>The host transmits tagged frames where the switch expects untagged traffic.</p>
+<p>Correct one side's expectation:</p>
+<ul>
+<li>Host untagged on access port, or</li>
+<li>Host tagged on trunk port</li>
+</ul>
+<p>Do not apply both models simultaneously.</p>
+<hr />
+<h2 id="scenario-5-bridge-forwards-no-traffic">Scenario 5: Bridge forwards no traffic</h2>
+<p><code>br0</code> exists and is up.</p>
+<p><code>eth1</code> and <code>eth2</code> are up but not bridge members.</p>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>bridge<span class="w"> </span>link
+</code></pre></div>
+<p>Attach correct ports in a controlled environment.</p>
+<hr />
+<h2 id="scenario-6-namespace-can-ping-peer-but-not-internet">Scenario 6: Namespace can ping peer but not Internet</h2>
+<p>Same virtual subnet works.</p>
+<p>No default route exists inside namespace.</p>
+<p>Or the host lacks routing/NAT for the virtual subnet.</p>
+<p>Follow:</p>
+<div class="highlight"><pre><span></span><code>Namespace route
+Host forwarding
+Host route
+Source translation or upstream route
+Return path
+</code></pre></div>
+<hr />
+<h2 id="scenario-7-published-container-port-works-on-host-only">Scenario 7: Published container port works on host only</h2>
+<p>Host request:</p>
+<div class="highlight"><pre><span></span><code>curl http://127.0.0.1:8080/
+</code></pre></div>
+<p>works.</p>
+<p>Remote request to:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:8080
+</code></pre></div>
+<p>fails.</p>
+<p>Possible causes:</p>
+<ul>
+<li>Publication bound only to loopback</li>
+<li>Host external path issue</li>
+<li>Host routing</li>
+<li>Service mapping differs by address</li>
+<li>Upstream NAT or port forwarding absent</li>
+</ul>
+<hr />
+<h2 id="scenario-8-broadcast-storm-after-adding-cable">Scenario 8: Broadcast storm after adding cable</h2>
+<p>Network becomes unusable immediately after adding a second switch-to-switch cable.</p>
+<p>Symptoms:</p>
+<ul>
+<li>Rapid traffic increase</li>
+<li>MAC flapping</li>
+<li>High switch load</li>
+<li>Severe loss</li>
+</ul>
+<p>Likely cause:</p>
+<div class="highlight"><pre><span></span><code>Layer 2 forwarding loop
+</code></pre></div>
+<p>Remove the unintended redundant connection through an authorized recovery process.</p>
+<hr />
+<h1 id="297-troubleshooting-decision-tree-vlan-host-has-no-connectivity">297. Troubleshooting Decision Tree: VLAN Host Has No Connectivity</h1>
+<div class="mermaid">flowchart TD
+    A[Host has no VLAN connectivity] --&gt; B{Physical link up?}
+
+    B --&gt;|No| C[Inspect cable, interface, switch port]
+    B --&gt;|Yes| D{Endpoint expects tagged or untagged frames?}
+
+    D --&gt;|Unknown| E[Determine access versus trunk design]
+    D --&gt;|Known| F{Host interface configuration matches?}
+
+    F --&gt;|No| G[Correct host VLAN or use untagged parent]
+    F --&gt;|Yes| H{Correct IP and prefix?}
+
+    H --&gt;|No| I[Correct DHCP or static addressing]
+    H --&gt;|Yes| J{Gateway ARP succeeds?}
+
+    J --&gt;|No| K[Capture ARP and inspect VLAN path]
+    J --&gt;|Yes| L{Gateway ping succeeds?}
+
+    L --&gt;|No| M[Inspect gateway interface and Layer 2 delivery]
+    L --&gt;|Yes| N{Remote routing succeeds?}
+
+    N --&gt;|No| O[Inspect inter-VLAN routing and return path]
+    N --&gt;|Yes| P[Continue to DNS, transport, application]</div>
+<hr />
+<h1 id="298-troubleshooting-decision-tree-virtual-namespace-cannot-reach-network">298. Troubleshooting Decision Tree: Virtual Namespace Cannot Reach Network</h1>
+<div class="mermaid">flowchart TD
+    A[Namespace cannot communicate] --&gt; B{Namespace interface exists?}
+
+    B --&gt;|No| C[Inspect veth creation and namespace placement]
+    B --&gt;|Yes| D{Interface up?}
+
+    D --&gt;|No| E[Enable interface in namespace]
+    D --&gt;|Yes| F{Correct IP and prefix?}
+
+    F --&gt;|No| G[Configure address]
+    F --&gt;|Yes| H{Local peer reachable?}
+
+    H --&gt;|No| I[Inspect ARP, veth peer, bridge membership]
+    H --&gt;|Yes| J{Default route present?}
+
+    J --&gt;|No| K[Configure intended gateway]
+    J --&gt;|Yes| L{Gateway reachable?}
+
+    L --&gt;|No| M[Inspect bridge or routed gateway]
+    L --&gt;|Yes| N{Host forwarding enabled?}
+
+    N --&gt;|No| O[Enable only in intentional router design]
+    N --&gt;|Yes| P{Return route or NAT present?}
+
+    P --&gt;|No| Q[Add routing or translation]
+    P --&gt;|Yes| R[Inspect external path and application]</div>
+<hr />
+<h1 id="299-part-review-questions">299. Part Review Questions</h1>
+<ol>
+<li>
+<p>Define a broadcast domain.</p>
+</li>
+<li>
+<p>Why does an ARP request not cross an IP router?</p>
+</li>
+<li>
+<p>How does a collision domain differ from a broadcast domain?</p>
+</li>
+<li>
+<p>What does an Ethernet bridge learn from a frame's source MAC address?</p>
+</li>
+<li>
+<p>Why does a bridge flood unknown unicast?</p>
+</li>
+<li>
+<p>Why can an Ethernet switching loop continue without TTL expiration?</p>
+</li>
+<li>
+<p>What is MAC flapping?</p>
+</li>
+<li>
+<p>Define a VLAN without mentioning IP addresses.</p>
+</li>
+<li>
+<p>Why is a VLAN not the same thing as a subnet?</p>
+</li>
+<li>
+<p>What is an access port?</p>
+</li>
+<li>
+<p>What does an endpoint normally transmit through an access port: tagged or untagged frames?</p>
+</li>
+<li>
+<p>What is a trunk?</p>
+</li>
+<li>
+<p>Why does a trunk require VLAN identifiers?</p>
+</li>
+<li>
+<p>What happens when VLAN 20 is not allowed on one trunk in the path?</p>
+</li>
+<li>
+<p>Which four bytes are added by an IEEE 802.1Q tag?</p>
+</li>
+<li>
+<p>Why do access switches remove VLAN tags before sending to ordinary endpoints?</p>
+</li>
+<li>
+<p>Trace an Ethernet frame from a VLAN 10 host on Switch 1 to a VLAN 10 host on Switch 2.</p>
+</li>
+<li>
+<p>Why can two hosts configured in the same <code>/24</code> fail when placed into different VLANs?</p>
+</li>
+<li>
+<p>Can two subnets share one VLAN?</p>
+</li>
+<li>
+<p>Why is one subnet per VLAN usually simpler?</p>
+</li>
+<li>
+<p>Trace a packet from VLAN 10 to VLAN 20 through a router.</p>
+</li>
+<li>
+<p>Which headers change at the router?</p>
+</li>
+<li>
+<p>What is router-on-a-stick?</p>
+</li>
+<li>
+<p>What does a Linux device such as <code>eth0.20</code> represent?</p>
+</li>
+<li>
+<p>Why can a missing VLAN on the router trunk break only one network?</p>
+</li>
+<li>
+<p>Which command shows detailed VLAN-device information?</p>
+</li>
+<li>
+<p>Why can VLAN tags be absent from a local capture despite being transmitted physically?</p>
+</li>
+<li>
+<p>What does a Linux bridge do?</p>
+</li>
+<li>
+<p>Where should a host IP commonly be configured when physical interfaces are bridge members?</p>
+</li>
+<li>
+<p>Which command displays the Linux bridge forwarding database?</p>
+</li>
+<li>
+<p>Why can a bridge forward frames without an IP address?</p>
+</li>
+<li>
+<p>What is a VLAN-aware bridge?</p>
+</li>
+<li>
+<p>What is a veth pair?</p>
+</li>
+<li>
+<p>Why does deleting one veth endpoint remove the peer?</p>
+</li>
+<li>
+<p>What is isolated by a network namespace?</p>
+</li>
+<li>
+<p>Why does each namespace have its own loopback interface?</p>
+</li>
+<li>
+<p>Trace an ARP request between two namespaces connected by a veth pair.</p>
+</li>
+<li>
+<p>Trace the same request when the namespaces are connected through a Linux bridge.</p>
+</li>
+<li>
+<p>How does bridge forwarding differ from routing?</p>
+</li>
+<li>
+<p>Why does a container's <code>127.0.0.1</code> not reach the host's loopback service?</p>
+</li>
+<li>
+<p>Describe a common container outbound packet path through:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Namespace
+veth
+bridge
+host routing
+NAT
+physical interface
+</code></pre></div>
+<ol start="42">
+<li>
+<p>Why can a container service bound to loopback fail through a published port?</p>
+</li>
+<li>
+<p>Diagnose:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Same-VLAN hosts work locally.
+Remote switch's same-VLAN hosts fail.
+</code></pre></div>
+<ol start="44">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Gateway works.
+Other VLAN does not.
+</code></pre></div>
+<ol start="45">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Host sends tagged VLAN 20 frames.
+Switch port is access VLAN 20.
+</code></pre></div>
+<ol start="46">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Namespace reaches local peer.
+Namespace cannot reach remote network.
+</code></pre></div>
+<ol start="47">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Container IP works from host.
+Published host port fails.
+</code></pre></div>
+<ol start="48">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Adding a second switch link causes network-wide loss.
+</code></pre></div>
+<ol start="49">
+<li>Construct a capture plan to verify that VLAN 10 traffic crosses:</li>
+</ol>
+<ul>
+<li>Endpoint</li>
+<li>First switch trunk</li>
+<li>Second switch access port</li>
+</ul>
+<ol start="50">
+<li>Construct a troubleshooting sequence for a host that:</li>
+</ol>
+<ul>
+<li>Has physical link</li>
+<li>Has the expected IP address</li>
+<li>Cannot resolve its gateway MAC</li>
+<li>Is connected through a tagged VLAN subinterface</li>
+</ul>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Part 12 — Wireless LAN and Wi-Fi Fundamentals</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+          <a class="pager-card next" href="ch03-14-sockets-and-operating-system-network-internals.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Part 14 — Sockets and Operating-System Network Internals</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch03-14-sockets-and-operating-system-network-internals.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+  <script type="module">
+    try {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          darkMode: true,
+          background: '#0d0d0d',
+          primaryColor: '#1a1a1a',
+          primaryTextColor: '#f4f4f4',
+          primaryBorderColor: '#454545',
+          lineColor: '#a1a1aa',
+          secondaryColor: '#161616',
+          tertiaryColor: '#121212',
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '14px'
+        }
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+      if (window.ekbEnhanceDiagrams) window.ekbEnhanceDiagrams();
+    } catch (_) {}
+  </script>
+</body>
+</html>

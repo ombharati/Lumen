@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Race Conditions and Deadlocks | Chapter II: Operating Systems">
+  <title>Race Conditions and Deadlocks | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch02-12-race-conditions-and-deadlocks.html" data-article-title="Race Conditions and Deadlocks" data-chapter-numeral="Chapter II" data-chapter-title="Operating Systems">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter II</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch02-12-race-conditions-and-deadlocks.html" aria-current="page">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-2">Chapter II: Operating Systems</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="race-conditions-and-deadlocks">Race Conditions and Deadlocks</h1>
+<p>Concurrency allows multiple threads or processes to make progress during overlapping periods.</p>
+<p>That creates two major classes of failure:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Core problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Race condition</strong></td>
+<td>The result depends on an unsafe execution order</td>
+</tr>
+<tr>
+<td><strong>Deadlock</strong></td>
+<td>Participants wait for one another permanently</td>
+</tr>
+</tbody>
+</table></div>
+<p>Related problems include:</p>
+<ul>
+<li><strong>Starvation:</strong> one participant waits excessively while others continue.</li>
+<li><strong>Livelock:</strong> participants remain active but repeatedly prevent progress.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Concurrency failures
+├── Race condition: wrong result because of timing
+├── Deadlock: no progress because of circular waiting
+├── Starvation: one participant repeatedly loses access
+└── Livelock: activity continues, useful progress does not
+</code></pre></div>
+<p>These problems are different and require different solutions.</p>
+<hr />
+<h1 id="12-1-what-is-a-race-condition">12.1 What Is a Race Condition?</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>A <strong>race condition</strong> occurs when a system’s correctness depends on the relative timing or ordering of concurrent operations, but that ordering is not properly controlled.</p>
+<p>The participating activities are effectively “racing” to access or modify shared state.</p>
+<div class="highlight"><pre><span></span><code>Thread A ─┐
+          ├──▶ Shared mutable data
+Thread B ─┘
+
+Result depends on which steps happen first.
+</code></pre></div>
+<p>A race condition does not require true simultaneous execution.</p>
+<p>Threads can race on a single CPU core because context switches may occur between their individual steps.</p>
+<hr />
+<h2 id="why-race-conditions-exist">Why race conditions exist</h2>
+<p>High-level operations are often made from several smaller operations.</p>
+<p>For example:</p>
+<blockquote>
+<p>Increase a shared counter.</p>
+</blockquote>
+<p>may require:</p>
+<ol>
+<li>Read the current value.</li>
+<li>Calculate a new value.</li>
+<li>Write the result.</li>
+</ol>
+<p>Another thread can run between any of these steps.</p>
+<div class="highlight"><pre><span></span><code>Read ── context switch ── calculate ── context switch ── write
+</code></pre></div>
+<p>If two threads perform overlapping read–modify–write sequences, one update may be lost.</p>
+<hr />
+<h2 id="the-problem-a-race-condition-causes">The problem a race condition causes</h2>
+<p>Race conditions can produce:</p>
+<ul>
+<li>Incorrect calculations</li>
+<li>Lost updates</li>
+<li>Corrupted data structures</li>
+<li>Security failures</li>
+<li>Duplicate resource allocation</li>
+<li>Inconsistent files</li>
+<li>Rare crashes</li>
+<li>Different results across runs</li>
+</ul>
+<p>The defect may disappear when debugging because debugging changes timing.</p>
+<hr />
+<h1 id="12-2-mental-model-two-clerks-reserving-one-seat">12.2 Mental Model: Two Clerks Reserving One Seat</h1>
+<p>Suppose a booking system says:</p>
+<div class="highlight"><pre><span></span><code>Seats available: 1
+</code></pre></div>
+<p>Two clerks process requests at the same time.</p>
+<h2 id="unsafe-timeline">Unsafe timeline</h2>
+<div class="highlight"><pre><span></span><code>Time ─────────────────────────────────────────────▶
+
+Clerk A: Read 1 ───── Decide available ───── Write 0
+Clerk B:      Read 1 ───── Decide available ───── Write 0
+</code></pre></div>
+<p>Both clerks believe they successfully reserved the last seat.</p>
+<p>The final stored value is still <code>0</code>, so merely checking the counter does not reveal that two reservations were accepted.</p>
+<hr />
+<h2 id="why-this-is-a-race">Why this is a race</h2>
+<p>Correctness depended on one clerk completing the entire reservation before the other checked availability.</p>
+<p>That ordering was not enforced.</p>
+<hr />
+<h2 id="safer-sequence">Safer sequence</h2>
+<div class="highlight"><pre><span></span><code>Clerk A locks reservation record.
+Clerk A checks and reserves seat.
+Clerk A unlocks record.
+Clerk B locks reservation record.
+Clerk B sees no available seat.
+</code></pre></div>
+<p>The lock makes the check-and-update sequence one protected critical section.</p>
+<hr />
+<h1 id="12-3-data-race-versus-race-condition">12.3 Data Race Versus Race Condition</h1>
+<p>These terms are related but not identical.</p>
+<h2 id="data-race">Data race</h2>
+<p>A <strong>data race</strong> usually means that concurrent activities access the same memory location without suitable synchronization, at least one access modifies it, and the language or memory model considers the behavior unsafe.</p>
+<div class="highlight"><pre><span></span><code>Thread A writes shared value
+Thread B reads or writes same value
+No valid synchronization
+</code></pre></div>
+<hr />
+<h2 id="race-condition">Race condition</h2>
+<p>A race condition is broader.</p>
+<p>The system’s correctness depends on uncontrolled timing, even when individual memory accesses may be technically protected.</p>
+<hr />
+<h2 id="example-without-a-simple-data-race">Example without a simple data race</h2>
+<p>Consider:</p>
+<ol>
+<li>Process A checks whether a file exists.</li>
+<li>Process B replaces that file.</li>
+<li>Process A opens the path, assuming it still refers to the checked file.</li>
+</ol>
+<p>Each OS operation may be individually valid and synchronized internally.</p>
+<p>The race exists between:</p>
+<div class="highlight"><pre><span></span><code>Check
+  │ uncontrolled time gap
+  ▼
+Use
+</code></pre></div>
+<p>This is called a <strong>check-then-act</strong> race.</p>
+<hr />
+<h2 id="relationship">Relationship</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data race</td>
+<td>Unsafe concurrent memory access</td>
+</tr>
+<tr>
+<td>Race condition</td>
+<td>Any correctness defect caused by uncontrolled timing</td>
+</tr>
+</tbody>
+</table></div>
+<p>A data race is commonly a kind of race condition, but race conditions can occur through files, processes, devices, networks, or multiple individually safe operations.</p>
+<hr />
+<h1 id="12-4-common-race-pattern-read-modify-write">12.4 Common Race Pattern: Read–Modify–Write</h1>
+<p>Suppose a shared counter begins at <code>50</code>.</p>
+<p>Thread A and Thread B both increase it.</p>
+<h2 id="expected-result">Expected result</h2>
+<div class="highlight"><pre><span></span><code>52
+</code></pre></div>
+<h2 id="unsafe-interleaving">Unsafe interleaving</h2>
+<div class="highlight"><pre><span></span><code>Thread A reads 50.
+Thread B reads 50.
+Thread A calculates 51.
+Thread B calculates 51.
+Thread A writes 51.
+Thread B writes 51.
+</code></pre></div>
+<h2 id="actual-result">Actual result</h2>
+<div class="highlight"><pre><span></span><code>51
+</code></pre></div>
+<p>One update disappeared.</p>
+<p>This is called a <strong>lost update</strong>.</p>
+<hr />
+<h2 id="why-a-normal-read-and-write-are-insufficient">Why a normal read and write are insufficient</h2>
+<p>Even if reading one number and writing one number are each individually atomic, the complete sequence is not necessarily atomic.</p>
+<div class="highlight"><pre><span></span><code>Atomic read
+     +
+calculation
+     +
+atomic write
+     ≠
+atomic combined operation
+</code></pre></div>
+<p>The entire logical operation needs coordination.</p>
+<hr />
+<h1 id="12-5-common-race-pattern-check-then-act">12.5 Common Race Pattern: Check Then Act</h1>
+<p>A thread checks a condition and later acts based on that result.</p>
+<div class="highlight"><pre><span></span><code>Check condition
+       │
+       │ another thread changes state
+       ▼
+Act using outdated assumption
+</code></pre></div>
+<hr />
+<h2 id="example-queue-capacity">Example: queue capacity</h2>
+<p>A queue has one remaining slot.</p>
+<p>Thread A:</p>
+<ol>
+<li>Checks that space exists.</li>
+<li>Plans to insert an item.</li>
+</ol>
+<p>Thread B:</p>
+<ol>
+<li>Checks that space exists.</li>
+<li>Inserts its item.</li>
+</ol>
+<p>Thread A then inserts based on its earlier check.</p>
+<p>The queue may exceed capacity or become corrupted.</p>
+<hr />
+<h2 id="correct-approach">Correct approach</h2>
+<p>The check and action must be protected together.</p>
+<div class="highlight"><pre><span></span><code>Acquire queue lock
+      │
+Check capacity
+      │
+Insert item
+      │
+Release queue lock
+</code></pre></div>
+<p>The lock must not be released between the check and the update.</p>
+<hr />
+<h1 id="12-6-common-race-pattern-time-of-check-to-time-of-use">12.6 Common Race Pattern: Time of Check to Time of Use</h1>
+<p>A <strong>time-of-check to time-of-use</strong> race occurs when a resource changes after it is checked but before it is used.</p>
+<p>This is often abbreviated as <strong>TOCTOU</strong>.</p>
+<hr />
+<h2 id="file-example">File example</h2>
+<p>A privileged service does:</p>
+<ol>
+<li>Check that a path refers to an allowed file.</li>
+<li>Later open that path.</li>
+<li>Assume it still refers to the same object.</li>
+</ol>
+<p>An attacker changes the path between steps 1 and 2.</p>
+<div class="highlight"><pre><span></span><code>Service checks safe-file.txt
+          │
+          │ attacker replaces path target
+          ▼
+Service opens a different file
+</code></pre></div>
+<p>The check was correct at the time it happened, but the checked condition did not remain stable.</p>
+<hr />
+<h2 id="safer-principle">Safer principle</h2>
+<p>Prefer obtaining a stable resource reference and then operating through that reference.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>Open object securely
+       │
+       ▼
+Validate opened object
+       │
+       ▼
+Use same open reference
+</code></pre></div>
+<p>A file descriptor is generally more stable than repeatedly resolving a pathname, although exact security guarantees depend on the OS and operation.</p>
+<hr />
+<h1 id="12-7-common-race-pattern-initialization-race">12.7 Common Race Pattern: Initialization Race</h1>
+<p>Suppose several threads need one shared resource.</p>
+<p>Thread A begins creating it.</p>
+<p>Thread B checks whether it exists and sees an incomplete state.</p>
+<div class="highlight"><pre><span></span><code>Thread A: create structure ───── initialize fields ───── ready
+Thread B:          reads structure too early
+</code></pre></div>
+<p>Thread B may observe:</p>
+<ul>
+<li>Missing fields</li>
+<li>Default values</li>
+<li>Partially loaded data</li>
+<li>Invalid pointers or references</li>
+<li>Incorrect readiness state</li>
+</ul>
+<hr />
+<h2 id="correct-coordination">Correct coordination</h2>
+<p>The resource should not be published as ready until initialization is complete.</p>
+<div class="highlight"><pre><span></span><code>Build resource privately
+        │
+        ▼
+Complete all initialization
+        │
+        ▼
+Publish under synchronization
+        │
+        ▼
+Other threads may use it
+</code></pre></div>
+<p>Synchronization must provide both:</p>
+<ul>
+<li>Ordering</li>
+<li>Memory visibility</li>
+</ul>
+<hr />
+<h1 id="12-8-common-race-pattern-resource-lifetime-race">12.8 Common Race Pattern: Resource Lifetime Race</h1>
+<p>One thread uses an object while another destroys or releases it.</p>
+<div class="highlight"><pre><span></span><code>Thread A obtains reference
+Thread B releases object
+Thread A continues using old reference
+</code></pre></div>
+<p>Possible results:</p>
+<ul>
+<li>Invalid memory access</li>
+<li>Corruption of a newly reused object</li>
+<li>Device or file operations on a closed resource</li>
+<li>Security vulnerabilities</li>
+</ul>
+<hr />
+<h2 id="example-closing-a-descriptor">Example: closing a descriptor</h2>
+<p>Thread A plans to use descriptor <code>5</code>.</p>
+<p>Thread B closes descriptor <code>5</code>.</p>
+<p>The OS later reuses the number <code>5</code> for another resource.</p>
+<p>Thread A then uses <code>5</code>, assuming it still refers to the original file.</p>
+<div class="highlight"><pre><span></span><code>Initially:
+Descriptor 5 → report.txt
+
+After close and reuse:
+Descriptor 5 → network connection
+</code></pre></div>
+<p>The descriptor number is valid again, but it refers to the wrong resource.</p>
+<p>Correct ownership and lifetime rules are required.</p>
+<hr />
+<h1 id="12-9-race-conditions-can-occur-without-shared-process-memory">12.9 Race Conditions Can Occur Without Shared Process Memory</h1>
+<p>Races can involve:</p>
+<ul>
+<li>Files</li>
+<li>Databases</li>
+<li>Network requests</li>
+<li>Device state</li>
+<li>Process creation</li>
+<li>Permission changes</li>
+<li>Directory entries</li>
+<li>External services</li>
+<li>User actions</li>
+</ul>
+<hr />
+<h2 id="example-file-update-race">Example: file update race</h2>
+<p>Two processes perform:</p>
+<ol>
+<li>Read current document.</li>
+<li>Modify their local copy.</li>
+<li>Write the complete document.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Process A reads version 1.
+Process B reads version 1.
+Process A writes version 2A.
+Process B writes version 2B.
+</code></pre></div>
+<p>Process A’s update is lost.</p>
+<p>The processes never shared memory, but they raced through shared persistent state.</p>
+<hr />
+<h1 id="12-10-why-race-conditions-are-difficult-to-reproduce">12.10 Why Race Conditions Are Difficult to Reproduce</h1>
+<p>The exact execution order can depend on:</p>
+<ul>
+<li>Scheduler decisions</li>
+<li>Number of CPU cores</li>
+<li>Device timing</li>
+<li>Interrupts</li>
+<li>Cache behavior</li>
+<li>System load</li>
+<li>Logging</li>
+<li>Debugger pauses</li>
+<li>Compiler optimizations</li>
+<li>Network delay</li>
+</ul>
+<p>A program may work correctly thousands of times and then fail once.</p>
+<div class="highlight"><pre><span></span><code>Run 1: safe ordering
+Run 2: safe ordering
+Run 3: safe ordering
+...
+Run 20,000: harmful ordering
+</code></pre></div>
+<p>The rarity does not make the design correct.</p>
+<hr />
+<h2 id="heisenbug">Heisenbug</h2>
+<p>A defect that changes or disappears when observed is sometimes called a <strong>Heisenbug</strong>.</p>
+<p>Adding diagnostic output may alter timing enough to hide a race condition.</p>
+<hr />
+<h1 id="12-11-how-race-conditions-are-prevented">12.11 How Race Conditions Are Prevented</h1>
+<p>Common strategies include:</p>
+<ul>
+<li>Mutual exclusion</li>
+<li>Atomic operations</li>
+<li>Immutable data</li>
+<li>Message passing</li>
+<li>Ownership transfer</li>
+<li>Transactions</li>
+<li>Version checks</li>
+<li>Stable resource references</li>
+<li>Carefully designed lock-free algorithms</li>
+</ul>
+<p>The correct mechanism depends on what must remain consistent.</p>
+<hr />
+<h2 id="mutual-exclusion">Mutual exclusion</h2>
+<p>Protect the entire logical operation.</p>
+<div class="highlight"><pre><span></span><code>Acquire lock
+      │
+Check and update shared state
+      │
+Release lock
+</code></pre></div>
+<hr />
+<h2 id="atomic-operation">Atomic operation</h2>
+<p>Use one hardware-supported atomic action when the logical operation is sufficiently small.</p>
+<hr />
+<h2 id="immutability">Immutability</h2>
+<p>Do not modify shared data after publication.</p>
+<hr />
+<h2 id="message-passing">Message passing</h2>
+<p>Send work or data to one owner instead of allowing several threads to modify it directly.</p>
+<hr />
+<h2 id="transactions">Transactions</h2>
+<p>Group related persistent operations so they commit or fail as one logical unit.</p>
+<hr />
+<h2 id="version-checking">Version checking</h2>
+<p>Before saving an update, verify that the underlying state has not changed since it was read.</p>
+<div class="highlight"><pre><span></span><code>Read version 10
+Make changes
+Before writing, verify version is still 10
+</code></pre></div>
+<p>If it has changed, retry or report a conflict.</p>
+<hr />
+<h1 id="12-12-what-is-a-deadlock">12.12 What Is a Deadlock?</h1>
+<h2 id="what-it-is_1">What it is</h2>
+<p>A <strong>deadlock</strong> occurs when a group of threads or processes permanently waits because each participant needs a resource or event that another participant in the same group is withholding.</p>
+<div class="highlight"><pre><span></span><code>Thread A waits for Thread B.
+Thread B waits for Thread A.
+Neither can continue.
+</code></pre></div>
+<p>No participant can make the first move required to break the cycle.</p>
+<hr />
+<h2 id="why-deadlocks-exist">Why deadlocks exist</h2>
+<p>Synchronization allows threads to hold resources while waiting for others.</p>
+<p>A dangerous pattern appears when resource dependencies form a cycle.</p>
+<div class="highlight"><pre><span></span><code>Thread A holds Lock 1 and waits for Lock 2.
+Thread B holds Lock 2 and waits for Lock 1.
+</code></pre></div>
+<p>Each thread prevents the other from proceeding.</p>
+<hr />
+<h2 id="the-problem-deadlocks-cause">The problem deadlocks cause</h2>
+<p>Possible effects include:</p>
+<ul>
+<li>Frozen application</li>
+<li>Unresponsive user interface</li>
+<li>Stalled kernel subsystem</li>
+<li>Hung database transaction</li>
+<li>Requests that never finish</li>
+<li>Resources permanently unavailable</li>
+<li>System-wide failure in severe cases</li>
+</ul>
+<p>The threads may consume little CPU because they are sleeping, but no useful progress occurs.</p>
+<hr />
+<h1 id="12-13-mental-model-two-people-and-two-keys">12.13 Mental Model: Two People and Two Keys</h1>
+<p>Two people need both a red key and a blue key to complete their work.</p>
+<div class="highlight"><pre><span></span><code>Person A holds red key.
+Person B holds blue key.
+</code></pre></div>
+<p>Person A waits for the blue key.</p>
+<p>Person B waits for the red key.</p>
+<div class="highlight"><pre><span></span><code>Person A:
+holds red → waits for blue
+
+Person B:
+holds blue → waits for red
+</code></pre></div>
+<p>Neither will release the key already held until the other key is obtained.</p>
+<p>They wait forever.</p>
+<hr />
+<h1 id="12-14-step-by-step-deadlock-with-two-locks">12.14 Step-by-Step Deadlock With Two Locks</h1>
+<p>Suppose the system has:</p>
+<ul>
+<li>Lock X</li>
+<li>Lock Y</li>
+<li>Thread A</li>
+<li>Thread B</li>
+</ul>
+<h2 id="step-1-thread-a-acquires-lock-x">Step 1: Thread A acquires Lock X</h2>
+<div class="highlight"><pre><span></span><code>Thread A holds X.
+</code></pre></div>
+<hr />
+<h2 id="step-2-scheduler-runs-thread-b">Step 2: Scheduler runs Thread B</h2>
+<p>Thread B acquires Lock Y.</p>
+<div class="highlight"><pre><span></span><code>Thread B holds Y.
+</code></pre></div>
+<hr />
+<h2 id="step-3-thread-a-resumes">Step 3: Thread A resumes</h2>
+<p>It tries to acquire Lock Y.</p>
+<p>But Thread B owns Y.</p>
+<div class="highlight"><pre><span></span><code>Thread A:
+RUNNING → WAITING for Y
+</code></pre></div>
+<p>Thread A continues holding X while waiting.</p>
+<hr />
+<h2 id="step-4-thread-b-runs">Step 4: Thread B runs</h2>
+<p>It tries to acquire Lock X.</p>
+<p>But Thread A owns X.</p>
+<div class="highlight"><pre><span></span><code>Thread B:
+RUNNING → WAITING for X
+</code></pre></div>
+<p>Thread B continues holding Y while waiting.</p>
+<hr />
+<h2 id="final-state">Final state</h2>
+<div class="highlight"><pre><span></span><code>Thread A holds X and waits for Y.
+Thread B holds Y and waits for X.
+</code></pre></div>
+<p>Neither thread is ready to release its current lock.</p>
+<div class="highlight"><pre><span></span><code>        waits for
+Thread A ─────────▶ Lock Y
+   ▲                   │
+   │                   │ held by
+held by                ▼
+ Lock X ◀───────── Thread B
+        waits for
+</code></pre></div>
+<p>This cycle is a deadlock.</p>
+<hr />
+<h1 id="12-15-resource-allocation-graph">12.15 Resource-Allocation Graph</h1>
+<p>A <strong>resource-allocation graph</strong> is a mental or diagnostic model showing:</p>
+<ul>
+<li>Which participant holds which resource</li>
+<li>Which resource each participant is waiting for</li>
+</ul>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Thread A → waits for Lock Y
+Lock Y   → held by Thread B
+Thread B → waits for Lock X
+Lock X   → held by Thread A
+</code></pre></div>
+<p>The cycle is:</p>
+<div class="highlight"><pre><span></span><code>Thread A → Lock Y → Thread B → Lock X → Thread A
+</code></pre></div>
+<p>A cycle is a central warning sign.</p>
+<p>For single-instance resources, such a cycle indicates deadlock.</p>
+<p>With multiple instances of a resource, analysis can be more complicated.</p>
+<hr />
+<h1 id="12-16-four-conditions-commonly-associated-with-deadlock">12.16 Four Conditions Commonly Associated With Deadlock</h1>
+<p>A classic model identifies four conditions that must all hold for resource deadlock.</p>
+<h2 id="1-mutual-exclusion">1. Mutual exclusion</h2>
+<p>A resource can be used by only one participant at a time.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Only one thread may own a mutex.
+</code></pre></div>
+<hr />
+<h2 id="2-hold-and-wait">2. Hold and wait</h2>
+<p>A participant holds one resource while waiting for another.</p>
+<div class="highlight"><pre><span></span><code>Thread A holds X while waiting for Y.
+</code></pre></div>
+<hr />
+<h2 id="3-no-forced-preemption">3. No forced preemption</h2>
+<p>A held resource cannot simply be taken away safely.</p>
+<p>The owner must release it voluntarily.</p>
+<hr />
+<h2 id="4-circular-wait">4. Circular wait</h2>
+<p>A cycle exists:</p>
+<div class="highlight"><pre><span></span><code>A waits for B
+B waits for C
+C waits for A
+</code></pre></div>
+<p>If at least one of these conditions is reliably prevented, this type of deadlock cannot occur.</p>
+<hr />
+<h1 id="12-17-mutual-exclusion-is-not-always-removable">12.17 Mutual Exclusion Is Not Always Removable</h1>
+<p>One possible way to prevent deadlock would be to allow every resource to be shared freely.</p>
+<p>However, many resources inherently require exclusive access.</p>
+<p>Examples:</p>
+<ul>
+<li>A mutable data structure during an update</li>
+<li>A printer processing one physical page stream</li>
+<li>A unique hardware controller state</li>
+<li>A transaction modifying one record</li>
+</ul>
+<p>Therefore, deadlock prevention usually focuses on:</p>
+<ul>
+<li>Hold-and-wait</li>
+<li>Resource acquisition order</li>
+<li>Time limits</li>
+<li>Retry strategies</li>
+</ul>
+<hr />
+<h1 id="12-18-preventing-hold-and-wait">12.18 Preventing Hold and Wait</h1>
+<p>One approach is to acquire all required resources together before beginning.</p>
+<div class="highlight"><pre><span></span><code>Need X and Y
+     │
+     ▼
+Acquire both or acquire neither
+</code></pre></div>
+<p>If both are unavailable, the thread waits without holding either.</p>
+<hr />
+<h2 id="benefit">Benefit</h2>
+<p>A thread cannot hold X while waiting for Y.</p>
+<hr />
+<h2 id="costs">Costs</h2>
+<ul>
+<li>The thread may reserve resources before it actually needs them.</li>
+<li>Resource utilization may decrease.</li>
+<li>The full resource set may not be known in advance.</li>
+<li>Large atomic acquisition can be difficult to implement.</li>
+</ul>
+<hr />
+<h1 id="12-19-global-lock-ordering">12.19 Global Lock Ordering</h1>
+<p>A common deadlock-prevention technique is to define one universal order for acquiring locks.</p>
+<p>Suppose:</p>
+<div class="highlight"><pre><span></span><code>Lock order:
+X before Y before Z
+</code></pre></div>
+<p>Every thread must follow that order.</p>
+<p>Allowed:</p>
+<div class="highlight"><pre><span></span><code>Acquire X
+Acquire Y
+Acquire Z
+</code></pre></div>
+<p>Not allowed:</p>
+<div class="highlight"><pre><span></span><code>Acquire Z
+Then acquire X
+</code></pre></div>
+<hr />
+<h2 id="why-ordering-works">Why ordering works</h2>
+<p>A circular dependency requires at least one participant to acquire resources in the reverse direction.</p>
+<p>If all participants move through the same order, the cycle cannot form.</p>
+<div class="highlight"><pre><span></span><code>All dependencies move:
+X → Y → Z
+
+No dependency moves:
+Z → X
+</code></pre></div>
+<hr />
+<h2 id="example">Example</h2>
+<p>Thread A needs X and Y:</p>
+<div class="highlight"><pre><span></span><code>Acquire X, then Y.
+</code></pre></div>
+<p>Thread B also needs X and Y:</p>
+<div class="highlight"><pre><span></span><code>Acquire X, then Y.
+</code></pre></div>
+<p>If A owns X, B waits before acquiring anything else involved in the pair.</p>
+<p>B cannot hold Y while waiting for X.</p>
+<hr />
+<h2 id="limitation">Limitation</h2>
+<p>Global ordering becomes difficult when:</p>
+<ul>
+<li>The system has many locks</li>
+<li>Resource relationships are dynamic</li>
+<li>Components are developed independently</li>
+<li>Lock requirements are discovered during execution</li>
+</ul>
+<p>Good documentation and design discipline are essential.</p>
+<hr />
+<h1 id="12-20-try-lock-and-backoff">12.20 Try-Lock and Backoff</h1>
+<p>Instead of waiting indefinitely, a thread can attempt to acquire a lock without blocking permanently.</p>
+<p>Conceptually:</p>
+<ol>
+<li>Acquire Lock X.</li>
+<li>Try to acquire Lock Y.</li>
+<li>If Y is unavailable:</li>
+</ol>
+<ul>
+<li>Release X.</li>
+<li>Wait or back off.</li>
+<li>Retry later.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Acquire X
+    │
+Try Y
+ ┌──┴───┐
+ │      │
+Success Busy
+ │      │
+Proceed Release X
+        wait
+        retry
+</code></pre></div>
+<hr />
+<h2 id="benefit_1">Benefit</h2>
+<p>The thread does not remain stuck holding X while waiting for Y.</p>
+<hr />
+<h2 id="new-risk">New risk</h2>
+<p>Two threads may repeatedly:</p>
+<ol>
+<li>Acquire one lock.</li>
+<li>Fail to get the second.</li>
+<li>Release.</li>
+<li>Retry at the same time.</li>
+</ol>
+<p>This can create livelock.</p>
+<p>Randomized or increasing delays can reduce synchronized retries.</p>
+<hr />
+<h1 id="12-21-timeouts">12.21 Timeouts</h1>
+<p>A thread may wait for a resource only for a limited time.</p>
+<div class="highlight"><pre><span></span><code>Wait for lock
+      │
+      ├── acquired before deadline → continue
+      └── timeout expires → recover or fail
+</code></pre></div>
+<hr />
+<h2 id="why-timeouts-help">Why timeouts help</h2>
+<p>They prevent indefinite waiting and allow:</p>
+<ul>
+<li>Error reporting</li>
+<li>Retry</li>
+<li>Request cancellation</li>
+<li>Resource cleanup</li>
+<li>Diagnostic logging</li>
+</ul>
+<hr />
+<h2 id="why-timeouts-do-not-fully-solve-deadlock">Why timeouts do not fully solve deadlock</h2>
+<p>A timeout detects that progress is taking too long.</p>
+<p>It does not necessarily identify:</p>
+<ul>
+<li>Which locks form the cycle</li>
+<li>Which participant should abort</li>
+<li>Whether the system is merely slow</li>
+<li>Whether retrying will repeat the problem</li>
+</ul>
+<p>Timeouts are recovery tools, not always proof of correct design.</p>
+<hr />
+<h1 id="12-22-deadlock-avoidance">12.22 Deadlock Avoidance</h1>
+<p><strong>Deadlock avoidance</strong> means deciding whether granting a resource request could move the system into a dangerous state.</p>
+<p>The system may delay a request even though the resource is currently available.</p>
+<hr />
+<h2 id="safe-state-mental-model">Safe-state mental model</h2>
+<p>A state is considered safe if there remains some order in which all participants could eventually complete.</p>
+<div class="highlight"><pre><span></span><code>Can A complete and release resources?
+Then can B complete?
+Then can C complete?
+</code></pre></div>
+<p>If no completion order remains possible, the system may be unsafe.</p>
+<hr />
+<h2 id="limitation_1">Limitation</h2>
+<p>Avoidance requires knowledge such as:</p>
+<ul>
+<li>Maximum future resource needs</li>
+<li>Current resource ownership</li>
+<li>Available resource quantities</li>
+</ul>
+<p>General-purpose operating systems often cannot predict every future lock request.</p>
+<p>Therefore, avoidance is more practical in controlled resource-allocation systems than for arbitrary application mutexes.</p>
+<hr />
+<h1 id="12-23-deadlock-detection">12.23 Deadlock Detection</h1>
+<p>Instead of preventing every deadlock, a system can allow one to form and then detect it.</p>
+<p>Detection may involve:</p>
+<ul>
+<li>Tracking resource ownership</li>
+<li>Tracking waiting relationships</li>
+<li>Searching for cycles</li>
+<li>Observing requests that fail to progress</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Build wait-for graph
+       │
+       ▼
+Search for cycle
+   ┌───┴───┐
+   │       │
+No cycle  Cycle found
+   │       │
+Continue  Recovery needed
+</code></pre></div>
+<hr />
+<h2 id="wait-for-graph">Wait-for graph</h2>
+<p>A simplified graph contains only participants:</p>
+<div class="highlight"><pre><span></span><code>Thread A → waits for Thread B
+Thread B → waits for Thread C
+Thread C → waits for Thread A
+</code></pre></div>
+<p>The cycle indicates deadlock.</p>
+<hr />
+<h2 id="detection-cost">Detection cost</h2>
+<p>Tracking and analyzing dependencies adds:</p>
+<ul>
+<li>Memory use</li>
+<li>CPU overhead</li>
+<li>Implementation complexity</li>
+<li>Possible delay before detection</li>
+</ul>
+<p>Not every lock system performs automatic deadlock detection.</p>
+<hr />
+<h1 id="12-24-deadlock-recovery">12.24 Deadlock Recovery</h1>
+<p>Once a deadlock is found, the system must break the cycle.</p>
+<p>Possible strategies include:</p>
+<ul>
+<li>Terminate one participant</li>
+<li>Cancel one operation</li>
+<li>Roll back a transaction</li>
+<li>Force one resource to be released when safe</li>
+<li>Restart a service</li>
+<li>Restart the application</li>
+<li>Restart the system in severe cases</li>
+</ul>
+<hr />
+<h2 id="choosing-a-victim">Choosing a victim</h2>
+<p>A system may consider:</p>
+<ul>
+<li>Work already completed</li>
+<li>Priority</li>
+<li>Resources held</li>
+<li>Cost of restarting</li>
+<li>User impact</li>
+<li>Whether rollback is possible</li>
+</ul>
+<p>There is no universally harmless choice.</p>
+<hr />
+<h2 id="why-forced-lock-removal-is-dangerous">Why forced lock removal is dangerous</h2>
+<p>A thread may hold a lock because shared data is temporarily inconsistent.</p>
+<p>Taking the lock away without repairing that state can expose corruption.</p>
+<p>Therefore, terminating or rolling back a larger unit may be safer than forcibly transferring an ordinary mutex.</p>
+<hr />
+<h1 id="12-25-deadlock-involving-more-than-locks">12.25 Deadlock Involving More Than Locks</h1>
+<p>Deadlocks can involve any dependencies, not only mutexes.</p>
+<p>Examples:</p>
+<ul>
+<li>Threads waiting for messages</li>
+<li>Processes waiting for each other to exit</li>
+<li>Full communication buffers</li>
+<li>File locks</li>
+<li>Database records</li>
+<li>Device requests</li>
+<li>User-interface events</li>
+<li>Network protocols</li>
+</ul>
+<hr />
+<h1 id="12-26-communication-deadlock">12.26 Communication Deadlock</h1>
+<p>Suppose two processes communicate through bounded channels.</p>
+<p>Process A:</p>
+<ol>
+<li>Sends a large message to B.</li>
+<li>Waits for B’s reply.</li>
+</ol>
+<p>Process B:</p>
+<ol>
+<li>Sends a large message to A.</li>
+<li>Waits for A’s reply.</li>
+</ol>
+<p>If both output buffers fill before either process begins reading:</p>
+<div class="highlight"><pre><span></span><code>A waits for B to read.
+B waits for A to read.
+</code></pre></div>
+<p>Both processes are blocked.</p>
+<p>The deadlock involves communication capacity rather than mutexes.</p>
+<hr />
+<h1 id="12-27-thread-join-deadlock">12.27 Thread-Join Deadlock</h1>
+<p>A thread may wait for another thread to finish. This is often called <strong>joining</strong>.</p>
+<p>Suppose:</p>
+<div class="highlight"><pre><span></span><code>Thread A waits for Thread B to finish.
+Thread B waits for Thread A to finish.
+</code></pre></div>
+<p>Neither can finish first.</p>
+<p>A thread can also accidentally wait for itself, depending on the available interface.</p>
+<hr />
+<h1 id="12-28-event-deadlock">12.28 Event Deadlock</h1>
+<p>Suppose Thread A waits for an event that Thread B must signal.</p>
+<p>Thread B waits for a lock held by Thread A.</p>
+<div class="highlight"><pre><span></span><code>Thread A:
+holds Lock X
+waits for Event E
+
+Thread B:
+needs Lock X
+must acquire it before signaling E
+</code></pre></div>
+<p>A waits for B’s signal.</p>
+<p>B cannot signal because A holds the required lock.</p>
+<p>This shows why waiting while holding a lock is dangerous.</p>
+<hr />
+<h1 id="12-29-deadlock-during-file-or-network-i-o">12.29 Deadlock During File or Network I/O</h1>
+<p>Suppose a thread holds an application mutex and performs blocking network I/O.</p>
+<p>Another thread needs the mutex to process the network response.</p>
+<div class="highlight"><pre><span></span><code>Thread A:
+holds mutex
+waits for network response
+
+Thread B:
+received response
+needs mutex to process it
+</code></pre></div>
+<p>Thread A waits for work that Thread B cannot complete.</p>
+<p>The slow operation and the lock form a dependency cycle.</p>
+<hr />
+<h2 id="safer-pattern">Safer pattern</h2>
+<p>Copy or prepare required shared state while holding the lock, then release it before slow I/O.</p>
+<div class="highlight"><pre><span></span><code>Acquire lock
+Prepare request state
+Release lock
+Perform network I/O
+Reacquire only if needed
+</code></pre></div>
+<p>This must be designed carefully so shared assumptions remain valid.</p>
+<hr />
+<h1 id="12-30-what-is-starvation">12.30 What Is Starvation?</h1>
+<h2 id="what-it-is_2">What it is</h2>
+<p><strong>Starvation</strong> occurs when a participant waits for an excessive or unbounded time because others repeatedly receive access first.</p>
+<div class="highlight"><pre><span></span><code>Thread A proceeds.
+Thread B proceeds.
+Thread C proceeds.
+Thread A proceeds again.
+Thread D keeps waiting.
+</code></pre></div>
+<p>The system as a whole makes progress, but one participant does not.</p>
+<hr />
+<h2 id="examples">Examples</h2>
+<ul>
+<li>A low-priority thread never receives enough CPU time.</li>
+<li>Readers continuously prevent a writer from acquiring a lock.</li>
+<li>An unfair mutex repeatedly favors other threads.</li>
+<li>High-priority I/O requests continually delay low-priority requests.</li>
+</ul>
+<hr />
+<h2 id="starvation-versus-deadlock">Starvation versus deadlock</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Deadlock</th>
+<th>Starvation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A group cannot progress</td>
+<td>Other participants continue progressing</td>
+</tr>
+<tr>
+<td>Usually involves cyclic dependency</td>
+<td>Often involves unfair allocation</td>
+</tr>
+<tr>
+<td>Resources remain mutually blocked</td>
+<td>Resource keeps being granted elsewhere</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="prevention">Prevention</h2>
+<p>Possible techniques include:</p>
+<ul>
+<li>Fair queues</li>
+<li>Aging</li>
+<li>Priority adjustment</li>
+<li>Bounded waiting guarantees</li>
+<li>Limiting consecutive access by one class</li>
+<li>Fair reader–writer policies</li>
+</ul>
+<p>Strict fairness may reduce throughput, so systems often use approximate fairness.</p>
+<hr />
+<h1 id="12-31-what-is-livelock">12.31 What Is Livelock?</h1>
+<h2 id="what-it-is_3">What it is</h2>
+<p>A <strong>livelock</strong> occurs when participants remain active and keep reacting to one another but make no useful progress.</p>
+<div class="highlight"><pre><span></span><code>Thread A changes state to help B.
+Thread B changes state to help A.
+Both retry.
+The same pattern repeats.
+</code></pre></div>
+<p>Unlike deadlocked threads, livelocked threads may consume substantial CPU.</p>
+<hr />
+<h2 id="hallway-analogy">Hallway analogy</h2>
+<p>Two people approach each other.</p>
+<ol>
+<li>Both step left.</li>
+<li>Both step right.</li>
+<li>Both step left.</li>
+<li>Neither passes.</li>
+</ol>
+<p>They are not waiting motionlessly.</p>
+<p>They are active but ineffective.</p>
+<hr />
+<h2 id="computer-example">Computer example</h2>
+<p>Two threads need Locks X and Y.</p>
+<p>Both use:</p>
+<ol>
+<li>Acquire one lock.</li>
+<li>Try the second.</li>
+<li>If unavailable, release and retry immediately.</li>
+</ol>
+<p>Timeline:</p>
+<div class="highlight"><pre><span></span><code>Thread A acquires X.
+Thread B acquires Y.
+A cannot get Y, releases X.
+B cannot get X, releases Y.
+A immediately reacquires X.
+B immediately reacquires Y.
+Repeat.
+</code></pre></div>
+<p>No deadlock remains because locks are released, but no thread completes.</p>
+<hr />
+<h2 id="reducing-livelock">Reducing livelock</h2>
+<p>Possible techniques include:</p>
+<ul>
+<li>Randomized delays</li>
+<li>Increasing backoff periods</li>
+<li>Priority rules</li>
+<li>One participant yielding</li>
+<li>Central coordination</li>
+<li>Consistent lock ordering</li>
+</ul>
+<hr />
+<h1 id="12-32-comparison-of-four-concurrency-failures">12.32 Comparison of Four Concurrency Failures</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th style="text-align: right;">Are participants active?</th>
+<th style="text-align: right;">Does the system progress?</th>
+<th>Main cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Race condition</td>
+<td style="text-align: right;">Usually</td>
+<td style="text-align: right;">Possibly, but incorrectly</td>
+<td>Unsafe ordering</td>
+</tr>
+<tr>
+<td>Deadlock</td>
+<td style="text-align: right;">Usually waiting</td>
+<td style="text-align: right;">No for involved group</td>
+<td>Circular dependency</td>
+</tr>
+<tr>
+<td>Starvation</td>
+<td style="text-align: right;">Some are active</td>
+<td style="text-align: right;">Yes, but one is neglected</td>
+<td>Unfair allocation</td>
+</tr>
+<tr>
+<td>Livelock</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">No useful progress</td>
+<td>Repeated reactive retries</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="12-33-race-condition-versus-deadlock">12.33 Race Condition Versus Deadlock</h1>
+<p>These are often confused.</p>
+<h2 id="race-condition_1">Race condition</h2>
+<p>Threads progress, but the result may be wrong.</p>
+<div class="highlight"><pre><span></span><code>Two updates overlap.
+One update is lost.
+Program continues with incorrect state.
+</code></pre></div>
+<hr />
+<h2 id="deadlock">Deadlock</h2>
+<p>Threads cannot progress.</p>
+<div class="highlight"><pre><span></span><code>Each thread waits for a resource held by another.
+No result is produced.
+</code></pre></div>
+<hr />
+<h2 id="can-both-occur-in-one-program">Can both occur in one program?</h2>
+<p>Yes.</p>
+<p>A program can contain:</p>
+<ul>
+<li>A race in one data structure</li>
+<li>A deadlock in another lock sequence</li>
+<li>Starvation in a scheduler or queue</li>
+<li>Livelock in retry logic</li>
+</ul>
+<p>Fixing one concurrency problem does not automatically fix the others.</p>
+<hr />
+<h1 id="12-34-locks-can-fix-races-but-introduce-deadlocks">12.34 Locks Can Fix Races but Introduce Deadlocks</h1>
+<p>Suppose shared accounts are updated without locks.</p>
+<p>This creates a race.</p>
+<p>A developer adds one lock per account.</p>
+<p>Now a transfer between two accounts requires two locks.</p>
+<div class="highlight"><pre><span></span><code>Transfer A → B:
+Acquire Account A lock
+Acquire Account B lock
+</code></pre></div>
+<p>Another thread performs the opposite transfer:</p>
+<div class="highlight"><pre><span></span><code>Transfer B → A:
+Acquire Account B lock
+Acquire Account A lock
+</code></pre></div>
+<p>The race is reduced, but inconsistent lock order creates deadlock risk.</p>
+<hr />
+<h2 id="lesson">Lesson</h2>
+<p>Synchronization design must consider both:</p>
+<ul>
+<li>Data correctness</li>
+<li>Progress guarantees</li>
+</ul>
+<p>A correct shared-state update is not enough if threads can permanently block one another.</p>
+<hr />
+<h1 id="12-35-step-by-step-bank-transfer-race">12.35 Step-by-Step: Bank Transfer Race</h1>
+<p>Suppose Account A contains <code>100</code>.</p>
+<p>Two threads both withdraw <code>80</code>.</p>
+<h2 id="unsafe-timeline_1">Unsafe timeline</h2>
+<div class="highlight"><pre><span></span><code>Thread 1 reads balance 100.
+Thread 2 reads balance 100.
+Thread 1 checks 100 ≥ 80.
+Thread 2 checks 100 ≥ 80.
+Thread 1 writes balance 20.
+Thread 2 writes balance 20.
+</code></pre></div>
+<p>Both withdrawals succeed even though only one should.</p>
+<p>The final stored balance is <code>20</code>, but <code>160</code> was withdrawn.</p>
+<hr />
+<h2 id="protected-sequence">Protected sequence</h2>
+<div class="highlight"><pre><span></span><code>Thread 1 acquires account lock.
+Thread 1 checks balance.
+Thread 1 writes 20.
+Thread 1 releases account lock.
+
+Thread 2 acquires account lock.
+Thread 2 reads 20.
+Thread 2 rejects withdrawal.
+Thread 2 releases account lock.
+</code></pre></div>
+<p>The check and update form one critical section.</p>
+<hr />
+<h1 id="12-36-step-by-step-bank-transfer-deadlock">12.36 Step-by-Step: Bank Transfer Deadlock</h1>
+<p>Suppose Thread 1 transfers from A to B.</p>
+<p>Thread 2 transfers from B to A.</p>
+<h2 id="thread-1">Thread 1</h2>
+<ol>
+<li>Acquires Account A lock.</li>
+<li>Tries to acquire Account B lock.</li>
+</ol>
+<h2 id="thread-2">Thread 2</h2>
+<ol>
+<li>Acquires Account B lock.</li>
+<li>Tries to acquire Account A lock.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Thread 1 holds A, waits for B.
+Thread 2 holds B, waits for A.
+</code></pre></div>
+<p>Deadlock occurs.</p>
+<hr />
+<h2 id="prevention-with-global-order">Prevention with global order</h2>
+<p>Define:</p>
+<div class="highlight"><pre><span></span><code>Always lock the lower-numbered account first.
+</code></pre></div>
+<p>Both transfers must acquire:</p>
+<div class="highlight"><pre><span></span><code>Account A lock
+then Account B lock
+</code></pre></div>
+<p>Even the B-to-A transfer follows the same lock order.</p>
+<p>The business direction of the transfer does not determine lock order.</p>
+<hr />
+<h1 id="12-37-step-by-step-queue-race">12.37 Step-by-Step: Queue Race</h1>
+<p>Suppose two consumer threads remove items from one queue.</p>
+<p>Queue initially contains:</p>
+<div class="highlight"><pre><span></span><code>[Item X]
+</code></pre></div>
+<h2 id="unsafe-timeline_2">Unsafe timeline</h2>
+<div class="highlight"><pre><span></span><code>Consumer A checks: queue not empty.
+Consumer B checks: queue not empty.
+Consumer A reads Item X.
+Consumer B reads Item X.
+Consumer A removes first item.
+Consumer B also attempts removal.
+</code></pre></div>
+<p>Possible results:</p>
+<ul>
+<li>Item processed twice</li>
+<li>Queue metadata corrupted</li>
+<li>Invalid removal</li>
+<li>Crash</li>
+</ul>
+<hr />
+<h2 id="protected-queue-operation">Protected queue operation</h2>
+<div class="highlight"><pre><span></span><code>Acquire queue mutex
+      │
+Check not empty
+      │
+Remove exactly one item
+      │
+Update queue metadata
+      │
+Release mutex
+</code></pre></div>
+<p>The item can then be processed outside the lock.</p>
+<hr />
+<h1 id="12-38-step-by-step-queue-deadlock">12.38 Step-by-Step: Queue Deadlock</h1>
+<p>Suppose a producer holds the queue lock while waiting for free space.</p>
+<div class="highlight"><pre><span></span><code>Producer:
+acquires queue lock
+finds queue full
+waits without releasing lock
+</code></pre></div>
+<p>A consumer needs the same lock to remove an item.</p>
+<div class="highlight"><pre><span></span><code>Consumer:
+waits for queue lock
+</code></pre></div>
+<p>Final state:</p>
+<div class="highlight"><pre><span></span><code>Producer waits for queue space.
+Consumer could create space but waits for producer’s lock.
+</code></pre></div>
+<p>This is why condition-variable waiting must release the associated mutex.</p>
+<hr />
+<h1 id="12-39-detailed-walkthrough-race-during-file-saving">12.39 Detailed Walkthrough: Race During File Saving</h1>
+<p>Suppose two application instances edit the same file.</p>
+<h2 id="initial-state">Initial state</h2>
+<div class="highlight"><pre><span></span><code>File version: 5
+Contents: Original
+</code></pre></div>
+<hr />
+<h2 id="stage-1-process-a-reads-version-5">Stage 1: Process A reads version 5</h2>
+<p>It creates local changes A.</p>
+<hr />
+<h2 id="stage-2-process-b-reads-version-5">Stage 2: Process B reads version 5</h2>
+<p>It creates local changes B.</p>
+<hr />
+<h2 id="stage-3-process-a-saves">Stage 3: Process A saves</h2>
+<p>The file becomes:</p>
+<div class="highlight"><pre><span></span><code>Version 6
+Contents: Changes A
+</code></pre></div>
+<hr />
+<h2 id="stage-4-process-b-saves-its-old-base">Stage 4: Process B saves its old base</h2>
+<p>It writes:</p>
+<div class="highlight"><pre><span></span><code>Version 6 or 7
+Contents: Changes B
+</code></pre></div>
+<p>Process A’s changes disappear.</p>
+<hr />
+<h2 id="why-the-file-system-does-not-automatically-prevent-this">Why the file system does not automatically prevent this</h2>
+<p>Each individual write may be valid.</p>
+<p>The file system does not necessarily understand that both processes edited from the same earlier logical version.</p>
+<p>This is an application-level race.</p>
+<hr />
+<h2 id="possible-solutions">Possible solutions</h2>
+<ul>
+<li>Lock the document while editing.</li>
+<li>Check a version or modification timestamp before saving.</li>
+<li>Merge changes.</li>
+<li>Save through a transaction-capable service.</li>
+<li>Create separate versions and report a conflict.</li>
+</ul>
+<p>The best policy depends on the application.</p>
+<hr />
+<h1 id="12-40-detailed-walkthrough-deadlock-detection-in-a-service">12.40 Detailed Walkthrough: Deadlock Detection in a Service</h1>
+<p>Suppose three worker threads hold locks as follows:</p>
+<div class="highlight"><pre><span></span><code>Thread A holds Lock 1, waits for Lock 2.
+Thread B holds Lock 2, waits for Lock 3.
+Thread C holds Lock 3, waits for Lock 1.
+</code></pre></div>
+<hr />
+<h2 id="stage-1-system-records-ownership">Stage 1: System records ownership</h2>
+<div class="highlight"><pre><span></span><code>Lock 1 → A
+Lock 2 → B
+Lock 3 → C
+</code></pre></div>
+<hr />
+<h2 id="stage-2-system-records-waits">Stage 2: System records waits</h2>
+<div class="highlight"><pre><span></span><code>A → Lock 2
+B → Lock 3
+C → Lock 1
+</code></pre></div>
+<hr />
+<h2 id="stage-3-build-wait-for-relationships">Stage 3: Build wait-for relationships</h2>
+<div class="highlight"><pre><span></span><code>A waits for B.
+B waits for C.
+C waits for A.
+</code></pre></div>
+<hr />
+<h2 id="stage-4-detect-cycle">Stage 4: Detect cycle</h2>
+<div class="highlight"><pre><span></span><code>A → B → C → A
+</code></pre></div>
+<hr />
+<h2 id="stage-5-choose-recovery">Stage 5: Choose recovery</h2>
+<p>The service might:</p>
+<ul>
+<li>Cancel Thread C’s operation</li>
+<li>Roll back its transaction</li>
+<li>Release its resources safely</li>
+<li>Allow A and B to continue</li>
+</ul>
+<hr />
+<h2 id="stage-6-record-diagnostics">Stage 6: Record diagnostics</h2>
+<p>Useful information includes:</p>
+<ul>
+<li>Threads involved</li>
+<li>Locks held</li>
+<li>Locks requested</li>
+<li>Stack or operation state</li>
+<li>Time waiting</li>
+<li>Request identifiers</li>
+</ul>
+<p>Detection is only useful if recovery preserves data consistency.</p>
+<hr />
+<h1 id="12-41-deadlock-in-the-kernel">12.41 Deadlock in the Kernel</h1>
+<p>A deadlock inside kernel code can be especially serious.</p>
+<p>Kernel threads or interrupt-related work may control:</p>
+<ul>
+<li>Process scheduling</li>
+<li>File systems</li>
+<li>Device operations</li>
+<li>Memory management</li>
+</ul>
+<p>A kernel deadlock may cause:</p>
+<ul>
+<li>One device to stop responding</li>
+<li>One subsystem to freeze</li>
+<li>Many processes to wait</li>
+<li>Entire system unresponsiveness</li>
+</ul>
+<p>Kernel synchronization therefore uses strict rules about:</p>
+<ul>
+<li>Lock order</li>
+<li>Whether sleeping is allowed</li>
+<li>Interrupt handling</li>
+<li>Execution context</li>
+<li>Maximum lock-hold time</li>
+</ul>
+<p>Detailed kernel-locking internals are beyond the current foundation.</p>
+<hr />
+<h1 id="12-42-interrupt-related-deadlock-concept">12.42 Interrupt-Related Deadlock Concept</h1>
+<p>Suppose ordinary kernel code:</p>
+<ol>
+<li>Acquires Lock X.</li>
+<li>Is interrupted.</li>
+<li>The interrupt handler also attempts to acquire Lock X.</li>
+</ol>
+<p>The interrupted code cannot release X until the handler finishes.</p>
+<p>The handler cannot finish until X is released.</p>
+<div class="highlight"><pre><span></span><code>Kernel code holds X
+       │ interrupted
+       ▼
+Interrupt handler waits for X
+       │
+       ▼
+Original code cannot resume to release X
+</code></pre></div>
+<p>Operating systems prevent this through carefully chosen lock types, interrupt masking rules, and strict context constraints.</p>
+<p>This is one reason low-level kernel synchronization differs from ordinary application locking.</p>
+<hr />
+<h1 id="12-43-deadlock-and-resource-leaks">12.43 Deadlock and Resource Leaks</h1>
+<p>A resource leak does not automatically cause deadlock, but it can create similar symptoms.</p>
+<p>Suppose a process opens all available connections and never releases them.</p>
+<p>Other processes wait for a connection that will never become available.</p>
+<div class="highlight"><pre><span></span><code>Leaking process holds every resource.
+Other processes wait indefinitely.
+</code></pre></div>
+<p>There may be no circular dependency, so this is not necessarily a formal deadlock.</p>
+<p>It is resource exhaustion caused by leaked ownership.</p>
+<p>Correct diagnosis requires identifying the dependency structure.</p>
+<hr />
+<h1 id="12-44-designing-safe-locking-rules">12.44 Designing Safe Locking Rules</h1>
+<p>A practical locking design should document:</p>
+<ul>
+<li>Which shared state each lock protects</li>
+<li>Which invariants must hold</li>
+<li>The global lock-acquisition order</li>
+<li>Whether blocking operations are allowed while holding it</li>
+<li>Whether the lock may be acquired recursively</li>
+<li>Which thread owns and releases it</li>
+<li>How cancellation and errors release it</li>
+<li>Whether condition waits use it</li>
+<li>Maximum expected hold time</li>
+</ul>
+<p>A lock without a clear protocol is easy to misuse.</p>
+<hr />
+<h1 id="12-45-avoid-calling-unknown-work-while-holding-a-lock">12.45 Avoid Calling Unknown Work While Holding a Lock</h1>
+<p>Suppose Thread A holds a document lock and calls another component.</p>
+<p>That component may:</p>
+<ul>
+<li>Acquire another lock</li>
+<li>Wait for I/O</li>
+<li>Call back into the original component</li>
+<li>Attempt to acquire the same lock</li>
+<li>Block indefinitely</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Hold Lock X
+     │
+Call unknown component
+     │
+Unknown dependency chain
+</code></pre></div>
+<p>This makes lock ordering difficult to reason about.</p>
+<p>A safer design often:</p>
+<ol>
+<li>Copies required state while locked.</li>
+<li>Releases the lock.</li>
+<li>Calls external or slow work.</li>
+<li>Reacquires only when necessary.</li>
+</ol>
+<p>Correctness must still be preserved when state may change during the unlocked period.</p>
+<hr />
+<h1 id="12-46-recursive-locks">12.46 Recursive Locks</h1>
+<p>A <strong>recursive lock</strong> allows its owning thread to acquire the same lock multiple times.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Thread A acquires Lock X.
+Thread A acquires Lock X again.
+Thread A must release it twice.
+</code></pre></div>
+<hr />
+<h2 id="why-recursive-locks-exist">Why recursive locks exist</h2>
+<p>They can support nested operations that reuse the same protected component.</p>
+<hr />
+<h2 id="risk">Risk</h2>
+<p>They may hide poor ownership or call-structure design.</p>
+<p>A normal non-recursive mutex would reveal that the thread attempted to acquire a lock it already owns.</p>
+<p>Recursive locking does not solve deadlock involving different locks or different threads.</p>
+<hr />
+<h1 id="12-47-cancellation-and-lock-safety">12.47 Cancellation and Lock Safety</h1>
+<p>A thread may be canceled, fail, or return early while holding a lock.</p>
+<p>If the lock is not released:</p>
+<div class="highlight"><pre><span></span><code>Thread exits
+Lock remains owned
+Other threads wait forever
+</code></pre></div>
+<p>Synchronization interfaces and language runtimes often provide structured cleanup mechanisms so lock release occurs even when operations fail.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Acquire lock
+      │
+Perform protected work
+      │
+Regardless of success or failure
+      ▼
+Release lock
+</code></pre></div>
+<p>Correct error paths are as important as successful paths.</p>
+<hr />
+<h1 id="12-48-testing-concurrency-failures">12.48 Testing Concurrency Failures</h1>
+<p>Testing cannot explore every possible schedule, but it can improve detection.</p>
+<p>Useful strategies include:</p>
+<ul>
+<li>Repeated stress testing</li>
+<li>Running with many CPU cores</li>
+<li>Running under heavy load</li>
+<li>Inserting controlled scheduling points</li>
+<li>Varying operation timing</li>
+<li>Using synchronization-analysis tools</li>
+<li>Recording lock dependencies</li>
+<li>Testing cancellation and failure paths</li>
+<li>Checking invariants continuously</li>
+</ul>
+<hr />
+<h2 id="why-ordinary-testing-is-insufficient">Why ordinary testing is insufficient</h2>
+<p>Suppose two threads each have 20 relevant steps.</p>
+<p>The number of possible interleavings can be enormous.</p>
+<p>The goal is therefore not only to observe failures.</p>
+<p>The design must establish why harmful interleavings cannot occur.</p>
+<hr />
+<h1 id="12-49-what-can-go-wrong">12.49 What Can Go Wrong?</h1>
+<h2 id="lock-added-around-only-part-of-an-operation">Lock added around only part of an operation</h2>
+<p>The check is protected, but the update is not.</p>
+<div class="highlight"><pre><span></span><code>Lock
+Check condition
+Unlock
+Update state
+</code></pre></div>
+<p>Another thread may change the state between check and update.</p>
+<hr />
+<h2 id="inconsistent-lock-ordering">Inconsistent lock ordering</h2>
+<p>Different threads acquire the same locks in different orders.</p>
+<p>Possible result:</p>
+<ul>
+<li>Circular waiting</li>
+<li>Deadlock</li>
+</ul>
+<hr />
+<h2 id="waiting-while-holding-unrelated-resources">Waiting while holding unrelated resources</h2>
+<p>A thread holds resources that other participants need while it waits for slow work.</p>
+<hr />
+<h2 id="forgotten-release-on-an-error-path">Forgotten release on an error path</h2>
+<p>The ordinary path releases a lock, but an exceptional path does not.</p>
+<hr />
+<h2 id="overly-broad-lock">Overly broad lock</h2>
+<p>One lock protects too much state.</p>
+<p>Possible result:</p>
+<ul>
+<li>Contention</li>
+<li>Starvation</li>
+<li>Poor scalability</li>
+</ul>
+<hr />
+<h2 id="overly-narrow-lock">Overly narrow lock</h2>
+<p>Related fields are protected separately even though their invariant spans all of them.</p>
+<p>Possible result:</p>
+<ul>
+<li>Readers observe inconsistent combinations.</li>
+</ul>
+<hr />
+<h2 id="incorrect-retry-strategy">Incorrect retry strategy</h2>
+<p>Participants repeatedly conflict and retry together.</p>
+<p>Possible result:</p>
+<ul>
+<li>Livelock</li>
+</ul>
+<hr />
+<h2 id="unfair-scheduling-or-locking">Unfair scheduling or locking</h2>
+<p>One participant waits indefinitely.</p>
+<p>Possible result:</p>
+<ul>
+<li>Starvation</li>
+</ul>
+<hr />
+<h2 id="timeout-treated-as-proof-of-deadlock">Timeout treated as proof of deadlock</h2>
+<p>A slow operation may be incorrectly canceled.</p>
+<p>Timeouts indicate delay, not necessarily a dependency cycle.</p>
+<hr />
+<h2 id="deadlock-recovery-corrupts-state">Deadlock recovery corrupts state</h2>
+<p>A participant is terminated while holding partially updated shared data.</p>
+<p>Recovery must include rollback or state repair.</p>
+<hr />
+<h2 id="race-hidden-by-logging">Race hidden by logging</h2>
+<p>Adding logging changes timing, causing the defect to disappear during investigation.</p>
+<hr />
+<h1 id="12-50-common-misconceptions">12.50 Common Misconceptions</h1>
+<h2 id="misconception-a-race-requires-two-cpu-cores">Misconception: “A race requires two CPU cores”</h2>
+<p>No.</p>
+<p>One-core interleaving can produce races because context switches may occur between the steps of a logical operation.</p>
+<hr />
+<h2 id="misconception-if-individual-reads-and-writes-are-atomic-the-operation-is-thread-safe">Misconception: “If individual reads and writes are atomic, the operation is thread-safe”</h2>
+<p>A multi-step sequence can still race.</p>
+<div class="highlight"><pre><span></span><code>Atomic read + calculation + atomic write
+</code></pre></div>
+<p>does not guarantee atomicity of the entire update.</p>
+<hr />
+<h2 id="misconception-race-conditions-always-crash-programs">Misconception: “Race conditions always crash programs”</h2>
+<p>Many races produce silent incorrect results rather than immediate crashes.</p>
+<hr />
+<h2 id="misconception-a-mutex-automatically-prevents-every-race-involving-the-data">Misconception: “A mutex automatically prevents every race involving the data”</h2>
+<p>Only participants following the same locking protocol are protected.</p>
+<hr />
+<h2 id="misconception-a-deadlocked-program-uses-100-cpu">Misconception: “A deadlocked program uses 100% CPU”</h2>
+<p>Deadlocked threads often sleep while waiting and may use almost no CPU.</p>
+<p>Livelock or excessive spinning is more likely to consume high CPU.</p>
+<hr />
+<h2 id="misconception-no-cpu-activity-means-deadlock">Misconception: “No CPU activity means deadlock”</h2>
+<p>The process may instead be:</p>
+<ul>
+<li>Waiting for legitimate I/O</li>
+<li>Waiting for user input</li>
+<li>Sleeping on a timer</li>
+<li>Starved</li>
+<li>Blocked by a failed external service</li>
+</ul>
+<p>Deadlock requires a dependency cycle or equivalent permanent waiting structure.</p>
+<hr />
+<h2 id="misconception-a-timeout-prevents-deadlock">Misconception: “A timeout prevents deadlock”</h2>
+<p>A timeout can break indefinite waiting, but it does not necessarily prevent the underlying dependency from forming.</p>
+<hr />
+<h2 id="misconception-locking-everything-with-one-global-lock-is-always-the-safest-design">Misconception: “Locking everything with one global lock is always the safest design”</h2>
+<p>It may simplify correctness, but it can cause severe contention, poor responsiveness, and indirect deadlocks when slow operations occur inside the lock.</p>
+<hr />
+<h2 id="misconception-deadlock-always-requires-exactly-two-threads">Misconception: “Deadlock always requires exactly two threads”</h2>
+<p>A deadlock cycle can involve many participants:</p>
+<div class="highlight"><pre><span></span><code>A waits for B
+B waits for C
+C waits for D
+D waits for A
+</code></pre></div>
+<hr />
+<h2 id="misconception-starvation-and-deadlock-are-the-same">Misconception: “Starvation and deadlock are the same”</h2>
+<p>In starvation, other work continues.</p>
+<p>In deadlock, the involved dependency group cannot progress.</p>
+<hr />
+<h2 id="misconception-livelock-means-threads-are-blocked">Misconception: “Livelock means threads are blocked”</h2>
+<p>Livelocked threads are active, but their repeated reactions prevent completion.</p>
+<hr />
+<h1 id="12-51-real-world-analogy-one-lane-bridge-and-tool-workshop">12.51 Real-World Analogy: One-Lane Bridge and Tool Workshop</h1>
+<h2 id="race-condition_2">Race condition</h2>
+<p>Two gatekeepers separately check that a one-lane bridge is empty and both allow traffic from opposite sides.</p>
+<p>The unsafe check-and-act timing causes a collision.</p>
+<hr />
+<h2 id="deadlock_1">Deadlock</h2>
+<p>Worker A holds the drill and waits for the saw.</p>
+<p>Worker B holds the saw and waits for the drill.</p>
+<p>Neither releases the held tool.</p>
+<hr />
+<h2 id="starvation">Starvation</h2>
+<p>Worker C repeatedly waits for a popular machine because higher-priority workers always go first.</p>
+<p>The workshop continues operating, but C never gets access.</p>
+<hr />
+<h2 id="livelock">Livelock</h2>
+<p>Two workers repeatedly step aside in the same direction to let each other pass.</p>
+<p>Both remain active but never move through the doorway.</p>
+<hr />
+<h1 id="12-52-connection-to-earlier-concepts">12.52 Connection to Earlier Concepts</h1>
+<h2 id="connection-to-threads-and-processes">Connection to threads and processes</h2>
+<p>Threads in one process commonly race through shared heap memory.</p>
+<p>Processes may race through files, databases, devices, or shared memory.</p>
+<hr />
+<h2 id="connection-to-scheduling">Connection to scheduling</h2>
+<p>A different scheduling order can expose or hide a race.</p>
+<p>Threads waiting on locks move to waiting states.</p>
+<hr />
+<h2 id="connection-to-context-switching">Connection to context switching</h2>
+<p>A context switch may occur between the check and update portions of one logical operation.</p>
+<hr />
+<h2 id="connection-to-synchronization">Connection to synchronization</h2>
+<p>Mutexes, semaphores, condition variables, transactions, and message passing impose controlled ordering.</p>
+<p>Incorrect synchronization can create deadlock.</p>
+<hr />
+<h2 id="connection-to-memory">Connection to memory</h2>
+<p>A race may corrupt shared process memory.</p>
+<p>Memory visibility rules also require proper synchronization.</p>
+<hr />
+<h2 id="connection-to-files">Connection to files</h2>
+<p>Two processes can overwrite each other’s changes even when every file-system request succeeds individually.</p>
+<hr />
+<h2 id="connection-to-i-o">Connection to I/O</h2>
+<p>Holding a lock during blocking I/O can form a deadlock or produce severe contention.</p>
+<hr />
+<h2 id="connection-to-security">Connection to security</h2>
+<p>TOCTOU races may let an attacker change a resource after validation but before use.</p>
+<p>Race conditions can therefore become security vulnerabilities, not merely reliability defects.</p>
+<hr />
+<h1 id="12-53-simplified-model-versus-technical-reality">12.53 Simplified Model Versus Technical Reality</h1>
+<h2 id="simplified-mental-model">Simplified mental model</h2>
+<div class="highlight"><pre><span></span><code>Race condition:
+Threads run in an unsafe order and produce the wrong result.
+
+Deadlock:
+Threads form a waiting cycle and cannot proceed.
+
+Starvation:
+One thread repeatedly loses access.
+
+Livelock:
+Threads remain active but accomplish nothing.
+</code></pre></div>
+<p>This is the model to retain.</p>
+<hr />
+<h2 id="more-exact-reality">More exact reality</h2>
+<p>Real concurrency failures may involve:</p>
+<ul>
+<li>Hardware memory ordering</li>
+<li>Distributed services</li>
+<li>Database transactions</li>
+<li>Network timeouts</li>
+<li>Kernel interrupt contexts</li>
+<li>Recursive dependencies</li>
+<li>Dynamic resource graphs</li>
+<li>File-system names</li>
+<li>Process termination</li>
+<li>Device queues</li>
+<li>Lock-free retry loops</li>
+<li>External services that fail permanently</li>
+</ul>
+<p>Not every long wait is a deadlock.</p>
+<p>Not every unexpected result is a race.</p>
+<p>Correct diagnosis requires identifying:</p>
+<ol>
+<li>What state or resource is involved?</li>
+<li>Who owns it?</li>
+<li>Who is waiting?</li>
+<li>What ordering was assumed?</li>
+<li>Can any participant still make progress?</li>
+<li>Is there a dependency cycle?</li>
+</ol>
+<hr />
+<h1 id="12-54-core-mental-models">12.54 Core Mental Models</h1>
+<h2 id="race-condition-model">Race-condition model</h2>
+<div class="highlight"><pre><span></span><code>Thread A checks shared state
+             │
+             │ Thread B changes it
+             ▼
+Thread A acts using an outdated assumption
+             │
+             ▼
+Incorrect result
+</code></pre></div>
+<hr />
+<h2 id="deadlock-model">Deadlock model</h2>
+<div class="highlight"><pre><span></span><code>Thread A holds X and waits for Y
+                  ▲         │
+                  │         ▼
+Thread B waits for X and holds Y
+</code></pre></div>
+<hr />
+<h2 id="starvation-model">Starvation model</h2>
+<div class="highlight"><pre><span></span><code>Resource repeatedly granted to others
+              │
+              ▼
+One ready participant waits indefinitely
+</code></pre></div>
+<hr />
+<h2 id="livelock-model">Livelock model</h2>
+<div class="highlight"><pre><span></span><code>Participants detect conflict
+          │
+          ▼
+Both change behavior
+          │
+          ▼
+Conflict repeats
+          │
+          └─────────── loops
+</code></pre></div>
+<hr />
+<h2 id="prevention-summary">Prevention summary</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Common preventive approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Race condition</td>
+<td>Protect the complete logical operation</td>
+</tr>
+<tr>
+<td>Deadlock</td>
+<td>Consistent resource order and limited hold-and-wait</td>
+</tr>
+<tr>
+<td>Starvation</td>
+<td>Fairness or aging</td>
+</tr>
+<tr>
+<td>Livelock</td>
+<td>Backoff, priority, or central coordination</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="learning-check">Learning Check</h1>
+<p>Do not look for answers yet.</p>
+<h2 id="conceptual-questions">Conceptual questions</h2>
+<ol>
+<li>What is the difference between a race condition and a data race?</li>
+<li>What four conditions are commonly associated with resource deadlock?</li>
+<li>How do deadlock, starvation, and livelock differ in terms of system progress?</li>
+</ol>
+<h2 id="cause-and-effect-questions">Cause-and-effect questions</h2>
+<ol start="4">
+<li>Why can adding locks to remove a race condition create a new deadlock risk?</li>
+<li>Why does requiring every thread to acquire locks in one global order prevent circular waiting?</li>
+</ol>
+<h2 id="misconception-question">Misconception question</h2>
+<ol start="6">
+<li>A student says, “Two threads on a one-core CPU cannot have a race condition because only one thread executes at a time.” What is wrong with this explanation?</li>
+</ol>
+<h2 id="scenario-based-question">Scenario-based question</h2>
+<ol start="7">
+<li>Thread A holds Lock X and waits for Lock Y. Thread B holds Lock Y and waits for Lock X. Meanwhile, Thread C repeatedly tries and fails to acquire Lock X but remains runnable. Identify the state of each thread, explain the deadlock cycle, and distinguish Thread C’s situation from the deadlocked pair.</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch02-11-concurrency-and-synchronization.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Concurrency and Synchronization</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+          <a class="pager-card next" href="ch02-13-security-permissions-and-process-isolation.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Security, Permissions, and Process Isolation</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch02-11-concurrency-and-synchronization.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch02-13-security-permissions-and-process-isolation.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

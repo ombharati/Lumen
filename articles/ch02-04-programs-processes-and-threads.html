@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Programs, Processes, and Threads | Chapter II: Operating Systems">
+  <title>Programs, Processes, and Threads | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch02-04-programs-processes-and-threads.html" data-article-title="Programs, Processes, and Threads" data-chapter-numeral="Chapter II" data-chapter-title="Operating Systems">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter II</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch02-04-programs-processes-and-threads.html" aria-current="page">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-2">Chapter II: Operating Systems</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="programs-processes-and-threads">Programs, Processes, and Threads</h1>
+<p>These three terms describe different things:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Basic meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Program</strong></td>
+<td>Stored instructions and data</td>
+</tr>
+<tr>
+<td><strong>Process</strong></td>
+<td>A running instance of a program</td>
+</tr>
+<tr>
+<td><strong>Thread</strong></td>
+<td>One sequence of execution inside a process</td>
+</tr>
+</tbody>
+</table></div>
+<p>A useful first model is:</p>
+<div class="highlight"><pre><span></span><code>Program file on storage
+          │
+          │ OS starts it
+          ▼
+       Process
+          │
+          ├── Thread 1
+          ├── Thread 2
+          └── Thread 3
+</code></pre></div>
+<p>A program is mostly passive. A process is an active, managed execution environment. A thread is an execution path within that environment.</p>
+<hr />
+<h1 id="4-1-what-is-a-program">4.1 What Is a Program?</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>A <strong>program</strong> is a collection of instructions and associated information stored in a file or another persistent form.</p>
+<p>Examples include:</p>
+<ul>
+<li>A browser application stored on an SSD</li>
+<li>A text editor executable</li>
+<li>A game installed on a computer</li>
+<li>A command-line utility</li>
+<li>A system service program</li>
+</ul>
+<p>While sitting on storage, a program is not currently executing.</p>
+<div class="highlight"><pre><span></span><code>SSD
+┌──────────────────────────────┐
+│ Browser program file         │
+│ Instructions                 │
+│ Initial data                 │
+│ Metadata                     │
+└──────────────────────────────┘
+</code></pre></div>
+<hr />
+<h2 id="why-programs-exist">Why programs exist</h2>
+<p>A CPU needs instructions describing what work to perform.</p>
+<p>A program provides those instructions in a reusable form. It can be stored, copied, installed, and started later.</p>
+<hr />
+<h2 id="the-problem-a-program-solves">The problem a program solves</h2>
+<p>Without stored programs, a computer would need to be given all its instructions again each time it started.</p>
+<p>Program files preserve:</p>
+<ul>
+<li>Instructions</li>
+<li>Initial data</li>
+<li>Information needed to load the program</li>
+<li>References to required libraries</li>
+<li>Other execution-related metadata</li>
+</ul>
+<hr />
+<h2 id="mental-model-a-recipe">Mental model: a recipe</h2>
+<p>A program is like a recipe in a cookbook.</p>
+<p>The recipe describes:</p>
+<ul>
+<li>Required steps</li>
+<li>Required ingredients</li>
+<li>The order of operations</li>
+</ul>
+<p>But a recipe sitting in a book is not currently cooking anything.</p>
+<p>Similarly, a program file is not automatically executing merely because it exists.</p>
+<hr />
+<h1 id="4-2-what-is-a-process">4.2 What Is a Process?</h1>
+<h2 id="what-it-is_1">What it is</h2>
+<p>A <strong>process</strong> is an operating-system-managed instance of a running program.</p>
+<p>It includes more than the program’s instructions.</p>
+<p>A process commonly has:</p>
+<ul>
+<li>A virtual memory space</li>
+<li>At least one thread</li>
+<li>A process identifier</li>
+<li>Open files and other resources</li>
+<li>Security credentials</li>
+<li>Current execution state</li>
+<li>Information used by the scheduler</li>
+<li>Communication channels</li>
+<li>Accounting and usage information</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Process
+├── Program instructions
+├── Process memory
+├── One or more threads
+├── Open files
+├── Permissions
+├── Process identifier
+└── Operating-system records
+</code></pre></div>
+<hr />
+<h2 id="why-processes-exist">Why processes exist</h2>
+<p>Multiple programs need to run safely and independently.</p>
+<p>The process abstraction gives the OS a unit that it can:</p>
+<ul>
+<li>Start</li>
+<li>Stop</li>
+<li>Schedule</li>
+<li>Isolate</li>
+<li>Monitor</li>
+<li>Assign resources to</li>
+<li>Protect from other processes</li>
+</ul>
+<hr />
+<h2 id="the-problem-a-process-solves">The problem a process solves</h2>
+<p>A stored program file does not describe its complete live state.</p>
+<p>While running, a program needs changing information such as:</p>
+<ul>
+<li>Which instruction is being executed</li>
+<li>Current calculations</li>
+<li>User-entered data</li>
+<li>Open files</li>
+<li>Network connections</li>
+<li>Allocated memory</li>
+<li>Pending events</li>
+</ul>
+<p>A process packages this live state into an object the operating system can manage.</p>
+<hr />
+<h2 id="mental-model-recipe-versus-cooking-session">Mental model: recipe versus cooking session</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cooking concept</th>
+<th>OS concept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Written recipe</td>
+<td>Program</td>
+</tr>
+<tr>
+<td>One active cooking session</td>
+<td>Process</td>
+</tr>
+<tr>
+<td>Cook performing steps</td>
+<td>Thread</td>
+</tr>
+<tr>
+<td>Counter and utensils</td>
+<td>Process resources</td>
+</tr>
+<tr>
+<td>Current step in recipe</td>
+<td>Execution state</td>
+</tr>
+</tbody>
+</table></div>
+<p>The same recipe can be used in multiple kitchens at the same time.</p>
+<p>Likewise, one program can have multiple processes.</p>
+<hr />
+<h1 id="4-3-one-program-can-create-multiple-processes">4.3 One Program Can Create Multiple Processes</h1>
+<p>Suppose you start the same text editor twice.</p>
+<p>The same program file may produce two separate processes:</p>
+<div class="highlight"><pre><span></span><code>Text-editor program file
+          │
+          ├───────────────┐
+          ▼               ▼
+     Process A        Process B
+     document.txt     report.txt
+</code></pre></div>
+<p>Each process can have:</p>
+<ul>
+<li>Separate memory</li>
+<li>Different open files</li>
+<li>Different execution state</li>
+<li>Different process identifiers</li>
+<li>Different permissions or environment settings</li>
+</ul>
+<p>Closing Process A does not necessarily close Process B.</p>
+<hr />
+<h2 id="example-multiple-browser-processes">Example: multiple browser processes</h2>
+<p>A browser may use separate processes for:</p>
+<ul>
+<li>Different tabs</li>
+<li>Extensions</li>
+<li>Graphics work</li>
+<li>Network services</li>
+<li>The main browser interface</li>
+</ul>
+<p>They may all originate from related program files, but the OS manages them as distinct processes.</p>
+<p>This design can improve isolation. If one tab process crashes, the entire browser may not need to stop.</p>
+<hr />
+<h1 id="4-4-process-identity">4.4 Process Identity</h1>
+<p>The OS needs a way to distinguish processes.</p>
+<p>It commonly assigns each process a <strong>process identifier</strong>, often abbreviated as <strong>PID</strong>.</p>
+<p>A PID is a number used to refer to a process while it exists.</p>
+<div class="highlight"><pre><span></span><code>PID 1042 → Text editor
+PID 1088 → Music player
+PID 1121 → Browser
+</code></pre></div>
+<p>The exact number is not a permanent identity.</p>
+<p>After a process ends, its PID may eventually be reused for another process.</p>
+<hr />
+<h2 id="why-process-identifiers-exist">Why process identifiers exist</h2>
+<p>The OS and administrative tools need to refer to a specific process when performing actions such as:</p>
+<ul>
+<li>Inspecting it</li>
+<li>Sending it a notification</li>
+<li>Stopping it</li>
+<li>Measuring its resource use</li>
+<li>Identifying its parent</li>
+<li>Recording an event</li>
+</ul>
+<hr />
+<h1 id="4-5-process-memory">4.5 Process Memory</h1>
+<p>Each process normally receives a <strong>virtual address space</strong>.</p>
+<p>For now, think of this as the process’s private view of memory.</p>
+<div class="highlight"><pre><span></span><code>Process A memory view
+┌──────────────────────┐
+│ Program instructions │
+│ Data                 │
+│ Heap                 │
+│ Stacks               │
+└──────────────────────┘
+
+Process B memory view
+┌──────────────────────┐
+│ Program instructions │
+│ Data                 │
+│ Heap                 │
+│ Stacks               │
+└──────────────────────┘
+</code></pre></div>
+<p>Process A and Process B may use similar-looking memory addresses, but the OS and hardware can map them to different physical memory.</p>
+<p>We will study this in the virtual-memory section.</p>
+<hr />
+<h2 id="why-private-memory-matters">Why private memory matters</h2>
+<p>Without process memory isolation:</p>
+<ul>
+<li>One program could overwrite another’s data.</li>
+<li>A crash could corrupt unrelated applications.</li>
+<li>Passwords and private information would be exposed.</li>
+<li>Programs would have to coordinate all memory use manually.</li>
+</ul>
+<p>Processes create protection boundaries.</p>
+<hr />
+<h1 id="4-6-process-resources">4.6 Process Resources</h1>
+<p>A process may own or refer to resources such as:</p>
+<ul>
+<li>Open files</li>
+<li>Network connections</li>
+<li>Communication channels</li>
+<li>Timers</li>
+<li>Windows</li>
+<li>Devices</li>
+<li>Memory regions</li>
+</ul>
+<p>The kernel keeps records of these resources.</p>
+<div class="highlight"><pre><span></span><code>Process record
+├── Memory mappings
+├── Open file A
+├── Open file B
+├── Network connection
+├── Security identity
+└── Threads
+</code></pre></div>
+<p>When a process ends, the OS normally reclaims many of these resources.</p>
+<hr />
+<h1 id="4-7-what-is-a-thread">4.7 What Is a Thread?</h1>
+<h2 id="what-it-is_2">What it is</h2>
+<p>A <strong>thread</strong> is one sequence of instructions being executed within a process.</p>
+<p>A process must have at least one thread to perform work.</p>
+<p>Each thread has its own execution state, including conceptually:</p>
+<ul>
+<li>Current instruction position</li>
+<li>CPU register values</li>
+<li>A stack</li>
+<li>Scheduling state</li>
+</ul>
+<p>Threads inside the same process usually share:</p>
+<ul>
+<li>Process memory</li>
+<li>Program instructions</li>
+<li>Open files</li>
+<li>Security identity</li>
+<li>Many other process resources</li>
+</ul>
+<hr />
+<h2 id="mental-model-workers-in-one-workshop">Mental model: workers in one workshop</h2>
+<p>Imagine a workshop representing a process.</p>
+<p>The workshop contains:</p>
+<ul>
+<li>Shared tools</li>
+<li>Shared materials</li>
+<li>Shared storage</li>
+<li>Shared instructions</li>
+</ul>
+<p>Each worker represents a thread.</p>
+<div class="highlight"><pre><span></span><code>Process workshop
+┌────────────────────────────────────┐
+│ Shared memory and resources        │
+│                                    │
+│ Thread A       Thread B            │
+│ worker         worker              │
+│                                    │
+│ Thread C                           │
+│ worker                             │
+└────────────────────────────────────┘
+</code></pre></div>
+<p>Workers can handle different tasks at the same time, but they can also interfere with one another when using shared materials.</p>
+<hr />
+<h1 id="4-8-why-threads-exist">4.8 Why Threads Exist</h1>
+<p>A process may need to make progress on several activities.</p>
+<p>For example, a music application may need to:</p>
+<ul>
+<li>Update its interface</li>
+<li>Decode audio</li>
+<li>Send audio to the operating system</li>
+<li>Read more song data</li>
+<li>Respond to user input</li>
+</ul>
+<p>Using multiple threads can allow these activities to be organized separately.</p>
+<hr />
+<h2 id="problems-threads-help-solve">Problems threads help solve</h2>
+<h3 id="responsiveness">Responsiveness</h3>
+<p>An application can keep its interface responsive while another thread performs slower work.</p>
+<div class="highlight"><pre><span></span><code>Thread 1: handle user interface
+Thread 2: load data
+</code></pre></div>
+<p>Without separation, the interface might freeze while data is loaded.</p>
+<hr />
+<h3 id="parallelism">Parallelism</h3>
+<p>On a multi-core CPU, multiple threads may execute at the same physical time.</p>
+<div class="highlight"><pre><span></span><code>CPU core 1 → Thread A
+CPU core 2 → Thread B
+</code></pre></div>
+<p>This can make suitable work complete faster.</p>
+<hr />
+<h3 id="overlapping-waiting-and-computation">Overlapping waiting and computation</h3>
+<p>One thread may wait for input/output while another continues computing.</p>
+<div class="highlight"><pre><span></span><code>Thread A: waiting for network data
+Thread B: processing existing data
+</code></pre></div>
+<hr />
+<h3 id="clear-task-organization">Clear task organization</h3>
+<p>Threads can represent separate activities within one application.</p>
+<p>However, threads also introduce concurrency problems, which we will study later.</p>
+<hr />
+<h1 id="4-9-process-versus-thread">4.9 Process Versus Thread</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Process</th>
+<th>Thread</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main purpose</td>
+<td>Resource and isolation container</td>
+<td>Unit of execution</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Normally private from other processes</td>
+<td>Shared with threads in same process</td>
+</tr>
+<tr>
+<td>Open files</td>
+<td>Owned or referenced by process</td>
+<td>Usually shared through process</td>
+</tr>
+<tr>
+<td>Execution state</td>
+<td>Contains one or more threads</td>
+<td>Has its own current CPU state</td>
+</tr>
+<tr>
+<td>Failure effect</td>
+<td>Often isolated from other processes</td>
+<td>May corrupt or crash its entire process</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Usually requires OS mechanisms</td>
+<td>Can directly use shared process memory</td>
+</tr>
+<tr>
+<td>Creation cost</td>
+<td>Generally heavier</td>
+<td>Generally lighter</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="core-distinction">Core distinction</h2>
+<p>A process answers:</p>
+<blockquote>
+<p>“What protected execution environment and resources belong together?”</p>
+</blockquote>
+<p>A thread answers:</p>
+<blockquote>
+<p>“What sequence of instructions is currently making progress?”</p>
+</blockquote>
+<hr />
+<h1 id="4-10-what-each-thread-keeps-separately">4.10 What Each Thread Keeps Separately</h1>
+<p>Threads in one process share much, but not everything.</p>
+<p>Each thread needs its own:</p>
+<ul>
+<li>Current instruction location</li>
+<li>Register state</li>
+<li>Stack</li>
+<li>Scheduling status</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Process
+├── Shared program instructions
+├── Shared heap
+├── Shared open files
+│
+├── Thread A
+│   ├── Instruction position
+│   ├── Registers
+│   └── Stack A
+│
+└── Thread B
+    ├── Instruction position
+    ├── Registers
+    └── Stack B
+</code></pre></div>
+<p>The thread’s separate state allows it to pause and later resume independently.</p>
+<hr />
+<h1 id="4-11-why-each-thread-needs-its-own-stack">4.11 Why Each Thread Needs Its Own Stack</h1>
+<p>A <strong>stack</strong> holds temporary execution information, such as:</p>
+<ul>
+<li>Active function calls</li>
+<li>Temporary local data</li>
+<li>Information needed to return to an earlier operation</li>
+</ul>
+<p>For now, think of a thread’s stack as its private working notebook.</p>
+<p>If two threads shared one execution stack without careful separation, their active operations could become mixed together.</p>
+<div class="highlight"><pre><span></span><code>Thread A → Stack A
+Thread B → Stack B
+Thread C → Stack C
+</code></pre></div>
+<p>The process’s heap and other memory may still be shared.</p>
+<p>Stacks and heaps will receive a full section later.</p>
+<hr />
+<h1 id="4-12-process-state">4.12 Process State</h1>
+<p>A process or thread is not always actively executing on a CPU.</p>
+<p>A simplified set of states is:</p>
+<ul>
+<li><strong>Running:</strong> currently executing on a CPU</li>
+<li><strong>Ready:</strong> able to run, but waiting for CPU time</li>
+<li><strong>Waiting:</strong> unable to continue until an event occurs</li>
+<li><strong>Terminated:</strong> finished or stopped</li>
+</ul>
+<div class="highlight"><pre><span></span><code>          CPU selected
+   ┌─────────────────────┐
+   │                     ▼
+ READY ───────────────▶ RUNNING
+   ▲                     │
+   │                     │ waits for input
+   │ event completed     ▼
+   └────────────────── WAITING
+
+RUNNING ─────────────▶ TERMINATED
+          finishes
+</code></pre></div>
+<p>The exact state names differ across operating systems.</p>
+<hr />
+<h2 id="running">Running</h2>
+<p>The thread is currently executing instructions on a CPU core.</p>
+<p>A four-core CPU can physically run up to four ordinary instruction streams at one instant, ignoring additional hardware features and special cases.</p>
+<hr />
+<h2 id="ready">Ready</h2>
+<p>The thread could run immediately, but no CPU core is currently assigned to it.</p>
+<p>It waits in a structure managed by the scheduler.</p>
+<hr />
+<h2 id="waiting">Waiting</h2>
+<p>The thread cannot make progress until something happens.</p>
+<p>Examples:</p>
+<ul>
+<li>File data arrives</li>
+<li>Network data arrives</li>
+<li>A timer expires</li>
+<li>Another thread releases a resource</li>
+<li>The user provides input</li>
+</ul>
+<p>A waiting thread generally should not consume CPU time merely to remain waiting.</p>
+<hr />
+<h2 id="terminated">Terminated</h2>
+<p>The process or thread has completed or has been stopped.</p>
+<p>The OS must clean up its state.</p>
+<hr />
+<h1 id="4-13-a-process-is-not-necessarily-running">4.13 A Process Is Not Necessarily Running</h1>
+<p>The phrase “running process” is common, but it can be misleading.</p>
+<p>A process may exist while none of its threads is currently on a CPU.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>Music process
+└── Thread waiting for audio device
+
+Editor process
+└── Thread ready for CPU
+
+Browser process
+└── Thread currently running
+</code></pre></div>
+<p>All three processes exist, but only one thread may be executing on a particular CPU core at that instant.</p>
+<hr />
+<h1 id="4-14-step-by-step-what-happens-when-a-program-starts">4.14 Step-by-Step: What Happens When a Program Starts</h1>
+<p>Suppose you open a text editor.</p>
+<p>The exact details vary, but the following mental model is useful.</p>
+<hr />
+<h2 id="stage-1-a-start-request-occurs">Stage 1: A start request occurs</h2>
+<p>The request may come from:</p>
+<ul>
+<li>Clicking an icon</li>
+<li>Selecting a file</li>
+<li>Entering a command</li>
+<li>Another process</li>
+<li>An automatic system service</li>
+</ul>
+<p><strong>Handled by:</strong> Existing application or OS interface</p>
+<hr />
+<h2 id="stage-2-the-request-reaches-the-kernel">Stage 2: The request reaches the kernel</h2>
+<p>The requesting process asks the kernel to create or start a new process.</p>
+<p><strong>Handled by:</strong> System-call interface and kernel</p>
+<hr />
+<h2 id="stage-3-the-kernel-validates-the-request">Stage 3: The kernel validates the request</h2>
+<p>The kernel checks matters such as:</p>
+<ul>
+<li>Does the program exist?</li>
+<li>Is it a valid executable program?</li>
+<li>Does the user have permission to run it?</li>
+<li>Are required resources available?</li>
+</ul>
+<p><strong>Handled by:</strong> Kernel security, file-system, and process-management components</p>
+<hr />
+<h2 id="stage-4-the-kernel-creates-process-records">Stage 4: The kernel creates process records</h2>
+<p>The kernel creates internal information describing the new process.</p>
+<p>This may include:</p>
+<ul>
+<li>Process identifier</li>
+<li>Security identity</li>
+<li>Memory-management records</li>
+<li>Resource tables</li>
+<li>Scheduling information</li>
+</ul>
+<p><strong>Handled by:</strong> Kernel process manager</p>
+<hr />
+<h2 id="stage-5-a-virtual-memory-space-is-prepared">Stage 5: A virtual memory space is prepared</h2>
+<p>The OS creates the new process’s memory environment.</p>
+<p>It arranges places for:</p>
+<ul>
+<li>Program instructions</li>
+<li>Initial data</li>
+<li>Stacks</li>
+<li>Shared libraries</li>
+<li>Future memory allocations</li>
+</ul>
+<p>Not every part must be immediately loaded into physical RAM.</p>
+<p><strong>Handled by:</strong> Kernel memory manager</p>
+<hr />
+<h2 id="stage-6-program-information-is-mapped-or-loaded">Stage 6: Program information is mapped or loaded</h2>
+<p>The operating system uses the program file to prepare executable instructions and initial data.</p>
+<div class="highlight"><pre><span></span><code>Program file on SSD
+          │
+          ▼
+Process virtual memory
+├── Instructions
+├── Initial data
+└── Supporting libraries
+</code></pre></div>
+<p><strong>Handled by:</strong> Program loader, file system, and memory manager</p>
+<hr />
+<h2 id="stage-7-the-first-thread-is-created">Stage 7: The first thread is created</h2>
+<p>A new process needs a thread to execute.</p>
+<p>The kernel prepares the thread’s initial state:</p>
+<ul>
+<li>Starting instruction location</li>
+<li>Initial stack</li>
+<li>Register state</li>
+<li>Scheduling state</li>
+</ul>
+<p><strong>Handled by:</strong> Kernel process and thread management</p>
+<hr />
+<h2 id="stage-8-the-thread-becomes-ready">Stage 8: The thread becomes ready</h2>
+<p>The new thread can now be considered for CPU execution.</p>
+<p>It may not run immediately because other threads are also competing for CPU time.</p>
+<p><strong>State:</strong> Ready
+<strong>Handled by:</strong> Scheduler</p>
+<hr />
+<h2 id="stage-9-the-scheduler-selects-the-thread">Stage 9: The scheduler selects the thread</h2>
+<p>At some point, the scheduler assigns the thread to a CPU core.</p>
+<p><strong>State:</strong> Ready → running
+<strong>Handled by:</strong> Kernel scheduler</p>
+<hr />
+<h2 id="stage-10-the-program-begins-executing-in-user-mode">Stage 10: The program begins executing in user mode</h2>
+<p>The CPU starts executing the new application’s instructions.</p>
+<p>The process may then:</p>
+<ul>
+<li>Initialize internal data</li>
+<li>Load configuration</li>
+<li>Create windows</li>
+<li>Start additional threads</li>
+<li>Open files</li>
+<li>Request other OS services</li>
+</ul>
+<p><strong>CPU mode:</strong> User mode
+<strong>Handled by:</strong> Application, libraries, and OS services</p>
+<hr />
+<h2 id="full-flow">Full flow</h2>
+<div class="highlight"><pre><span></span><code>User clicks application icon
+            │
+            ▼
+Existing interface requests process creation
+            │
+            ▼
+Kernel validates program and permissions
+            │
+            ▼
+Kernel creates process records
+            │
+            ▼
+Memory space is prepared
+            │
+            ▼
+Program instructions and data are mapped
+            │
+            ▼
+Initial thread is created
+            │
+            ▼
+Thread becomes ready
+            │
+            ▼
+Scheduler assigns CPU time
+            │
+            ▼
+Application begins in user mode
+</code></pre></div>
+<hr />
+<h1 id="4-15-the-program-is-not-necessarily-loaded-all-at-once">4.15 The Program Is Not Necessarily Loaded All at Once</h1>
+<p>A simplified explanation often says:</p>
+<blockquote>
+<p>“The entire program is copied from disk into RAM before execution.”</p>
+</blockquote>
+<p>That is not always accurate.</p>
+<p>Modern systems may load or map program information in smaller pieces.</p>
+<p>Some portions may enter physical memory only when first needed.</p>
+<div class="highlight"><pre><span></span><code>Program file
+├── Part A → needed now
+├── Part B → needed later
+└── Part C → possibly never used
+</code></pre></div>
+<p>This reduces unnecessary memory use and startup work.</p>
+<p>Paging and page faults will explain how this works.</p>
+<hr />
+<h1 id="4-16-parent-and-child-processes">4.16 Parent and Child Processes</h1>
+<p>Processes are often created by existing processes.</p>
+<p>The creating process may be called the <strong>parent</strong>, and the new process may be called the <strong>child</strong>.</p>
+<div class="highlight"><pre><span></span><code>Desktop process
+      │
+      ├── Text-editor process
+      ├── Browser process
+      └── Music-player process
+</code></pre></div>
+<p>The precise relationship and creation mechanism differ among operating systems.</p>
+<hr />
+<h2 id="why-process-relationships-matter">Why process relationships matter</h2>
+<p>A parent process may:</p>
+<ul>
+<li>Start a child</li>
+<li>Pass initial information</li>
+<li>Wait for it to finish</li>
+<li>Receive its result</li>
+<li>Communicate with it</li>
+<li>Manage some part of its lifetime</li>
+</ul>
+<p>A child process is still normally isolated from its parent’s private memory unless the OS explicitly provides sharing.</p>
+<hr />
+<h1 id="4-17-creating-additional-threads">4.17 Creating Additional Threads</h1>
+<p>After a process starts, it may request more threads.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>Browser process
+├── Interface thread
+├── Network thread
+├── Rendering thread
+└── Background-work thread
+</code></pre></div>
+<p>The kernel creates execution state for each thread.</p>
+<p>The threads then share the process’s memory and resources.</p>
+<hr />
+<h2 id="simplified-thread-creation-flow">Simplified thread-creation flow</h2>
+<ol>
+<li>A running thread requests another thread.</li>
+<li>The kernel validates the request.</li>
+<li>The kernel creates thread-management information.</li>
+<li>A new stack and initial execution state are prepared.</li>
+<li>The new thread becomes ready.</li>
+<li>The scheduler may assign it CPU time.</li>
+</ol>
+<hr />
+<h1 id="4-18-how-multiple-threads-can-run">4.18 How Multiple Threads Can Run</h1>
+<p>Consider a process with three threads.</p>
+<h2 id="on-one-cpu-core">On one CPU core</h2>
+<p>Only one thread executes at a particular instant. The scheduler switches among them.</p>
+<div class="highlight"><pre><span></span><code>Time ─────────────────────────────────────▶
+
+Core 1:
+[Thread A][Thread B][Thread A][Thread C]
+</code></pre></div>
+<p>This is <strong>concurrency</strong>: multiple activities make progress over overlapping periods.</p>
+<hr />
+<h2 id="on-multiple-cpu-cores">On multiple CPU cores</h2>
+<p>Different threads may execute at the same physical instant.</p>
+<div class="highlight"><pre><span></span><code>Time ─────────────────────────────────────▶
+
+Core 1: [Thread A────────────]
+Core 2: [Thread B────────────]
+Core 3: [Thread C────────────]
+</code></pre></div>
+<p>This is <strong>parallelism</strong>: work is physically performed simultaneously.</p>
+<hr />
+<h2 id="concurrency-versus-parallelism">Concurrency versus parallelism</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Concurrency</strong></td>
+<td>Multiple activities are in progress during overlapping time</td>
+</tr>
+<tr>
+<td><strong>Parallelism</strong></td>
+<td>Multiple activities execute at the same physical instant</td>
+</tr>
+</tbody>
+</table></div>
+<p>Concurrency can occur on one core through rapid switching.</p>
+<p>Parallelism requires multiple execution resources.</p>
+<hr />
+<h1 id="4-19-threads-share-memory-which-is-both-useful-and-dangerous">4.19 Threads Share Memory, Which Is Both Useful and Dangerous</h1>
+<p>Threads in one process can often communicate by reading and writing shared memory.</p>
+<p>This is efficient because they do not need the kernel to transfer every piece of information between them.</p>
+<div class="highlight"><pre><span></span><code>Thread A ──┐
+           ├──▶ Shared process data
+Thread B ──┘
+</code></pre></div>
+<p>However, shared memory creates risks.</p>
+<p>If two threads modify the same information at the wrong time:</p>
+<ul>
+<li>Updates may be lost.</li>
+<li>Data may become inconsistent.</li>
+<li>Results may vary unpredictably.</li>
+<li>The application may crash.</li>
+</ul>
+<p>This is the foundation of race conditions and synchronization.</p>
+<hr />
+<h1 id="4-20-processes-are-more-isolated-than-threads">4.20 Processes Are More Isolated Than Threads</h1>
+<p>Consider two separate processes:</p>
+<div class="highlight"><pre><span></span><code>Process A memory  ✕  Process B memory
+</code></pre></div>
+<p>They normally cannot directly access one another’s private memory.</p>
+<p>To communicate, they commonly need <strong>inter-process communication</strong>, or IPC.</p>
+<p>Examples conceptually include:</p>
+<ul>
+<li>Messages</li>
+<li>Pipes</li>
+<li>Shared memory created through the OS</li>
+<li>Network-style connections</li>
+<li>Signals or notifications</li>
+</ul>
+<p>The OS controls these mechanisms.</p>
+<hr />
+<h2 id="threads-within-one-process">Threads within one process</h2>
+<div class="highlight"><pre><span></span><code>Thread A ─┐
+          ├── Shared process memory
+Thread B ─┘
+</code></pre></div>
+<p>Communication can be easier and faster, but isolation is weaker.</p>
+<p>A faulty thread can corrupt information used by all threads in the process.</p>
+<hr />
+<h1 id="4-21-what-happens-when-a-thread-waits-for-a-file">4.21 What Happens When a Thread Waits for a File</h1>
+<p>Suppose one thread asks the OS to read a file, but the data is not immediately ready.</p>
+<h2 id="step-1-the-thread-makes-a-system-call">Step 1: The thread makes a system call</h2>
+<p><strong>Mode:</strong> User → kernel</p>
+<hr />
+<h2 id="step-2-the-kernel-starts-or-arranges-the-file-operation">Step 2: The kernel starts or arranges the file operation</h2>
+<p>The file system and storage driver handle the request.</p>
+<hr />
+<h2 id="step-3-the-thread-cannot-continue-yet">Step 3: The thread cannot continue yet</h2>
+<p>The requested data is unavailable.</p>
+<p>The kernel marks the thread as waiting.</p>
+<div class="highlight"><pre><span></span><code>RUNNING → WAITING
+</code></pre></div>
+<hr />
+<h2 id="step-4-another-thread-receives-the-cpu">Step 4: Another thread receives the CPU</h2>
+<p>The waiting thread does not need to consume CPU time.</p>
+<p>The scheduler runs another ready thread.</p>
+<hr />
+<h2 id="step-5-the-storage-operation-completes">Step 5: The storage operation completes</h2>
+<p>The device informs the kernel.</p>
+<hr />
+<h2 id="step-6-the-kernel-marks-the-thread-ready">Step 6: The kernel marks the thread ready</h2>
+<div class="highlight"><pre><span></span><code>WAITING → READY
+</code></pre></div>
+<hr />
+<h2 id="step-7-the-scheduler-eventually-runs-it">Step 7: The scheduler eventually runs it</h2>
+<p>The thread resumes and receives the file-read result.</p>
+<div class="highlight"><pre><span></span><code>READY → RUNNING
+</code></pre></div>
+<p>This is how the OS overlaps slow input/output with useful work.</p>
+<hr />
+<h1 id="4-22-step-by-step-what-happens-when-a-program-finishes-normally">4.22 Step-by-Step: What Happens When a Program Finishes Normally</h1>
+<h2 id="1-the-application-completes-its-work">1. The application completes its work</h2>
+<p>Its final thread reaches the end of its intended execution or requests termination.</p>
+<p><strong>Handled by:</strong> Application</p>
+<hr />
+<h2 id="2-control-enters-the-kernel">2. Control enters the kernel</h2>
+<p>The process reports completion through an OS mechanism.</p>
+<p><strong>Handled by:</strong> System-call interface</p>
+<hr />
+<h2 id="3-the-kernel-records-the-completion-result">3. The kernel records the completion result</h2>
+<p>The process may provide a small status value indicating success or failure.</p>
+<p><strong>Handled by:</strong> Kernel process manager</p>
+<hr />
+<h2 id="4-threads-stop-executing">4. Threads stop executing</h2>
+<p>The scheduler will no longer select terminated threads.</p>
+<hr />
+<h2 id="5-resources-are-reclaimed">5. Resources are reclaimed</h2>
+<p>The kernel cleans up resources such as:</p>
+<ul>
+<li>Process memory</li>
+<li>Open file references</li>
+<li>Scheduling records</li>
+<li>Communication endpoints</li>
+<li>Internal process information</li>
+</ul>
+<p>Some data may persist if another process still owns or references it.</p>
+<hr />
+<h2 id="6-interested-processes-may-be-notified">6. Interested processes may be notified</h2>
+<p>A parent or supervising process may receive the completion result.</p>
+<hr />
+<h2 id="7-the-process-ceases-to-exist">7. The process ceases to exist</h2>
+<p>After required bookkeeping is complete, the operating system removes its remaining process records.</p>
+<hr />
+<h1 id="4-23-step-by-step-what-happens-when-a-program-crashes">4.23 Step-by-Step: What Happens When a Program Crashes</h1>
+<p>A crash means the process cannot continue normally.</p>
+<p>Consider an application attempting an invalid memory access.</p>
+<hr />
+<h2 id="stage-1-the-application-executes-in-user-mode">Stage 1: The application executes in user mode</h2>
+<p>One of its threads is running.</p>
+<p><strong>Handled by:</strong> CPU executing application instructions</p>
+<hr />
+<h2 id="stage-2-the-thread-attempts-an-invalid-operation">Stage 2: The thread attempts an invalid operation</h2>
+<p>For example, it tries to access memory not assigned to the process.</p>
+<hr />
+<h2 id="stage-3-hardware-detects-the-violation">Stage 3: Hardware detects the violation</h2>
+<p>The CPU’s memory-protection mechanism blocks the operation.</p>
+<p><strong>Handled by:</strong> CPU and memory-management hardware</p>
+<hr />
+<h2 id="stage-4-an-exception-transfers-control-to-the-kernel">Stage 4: An exception transfers control to the kernel</h2>
+<p>The CPU changes to kernel mode and enters the appropriate fault handler.</p>
+<p><strong>Handled by:</strong> CPU and kernel</p>
+<hr />
+<h2 id="stage-5-the-kernel-determines-whether-the-problem-is-recoverable">Stage 5: The kernel determines whether the problem is recoverable</h2>
+<p>Some memory exceptions are normal and can be resolved, such as certain page faults.</p>
+<p>An illegal access may not be recoverable.</p>
+<p><strong>Handled by:</strong> Kernel memory manager and exception handler</p>
+<hr />
+<h2 id="stage-6-the-kernel-reports-the-failure-to-the-process">Stage 6: The kernel reports the failure to the process</h2>
+<p>The OS may deliver an error notification to the process or invoke a registered failure handler.</p>
+<p>The exact mechanism varies.</p>
+<hr />
+<h2 id="stage-7-the-process-may-terminate">Stage 7: The process may terminate</h2>
+<p>If the application cannot recover, the kernel stops its threads.</p>
+<hr />
+<h2 id="stage-8-resources-are-reclaimed">Stage 8: Resources are reclaimed</h2>
+<p>The OS releases process-owned resources.</p>
+<hr />
+<h2 id="stage-9-failure-information-may-be-recorded">Stage 9: Failure information may be recorded</h2>
+<p>The OS or another service may save:</p>
+<ul>
+<li>Error information</li>
+<li>A crash report</li>
+<li>Relevant execution state</li>
+<li>Diagnostic logs</li>
+</ul>
+<hr />
+<h2 id="stage-10-other-processes-usually-continue">Stage 10: Other processes usually continue</h2>
+<p>Because the failed process was isolated, unrelated applications should remain unaffected.</p>
+<div class="highlight"><pre><span></span><code>Application performs invalid access
+                 │
+                 ▼
+Hardware blocks operation
+                 │
+                 ▼
+Kernel receives exception
+                 │
+                 ▼
+Recoverable?
+       ┌─────────┴─────────┐
+       │                   │
+      Yes                  No
+       │                   │
+Fix and resume      Terminate process
+                           │
+                           ▼
+                    Reclaim resources
+</code></pre></div>
+<hr />
+<h1 id="4-24-a-thread-crash-can-end-the-entire-process">4.24 A Thread Crash Can End the Entire Process</h1>
+<p>Threads share one process environment.</p>
+<p>If one thread causes a fatal error, the OS commonly terminates the entire process, including its other threads.</p>
+<div class="highlight"><pre><span></span><code>Process
+├── Thread A
+├── Thread B → fatal invalid access
+└── Thread C
+
+Possible result: entire process terminates
+</code></pre></div>
+<p>Why?</p>
+<p>Because the faulty thread may already have corrupted shared process memory. Continuing other threads might be unsafe.</p>
+<p>Some errors can be caught or handled by the application, but not every failure is recoverable.</p>
+<hr />
+<h1 id="4-25-a-process-crash-versus-an-os-crash">4.25 A Process Crash Versus an OS Crash</h1>
+<h2 id="process-crash">Process crash</h2>
+<p>Only one process is normally terminated.</p>
+<div class="highlight"><pre><span></span><code>Browser tab process: stopped
+Music player: continues
+Text editor: continues
+Kernel: continues
+</code></pre></div>
+<hr />
+<h2 id="kernel-crash">Kernel crash</h2>
+<p>The trusted system core fails.</p>
+<div class="highlight"><pre><span></span><code>Kernel: failed
+      │
+      ├── Browser cannot continue safely
+      ├── Music player cannot continue safely
+      └── Text editor cannot continue safely
+</code></pre></div>
+<p>Because processes depend on kernel services, a serious kernel failure often stops the entire system.</p>
+<hr />
+<h1 id="4-26-what-can-go-wrong">4.26 What Can Go Wrong?</h1>
+<h2 id="memory-corruption-inside-a-process">Memory corruption inside a process</h2>
+<p>One thread may accidentally overwrite data used by another thread.</p>
+<p>Possible effects:</p>
+<ul>
+<li>Incorrect output</li>
+<li>Delayed crashes</li>
+<li>Security vulnerabilities</li>
+<li>Unpredictable behavior</li>
+</ul>
+<hr />
+<h2 id="too-many-processes">Too many processes</h2>
+<p>Each process consumes resources such as:</p>
+<ul>
+<li>Memory</li>
+<li>Kernel records</li>
+<li>File references</li>
+<li>Scheduling capacity</li>
+</ul>
+<p>Excessive process creation can exhaust system resources.</p>
+<hr />
+<h2 id="too-many-threads">Too many threads</h2>
+<p>Each thread requires:</p>
+<ul>
+<li>A stack</li>
+<li>Scheduling records</li>
+<li>CPU-management overhead</li>
+</ul>
+<p>Thousands of unnecessary threads may reduce performance or exhaust resources.</p>
+<hr />
+<h2 id="process-becomes-unresponsive">Process becomes unresponsive</h2>
+<p>A process may still exist but fail to respond because:</p>
+<ul>
+<li>Its main thread is waiting indefinitely.</li>
+<li>It is trapped in excessive computation.</li>
+<li>Its threads are deadlocked.</li>
+<li>It is waiting for a failed device or service.</li>
+<li>Its interface thread is blocked.</li>
+</ul>
+<p>“Not responding” does not necessarily mean the process has crashed.</p>
+<hr />
+<h2 id="a-process-fails-to-release-application-level-resources">A process fails to release application-level resources</h2>
+<p>The OS reclaims many resources when a process ends, but it cannot always undo external effects.</p>
+<p>For example:</p>
+<ul>
+<li>Partially written files may remain.</li>
+<li>A remote server may retain incomplete state.</li>
+<li>Unsaved user work may be lost.</li>
+<li>A database operation may need recovery.</li>
+</ul>
+<hr />
+<h2 id="threads-interfere-with-shared-data">Threads interfere with shared data</h2>
+<p>Two threads may observe or modify shared state in an unsafe order.</p>
+<p>This can create race conditions.</p>
+<hr />
+<h1 id="4-27-common-misconceptions">4.27 Common Misconceptions</h1>
+<h2 id="misconception-a-program-and-a-process-are-the-same">Misconception: “A program and a process are the same”</h2>
+<p>A program is stored instructions and data.</p>
+<p>A process is a live execution environment created from a program.</p>
+<p>One program can produce multiple processes.</p>
+<hr />
+<h2 id="misconception-a-process-is-always-executing">Misconception: “A process is always executing”</h2>
+<p>A process may be:</p>
+<ul>
+<li>Running</li>
+<li>Ready</li>
+<li>Waiting</li>
+<li>Stopped</li>
+<li>Terminated</li>
+</ul>
+<p>It can exist without currently using a CPU.</p>
+<hr />
+<h2 id="misconception-each-application-has-exactly-one-process">Misconception: “Each application has exactly one process”</h2>
+<p>Some applications use one process, while others use many.</p>
+<p>Modern browsers commonly use multiple processes.</p>
+<hr />
+<h2 id="misconception-each-process-has-exactly-one-thread">Misconception: “Each process has exactly one thread”</h2>
+<p>A process begins with at least one thread but may create many.</p>
+<hr />
+<h2 id="misconception-threads-have-completely-separate-memory">Misconception: “Threads have completely separate memory”</h2>
+<p>Threads in the same process usually share most process memory.</p>
+<p>Each thread has separate execution state and usually its own stack.</p>
+<hr />
+<h2 id="misconception-more-threads-always-make-a-program-faster">Misconception: “More threads always make a program faster”</h2>
+<p>More threads may make a program slower because of:</p>
+<ul>
+<li>Scheduling overhead</li>
+<li>Coordination costs</li>
+<li>Shared-resource contention</li>
+<li>Limited CPU cores</li>
+<li>Poorly parallelizable work</li>
+</ul>
+<p>Threads are useful only when their benefits exceed their costs.</p>
+<hr />
+<h2 id="misconception-a-crashed-process-can-never-affect-anything-else">Misconception: “A crashed process can never affect anything else”</h2>
+<p>Isolation limits direct damage, but a crash may still:</p>
+<ul>
+<li>Lose unsaved work</li>
+<li>Leave incomplete files</li>
+<li>Interrupt services used by other processes</li>
+<li>Break a larger multi-process application</li>
+<li>Affect external systems</li>
+</ul>
+<p>Isolation is strong, not absolute.</p>
+<hr />
+<h2 id="misconception-closing-a-window-always-ends-the-process">Misconception: “Closing a window always ends the process”</h2>
+<p>A process may continue in the background after its window closes.</p>
+<p>Conversely, one process may manage several windows.</p>
+<p>A visible window and an OS process are different concepts.</p>
+<hr />
+<h1 id="4-28-real-world-analogy-restaurant-kitchen-and-workers">4.28 Real-World Analogy: Restaurant, Kitchen, and Workers</h1>
+<p>Consider a restaurant.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Restaurant concept</th>
+<th>OS concept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recipe book</td>
+<td>Program files</td>
+</tr>
+<tr>
+<td>One active kitchen operation</td>
+<td>Process</td>
+</tr>
+<tr>
+<td>Cooks</td>
+<td>Threads</td>
+</tr>
+<tr>
+<td>Kitchen workspace</td>
+<td>Process memory</td>
+</tr>
+<tr>
+<td>Shared ingredients</td>
+<td>Shared process data</td>
+</tr>
+<tr>
+<td>Each cook’s current task</td>
+<td>Thread execution state</td>
+</tr>
+<tr>
+<td>Restaurant manager</td>
+<td>Operating system</td>
+</tr>
+<tr>
+<td>Kitchen number</td>
+<td>Process identifier</td>
+</tr>
+</tbody>
+</table></div>
+<p>Several restaurants may use the same recipe.</p>
+<p>Each restaurant has its own kitchen and ingredients, just as separate processes have separate memory environments.</p>
+<p>Within one kitchen, multiple cooks share resources. This can improve productivity, but they must coordinate.</p>
+<p>Two cooks grabbing and changing the same order at once can cause mistakes. This resembles a race condition.</p>
+<hr />
+<h1 id="4-29-connection-to-earlier-concepts">4.29 Connection to Earlier Concepts</h1>
+<h2 id="connection-to-the-operating-system">Connection to the operating system</h2>
+<p>The OS treats processes and threads as manageable execution units.</p>
+<p>It creates them, schedules them, isolates them, and cleans them up.</p>
+<hr />
+<h2 id="connection-to-hardware">Connection to hardware</h2>
+<p>The CPU executes thread instructions.</p>
+<p>Memory hardware helps isolate process address spaces.</p>
+<p>Multiple CPU cores can execute multiple threads simultaneously.</p>
+<hr />
+<h2 id="connection-to-user-mode">Connection to user mode</h2>
+<p>Application threads normally run in user mode.</p>
+<p>They enter the kernel through controlled mechanisms when they need OS services.</p>
+<hr />
+<h2 id="connection-to-kernel-mode">Connection to kernel mode</h2>
+<p>The kernel manages:</p>
+<ul>
+<li>Process records</li>
+<li>Thread state</li>
+<li>Memory mappings</li>
+<li>Scheduling</li>
+<li>Resource ownership</li>
+<li>Process termination</li>
+</ul>
+<hr />
+<h2 id="connection-to-isolation">Connection to isolation</h2>
+<p>Processes usually form protection boundaries.</p>
+<p>Threads inside a process share resources and are therefore less isolated from one another.</p>
+<hr />
+<h1 id="4-30-simplified-model-versus-technical-reality">4.30 Simplified Model Versus Technical Reality</h1>
+<h2 id="simplified-mental-model">Simplified mental model</h2>
+<div class="highlight"><pre><span></span><code>Program = stored instructions
+Process = running program
+Thread  = worker inside process
+</code></pre></div>
+<p>This model is useful, but “process equals running program” is slightly incomplete.</p>
+<hr />
+<h2 id="more-exact-reality">More exact reality</h2>
+<p>A process is an OS-managed execution environment that may be:</p>
+<ul>
+<li>Running</li>
+<li>Ready</li>
+<li>Waiting</li>
+<li>Temporarily stopped</li>
+</ul>
+<p>Its program information may be loaded gradually rather than entirely at startup.</p>
+<p>A process may also:</p>
+<ul>
+<li>Use several program files and libraries</li>
+<li>Contain multiple threads</li>
+<li>Share selected memory with other processes</li>
+<li>Delegate work to child processes</li>
+<li>Exist without currently executing on a CPU</li>
+</ul>
+<p>A more precise statement is:</p>
+<blockquote>
+<p>A process is an isolated resource and execution environment created and managed by the operating system.</p>
+</blockquote>
+<p>And:</p>
+<blockquote>
+<p>A thread is a schedulable execution sequence within a process.</p>
+</blockquote>
+<hr />
+<h1 id="4-31-core-mental-model">4.31 Core Mental Model</h1>
+<p>Keep these relationships clear:</p>
+<div class="highlight"><pre><span></span><code>Storage
+┌─────────────────────┐
+│ Program file        │
+└─────────────────────┘
+          │
+          │ started by OS
+          ▼
+Process
+┌────────────────────────────────┐
+│ Private virtual memory         │
+│ Open resources                 │
+│ Security identity              │
+│                                │
+│ Thread A   Thread B   Thread C │
+└────────────────────────────────┘
+</code></pre></div>
+<p>The essential distinctions are:</p>
+<div class="highlight"><pre><span></span><code>Program  = passive stored instructions
+Process  = protected live environment
+Thread   = active execution path
+</code></pre></div>
+<p>The operating system schedules <strong>threads</strong>, while processes provide the memory, resources, and isolation in which those threads operate.</p>
+<p>The next section examines how the OS decides which ready thread runs, how long it runs, and how the CPU switches between threads.</p>
+<h1 id="learning-check">Learning Check</h1>
+<p>Do not look for answers yet.</p>
+<h2 id="conceptual-questions">Conceptual questions</h2>
+<ol>
+<li>What is the difference between a program, a process, and a thread?</li>
+<li>Which resources are usually shared by threads in the same process, and which execution information remains separate?</li>
+<li>What is the difference between a ready thread and a waiting thread?</li>
+</ol>
+<h2 id="cause-and-effect-questions">Cause-and-effect questions</h2>
+<ol start="4">
+<li>Why can one faulty thread cause the entire process to terminate?</li>
+<li>Why can adding more threads make an application slower instead of faster?</li>
+</ol>
+<h2 id="misconception-question">Misconception question</h2>
+<ol start="6">
+<li>A student says, “Because an application appears in the task manager, it must currently be executing on the CPU.” What is wrong with this statement?</li>
+</ol>
+<h2 id="scenario-based-question">Scenario-based question</h2>
+<ol start="7">
+<li>A browser has separate processes for its main interface and several tabs. One tab process performs an invalid memory access and crashes. Explain which OS protections and process concepts help the other tabs and the main browser continue running.</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch02-03-user-mode-and-kernel-mode.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">User Mode and Kernel Mode</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+          <a class="pager-card next" href="ch02-05-cpu-scheduling-and-context-switching.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">CPU Scheduling and Context Switching</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch02-03-user-mode-and-kernel-mode.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch02-05-cpu-scheduling-and-context-switching.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

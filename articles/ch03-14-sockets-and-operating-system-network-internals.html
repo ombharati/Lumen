@@ -1,0 +1,2995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Part 14 — Sockets and Operating-System Network Internals | Chapter III: Computer Networking">
+  <title>Part 14 — Sockets and Operating-System Network Internals | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch03-14-sockets-and-operating-system-network-internals.html" data-article-title="Part 14 — Sockets and Operating-System Network Internals" data-chapter-numeral="Chapter III" data-chapter-title="Computer Networking">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter III</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch03-14-sockets-and-operating-system-network-internals.html" aria-current="page">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-3">Chapter III: Computer Networking</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="part-14-sockets-and-operating-system-network-internals">Part 14 — Sockets and Operating-System Network Internals</h1>
+<h1 id="300-the-socket-abstraction">300. The Socket Abstraction</h1>
+<h2 id="300-1-what-a-socket-is">300.1 What a socket is</h2>
+<p>A socket is an operating-system object through which a process performs network communication.</p>
+<p>Applications generally do not construct Ethernet frames or manipulate TCP sequence numbers directly.</p>
+<p>Instead, they use socket operations such as:</p>
+<div class="highlight"><pre><span></span><code>socket()
+bind()
+listen()
+accept()
+connect()
+send()
+recv()
+close()
+</code></pre></div>
+<p>The kernel implements the lower-layer protocol behavior.</p>
+<hr />
+<h2 id="300-2-mental-model">300.2 Mental model</h2>
+<p>A socket is an endpoint between:</p>
+<div class="highlight"><pre><span></span><code>Application process
+        ↕
+Operating-system network stack
+        ↕
+Network
+</code></pre></div>
+<p>For a TCP connection:</p>
+<div class="highlight"><pre><span></span><code>Application writes bytes
+        ↓
+Socket send buffer
+        ↓
+TCP segmentation and reliability
+        ↓
+IP routing
+        ↓
+Link-layer delivery
+</code></pre></div>
+<p>For incoming data, the path is reversed.</p>
+<hr />
+<h2 id="300-3-socket-is-not-the-same-as-a-port">300.3 Socket is not the same as a port</h2>
+<p>A port is one identifier used by TCP or UDP.</p>
+<p>A socket contains more context, including some combination of:</p>
+<ul>
+<li>Address family</li>
+<li>Socket type</li>
+<li>Protocol</li>
+<li>Local IP address</li>
+<li>Local port</li>
+<li>Remote IP address</li>
+<li>Remote port</li>
+<li>Connection state</li>
+<li>Buffers</li>
+<li>Options</li>
+<li>Owning process references</li>
+</ul>
+<hr />
+<h2 id="300-4-socket-is-not-necessarily-a-network-connection">300.4 Socket is not necessarily a network connection</h2>
+<p>A socket can exist without an established connection.</p>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>TCP listening socket
+TCP socket in SYN-SENT
+Unconnected UDP socket
+Bound UDP socket
+Local Unix-domain socket
+</code></pre></div>
+<p>Therefore:</p>
+<div class="highlight"><pre><span></span><code>Socket exists
+</code></pre></div>
+<p>does not imply:</p>
+<div class="highlight"><pre><span></span><code>Remote communication is established.
+</code></pre></div>
+<hr />
+<h2 id="300-5-kernel-responsibility">300.5 Kernel responsibility</h2>
+<p>The kernel commonly handles:</p>
+<ul>
+<li>Source-port allocation</li>
+<li>Route lookup</li>
+<li>Neighbor resolution</li>
+<li>TCP handshake</li>
+<li>TCP acknowledgements</li>
+<li>Retransmission</li>
+<li>Packet segmentation</li>
+<li>Receive reassembly</li>
+<li>Socket-buffer management</li>
+<li>Delivery to the correct process</li>
+</ul>
+<p>The application handles:</p>
+<ul>
+<li>Application protocol</li>
+<li>Authentication</li>
+<li>Request interpretation</li>
+<li>Response generation</li>
+<li>Retry semantics at the operation level</li>
+</ul>
+<hr />
+<h2 id="questions">Questions</h2>
+<ol>
+<li>How does a socket differ from a port?</li>
+<li>Can a socket exist without a network connection?</li>
+<li>Which component performs TCP retransmission?</li>
+<li>Which component interprets an HTTP request?</li>
+<li>Why do applications normally not construct Ethernet frames directly?</li>
+</ol>
+<hr />
+<h1 id="301-socket-address-families-and-types">301. Socket Address Families and Types</h1>
+<h2 id="301-1-address-family">301.1 Address family</h2>
+<p>The address family determines the namespace used by the socket.</p>
+<p>Common families include:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AF_INET</code></td>
+<td>IPv4</td>
+</tr>
+<tr>
+<td><code>AF_INET6</code></td>
+<td>IPv6</td>
+</tr>
+<tr>
+<td><code>AF_UNIX</code></td>
+<td>Local interprocess communication</td>
+</tr>
+<tr>
+<td><code>AF_PACKET</code></td>
+<td>Linux link-layer packet access</td>
+</tr>
+</tbody>
+</table></div>
+<p>For ordinary Internet applications, the main families are:</p>
+<div class="highlight"><pre><span></span><code>AF_INET
+AF_INET6
+</code></pre></div>
+<hr />
+<h2 id="301-2-socket-type">301.2 Socket type</h2>
+<p>Common socket types include:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Socket type</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SOCK_STREAM</code></td>
+<td>Ordered byte stream, commonly TCP</td>
+</tr>
+<tr>
+<td><code>SOCK_DGRAM</code></td>
+<td>Message-oriented datagrams, commonly UDP</td>
+</tr>
+<tr>
+<td><code>SOCK_RAW</code></td>
+<td>Direct protocol access under privileged conditions</td>
+</tr>
+</tbody>
+</table></div>
+<p>The socket type does not always uniquely identify the protocol, but ordinary Internet usage commonly maps:</p>
+<div class="highlight"><pre><span></span><code>AF_INET + SOCK_STREAM → TCP
+AF_INET + SOCK_DGRAM  → UDP
+</code></pre></div>
+<hr />
+<h2 id="301-3-protocol-number">301.3 Protocol number</h2>
+<p>The kernel also tracks the network protocol.</p>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>TCP protocol number: 6
+UDP protocol number: 17
+ICMP protocol number: 1
+ICMPv6 protocol number: 58
+</code></pre></div>
+<p>Applications commonly allow the operating system to select the expected protocol based on family and socket type.</p>
+<hr />
+<h2 id="301-4-ipv4-socket-address">301.4 IPv4 socket address</h2>
+<p>An IPv4 socket address commonly contains:</p>
+<div class="highlight"><pre><span></span><code>IPv4 address
+Port
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:443
+</code></pre></div>
+<hr />
+<h2 id="301-5-ipv6-socket-address">301.5 IPv6 socket address</h2>
+<p>An IPv6 socket address commonly contains:</p>
+<div class="highlight"><pre><span></span><code>IPv6 address
+Port
+Scope information where necessary
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>[2001:db8::20]:443
+</code></pre></div>
+<p>For a link-local address, an interface scope may be required:</p>
+<div class="highlight"><pre><span></span><code>[fe80::1%eth0]:443
+</code></pre></div>
+<hr />
+<h2 id="301-6-unix-domain-sockets">301.6 Unix-domain sockets</h2>
+<p>A Unix-domain socket communicates within one operating system.</p>
+<p>It may be identified by a filesystem path:</p>
+<div class="highlight"><pre><span></span><code>/run/example.sock
+</code></pre></div>
+<p>It does not use:</p>
+<ul>
+<li>IP routing</li>
+<li>TCP</li>
+<li>UDP</li>
+<li>Ethernet</li>
+<li>Network ports</li>
+</ul>
+<p>It still uses the socket programming interface.</p>
+<hr />
+<h2 id="questions_1">Questions</h2>
+<ol>
+<li>Which address family is used for IPv6?</li>
+<li>Which socket type commonly represents TCP?</li>
+<li>Why does an IPv6 link-local socket address need interface scope?</li>
+<li>Does a Unix-domain socket use TCP ports?</li>
+<li>Why are address family, socket type, and protocol separate concepts?</li>
+</ol>
+<hr />
+<h1 id="302-socket-tuples">302. Socket Tuples</h1>
+<h2 id="302-1-tcp-connection-identity">302.1 TCP connection identity</h2>
+<p>A TCP connection is commonly identified by:</p>
+<div class="highlight"><pre><span></span><code>Protocol
+Local IP
+Local port
+Remote IP
+Remote port
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>TCP
+192.0.2.10:49152
+203.0.113.20:443
+</code></pre></div>
+<p>This is often called a five-tuple when protocol is included.</p>
+<hr />
+<h2 id="302-2-same-server-port-many-connections">302.2 Same server port, many connections</h2>
+<p>A web server can have:</p>
+<div class="highlight"><pre><span></span><code>Local endpoint:
+203.0.113.20:443
+</code></pre></div>
+<p>and simultaneously serve:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:49152
+198.51.100.50:53000
+2001:db8::10:58000
+</code></pre></div>
+<p>Each connection has a different remote endpoint or address family.</p>
+<hr />
+<h2 id="302-3-same-client-source-port-to-different-destinations">302.3 Same client source port to different destinations</h2>
+<p>A client may potentially have connections such as:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:49152 → 203.0.113.20:443
+192.0.2.10:49152 → 198.51.100.40:443
+</code></pre></div>
+<p>These are distinguishable because the remote destination differs.</p>
+<p>Actual source-port reuse depends on kernel rules and connection state.</p>
+<hr />
+<h2 id="302-4-listening-socket-identity">302.4 Listening socket identity</h2>
+<p>A listening socket does not yet have one fixed remote endpoint.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>TCP LISTEN
+0.0.0.0:443
+</code></pre></div>
+<p>It can accept connections directed to suitable local IPv4 addresses on port 443.</p>
+<p>Accepted connections receive complete local and remote tuples.</p>
+<hr />
+<h2 id="302-5-udp-tuple-behavior">302.5 UDP tuple behavior</h2>
+<p>A bound UDP socket may be identified primarily by:</p>
+<div class="highlight"><pre><span></span><code>Protocol
+Local address
+Local port
+</code></pre></div>
+<p>An unconnected UDP socket can receive datagrams from many remote endpoints.</p>
+<p>A connected UDP socket also records a default peer and may accept only datagrams matching that peer.</p>
+<p>UDP “connect” does not perform a handshake.</p>
+<hr />
+<h2 id="questions_2">Questions</h2>
+<ol>
+<li>Which fields distinguish simultaneous TCP connections to one server port?</li>
+<li>Why does a listening socket lack a fixed remote endpoint?</li>
+<li>Can an unconnected UDP socket receive from multiple senders?</li>
+<li>Does UDP <code>connect()</code> create a three-way handshake?</li>
+<li>Why can one TCP server process thousands of connections on one port?</li>
+</ol>
+<hr />
+<h1 id="303-file-descriptors-and-socket-ownership">303. File Descriptors and Socket Ownership</h1>
+<h2 id="303-1-file-descriptor">303.1 File descriptor</h2>
+<p>On Unix-like systems, a process refers to an open socket through a small integer called a file descriptor.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>3
+4
+7
+</code></pre></div>
+<p>The file descriptor is local to the process.</p>
+<p>Another process can use the same number for an unrelated object.</p>
+<hr />
+<h2 id="303-2-process-descriptor-table">303.2 Process descriptor table</h2>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Process
+├── FD 0 → standard input
+├── FD 1 → standard output
+├── FD 2 → standard error
+├── FD 3 → TCP socket
+├── FD 4 → regular file
+└── FD 5 → Unix-domain socket
+</code></pre></div>
+<hr />
+<h2 id="303-3-file-descriptor-references-a-kernel-object">303.3 File descriptor references a kernel object</h2>
+<p>The descriptor is not the socket itself.</p>
+<p>It is an entry that refers to a kernel-managed socket object.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Process FD 3
+      ↓
+Kernel socket object
+      ↓
+TCP connection state
+</code></pre></div>
+<hr />
+<h2 id="303-4-inheritance">303.4 Inheritance</h2>
+<p>A process can create another process that inherits open file descriptors.</p>
+<p>This is used by server designs in which:</p>
+<ol>
+<li>Parent creates listener.</li>
+<li>Child inherits or receives listener.</li>
+<li>Child accepts or handles connections.</li>
+</ol>
+<p>Careful descriptor management is required so unused references are closed.</p>
+<hr />
+<h2 id="303-5-descriptor-limits">303.5 Descriptor limits</h2>
+<p>Processes and systems impose limits on the number of open file descriptors.</p>
+<p>Inspect shell limit:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">ulimit</span><span class="w"> </span>-n
+</code></pre></div>
+<p>Conceptual output:</p>
+<div class="highlight"><pre><span></span><code>1024
+</code></pre></div>
+<p>A busy server may fail to accept new connections if it exhausts its descriptor limit.</p>
+<hr />
+<h2 id="303-6-socket-persists-while-references-remain">303.6 Socket persists while references remain</h2>
+<p>Calling <code>close()</code> removes one process reference.</p>
+<p>The underlying socket is fully destroyed only when no relevant references remain and protocol cleanup completes.</p>
+<p>An inherited descriptor accidentally left open can delay connection closure.</p>
+<hr />
+<h2 id="questions_3">Questions</h2>
+<ol>
+<li>Is file descriptor 3 globally unique?</li>
+<li>What object does a file descriptor reference?</li>
+<li>How can an inherited descriptor delay socket closure?</li>
+<li>Which command displays the shell's open-file limit?</li>
+<li>Why can descriptor exhaustion prevent a server from accepting new clients?</li>
+</ol>
+<hr />
+<h1 id="304-tcp-server-lifecycle">304. TCP Server Lifecycle</h1>
+<h2 id="304-1-basic-sequence">304.1 Basic sequence</h2>
+<p>A traditional TCP server performs:</p>
+<div class="highlight"><pre><span></span><code>socket()
+    ↓
+bind()
+    ↓
+listen()
+    ↓
+accept()
+    ↓
+recv()/send()
+    ↓
+close()
+</code></pre></div>
+<p>Each operation has a different purpose.</p>
+<hr />
+<h2 id="304-2-socket">304.2 <code>socket()</code></h2>
+<p>The server requests a new socket object.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Family:
+IPv4
+
+Type:
+Stream
+
+Protocol:
+TCP
+</code></pre></div>
+<p>At this point:</p>
+<ul>
+<li>No local port may be assigned.</li>
+<li>The socket is not listening.</li>
+<li>No client is connected.</li>
+</ul>
+<hr />
+<h2 id="304-3-bind">304.3 <code>bind()</code></h2>
+<p><code>bind()</code> associates the socket with a local address and port.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.20:8080
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>0.0.0.0:8080
+</code></pre></div>
+<p>Binding can fail when:</p>
+<ul>
+<li>Port is already in use.</li>
+<li>Address does not exist locally.</li>
+<li>Permission is insufficient.</li>
+<li>Address family is wrong.</li>
+<li>Another socket conflicts.</li>
+</ul>
+<hr />
+<h2 id="304-4-listen">304.4 <code>listen()</code></h2>
+<p><code>listen()</code> changes the TCP socket into a listening socket.</p>
+<p>The kernel can now process incoming connection attempts for that endpoint.</p>
+<p>A listening socket does not carry ordinary client application data itself.</p>
+<hr />
+<h2 id="304-5-accept">304.5 <code>accept()</code></h2>
+<p><code>accept()</code> removes a completed incoming connection from the listener's queue and creates a new connected socket.</p>
+<p>After one accepted connection:</p>
+<div class="highlight"><pre><span></span><code>Listening socket:
+0.0.0.0:8080
+
+Accepted socket:
+192.0.2.20:8080 ↔ 192.0.2.10:53000
+</code></pre></div>
+<p>The listener remains available for other connections.</p>
+<hr />
+<h2 id="304-6-per-client-socket">304.6 Per-client socket</h2>
+<p>The accepted socket carries:</p>
+<ul>
+<li>Application bytes</li>
+<li>TCP connection state</li>
+<li>Remote endpoint</li>
+<li>Send and receive buffers</li>
+</ul>
+<p>Closing the accepted socket does not necessarily close the listener.</p>
+<hr />
+<h2 id="304-7-server-architecture-diagram">304.7 Server architecture diagram</h2>
+<div class="mermaid">flowchart TD
+    L[Listening Socket&lt;br/&gt;0.0.0.0:8080]
+    A1[Accepted Socket 1&lt;br/&gt;Client A]
+    A2[Accepted Socket 2&lt;br/&gt;Client B]
+    A3[Accepted Socket 3&lt;br/&gt;Client C]
+
+    L --&gt; A1
+    L --&gt; A2
+    L --&gt; A3</div>
+<hr />
+<h2 id="questions_4">Questions</h2>
+<ol>
+<li>What does <code>bind()</code> establish?</li>
+<li>What changes when <code>listen()</code> is called?</li>
+<li>Does <code>accept()</code> replace the listening socket?</li>
+<li>Which socket carries client application data?</li>
+<li>Why can closing one accepted socket leave the server available?</li>
+</ol>
+<hr />
+<h1 id="305-incoming-tcp-connection-inside-the-server">305. Incoming TCP Connection Inside the Server</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Server:
+192.0.2.20:8080
+
+Client:
+192.0.2.10:53000
+</code></pre></div>
+<hr />
+<h2 id="305-1-syn-arrives">305.1 SYN arrives</h2>
+<p>Packet:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:53000 → 192.0.2.20:8080
+Flags: SYN
+</code></pre></div>
+<p>The kernel performs:</p>
+<ol>
+<li>IP destination processing.</li>
+<li>TCP destination-port lookup.</li>
+<li>Listening-socket lookup.</li>
+<li>Connection-state allocation.</li>
+<li>SYN-ACK generation if accepted.</li>
+</ol>
+<p>The application may still be blocked in <code>accept()</code>.</p>
+<hr />
+<h2 id="305-2-syn-ack-sent">305.2 SYN-ACK sent</h2>
+<p>The server kernel sends:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.20:8080 → 192.0.2.10:53000
+Flags: SYN, ACK
+</code></pre></div>
+<p>The server application does not need to manually construct this segment.</p>
+<hr />
+<h2 id="305-3-final-ack-arrives">305.3 Final ACK arrives</h2>
+<p>The kernel changes the connection to established state.</p>
+<p>The connection becomes available to <code>accept()</code>.</p>
+<hr />
+<h2 id="305-4-accept-returns">305.4 <code>accept()</code> returns</h2>
+<p>The application receives a new file descriptor representing:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.20:8080 ↔ 192.0.2.10:53000
+</code></pre></div>
+<p>The server can now read application bytes.</p>
+<hr />
+<h2 id="305-5-early-application-data">305.5 Early application data</h2>
+<p>A client may send application data immediately after connection establishment.</p>
+<p>The kernel can place it in the receive buffer before the server application calls <code>recv()</code>.</p>
+<p>Application scheduling and network arrival are independent.</p>
+<hr />
+<h2 id="305-6-sequence-diagram">305.6 Sequence diagram</h2>
+<div class="mermaid">sequenceDiagram
+    participant C as Client
+    participant K as Server Kernel
+    participant A as Server Application
+
+    A-&gt;&gt;K: listen()
+    A-&gt;&gt;K: accept() blocks
+
+    C-&gt;&gt;K: SYN
+    K--&gt;&gt;C: SYN-ACK
+    C-&gt;&gt;K: ACK
+    K-&gt;&gt;K: Connection becomes established
+    K--&gt;&gt;A: accept() returns connected socket
+    C-&gt;&gt;K: Application data
+    K--&gt;&gt;A: recv() returns bytes</div>
+<hr />
+<h2 id="questions_5">Questions</h2>
+<ol>
+<li>Which component sends the SYN-ACK?</li>
+<li>Can the TCP handshake complete while the application is blocked in <code>accept()</code>?</li>
+<li>Where can early client data wait?</li>
+<li>Which tuple identifies the accepted connection?</li>
+<li>Why does the application not handle TCP sequence numbers directly?</li>
+</ol>
+<hr />
+<h1 id="306-listen-backlog-and-connection-queues">306. Listen Backlog and Connection Queues</h1>
+<h2 id="306-1-why-queues-exist">306.1 Why queues exist</h2>
+<p>Incoming connection attempts can arrive faster than the application calls <code>accept()</code>.</p>
+<p>The kernel temporarily queues connection state.</p>
+<p>A simplified model has:</p>
+<div class="highlight"><pre><span></span><code>Incomplete handshake state
+Completed connections waiting for accept()
+</code></pre></div>
+<p>Actual implementation details differ by operating system.</p>
+<hr />
+<h2 id="306-2-listen-backlog">306.2 Listen backlog</h2>
+<p>The backlog passed to <code>listen()</code> requests how many pending connections can be queued.</p>
+<p>The operating system may:</p>
+<ul>
+<li>Cap it</li>
+<li>Interpret it according to internal limits</li>
+<li>Maintain separate handshake and accept-related queues</li>
+</ul>
+<p>Do not treat the application value as an exact universal queue length.</p>
+<hr />
+<h2 id="306-3-application-accepts-too-slowly">306.3 Application accepts too slowly</h2>
+<p>If the server application is overloaded:</p>
+<div class="highlight"><pre><span></span><code>Connections complete
+        ↓
+Accept queue fills
+        ↓
+New clients experience delay or failure
+</code></pre></div>
+<p>Possible symptoms:</p>
+<ul>
+<li>SYN retransmissions</li>
+<li>Connection timeouts</li>
+<li>Intermittent refusal or reset</li>
+<li>Existing sessions remain healthy</li>
+<li>Server process is CPU-bound or blocked</li>
+</ul>
+<hr />
+<h2 id="306-4-listener-queue-observation">306.4 Listener queue observation</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-ltn
+</code></pre></div>
+<p>Conceptual output:</p>
+<div class="highlight"><pre><span></span><code>State   Recv-Q Send-Q Local Address:Port
+LISTEN  5      128    0.0.0.0:8080
+</code></pre></div>
+<p>For listening sockets, queue-column meanings differ from established sockets.</p>
+<p>They can represent pending connections and configured queue limits depending on system and tool interpretation.</p>
+<hr />
+<h2 id="306-5-backlog-is-not-application-worker-count">306.5 Backlog is not application worker count</h2>
+<p>A backlog of 128 does not mean:</p>
+<div class="highlight"><pre><span></span><code>128 worker processes
+</code></pre></div>
+<p>It means the kernel has connection-queue capacity related to pending acceptance.</p>
+<p>Application concurrency is a separate design choice.</p>
+<hr />
+<h2 id="306-6-queue-saturation-versus-no-listener">306.6 Queue saturation versus no listener</h2>
+<h3 id="no-listener">No listener</h3>
+<p>Client commonly receives immediate RST.</p>
+<h3 id="saturated-or-unresponsive-listener">Saturated or unresponsive listener</h3>
+<p>Client may experience timeout, retransmission, or implementation-dependent behavior.</p>
+<p>Packet capture helps distinguish them.</p>
+<hr />
+<h2 id="questions_6">Questions</h2>
+<ol>
+<li>Why does the kernel queue completed connections?</li>
+<li>Does the backlog equal the number of application workers?</li>
+<li>What can happen when the accept queue fills?</li>
+<li>How does queue saturation differ from a completely closed port?</li>
+<li>Which command can show listener queue information?</li>
+</ol>
+<hr />
+<h1 id="307-tcp-client-lifecycle">307. TCP Client Lifecycle</h1>
+<h2 id="307-1-basic-sequence">307.1 Basic sequence</h2>
+<p>A TCP client commonly performs:</p>
+<div class="highlight"><pre><span></span><code>Resolve name
+    ↓
+socket()
+    ↓
+connect()
+    ↓
+send()/recv()
+    ↓
+close()
+</code></pre></div>
+<hr />
+<h2 id="307-2-socket">307.2 <code>socket()</code></h2>
+<p>A socket is created without an established connection.</p>
+<p>It may initially have no explicit local IP or port.</p>
+<hr />
+<h2 id="307-3-connect">307.3 <code>connect()</code></h2>
+<p>The client supplies the remote endpoint:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:443
+</code></pre></div>
+<p>The kernel then commonly:</p>
+<ol>
+<li>Performs route lookup.</li>
+<li>Selects source IP.</li>
+<li>Allocates an ephemeral source port.</li>
+<li>Resolves the next-hop link-layer address.</li>
+<li>Sends SYN.</li>
+<li>Waits for completion or error.</li>
+</ol>
+<hr />
+<h2 id="307-4-implicit-local-binding">307.4 Implicit local binding</h2>
+<p>The application does not usually call <code>bind()</code> before <code>connect()</code>.</p>
+<p>The kernel chooses:</p>
+<div class="highlight"><pre><span></span><code>Local source address
+Ephemeral port
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:49152
+</code></pre></div>
+<hr />
+<h2 id="307-5-blocking-connect">307.5 Blocking connect</h2>
+<p>In traditional blocking mode:</p>
+<div class="highlight"><pre><span></span><code>connect()
+</code></pre></div>
+<p>does not return successfully until the connection is established.</p>
+<p>Possible outcomes:</p>
+<ul>
+<li>Success</li>
+<li>Connection refused</li>
+<li>Timeout</li>
+<li>Network unreachable</li>
+<li>Address-family failure</li>
+<li>Local resource error</li>
+</ul>
+<hr />
+<h2 id="307-6-connection-refusal-path">307.6 Connection refusal path</h2>
+<p>Packet sequence:</p>
+<div class="highlight"><pre><span></span><code>Client SYN
+Server RST-ACK
+</code></pre></div>
+<p>The kernel returns an error such as:</p>
+<div class="highlight"><pre><span></span><code>ECONNREFUSED
+</code></pre></div>
+<p>to the application.</p>
+<hr />
+<h2 id="307-7-timeout-path">307.7 Timeout path</h2>
+<p>Packet sequence:</p>
+<div class="highlight"><pre><span></span><code>SYN
+SYN retransmission
+SYN retransmission
+</code></pre></div>
+<p>Eventually, the kernel returns a timeout-related error.</p>
+<p>The duration depends on system TCP behavior and application timeout policy.</p>
+<hr />
+<h2 id="questions_7">Questions</h2>
+<ol>
+<li>Which kernel decisions are triggered by <code>connect()</code>?</li>
+<li>Must a normal client explicitly bind an ephemeral port?</li>
+<li>Which packet commonly causes <code>ECONNREFUSED</code>?</li>
+<li>Why can blocking <code>connect()</code> take a long time during silent packet loss?</li>
+<li>At what point is the client's complete TCP tuple known?</li>
+</ol>
+<hr />
+<h1 id="308-name-resolution-and-getaddrinfo">308. Name Resolution and <code>getaddrinfo()</code></h1>
+<h2 id="308-1-application-facing-resolver-api">308.1 Application-facing resolver API</h2>
+<p>Applications commonly use:</p>
+<div class="highlight"><pre><span></span><code>getaddrinfo()
+</code></pre></div>
+<p>rather than manually issuing DNS queries.</p>
+<p>The function can consider:</p>
+<ul>
+<li>Hostname</li>
+<li>Service or port</li>
+<li>Address family</li>
+<li>Socket type</li>
+<li>Local name-service configuration</li>
+<li>IPv4 and IPv6 results</li>
+</ul>
+<hr />
+<h2 id="308-2-input-example">308.2 Input example</h2>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Hostname:
+www.example.com
+
+Service:
+443
+
+Socket type:
+SOCK_STREAM
+</code></pre></div>
+<p>Possible results:</p>
+<div class="highlight"><pre><span></span><code>2001:db8::20 port 443, IPv6 stream
+203.0.113.20 port 443, IPv4 stream
+</code></pre></div>
+<hr />
+<h2 id="308-3-result-is-a-list">308.3 Result is a list</h2>
+<p>Applications should not assume only one address.</p>
+<p>The resolver may return several candidates:</p>
+<div class="highlight"><pre><span></span><code>IPv6 address 1
+IPv6 address 2
+IPv4 address 1
+IPv4 address 2
+</code></pre></div>
+<p>The application chooses how to attempt them.</p>
+<hr />
+<h2 id="308-4-name-service-sources">308.4 Name-service sources</h2>
+<p><code>getaddrinfo()</code> may use:</p>
+<ul>
+<li><code>/etc/hosts</code></li>
+<li>DNS</li>
+<li>Local resolver daemon</li>
+<li>mDNS</li>
+<li>Other configured mechanisms</li>
+</ul>
+<p>Therefore it can behave differently from:</p>
+<div class="highlight"><pre><span></span><code>dig
+</code></pre></div>
+<p>which primarily tests DNS.</p>
+<hr />
+<h2 id="308-5-service-name-resolution">308.5 Service-name resolution</h2>
+<p>A service string such as:</p>
+<div class="highlight"><pre><span></span><code>https
+</code></pre></div>
+<p>may be converted to:</p>
+<div class="highlight"><pre><span></span><code>TCP port 443
+</code></pre></div>
+<p>through local service databases.</p>
+<p>Using numeric port strings avoids ambiguity in diagnostic code.</p>
+<hr />
+<h2 id="308-6-resolver-error-versus-connection-error">308.6 Resolver error versus connection error</h2>
+<p>These stages must remain separate:</p>
+<div class="highlight"><pre><span></span><code>getaddrinfo() fails
+        ↓
+No destination candidates
+
+connect() fails
+        ↓
+Address exists, but transport connection failed
+</code></pre></div>
+<hr />
+<h2 id="questions_8">Questions</h2>
+<ol>
+<li>Why does <code>getaddrinfo()</code> return a list?</li>
+<li>Which local sources can affect its result?</li>
+<li>How does resolver failure differ from connection refusal?</li>
+<li>Why can <code>getaddrinfo()</code> and <code>dig</code> disagree?</li>
+<li>What does the service argument contribute?</li>
+</ol>
+<hr />
+<h1 id="309-ipv4-and-ipv6-connection-attempts">309. IPv4 and IPv6 Connection Attempts</h1>
+<h2 id="309-1-dual-stack-results">309.1 Dual-stack results</h2>
+<p>A hostname may resolve to:</p>
+<div class="highlight"><pre><span></span><code>AAAA:
+2001:db8::20
+
+A:
+203.0.113.20
+</code></pre></div>
+<p>The application can create separate sockets for each family.</p>
+<hr />
+<h2 id="309-2-one-socket-does-not-automatically-represent-both-families">309.2 One socket does not automatically represent both families</h2>
+<p>An <code>AF_INET</code> socket connects to IPv4.</p>
+<p>An <code>AF_INET6</code> socket connects to IPv6.</p>
+<p>Some operating systems support IPv4-mapped behavior on IPv6 sockets, but applications should not assume identical behavior everywhere.</p>
+<hr />
+<h2 id="309-3-sequential-attempt-problem">309.3 Sequential attempt problem</h2>
+<p>Naive behavior:</p>
+<div class="highlight"><pre><span></span><code>Try IPv6
+Wait for long timeout
+Try IPv4
+</code></pre></div>
+<p>If IPv6 is broken, the application appears slow even though IPv4 works.</p>
+<hr />
+<h2 id="309-4-parallelized-fallback">309.4 Parallelized fallback</h2>
+<p>Modern applications may attempt candidates with controlled overlap:</p>
+<div class="highlight"><pre><span></span><code>Start preferred address
+        ↓ short delay
+Start another address family
+        ↓
+Use suitable successful connection
+</code></pre></div>
+<p>This reduces user-visible delay from partial connectivity failures.</p>
+<hr />
+<h2 id="309-5-explicit-testing">309.5 Explicit testing</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-4<span class="w"> </span>-v<span class="w"> </span>https://www.example.com/
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-6<span class="w"> </span>-v<span class="w"> </span>https://www.example.com/
+</code></pre></div>
+<p>For SSH:</p>
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-4<span class="w"> </span>user@server.example.com
+ssh<span class="w"> </span>-6<span class="w"> </span>user@server.example.com
+</code></pre></div>
+<p>These isolate address-family behavior.</p>
+<hr />
+<h2 id="questions_9">Questions</h2>
+<ol>
+<li>Why are separate sockets commonly used for IPv4 and IPv6 candidates?</li>
+<li>How can broken IPv6 create an application delay?</li>
+<li>Why should dual-stack failures be tested explicitly?</li>
+<li>Does an A record produce an IPv6 socket address?</li>
+<li>What benefit does controlled parallel fallback provide?</li>
+</ol>
+<hr />
+<h1 id="310-binding-addresses">310. Binding Addresses</h1>
+<h2 id="310-1-specific-address-bind">310.1 Specific-address bind</h2>
+<p>A server can bind to:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.20:8080
+</code></pre></div>
+<p>It receives traffic addressed to that local IPv4 address and port.</p>
+<p>It does not ordinarily receive traffic sent to another local address such as:</p>
+<div class="highlight"><pre><span></span><code>127.0.0.1:8080
+</code></pre></div>
+<hr />
+<h2 id="310-2-ipv4-wildcard-bind">310.2 IPv4 wildcard bind</h2>
+<p>Binding to:</p>
+<div class="highlight"><pre><span></span><code>0.0.0.0:8080
+</code></pre></div>
+<p>means:</p>
+<div class="highlight"><pre><span></span><code>Listen on suitable local IPv4 addresses for port 8080.
+</code></pre></div>
+<p>It does not mean the server's IP address is literally <code>0.0.0.0</code> on the network.</p>
+<hr />
+<h2 id="310-3-ipv6-wildcard-bind">310.3 IPv6 wildcard bind</h2>
+<p>Binding to:</p>
+<div class="highlight"><pre><span></span><code>[::]:8080
+</code></pre></div>
+<p>means:</p>
+<div class="highlight"><pre><span></span><code>Listen on suitable local IPv6 addresses.
+</code></pre></div>
+<p>Whether it also accepts IPv4 connections depends on operating-system and socket-option behavior.</p>
+<hr />
+<h2 id="310-4-loopback-bind">310.4 Loopback bind</h2>
+<p>Binding to:</p>
+<div class="highlight"><pre><span></span><code>127.0.0.1:8080
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>[::1]:8080
+</code></pre></div>
+<p>restricts ordinary reachability to the local host's corresponding loopback stack.</p>
+<p>Remote packets do not arrive with loopback as their destination.</p>
+<hr />
+<h2 id="310-5-interface-address-bind">310.5 Interface-address bind</h2>
+<p>A multi-homed server may have:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.20
+198.51.100.20
+</code></pre></div>
+<p>Binding only to:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.20:8080
+</code></pre></div>
+<p>makes the service unavailable through:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.20:8080
+</code></pre></div>
+<p>even though both addresses belong to the host.</p>
+<hr />
+<h2 id="310-6-bind-after-address-removal">310.6 Bind after address removal</h2>
+<p>If a service binds to a specific address and that address is later removed:</p>
+<ul>
+<li>Existing connections may fail or continue temporarily depending on circumstances.</li>
+<li>New incoming traffic cannot normally reach the removed address.</li>
+<li>Restarting the service may fail to bind.</li>
+</ul>
+<hr />
+<h2 id="questions_10">Questions</h2>
+<ol>
+<li>What does <code>0.0.0.0:8080</code> mean on a listener?</li>
+<li>Why is a loopback-bound service not remotely reachable?</li>
+<li>Can one host have a service reachable through one interface but not another?</li>
+<li>Does <code>[::]:8080</code> always accept IPv4 connections?</li>
+<li>Why can removing a bound address affect future connections?</li>
+</ol>
+<hr />
+<h1 id="311-dual-stack-listening-behavior">311. Dual-Stack Listening Behavior</h1>
+<h2 id="311-1-separate-listener-model">311.1 Separate listener model</h2>
+<p>An application can create:</p>
+<div class="highlight"><pre><span></span><code>IPv4 listener:
+0.0.0.0:8080
+
+IPv6 listener:
+[::]:8080
+</code></pre></div>
+<p>This provides explicit behavior for both families.</p>
+<hr />
+<h2 id="311-2-ipv6-wildcard-and-ipv4-mapped-connections">311.2 IPv6 wildcard and IPv4-mapped connections</h2>
+<p>On some systems, an IPv6 wildcard listener can accept IPv4 connections represented internally as IPv4-mapped IPv6 addresses.</p>
+<p>Example representation:</p>
+<div class="highlight"><pre><span></span><code>::ffff:192.0.2.10
+</code></pre></div>
+<p>This is an API representation, not proof that the network packet used native IPv6.</p>
+<hr />
+<h2 id="311-3-ipv6-v6only">311.3 <code>IPV6_V6ONLY</code></h2>
+<p>The socket option commonly known as:</p>
+<div class="highlight"><pre><span></span><code>IPV6_V6ONLY
+</code></pre></div>
+<p>controls whether an IPv6 socket accepts only IPv6 communication.</p>
+<p>Behavior and defaults can vary by operating system.</p>
+<p>Portable servers should configure and test the intended behavior explicitly.</p>
+<hr />
+<h2 id="311-4-observation-with-ss">311.4 Observation with <code>ss</code></h2>
+<p>A server may display:</p>
+<div class="highlight"><pre><span></span><code>0.0.0.0:8080
+</code></pre></div>
+<p>and:</p>
+<div class="highlight"><pre><span></span><code>[::]:8080
+</code></pre></div>
+<p>as separate listeners.</p>
+<p>Or it may show only an IPv6 listener that also handles IPv4 under local behavior.</p>
+<p>Do not infer reachability from one line without testing both families.</p>
+<hr />
+<h2 id="311-5-practical-tests">311.5 Practical tests</h2>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-4<span class="w"> </span>-vz<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="m">8080</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-6<span class="w"> </span>-vz<span class="w"> </span>::1<span class="w"> </span><span class="m">8080</span>
+</code></pre></div>
+<p>Remote-address testing should also use actual interface addresses where authorized.</p>
+<hr />
+<h2 id="questions_11">Questions</h2>
+<ol>
+<li>What does <code>IPV6_V6ONLY</code> control?</li>
+<li>Is an IPv4-mapped IPv6 address proof that IPv6 was used on the wire?</li>
+<li>Why are separate IPv4 and IPv6 listeners operationally clear?</li>
+<li>Why should both families be tested even when <code>[::]:8080</code> is listening?</li>
+<li>Can socket defaults vary between operating systems?</li>
+</ol>
+<hr />
+<h1 id="312-udp-socket-lifecycle">312. UDP Socket Lifecycle</h1>
+<h2 id="312-1-basic-server-sequence">312.1 Basic server sequence</h2>
+<p>A UDP server commonly performs:</p>
+<div class="highlight"><pre><span></span><code>socket()
+    ↓
+bind()
+    ↓
+recvfrom()
+    ↓
+sendto()
+</code></pre></div>
+<p>There is no <code>listen()</code> or <code>accept()</code> for ordinary UDP service.</p>
+<hr />
+<h2 id="312-2-udp-client-sequence">312.2 UDP client sequence</h2>
+<p>A UDP client can perform:</p>
+<div class="highlight"><pre><span></span><code>socket()
+    ↓
+sendto()
+    ↓
+recvfrom()
+</code></pre></div>
+<p>The kernel may implicitly assign a local address and ephemeral port on the first send.</p>
+<hr />
+<h2 id="312-3-datagram-boundaries">312.3 Datagram boundaries</h2>
+<p>Each UDP send creates one datagram.</p>
+<p>If an application calls:</p>
+<div class="highlight"><pre><span></span><code>sendto(100 bytes)
+</code></pre></div>
+<p>the receiver obtains one datagram containing up to those 100 bytes, unless it is lost or truncated by the receiving API buffer.</p>
+<p>TCP does not preserve equivalent write boundaries.</p>
+<hr />
+<h2 id="312-4-recvfrom">312.4 <code>recvfrom()</code></h2>
+<p><code>recvfrom()</code> returns:</p>
+<ul>
+<li>Datagram payload</li>
+<li>Sender address</li>
+<li>Sender port</li>
+</ul>
+<p>A UDP server can respond to that sender using <code>sendto()</code>.</p>
+<hr />
+<h2 id="312-5-connected-udp-socket">312.5 Connected UDP socket</h2>
+<p>A UDP application can call:</p>
+<div class="highlight"><pre><span></span><code>connect()
+</code></pre></div>
+<p>This commonly:</p>
+<ul>
+<li>Records a default peer</li>
+<li>Allows use of <code>send()</code> and <code>recv()</code></li>
+<li>Filters received datagrams by peer</li>
+<li>Enables some errors to be associated more directly</li>
+</ul>
+<p>It does not send SYN or create remote state by itself.</p>
+<hr />
+<h2 id="312-6-oversized-receive-buffer">312.6 Oversized receive buffer</h2>
+<p>Suppose a datagram contains:</p>
+<div class="highlight"><pre><span></span><code>2000 bytes
+</code></pre></div>
+<p>but the application provides a receive buffer of:</p>
+<div class="highlight"><pre><span></span><code>1000 bytes
+</code></pre></div>
+<p>The application may receive only the first part, with the remainder discarded for that datagram.</p>
+<p>The behavior differs from TCP, where unread stream bytes remain queued.</p>
+<hr />
+<h2 id="questions_12">Questions</h2>
+<ol>
+<li>Why does a UDP server not call <code>accept()</code>?</li>
+<li>Which API returns the datagram sender's endpoint?</li>
+<li>Does UDP preserve message boundaries?</li>
+<li>What does UDP <code>connect()</code> do without a handshake?</li>
+<li>What happens when a receive buffer is smaller than one UDP datagram?</li>
+</ol>
+<hr />
+<h1 id="313-tcp-byte-stream-semantics">313. TCP Byte-Stream Semantics</h1>
+<h2 id="313-1-tcp-preserves-order-not-application-messages">313.1 TCP preserves order, not application messages</h2>
+<p>Suppose the sender calls:</p>
+<div class="highlight"><pre><span></span><code>send("HELLO")
+send("WORLD")
+</code></pre></div>
+<p>The receiver may observe:</p>
+<div class="highlight"><pre><span></span><code>recv() → "HELLOWORLD"
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>recv() → "HE"
+recv() → "LLOW"
+recv() → "ORLD"
+</code></pre></div>
+<p>TCP guarantees ordered bytes, not matching send/receive call boundaries.</p>
+<hr />
+<h2 id="313-2-partial-reads">313.2 Partial reads</h2>
+<p>An application requesting 4096 bytes may receive only 500 bytes because:</p>
+<ul>
+<li>Only 500 bytes are currently available.</li>
+<li>The peer sent fewer bytes.</li>
+<li>A signal or event interrupted waiting.</li>
+<li>The connection closed after those bytes.</li>
+</ul>
+<p>The application must continue reading according to its protocol framing.</p>
+<hr />
+<h2 id="313-3-partial-writes">313.3 Partial writes</h2>
+<p>A <code>send()</code> call may accept fewer bytes than requested, especially with:</p>
+<ul>
+<li>Nonblocking sockets</li>
+<li>Full send buffer</li>
+<li>Large writes</li>
+<li>Resource pressure</li>
+</ul>
+<p>Correct applications loop until all intended bytes are queued or an error occurs.</p>
+<hr />
+<h2 id="313-4-message-framing-belongs-to-the-application-protocol">313.4 Message framing belongs to the application protocol</h2>
+<p>Example length-prefixed protocol:</p>
+<div class="highlight"><pre><span></span><code>4-byte length
+Payload bytes
+</code></pre></div>
+<p>Receiver logic:</p>
+<ol>
+<li>Read exactly four bytes.</li>
+<li>Decode message length.</li>
+<li>Read exactly that many payload bytes.</li>
+<li>Process one message.</li>
+<li>Repeat.</li>
+</ol>
+<hr />
+<h2 id="313-5-line-oriented-protocol">313.5 Line-oriented protocol</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>COMMAND argument\r\n
+</code></pre></div>
+<p>The application buffers bytes until it finds the delimiter.</p>
+<p>One <code>recv()</code> may contain:</p>
+<ul>
+<li>Part of one line</li>
+<li>Exactly one line</li>
+<li>Several lines</li>
+</ul>
+<hr />
+<h2 id="questions_13">Questions</h2>
+<ol>
+<li>Does one TCP <code>send()</code> correspond to one receiver <code>recv()</code>?</li>
+<li>Why must an application handle partial reads?</li>
+<li>Can blocking <code>send()</code> still return fewer bytes than requested?</li>
+<li>Which layer defines message boundaries?</li>
+<li>How does length-prefix framing work?</li>
+</ol>
+<hr />
+<h1 id="314-socket-send-and-receive-buffers">314. Socket Send and Receive Buffers</h1>
+<h2 id="314-1-send-buffer">314.1 Send buffer</h2>
+<p>When an application calls <code>send()</code>:</p>
+<div class="highlight"><pre><span></span><code>Application bytes
+        ↓
+Kernel send buffer
+        ↓
+TCP transmission
+</code></pre></div>
+<p>Successful <code>send()</code> usually means:</p>
+<div class="highlight"><pre><span></span><code>The kernel accepted bytes.
+</code></pre></div>
+<p>It does not necessarily mean:</p>
+<ul>
+<li>Peer received them.</li>
+<li>Peer application read them.</li>
+<li>Peer operation succeeded.</li>
+<li>Data reached stable storage.</li>
+</ul>
+<hr />
+<h2 id="314-2-receive-buffer">314.2 Receive buffer</h2>
+<p>Incoming TCP bytes are placed in the receive buffer.</p>
+<div class="highlight"><pre><span></span><code>Network packets
+        ↓
+TCP reassembly
+        ↓
+Socket receive buffer
+        ↓
+Application recv()
+</code></pre></div>
+<p>If the application does not read fast enough, the receive buffer fills.</p>
+<hr />
+<h2 id="314-3-flow-control-connection">314.3 Flow-control connection</h2>
+<p>A full receive buffer reduces the advertised TCP receive window.</p>
+<p>Eventually the receiver can advertise:</p>
+<div class="highlight"><pre><span></span><code>Window = 0
+</code></pre></div>
+<p>The sender pauses ordinary data transmission.</p>
+<hr />
+<h2 id="314-4-send-queue">314.4 Send queue</h2>
+<p>A send queue can contain bytes that:</p>
+<ul>
+<li>Have not yet been transmitted</li>
+<li>Were transmitted but not acknowledged</li>
+<li>Await retransmission</li>
+</ul>
+<p>Persistent growth can indicate:</p>
+<ul>
+<li>Slow or unreachable receiver</li>
+<li>Packet loss</li>
+<li>Receiver not reading</li>
+<li>Path congestion</li>
+<li>Application writing faster than network delivery</li>
+</ul>
+<hr />
+<h2 id="314-5-buffer-sizes-and-throughput">314.5 Buffer sizes and throughput</h2>
+<p>High-bandwidth, high-RTT connections may require enough buffering to maintain a large amount of data in flight.</p>
+<p>However, larger buffers can also increase memory use and queueing delay.</p>
+<p>The operating system commonly autotunes TCP buffers within configured limits.</p>
+<hr />
+<h2 id="314-6-inspect-with-ss">314.6 Inspect with <code>ss</code></h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-tin
+</code></pre></div>
+<p>Possible information includes:</p>
+<ul>
+<li>Send and receive queue sizes</li>
+<li>RTT estimates</li>
+<li>Congestion-control state</li>
+<li>Retransmission information</li>
+<li>Window scaling</li>
+<li>Bytes acknowledged</li>
+</ul>
+<p>Exact fields depend on kernel and tool versions.</p>
+<hr />
+<h2 id="questions_14">Questions</h2>
+<ol>
+<li>What does successful <code>send()</code> prove?</li>
+<li>Why can a peer application remain unaware of bytes already accepted by the sender's kernel?</li>
+<li>What causes a zero receive window?</li>
+<li>What can a growing send queue indicate?</li>
+<li>Why are very large buffers not always beneficial?</li>
+</ol>
+<hr />
+<h1 id="315-blocking-sockets">315. Blocking Sockets</h1>
+<h2 id="315-1-blocking-behavior">315.1 Blocking behavior</h2>
+<p>A blocking operation may wait until it can make progress.</p>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>accept() waits for a connection
+recv() waits for data or closure
+connect() waits for completion or failure
+send() waits for buffer space
+</code></pre></div>
+<hr />
+<h2 id="315-2-blocking-does-not-mean-infinite-waiting-in-every-case">315.2 Blocking does not mean infinite waiting in every case</h2>
+<p>An operation can return because of:</p>
+<ul>
+<li>Data</li>
+<li>Connection closure</li>
+<li>Network error</li>
+<li>Signal</li>
+<li>Configured timeout</li>
+<li>Process termination</li>
+</ul>
+<hr />
+<h2 id="315-3-simple-server-model">315.3 Simple server model</h2>
+<p>A basic server may process one connection at a time:</p>
+<div class="highlight"><pre><span></span><code>accept client
+read request
+generate response
+close client
+accept next client
+</code></pre></div>
+<p>If one client stalls, every later client waits.</p>
+<hr />
+<h2 id="315-4-concurrency-alternatives">315.4 Concurrency alternatives</h2>
+<p>Servers can handle multiple connections using:</p>
+<ul>
+<li>Multiple processes</li>
+<li>Multiple threads</li>
+<li>Event-driven nonblocking I/O</li>
+<li>Asynchronous runtimes</li>
+<li>Worker pools</li>
+</ul>
+<p>These are application architecture choices.</p>
+<hr />
+<h2 id="315-5-blocking-simplicity">315.5 Blocking simplicity</h2>
+<p>Blocking code is often easier to understand and appropriate for:</p>
+<ul>
+<li>Small tools</li>
+<li>Sequential protocols</li>
+<li>Low-concurrency services</li>
+<li>Labs</li>
+<li>Dedicated worker processes</li>
+</ul>
+<p>The main risk is uncontrolled waiting.</p>
+<hr />
+<h1 id="316-nonblocking-i-o-and-readiness">316. Nonblocking I/O and Readiness</h1>
+<h2 id="316-1-nonblocking-socket">316.1 Nonblocking socket</h2>
+<p>A nonblocking operation returns immediately when it cannot proceed.</p>
+<p>Instead of waiting, it reports a condition such as:</p>
+<div class="highlight"><pre><span></span><code>Try again later.
+</code></pre></div>
+<p>On Unix-like systems this is commonly represented by:</p>
+<div class="highlight"><pre><span></span><code>EAGAIN
+EWOULDBLOCK
+</code></pre></div>
+<hr />
+<h2 id="316-2-why-nonblocking-i-o-exists">316.2 Why nonblocking I/O exists</h2>
+<p>A single process can manage many sockets without one slow peer blocking all others.</p>
+<p>Conceptual event loop:</p>
+<div class="highlight"><pre><span></span><code>Ask kernel which sockets are ready
+        ↓
+Read ready sockets
+        ↓
+Write sockets with buffer space
+        ↓
+Process timers
+        ↓
+Repeat
+</code></pre></div>
+<hr />
+<h2 id="316-3-readiness-interfaces">316.3 Readiness interfaces</h2>
+<p>Linux and Unix-like systems provide mechanisms such as:</p>
+<div class="highlight"><pre><span></span><code>select
+poll
+epoll
+</code></pre></div>
+<p>They report readiness conditions.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>Socket readable
+Socket writable
+New connection ready
+Error or closure condition
+</code></pre></div>
+<hr />
+<h2 id="316-4-readable-does-not-always-mean-application-data">316.4 Readable does not always mean application data</h2>
+<p>A TCP socket can be reported readable because:</p>
+<ul>
+<li>Data is available.</li>
+<li>Peer performed orderly shutdown.</li>
+<li>An error is pending.</li>
+<li>Listening socket has an incoming connection ready.</li>
+</ul>
+<p>The application must still call the appropriate operation and inspect its result.</p>
+<hr />
+<h2 id="316-5-writable-does-not-mean-remote-success">316.5 Writable does not mean remote success</h2>
+<p>A connected socket being writable commonly means local send-buffer space exists.</p>
+<p>It does not mean:</p>
+<ul>
+<li>Peer application is healthy.</li>
+<li>Peer read prior data.</li>
+<li>Operation succeeded remotely.</li>
+</ul>
+<hr />
+<h2 id="316-6-nonblocking-connect">316.6 Nonblocking connect</h2>
+<p>A nonblocking <code>connect()</code> may initially report:</p>
+<div class="highlight"><pre><span></span><code>Operation in progress.
+</code></pre></div>
+<p>The application waits for socket readiness and then checks the connection result.</p>
+<p>Writability alone should be accompanied by checking the pending socket error.</p>
+<hr />
+<h2 id="questions_15">Questions</h2>
+<ol>
+<li>Why can nonblocking I/O support many simultaneous clients?</li>
+<li>What do <code>EAGAIN</code> and <code>EWOULDBLOCK</code> mean?</li>
+<li>Can a readable TCP socket indicate closure rather than data?</li>
+<li>Does writability prove that the peer application accepted data?</li>
+<li>Why must a nonblocking connection result be checked after readiness?</li>
+</ol>
+<hr />
+<h1 id="317-socket-timeouts">317. Socket Timeouts</h1>
+<h2 id="317-1-why-timeouts-are-necessary">317.1 Why timeouts are necessary</h2>
+<p>Networks can fail silently.</p>
+<p>Without a timeout, an application may wait indefinitely for:</p>
+<ul>
+<li>Connection completion</li>
+<li>Request bytes</li>
+<li>Response bytes</li>
+<li>UDP reply</li>
+<li>Application acknowledgement</li>
+</ul>
+<hr />
+<h2 id="317-2-connect-timeout">317.2 Connect timeout</h2>
+<p>An application may impose a shorter timeout than the operating system's default TCP retry duration.</p>
+<p>Example behavior:</p>
+<div class="highlight"><pre><span></span><code>Start connection
+Wait 5 seconds
+Cancel if not established
+</code></pre></div>
+<p>This is an application policy.</p>
+<hr />
+<h2 id="317-3-read-timeout">317.3 Read timeout</h2>
+<p>A read timeout limits how long the application waits for incoming data.</p>
+<p>It does not necessarily close the socket automatically in every API.</p>
+<p>The application decides whether to:</p>
+<ul>
+<li>Retry</li>
+<li>Close</li>
+<li>Send a protocol error</li>
+<li>Continue waiting</li>
+</ul>
+<hr />
+<h2 id="317-4-operation-timeout-versus-idle-timeout">317.4 Operation timeout versus idle timeout</h2>
+<h3 id="operation-timeout">Operation timeout</h3>
+<p>Limits one action.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>DNS query must complete within 2 seconds.
+</code></pre></div>
+<h3 id="idle-timeout">Idle timeout</h3>
+<p>Closes or expires a connection after no useful activity for a period.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Close HTTP keep-alive connection after 60 seconds idle.
+</code></pre></div>
+<hr />
+<h2 id="317-5-deadline">317.5 Deadline</h2>
+<p>A total deadline limits the complete operation.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Entire request must finish within 10 seconds.
+</code></pre></div>
+<p>This differs from resetting a five-second read timeout every time one byte arrives.</p>
+<hr />
+<h2 id="317-6-slow-drip-behavior">317.6 Slow-drip behavior</h2>
+<p>A peer may send one byte just before every read timeout.</p>
+<p>Per-read timeout never expires, but the total request takes an extremely long time.</p>
+<p>A total deadline prevents this.</p>
+<hr />
+<h2 id="questions_16">Questions</h2>
+<ol>
+<li>How does an application timeout differ from the TCP stack's retransmission timeout?</li>
+<li>What is the difference between idle timeout and operation deadline?</li>
+<li>Why can a per-read timeout fail to limit total request duration?</li>
+<li>Does every timeout automatically close the socket?</li>
+<li>Why are UDP applications especially dependent on explicit timeout logic?</li>
+</ol>
+<hr />
+<h1 id="318-connection-closure">318. Connection Closure</h1>
+<h2 id="318-1-orderly-tcp-shutdown">318.1 Orderly TCP shutdown</h2>
+<p>A process can indicate that it has finished sending.</p>
+<p>TCP uses FIN for orderly shutdown.</p>
+<p>One direction can close while the other remains open temporarily.</p>
+<hr />
+<h2 id="318-2-half-close">318.2 Half-close</h2>
+<p>Application A can finish sending but continue receiving.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>A → B direction:
+closed
+
+B → A direction:
+still open
+</code></pre></div>
+<p>This is called a half-closed connection.</p>
+<hr />
+<h2 id="318-3-shutdown">318.3 <code>shutdown()</code></h2>
+<p>A socket API can disable:</p>
+<ul>
+<li>Further sending</li>
+<li>Further receiving</li>
+<li>Both directions</li>
+</ul>
+<p>This differs from simply discarding every reference immediately.</p>
+<hr />
+<h2 id="318-4-recv-returns-zero">318.4 <code>recv()</code> returns zero</h2>
+<p>For a TCP socket, a zero-length result from <code>recv()</code> commonly means:</p>
+<div class="highlight"><pre><span></span><code>Peer performed orderly shutdown of its sending direction.
+</code></pre></div>
+<p>It does not mean:</p>
+<div class="highlight"><pre><span></span><code>No data happened to be available.
+</code></pre></div>
+<p>On a blocking socket, no available data would normally cause waiting.</p>
+<hr />
+<h2 id="318-5-reset">318.5 Reset</h2>
+<p>A TCP RST indicates abrupt termination.</p>
+<p>Possible causes:</p>
+<ul>
+<li>Application closed unexpectedly.</li>
+<li>Process crashed.</li>
+<li>Data arrived for nonexistent connection state.</li>
+<li>Listener absent.</li>
+<li>Protocol handling deliberately aborted.</li>
+</ul>
+<p>Unread buffered data may be lost to the application.</p>
+<hr />
+<h2 id="318-6-close-and-queued-data">318.6 <code>close()</code> and queued data</h2>
+<p>When an application closes a socket, the kernel may continue attempting to transmit queued data under ordinary TCP closure rules.</p>
+<p>Exact behavior can be affected by socket options and process termination conditions.</p>
+<hr />
+<h2 id="questions_17">Questions</h2>
+<ol>
+<li>What does a zero return from TCP <code>recv()</code> mean?</li>
+<li>How does FIN differ from RST?</li>
+<li>What is a half-closed connection?</li>
+<li>How does <code>shutdown()</code> differ conceptually from <code>close()</code>?</li>
+<li>Can the kernel continue protocol cleanup after the application calls <code>close()</code>?</li>
+</ol>
+<hr />
+<h1 id="319-tcp-socket-states-from-the-process-perspective">319. TCP Socket States from the Process Perspective</h1>
+<h2 id="319-1-listen">319.1 <code>LISTEN</code></h2>
+<p>A server waits for incoming TCP connections.</p>
+<div class="highlight"><pre><span></span><code>Local endpoint exists
+No fixed remote endpoint
+</code></pre></div>
+<hr />
+<h2 id="319-2-syn-sent">319.2 <code>SYN-SENT</code></h2>
+<p>A client sent SYN and awaits a suitable response.</p>
+<p>Possible reasons it persists:</p>
+<ul>
+<li>SYN lost</li>
+<li>SYN-ACK lost</li>
+<li>Destination silent</li>
+<li>Return path broken</li>
+</ul>
+<hr />
+<h2 id="319-3-syn-received">319.3 <code>SYN-RECEIVED</code></h2>
+<p>A host received SYN and sent SYN-ACK but has not completed the handshake.</p>
+<p>A large persistent number can indicate incomplete connection attempts or return-path problems.</p>
+<hr />
+<h2 id="319-4-established">319.4 <code>ESTABLISHED</code></h2>
+<p>The handshake completed.</p>
+<p>This does not prove application health.</p>
+<p>The process may be:</p>
+<ul>
+<li>Reading normally</li>
+<li>Blocked</li>
+<li>Deadlocked</li>
+<li>Waiting on another dependency</li>
+<li>Not reading at all</li>
+</ul>
+<hr />
+<h2 id="319-5-close-wait">319.5 <code>CLOSE-WAIT</code></h2>
+<p>The peer sent FIN.</p>
+<p>The local application has not yet fully closed its side.</p>
+<p>Persistent growth commonly suggests the application is failing to close sockets after peer shutdown.</p>
+<hr />
+<h2 id="319-6-fin-wait">319.6 <code>FIN-WAIT</code></h2>
+<p>The local side initiated orderly close and waits for further shutdown progress.</p>
+<hr />
+<h2 id="319-7-time-wait">319.7 <code>TIME-WAIT</code></h2>
+<p>The endpoint that actively closed may retain state temporarily to:</p>
+<ul>
+<li>Handle delayed duplicate segments</li>
+<li>Ensure final acknowledgements can be retransmitted</li>
+<li>Prevent immediate tuple confusion</li>
+</ul>
+<p>TIME-WAIT is normal.</p>
+<p>A large quantity may indicate high connection churn, but not necessarily a fault.</p>
+<hr />
+<h2 id="319-8-state-inspection">319.8 State inspection</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-tan
+</code></pre></div>
+<p>Selected states:</p>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-tan<span class="w"> </span>state<span class="w"> </span>syn-sent
+ss<span class="w"> </span>-tan<span class="w"> </span>state<span class="w"> </span>established
+ss<span class="w"> </span>-tan<span class="w"> </span>state<span class="w"> </span>close-wait
+ss<span class="w"> </span>-tan<span class="w"> </span>state<span class="w"> </span>time-wait
+</code></pre></div>
+<hr />
+<h2 id="questions_18">Questions</h2>
+<ol>
+<li>What does persistent <code>SYN-SENT</code> indicate?</li>
+<li>Does <code>ESTABLISHED</code> prove the server application is processing requests?</li>
+<li>What application behavior can cause many <code>CLOSE-WAIT</code> sockets?</li>
+<li>Why does <code>TIME-WAIT</code> exist?</li>
+<li>Which state represents a server waiting for new clients?</li>
+</ol>
+<hr />
+<h1 id="320-port-binding-conflicts">320. Port Binding Conflicts</h1>
+<h2 id="320-1-address-already-in-use">320.1 Address already in use</h2>
+<p>A server may fail with:</p>
+<div class="highlight"><pre><span></span><code>Address already in use
+</code></pre></div>
+<p>Possible causes:</p>
+<ul>
+<li>Another process already listens on the same endpoint.</li>
+<li>Previous listener still exists.</li>
+<li>Bind-address overlap occurs.</li>
+<li>Socket options do not permit the intended reuse.</li>
+<li>IPv4/IPv6 wildcard behavior conflicts.</li>
+</ul>
+<hr />
+<h2 id="320-2-identify-the-listener">320.2 Identify the listener</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-ltnp<span class="w"> </span><span class="s1">'sport = :8080'</span>
+</code></pre></div>
+<p>Alternative where installed:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>lsof<span class="w"> </span>-nP<span class="w"> </span>-iTCP:8080<span class="w"> </span>-sTCP:LISTEN
+</code></pre></div>
+<h3 id="safety">Safety</h3>
+<p>These commands expose process and network details but do not modify state.</p>
+<hr />
+<h2 id="320-3-specific-and-wildcard-conflict">320.3 Specific and wildcard conflict</h2>
+<p>Existing listener:</p>
+<div class="highlight"><pre><span></span><code>0.0.0.0:8080
+</code></pre></div>
+<p>New process attempts:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.20:8080
+</code></pre></div>
+<p>The wildcard listener may already cover that address, causing a conflict.</p>
+<p>Exact behavior depends on options and operating system.</p>
+<hr />
+<h2 id="320-4-tcp-and-udp-do-not-conflict-directly">320.4 TCP and UDP do not conflict directly</h2>
+<p>These can coexist:</p>
+<div class="highlight"><pre><span></span><code>TCP 0.0.0.0:8080
+UDP 0.0.0.0:8080
+</code></pre></div>
+<p>They belong to different protocol namespaces.</p>
+<hr />
+<h2 id="320-5-different-local-addresses">320.5 Different local addresses</h2>
+<p>Two processes may sometimes bind:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.20:8080
+198.51.100.20:8080
+</code></pre></div>
+<p>because the local IP addresses differ.</p>
+<p>They serve different local endpoints.</p>
+<hr />
+<h2 id="questions_19">Questions</h2>
+<ol>
+<li>Why can <code>0.0.0.0:8080</code> conflict with <code>192.0.2.20:8080</code>?</li>
+<li>Can TCP and UDP use port 8080 simultaneously?</li>
+<li>Which command identifies the process listening on a TCP port?</li>
+<li>Can separate processes listen on the same port number on different local addresses?</li>
+<li>Why must IPv4/IPv6 listener interaction be considered?</li>
+</ol>
+<hr />
+<h1 id="321-so-reuseaddr-mental-model">321. <code>SO_REUSEADDR</code> Mental Model</h1>
+<h2 id="321-1-why-restart-binding-can-fail">321.1 Why restart binding can fail</h2>
+<p>After a TCP server closes, previous connections may remain in protocol states such as TIME-WAIT.</p>
+<p>A rapidly restarted server may encounter binding restrictions depending on:</p>
+<ul>
+<li>Local endpoint</li>
+<li>Previous connection state</li>
+<li>Socket options</li>
+<li>Operating-system rules</li>
+</ul>
+<hr />
+<h2 id="321-2-purpose-of-address-reuse">321.2 Purpose of address reuse</h2>
+<p>The socket option commonly called:</p>
+<div class="highlight"><pre><span></span><code>SO_REUSEADDR
+</code></pre></div>
+<p>allows certain local-address reuse patterns that make server restart more practical.</p>
+<p>It does not simply mean:</p>
+<div class="highlight"><pre><span></span><code>Allow unlimited unrelated processes to share one port.
+</code></pre></div>
+<hr />
+<h2 id="321-3-port-sharing-distinction">321.3 Port-sharing distinction</h2>
+<p>Allowing several active server sockets to distribute incoming connections involves different semantics and, on some systems, another option such as:</p>
+<div class="highlight"><pre><span></span><code>SO_REUSEPORT
+</code></pre></div>
+<p>Behavior varies by platform.</p>
+<p>Do not confuse restart-friendly binding with load distribution.</p>
+<hr />
+<h2 id="321-4-security-and-correctness-caution">321.4 Security and correctness caution</h2>
+<p>Incorrect reuse assumptions can cause:</p>
+<ul>
+<li>Unexpected bind behavior</li>
+<li>Connections delivered to unintended process</li>
+<li>Platform-specific failures</li>
+<li>Confusion between wildcard and specific-address listeners</li>
+</ul>
+<p>Applications should use documented platform behavior.</p>
+<hr />
+<h2 id="questions_20">Questions</h2>
+<ol>
+<li>What problem does <code>SO_REUSEADDR</code> commonly help with?</li>
+<li>Does it automatically allow arbitrary active listeners to share a port?</li>
+<li>How does address reuse differ from listener load distribution?</li>
+<li>Why is socket-option behavior platform-dependent?</li>
+<li>Why should wildcard binds be considered when reusing addresses?</li>
+</ol>
+<hr />
+<h1 id="322-inspecting-sockets-with-ss">322. Inspecting Sockets with <code>ss</code></h1>
+<h2 id="322-1-list-listening-tcp-sockets">322.1 List listening TCP sockets</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-ltn
+</code></pre></div>
+<p>Flags:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-l</code></td>
+<td>Listening sockets</td>
+</tr>
+<tr>
+<td><code>-t</code></td>
+<td>TCP</td>
+</tr>
+<tr>
+<td><code>-n</code></td>
+<td>Numeric addresses and ports</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="322-2-list-listening-udp-sockets">322.2 List listening UDP sockets</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-lun
+</code></pre></div>
+<p>UDP sockets do not have TCP <code>LISTEN</code> state in the same sense, but <code>-l</code> shows bound server-style sockets.</p>
+<hr />
+<h2 id="322-3-show-process-information">322.3 Show process information</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-ltnp
+</code></pre></div>
+<p>The <code>-p</code> option shows process information where permission allows.</p>
+<hr />
+<h2 id="322-4-show-all-tcp-connections">322.4 Show all TCP connections</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-tan
+</code></pre></div>
+<p>This includes:</p>
+<ul>
+<li>Listening</li>
+<li>Established</li>
+<li>Closing</li>
+<li>Handshake states</li>
+</ul>
+<hr />
+<h2 id="322-5-filter-by-source-port">322.5 Filter by source port</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-ltn<span class="w"> </span><span class="s1">'sport = :8080'</span>
+</code></pre></div>
+<hr />
+<h2 id="322-6-filter-by-destination">322.6 Filter by destination</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-tn<span class="w"> </span><span class="s1">'dst 203.0.113.20'</span>
+</code></pre></div>
+<p>Filter syntax support and exact forms can vary; consult:</p>
+<div class="highlight"><pre><span></span><code>man<span class="w"> </span>ss
+</code></pre></div>
+<hr />
+<h2 id="322-7-extended-tcp-information">322.7 Extended TCP information</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-tin
+</code></pre></div>
+<p>Potential output includes:</p>
+<ul>
+<li>RTT</li>
+<li>Congestion-control algorithm</li>
+<li>Retransmissions</li>
+<li>Window scaling</li>
+<li>Send rate</li>
+<li>Delivery rate</li>
+<li>MSS</li>
+<li>Queues</li>
+</ul>
+<hr />
+<h2 id="322-8-show-socket-memory">322.8 Show socket memory</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-tmn
+</code></pre></div>
+<p>This can display socket-memory information.</p>
+<p>Interpretation depends on protocol and kernel version.</p>
+<hr />
+<h2 id="questions_21">Questions</h2>
+<ol>
+<li>Which command shows listening TCP sockets numerically?</li>
+<li>Why may process information require elevated privileges?</li>
+<li>Which option adds internal TCP details?</li>
+<li>How can one inspect sockets using local port 8080?</li>
+<li>Why can <code>ss</code> reveal more than a basic port-connectivity test?</li>
+</ol>
+<hr />
+<h1 id="323-inspecting-process-socket-ownership">323. Inspecting Process Socket Ownership</h1>
+<h2 id="323-1-lsof">323.1 <code>lsof</code></h2>
+<p>Where installed:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>lsof<span class="w"> </span>-nP<span class="w"> </span>-i
+</code></pre></div>
+<p>Flags:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-n</code></td>
+<td>Do not resolve hostnames</td>
+</tr>
+<tr>
+<td><code>-P</code></td>
+<td>Do not convert ports to service names</td>
+</tr>
+<tr>
+<td><code>-i</code></td>
+<td>Select network files</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="323-2-tcp-listener-filter">323.2 TCP listener filter</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>lsof<span class="w"> </span>-nP<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-iTCP:8080<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-sTCP:LISTEN
+</code></pre></div>
+<p>This can show:</p>
+<ul>
+<li>Process name</li>
+<li>PID</li>
+<li>User</li>
+<li>File descriptor</li>
+<li>Protocol</li>
+<li>Bound endpoint</li>
+</ul>
+<hr />
+<h2 id="323-3-process-descriptor-directory">323.3 Process descriptor directory</h2>
+<p>Linux exposes descriptors through:</p>
+<div class="highlight"><pre><span></span><code>/proc/PID/fd/
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>-l<span class="w"> </span>/proc/1234/fd
+</code></pre></div>
+<p>Socket descriptors appear as references such as:</p>
+<div class="highlight"><pre><span></span><code>socket:[123456]
+</code></pre></div>
+<p>The number identifies a kernel socket inode-like object used for correlation.</p>
+<hr />
+<h2 id="323-4-permission-limits">323.4 Permission limits</h2>
+<p>A user may be unable to inspect another process's descriptors.</p>
+<p>This is intentional process isolation.</p>
+<hr />
+<h2 id="323-5-deleted-process-versus-existing-socket">323.5 Deleted process versus existing socket</h2>
+<p>If a process exits, its descriptors are normally closed.</p>
+<p>However:</p>
+<ul>
+<li>Another process may share the socket.</li>
+<li>A supervisor may immediately restart the service.</li>
+<li>Kernel protocol state can remain after descriptor closure.</li>
+</ul>
+<p>Therefore a port can appear continuously occupied despite process turnover.</p>
+<hr />
+<h2 id="questions_22">Questions</h2>
+<ol>
+<li>What does <code>lsof -i</code> inspect?</li>
+<li>Why use <code>-nP</code> during troubleshooting?</li>
+<li>What does <code>socket:[123456]</code> represent?</li>
+<li>Why might one user not see another process's descriptors?</li>
+<li>How can a service restart make a port appear continuously active?</li>
+</ol>
+<hr />
+<h1 id="324-observing-network-system-calls-with-strace">324. Observing Network System Calls with <code>strace</code></h1>
+<h2 id="324-1-what-strace-does">324.1 What <code>strace</code> does</h2>
+<p>On Linux, <code>strace</code> observes system calls made by a process.</p>
+<p>For networking, it can reveal calls such as:</p>
+<div class="highlight"><pre><span></span><code>socket
+connect
+bind
+listen
+accept
+sendto
+recvfrom
+getsockopt
+close
+</code></pre></div>
+<hr />
+<h2 id="324-2-trace-a-new-command">324.2 Trace a new command</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>strace<span class="w"> </span>-e<span class="w"> </span><span class="nv">trace</span><span class="o">=</span>network<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>curl<span class="w"> </span>-I<span class="w"> </span>http://127.0.0.1:8000/
+</code></pre></div>
+<h3 id="what-it-does">What it does</h3>
+<p>Runs curl while displaying network-related system calls.</p>
+<p>Depending on curl behavior, DNS, Unix sockets, and multiple connection attempts may appear.</p>
+<hr />
+<h2 id="324-3-trace-socket-calls-and-descriptors">324.3 Trace socket calls and descriptors</h2>
+<div class="highlight"><pre><span></span><code>strace<span class="w"> </span>-f<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">trace</span><span class="o">=</span>network,desc<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>COMMAND
+</code></pre></div>
+<h3 id="flags">Flags</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-f</code></td>
+<td>Follow child processes</td>
+</tr>
+<tr>
+<td><code>-e trace=network,desc</code></td>
+<td>Limit to network and descriptor-related calls</td>
+</tr>
+</tbody>
+</table></div>
+<p>Output can be large.</p>
+<hr />
+<h2 id="324-4-example-connect-failure">324.4 Example connect failure</h2>
+<p>Conceptual output:</p>
+<div class="highlight"><pre><span></span><code>socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 3
+connect(3, 203.0.113.20:443, ...) = -1 ECONNREFUSED
+close(3) = 0
+</code></pre></div>
+<p>This proves:</p>
+<ul>
+<li>Socket creation succeeded.</li>
+<li>Application attempted the expected address.</li>
+<li>Kernel returned connection refusal.</li>
+</ul>
+<hr />
+<h2 id="324-5-example-nonblocking-connect">324.5 Example nonblocking connect</h2>
+<p>Conceptual output:</p>
+<div class="highlight"><pre><span></span><code>connect(...) = -1 EINPROGRESS
+</code></pre></div>
+<p>Later calls may use readiness polling and:</p>
+<div class="highlight"><pre><span></span><code>getsockopt(... SO_ERROR ...)
+</code></pre></div>
+<p>to obtain the final connection result.</p>
+<hr />
+<h2 id="324-6-safety-and-sensitivity">324.6 Safety and sensitivity</h2>
+<p><code>strace</code> can expose:</p>
+<ul>
+<li>File paths</li>
+<li>Hostnames</li>
+<li>Addresses</li>
+<li>Message contents</li>
+<li>Authentication-related data</li>
+<li>Process behavior</li>
+</ul>
+<p>Use only on authorized processes and review output before sharing.</p>
+<p>Attaching to an existing process may require elevated permission.</p>
+<hr />
+<h2 id="questions_23">Questions</h2>
+<ol>
+<li>Which layer does <code>strace</code> observe?</li>
+<li>What does <code>ECONNREFUSED</code> in a <code>connect()</code> result indicate?</li>
+<li>Why might a nonblocking connect return <code>EINPROGRESS</code>?</li>
+<li>Which later operation can obtain the final socket error?</li>
+<li>Why is <code>strace</code> output sensitive?</li>
+</ol>
+<hr />
+<h1 id="325-application-write-path-through-the-kernel">325. Application Write Path Through the Kernel</h1>
+<p>Assume an application sends 10,000 bytes over an established TCP socket.</p>
+<hr />
+<h2 id="325-1-application-call">325.1 Application call</h2>
+<p>The process calls:</p>
+<div class="highlight"><pre><span></span><code>send(fd, buffer, 10000)
+</code></pre></div>
+<hr />
+<h2 id="325-2-descriptor-lookup">325.2 Descriptor lookup</h2>
+<p>The kernel:</p>
+<ol>
+<li>Looks up the file descriptor.</li>
+<li>Confirms it refers to a writable TCP socket.</li>
+<li>Checks connection state and errors.</li>
+</ol>
+<hr />
+<h2 id="325-3-copy-or-reference-application-data">325.3 Copy or reference application data</h2>
+<p>The kernel transfers the application bytes into kernel-managed networking memory or establishes appropriate references depending on implementation.</p>
+<p>The application buffer can normally be reused after <code>send()</code> reports that bytes were accepted.</p>
+<hr />
+<h2 id="325-4-tcp-send-buffer">325.4 TCP send buffer</h2>
+<p>Bytes enter the socket's send queue.</p>
+<p>TCP assigns sequence-space positions.</p>
+<hr />
+<h2 id="325-5-segmentation">325.5 Segmentation</h2>
+<p>TCP divides the byte stream according to:</p>
+<ul>
+<li>MSS</li>
+<li>Congestion window</li>
+<li>Receive window</li>
+<li>Offload capabilities</li>
+<li>Available packets and timing</li>
+</ul>
+<p>A 10,000-byte write does not imply one 10,000-byte wire packet.</p>
+<hr />
+<h2 id="325-6-ip-processing">325.6 IP processing</h2>
+<p>For each resulting packet, the kernel:</p>
+<ol>
+<li>Adds IP header.</li>
+<li>Selects route.</li>
+<li>Chooses next hop.</li>
+<li>Applies relevant translation or policy where configured.</li>
+</ol>
+<hr />
+<h2 id="325-7-neighbor-and-link-processing">325.7 Neighbor and link processing</h2>
+<p>The kernel obtains the next-hop link-layer address.</p>
+<p>It then constructs or schedules link-layer frames through the selected interface.</p>
+<hr />
+<h2 id="325-8-driver-and-hardware">325.8 Driver and hardware</h2>
+<p>The network driver submits data to the network interface.</p>
+<p>Hardware may perform:</p>
+<ul>
+<li>Checksum offload</li>
+<li>Segmentation offload</li>
+<li>Queue scheduling</li>
+<li>Physical transmission</li>
+</ul>
+<hr />
+<h2 id="325-9-acknowledgement-processing">325.9 Acknowledgement processing</h2>
+<p>When acknowledgements return, TCP removes acknowledged bytes from the send queue and advances connection state.</p>
+<hr />
+<h2 id="325-10-write-path-diagram">325.10 Write-path diagram</h2>
+<div class="mermaid">flowchart TD
+    APP[Application send 10,000 bytes]
+    FD[File descriptor lookup]
+    SB[Socket send buffer]
+    TCP[TCP sequence and segmentation]
+    IP[IP route and headers]
+    NEIGH[Neighbor resolution]
+    LINK[Link-layer framing]
+    DRV[Driver and NIC]
+    NET[Network]
+
+    APP --&gt; FD --&gt; SB --&gt; TCP --&gt; IP --&gt; NEIGH --&gt; LINK --&gt; DRV --&gt; NET</div>
+<hr />
+<h2 id="questions_24">Questions</h2>
+<ol>
+<li>Does a successful 10,000-byte send create one network packet?</li>
+<li>Which factors control TCP segmentation?</li>
+<li>At what stage is the route selected?</li>
+<li>When are acknowledged bytes removed from the send queue?</li>
+<li>Why can local capture show packets before hardware offload is completed?</li>
+</ol>
+<hr />
+<h1 id="326-application-receive-path-through-the-kernel">326. Application Receive Path Through the Kernel</h1>
+<h2 id="326-1-frame-arrival">326.1 Frame arrival</h2>
+<p>The network interface receives a frame.</p>
+<p>It transfers packet data and metadata to the kernel.</p>
+<hr />
+<h2 id="326-2-link-layer-processing">326.2 Link-layer processing</h2>
+<p>The kernel determines whether the frame is relevant to:</p>
+<ul>
+<li>Local host</li>
+<li>Bridge</li>
+<li>VLAN</li>
+<li>Packet capture</li>
+<li>Another virtual network path</li>
+</ul>
+<p>It removes or interprets the link-layer header.</p>
+<hr />
+<h2 id="326-3-ip-processing">326.3 IP processing</h2>
+<p>The kernel:</p>
+<ol>
+<li>Validates IP header.</li>
+<li>Determines packet is local or forwarded.</li>
+<li>Handles fragmentation or related protocol processing.</li>
+<li>Identifies upper-layer protocol.</li>
+</ol>
+<hr />
+<h2 id="326-4-tcp-lookup">326.4 TCP lookup</h2>
+<p>TCP uses the packet's tuple to find the correct connection socket.</p>
+<p>If no suitable connection or listener exists, the kernel may send RST depending on the packet.</p>
+<hr />
+<h2 id="326-5-sequence-processing">326.5 Sequence processing</h2>
+<p>TCP:</p>
+<ul>
+<li>Validates sequence position</li>
+<li>Detects duplicates</li>
+<li>Reorders out-of-order data</li>
+<li>Updates acknowledgements</li>
+<li>Handles retransmission state</li>
+<li>Places contiguous bytes into receive queue</li>
+</ul>
+<hr />
+<h2 id="326-6-application-wakeup">326.6 Application wakeup</h2>
+<p>If the process is waiting in <code>recv()</code>:</p>
+<div class="highlight"><pre><span></span><code>Data becomes available
+        ↓
+Process is awakened
+</code></pre></div>
+<p>The scheduler eventually runs the process.</p>
+<hr />
+<h2 id="326-7-copy-to-application">326.7 Copy to application</h2>
+<p><code>recv()</code> copies available bytes into the application buffer and returns the number read.</p>
+<p>The application then applies its protocol parser.</p>
+<hr />
+<h2 id="326-8-receive-path-diagram">326.8 Receive-path diagram</h2>
+<div class="mermaid">flowchart TD
+    NIC[Network Interface]
+    LINK[Link-layer processing]
+    IP[IP local-delivery processing]
+    TCP[TCP tuple lookup and reassembly]
+    RB[Socket receive buffer]
+    WAKE[Wake waiting process]
+    RECV[Application recv]
+    PARSE[Application protocol parser]
+
+    NIC --&gt; LINK --&gt; IP --&gt; TCP --&gt; RB --&gt; WAKE --&gt; RECV --&gt; PARSE</div>
+<hr />
+<h2 id="questions_25">Questions</h2>
+<ol>
+<li>Which tuple is used to locate an established TCP socket?</li>
+<li>Where are out-of-order TCP segments held?</li>
+<li>Does the application receive Ethernet frames through normal <code>recv()</code>?</li>
+<li>Which component interprets the application protocol?</li>
+<li>Why can data be queued before the process runs?</li>
+</ol>
+<hr />
+<h1 id="327-practical-tcp-server-lab">327. Practical TCP Server Lab</h1>
+<p>This lab uses Python only as a convenient way to expose socket behavior.</p>
+<p>Run it on loopback.</p>
+<hr />
+<h2 id="327-1-create-the-server">327.1 Create the server</h2>
+<p>Save as:</p>
+<div class="highlight"><pre><span></span><code>tcp_server.py
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+
+<span class="n">HOST</span> <span class="o">=</span> <span class="s2">"127.0.0.1"</span>
+<span class="n">PORT</span> <span class="o">=</span> <span class="mi">9000</span>
+
+<span class="k">with</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SOCK_STREAM</span><span class="p">)</span> <span class="k">as</span> <span class="n">listener</span><span class="p">:</span>
+    <span class="n">listener</span><span class="o">.</span><span class="n">setsockopt</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">SOL_SOCKET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SO_REUSEADDR</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">listener</span><span class="o">.</span><span class="n">bind</span><span class="p">((</span><span class="n">HOST</span><span class="p">,</span> <span class="n">PORT</span><span class="p">))</span>
+    <span class="n">listener</span><span class="o">.</span><span class="n">listen</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Listening on </span><span class="si">{</span><span class="n">HOST</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">PORT</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">connection</span><span class="p">,</span> <span class="n">client_address</span> <span class="o">=</span> <span class="n">listener</span><span class="o">.</span><span class="n">accept</span><span class="p">()</span>
+
+    <span class="k">with</span> <span class="n">connection</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Accepted connection from </span><span class="si">{</span><span class="n">client_address</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="n">data</span> <span class="o">=</span> <span class="n">connection</span><span class="o">.</span><span class="n">recv</span><span class="p">(</span><span class="mi">4096</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Received </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="si">}</span><span class="s2"> bytes: </span><span class="si">{</span><span class="n">data</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="n">response</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">"server received your message</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="n">connection</span><span class="o">.</span><span class="n">sendall</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="327-2-code-interpretation">327.2 Code interpretation</h2>
+<div class="highlight"><pre><span></span><code><span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SOCK_STREAM</span><span class="p">)</span>
+</code></pre></div>
+<p>Creates an IPv4 TCP socket.</p>
+<div class="highlight"><pre><span></span><code><span class="n">listener</span><span class="o">.</span><span class="n">bind</span><span class="p">((</span><span class="n">HOST</span><span class="p">,</span> <span class="n">PORT</span><span class="p">))</span>
+</code></pre></div>
+<p>Binds to loopback TCP port 9000.</p>
+<div class="highlight"><pre><span></span><code><span class="n">listener</span><span class="o">.</span><span class="n">listen</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</code></pre></div>
+<p>Creates a listener with a requested backlog of 5.</p>
+<div class="highlight"><pre><span></span><code><span class="n">listener</span><span class="o">.</span><span class="n">accept</span><span class="p">()</span>
+</code></pre></div>
+<p>Waits for one completed connection and returns a new connected socket.</p>
+<div class="highlight"><pre><span></span><code><span class="n">connection</span><span class="o">.</span><span class="n">recv</span><span class="p">(</span><span class="mi">4096</span><span class="p">)</span>
+</code></pre></div>
+<p>Reads up to 4096 currently available stream bytes.</p>
+<div class="highlight"><pre><span></span><code><span class="n">connection</span><span class="o">.</span><span class="n">sendall</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+</code></pre></div>
+<p>Loops internally until all response bytes are queued or an error occurs.</p>
+<hr />
+<h2 id="327-3-start-the-server">327.3 Start the server</h2>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>tcp_server.py
+</code></pre></div>
+<p>Expected:</p>
+<div class="highlight"><pre><span></span><code>Listening on 127.0.0.1:9000
+</code></pre></div>
+<hr />
+<h2 id="327-4-inspect-listener">327.4 Inspect listener</h2>
+<p>In another terminal:</p>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-ltnp<span class="w"> </span><span class="s1">'sport = :9000'</span>
+</code></pre></div>
+<hr />
+<h2 id="327-5-start-capture">327.5 Start capture</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>lo<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-A<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'tcp port 9000'</span>
+</code></pre></div>
+<hr />
+<h2 id="327-6-connect-with-netcat">327.6 Connect with netcat</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">printf</span><span class="w"> </span><span class="s1">'hello from client\n'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>nc<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="m">9000</span>
+</code></pre></div>
+<p>Expected response:</p>
+<div class="highlight"><pre><span></span><code>server received your message
+</code></pre></div>
+<hr />
+<h2 id="327-7-observe-lifecycle">327.7 Observe lifecycle</h2>
+<p>Server output should show:</p>
+<div class="highlight"><pre><span></span><code>Accepted connection
+Received bytes
+</code></pre></div>
+<p>Capture should show:</p>
+<ol>
+<li>SYN</li>
+<li>SYN-ACK</li>
+<li>ACK</li>
+<li>Client data</li>
+<li>Server response</li>
+<li>FIN sequence</li>
+</ol>
+<hr />
+<h2 id="327-8-server-stops-after-one-client">327.8 Server stops after one client</h2>
+<p>The program accepts one connection, handles it, then exits because the outer socket context ends.</p>
+<p>A persistent server would loop around <code>accept()</code>.</p>
+<hr />
+<h2 id="327-9-safety">327.9 Safety</h2>
+<p>The server binds only to loopback.</p>
+<p>Do not change to <code>0.0.0.0</code> on an untrusted network without understanding the exposure.</p>
+<hr />
+<h2 id="review-questions">Review questions</h2>
+<ol>
+<li>Which variable refers to the listening socket?</li>
+<li>Which variable refers to the accepted connection?</li>
+<li>Why does <code>recv(4096)</code> not guarantee 4096 bytes?</li>
+<li>What does <code>sendall()</code> add beyond one <code>send()</code> call?</li>
+<li>Why does the listener disappear after the program exits?</li>
+</ol>
+<hr />
+<h1 id="328-practical-udp-socket-lab">328. Practical UDP Socket Lab</h1>
+<h2 id="328-1-udp-server">328.1 UDP server</h2>
+<p>Save as:</p>
+<div class="highlight"><pre><span></span><code>udp_server.py
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+
+<span class="n">HOST</span> <span class="o">=</span> <span class="s2">"127.0.0.1"</span>
+<span class="n">PORT</span> <span class="o">=</span> <span class="mi">9001</span>
+
+<span class="k">with</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SOCK_DGRAM</span><span class="p">)</span> <span class="k">as</span> <span class="n">sock</span><span class="p">:</span>
+    <span class="n">sock</span><span class="o">.</span><span class="n">bind</span><span class="p">((</span><span class="n">HOST</span><span class="p">,</span> <span class="n">PORT</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Listening for UDP datagrams on </span><span class="si">{</span><span class="n">HOST</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">PORT</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">data</span><span class="p">,</span> <span class="n">sender</span> <span class="o">=</span> <span class="n">sock</span><span class="o">.</span><span class="n">recvfrom</span><span class="p">(</span><span class="mi">4096</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Received </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="si">}</span><span class="s2"> bytes from </span><span class="si">{</span><span class="n">sender</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">data</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">sock</span><span class="o">.</span><span class="n">sendto</span><span class="p">(</span><span class="sa">b</span><span class="s2">"udp response</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">sender</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="328-2-udp-client">328.2 UDP client</h2>
+<p>Save as:</p>
+<div class="highlight"><pre><span></span><code>udp_client.py
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+
+<span class="n">SERVER</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"127.0.0.1"</span><span class="p">,</span> <span class="mi">9001</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SOCK_DGRAM</span><span class="p">)</span> <span class="k">as</span> <span class="n">sock</span><span class="p">:</span>
+    <span class="n">sock</span><span class="o">.</span><span class="n">settimeout</span><span class="p">(</span><span class="mf">3.0</span><span class="p">)</span>
+
+    <span class="n">sock</span><span class="o">.</span><span class="n">sendto</span><span class="p">(</span><span class="sa">b</span><span class="s2">"hello over udp</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">SERVER</span><span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">data</span><span class="p">,</span> <span class="n">sender</span> <span class="o">=</span> <span class="n">sock</span><span class="o">.</span><span class="n">recvfrom</span><span class="p">(</span><span class="mi">4096</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">TimeoutError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="s2">"No UDP response received before timeout"</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Received from </span><span class="si">{</span><span class="n">sender</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">data</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="328-3-start-the-server">328.3 Start the server</h2>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>udp_server.py
+</code></pre></div>
+<hr />
+<h2 id="328-4-inspect-bound-udp-socket">328.4 Inspect bound UDP socket</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-lunp<span class="w"> </span><span class="s1">'sport = :9001'</span>
+</code></pre></div>
+<hr />
+<h2 id="328-5-capture-traffic">328.5 Capture traffic</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>lo<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'udp port 9001 or icmp'</span>
+</code></pre></div>
+<hr />
+<h2 id="328-6-run-the-client">328.6 Run the client</h2>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>udp_client.py
+</code></pre></div>
+<p>Expected packet exchange:</p>
+<div class="highlight"><pre><span></span><code>Client ephemeral UDP port → 127.0.0.1:9001
+127.0.0.1:9001 → client ephemeral UDP port
+</code></pre></div>
+<p>No handshake occurs.</p>
+<hr />
+<h2 id="328-7-run-client-after-server-exits">328.7 Run client after server exits</h2>
+<p>The server handles one datagram and exits.</p>
+<p>Run the client again.</p>
+<p>Possible behavior on loopback:</p>
+<ul>
+<li>UDP datagram is sent.</li>
+<li>Kernel returns ICMP Port Unreachable.</li>
+<li>Client may receive a connection-related error or timeout depending on API behavior and timing.</li>
+</ul>
+<p>This differs from TCP connection refusal because UDP has no initial handshake.</p>
+<hr />
+<h2 id="review-questions_1">Review questions</h2>
+<ol>
+<li>Why does the server use <code>recvfrom()</code> rather than <code>accept()</code>?</li>
+<li>Which endpoint does the server use for its reply?</li>
+<li>Why does the client set an explicit timeout?</li>
+<li>How can ICMP Port Unreachable affect the client?</li>
+<li>Which packet proves that the UDP server responded?</li>
+</ol>
+<hr />
+<h1 id="329-socket-failure-scenarios">329. Socket Failure Scenarios</h1>
+<h2 id="329-1-bind-to-nonexistent-local-address">329.1 Bind to nonexistent local address</h2>
+<p>Application attempts:</p>
+<div class="highlight"><pre><span></span><code>bind 192.0.2.99:8080
+</code></pre></div>
+<p>but the host does not own <code>192.0.2.99</code>.</p>
+<p>Likely result:</p>
+<div class="highlight"><pre><span></span><code>Cannot assign requested address
+</code></pre></div>
+<p>Inspect:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>address
+</code></pre></div>
+<hr />
+<h2 id="329-2-bind-to-occupied-endpoint">329.2 Bind to occupied endpoint</h2>
+<p>Another process already listens on:</p>
+<div class="highlight"><pre><span></span><code>0.0.0.0:8080
+</code></pre></div>
+<p>New bind fails with an address-in-use error.</p>
+<p>Inspect:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-ltnp<span class="w"> </span><span class="s1">'sport = :8080'</span>
+</code></pre></div>
+<hr />
+<h2 id="329-3-listener-bound-only-to-loopback">329.3 Listener bound only to loopback</h2>
+<p>Server state:</p>
+<div class="highlight"><pre><span></span><code>127.0.0.1:8080
+</code></pre></div>
+<p>Local request succeeds.</p>
+<p>Remote request times out or is refused because no matching external listener exists.</p>
+<hr />
+<h2 id="329-4-ipv4-listener-only">329.4 IPv4 listener only</h2>
+<p>Server listens on:</p>
+<div class="highlight"><pre><span></span><code>0.0.0.0:8080
+</code></pre></div>
+<p>IPv4 succeeds.</p>
+<p>IPv6 connection to:</p>
+<div class="highlight"><pre><span></span><code>[2001:db8::20]:8080
+</code></pre></div>
+<p>fails.</p>
+<p>Inspect separate families.</p>
+<hr />
+<h2 id="329-5-accept-loop-blocked-by-one-client">329.5 Accept loop blocked by one client</h2>
+<p>Single-threaded server:</p>
+<ol>
+<li>Accepts Client A.</li>
+<li>Waits indefinitely for Client A's request.</li>
+<li>Does not return to <code>accept()</code>.</li>
+<li>Other completed clients wait in queue.</li>
+<li>Queue eventually fills.</li>
+</ol>
+<p>The TCP listener may still appear active.</p>
+<hr />
+<h2 id="329-6-application-does-not-read">329.6 Application does not read</h2>
+<p>Peer sends data.</p>
+<p>Receive queue grows.</p>
+<p>TCP advertised window shrinks.</p>
+<p>Eventually:</p>
+<div class="highlight"><pre><span></span><code>Window = 0
+</code></pre></div>
+<p>The network is delivering correctly, but the application is not consuming bytes.</p>
+<hr />
+<h2 id="329-7-application-does-not-close">329.7 Application does not close</h2>
+<p>Peer closes.</p>
+<p>Local sockets accumulate in:</p>
+<div class="highlight"><pre><span></span><code>CLOSE-WAIT
+</code></pre></div>
+<p>The application must close its descriptors.</p>
+<hr />
+<h2 id="329-8-descriptor-exhaustion">329.8 Descriptor exhaustion</h2>
+<p>Server reaches open-file limit.</p>
+<p>Possible symptoms:</p>
+<ul>
+<li><code>accept()</code> fails.</li>
+<li>New client handling fails.</li>
+<li>Logs report too many open files.</li>
+<li>Existing connections continue.</li>
+</ul>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">ulimit</span><span class="w"> </span>-n
+</code></pre></div>
+<p>and process descriptor use.</p>
+<hr />
+<h2 id="329-9-udp-receive-buffer-too-small">329.9 UDP receive buffer too small</h2>
+<p>Large datagram arrives.</p>
+<p>Application provides a smaller buffer.</p>
+<p>Payload is truncated.</p>
+<p>Retrying <code>recvfrom()</code> does not retrieve the remainder of the original datagram.</p>
+<hr />
+<h2 id="329-10-udp-server-not-present">329.10 UDP server not present</h2>
+<p>Client sends datagram.</p>
+<p>Possible outcomes:</p>
+<ul>
+<li>ICMP Port Unreachable</li>
+<li>Local error</li>
+<li>Timeout</li>
+<li>Silent discard</li>
+</ul>
+<p>No universal connection-refused handshake exists.</p>
+<hr />
+<h2 id="329-11-partial-protocol-message">329.11 Partial protocol message</h2>
+<p>TCP server calls:</p>
+<div class="highlight"><pre><span></span><code>recv(4096)
+</code></pre></div>
+<p>and assumes one complete request arrived.</p>
+<p>Only half the request is available.</p>
+<p>Server parses prematurely and returns an error.</p>
+<p>The defect is in application framing logic.</p>
+<hr />
+<h2 id="329-12-send-success-followed-by-remote-failure">329.12 Send success followed by remote failure</h2>
+<p>Application sends request successfully.</p>
+<p>Peer later resets or returns an application error.</p>
+<p>Initial <code>send()</code> success only proved local kernel acceptance.</p>
+<hr />
+<h2 id="questions_26">Questions</h2>
+<ol>
+<li>Which error suggests binding to an address the host does not own?</li>
+<li>Why can a listening server still fail new clients under queue saturation?</li>
+<li>What does many <code>CLOSE-WAIT</code> sockets usually indicate?</li>
+<li>Why does one UDP receive not permit retrieving a truncated remainder later?</li>
+<li>Why does successful <code>send()</code> not prove remote operation success?</li>
+<li>How can incorrect TCP framing appear as a network failure?</li>
+</ol>
+<hr />
+<h1 id="330-socket-troubleshooting-workflow">330. Socket Troubleshooting Workflow</h1>
+<p>Assume an application should listen on:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.20:8080
+</code></pre></div>
+<p>but clients cannot connect.</p>
+<hr />
+<h2 id="step-1-confirm-process-exists">Step 1: Confirm process exists</h2>
+<div class="highlight"><pre><span></span><code>ps<span class="w"> </span>-ef<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'[a]pplication-name'</span>
+</code></pre></div>
+<p>Use a process-specific command where possible.</p>
+<hr />
+<h2 id="step-2-confirm-listener">Step 2: Confirm listener</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-ltnp<span class="w"> </span><span class="s1">'sport = :8080'</span>
+</code></pre></div>
+<p>Classify:</p>
+<h3 id="no-listener_1">No listener</h3>
+<p>Application did not bind or exited.</p>
+<h3 id="127-0-0-1-8080"><code>127.0.0.1:8080</code></h3>
+<p>Loopback-only binding.</p>
+<h3 id="192-0-2-20-8080"><code>192.0.2.20:8080</code></h3>
+<p>Specific external binding.</p>
+<h3 id="0-0-0-0-8080"><code>0.0.0.0:8080</code></h3>
+<p>IPv4 wildcard binding.</p>
+<h3 id="8080"><code>[::]:8080</code></h3>
+<p>IPv6 wildcard, with platform-dependent IPv4 behavior.</p>
+<hr />
+<h2 id="step-3-confirm-address-exists">Step 3: Confirm address exists</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>address<span class="w"> </span>show
+</code></pre></div>
+<p>The bound specific address must belong to the host.</p>
+<hr />
+<h2 id="step-4-test-loopback-path">Step 4: Test loopback path</h2>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-vz<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="m">8080</span>
+</code></pre></div>
+<p>This works only if the listener covers loopback.</p>
+<hr />
+<h2 id="step-5-test-interface-address-locally">Step 5: Test interface address locally</h2>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-vz<span class="w"> </span><span class="m">192</span>.0.2.20<span class="w"> </span><span class="m">8080</span>
+</code></pre></div>
+<p>This tests the local IP and listener lookup without the remote network path.</p>
+<hr />
+<h2 id="step-6-test-remotely">Step 6: Test remotely</h2>
+<p>From an authorized remote host:</p>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-vz<span class="w"> </span><span class="m">192</span>.0.2.20<span class="w"> </span><span class="m">8080</span>
+</code></pre></div>
+<hr />
+<h2 id="step-7-capture-on-server">Step 7: Capture on server</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>any<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'tcp port 8080'</span>
+</code></pre></div>
+<p>Interpret:</p>
+<ul>
+<li>No SYN arrives: failure before server.</li>
+<li>SYN arrives, RST leaves: no matching listener.</li>
+<li>SYN arrives, SYN-ACK leaves: listener and TCP stack responded.</li>
+<li>Handshake completes, no application data handled: inspect application.</li>
+</ul>
+<hr />
+<h2 id="step-8-inspect-queues-and-states">Step 8: Inspect queues and states</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-tan<span class="w"> </span><span class="s1">'sport = :8080'</span>
+</code></pre></div>
+<p>Look for:</p>
+<ul>
+<li><code>SYN-RECEIVED</code></li>
+<li><code>ESTABLISHED</code></li>
+<li><code>CLOSE-WAIT</code></li>
+<li>Listener queue growth</li>
+</ul>
+<hr />
+<h2 id="step-9-trace-system-calls">Step 9: Trace system calls</h2>
+<p>For a controlled foreground start:</p>
+<div class="highlight"><pre><span></span><code>strace<span class="w"> </span>-f<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">trace</span><span class="o">=</span>network,desc<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>APPLICATION_COMMAND
+</code></pre></div>
+<p>Look for:</p>
+<div class="highlight"><pre><span></span><code>bind failure
+listen success
+accept failure
+descriptor exhaustion
+read or write error
+</code></pre></div>
+<hr />
+<h2 id="step-10-inspect-logs">Step 10: Inspect logs</h2>
+<p>Correlate exact timestamp and client endpoint.</p>
+<hr />
+<h1 id="331-tcp-and-udp-socket-comparison">331. TCP and UDP Socket Comparison</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>TCP socket</th>
+<th>UDP socket</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Service setup</td>
+<td><code>bind</code>, <code>listen</code>, <code>accept</code></td>
+<td><code>bind</code>, <code>recvfrom</code></td>
+</tr>
+<tr>
+<td>Connection handshake</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Data model</td>
+<td>Byte stream</td>
+<td>Datagrams</td>
+</tr>
+<tr>
+<td>Message boundaries</td>
+<td>Not preserved</td>
+<td>Preserved</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>In transport</td>
+<td>Application-dependent</td>
+</tr>
+<tr>
+<td>Ordering</td>
+<td>Guaranteed for delivered stream bytes</td>
+<td>Not guaranteed</td>
+</tr>
+<tr>
+<td>Peer identity</td>
+<td>Fixed per connected socket</td>
+<td>Returned per datagram or fixed by UDP connect</td>
+</tr>
+<tr>
+<td>Closure</td>
+<td>FIN/RST states</td>
+<td>No transport close exchange</td>
+</tr>
+<tr>
+<td>Timeout needs</td>
+<td>Still important</td>
+<td>Essential for request-response</td>
+</tr>
+<tr>
+<td>Queue behavior</td>
+<td>Stream send/receive queues</td>
+<td>Datagram queues</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="332-common-socket-misconceptions">332. Common Socket Misconceptions</h1>
+<h2 id="misconception-1-a-port-belongs-permanently-to-one-application">Misconception 1: A port belongs permanently to one application</h2>
+<p>Ports are bound by sockets and can be reused after socket state and rules permit.</p>
+<hr />
+<h2 id="misconception-2-one-server-port-supports-only-one-client">Misconception 2: One server port supports only one client</h2>
+<p>Accepted TCP sockets are distinguished by complete endpoint tuples.</p>
+<hr />
+<h2 id="misconception-3-one-send-produces-one-tcp-packet">Misconception 3: One <code>send()</code> produces one TCP packet</h2>
+<p>TCP segmentation and buffering are independent of application write calls.</p>
+<hr />
+<h2 id="misconception-4-one-recv-returns-one-complete-message">Misconception 4: One <code>recv()</code> returns one complete message</h2>
+<p>TCP does not preserve message boundaries.</p>
+<hr />
+<h2 id="misconception-5-successful-send-means-the-peer-processed-the-request">Misconception 5: Successful <code>send()</code> means the peer processed the request</h2>
+<p>It usually means only that the local kernel accepted the bytes.</p>
+<hr />
+<h2 id="misconception-6-udp-connect-establishes-a-network-session">Misconception 6: UDP <code>connect()</code> establishes a network session</h2>
+<p>It records peer state locally without a handshake.</p>
+<hr />
+<h2 id="misconception-7-0-0-0-0-is-an-address-clients-should-connect-to">Misconception 7: <code>0.0.0.0</code> is an address clients should connect to</h2>
+<p>It is commonly a wildcard bind representation, not a remote destination address.</p>
+<hr />
+<h2 id="misconception-8-established-means-the-application-is-healthy">Misconception 8: <code>ESTABLISHED</code> means the application is healthy</h2>
+<p>It means the TCP handshake completed.</p>
+<hr />
+<h2 id="misconception-9-time-wait-is-always-a-failure">Misconception 9: TIME-WAIT is always a failure</h2>
+<p>It is a normal TCP correctness mechanism.</p>
+<hr />
+<h2 id="misconception-10-a-listener-on-always-guarantees-ipv4-access">Misconception 10: A listener on <code>[::]</code> always guarantees IPv4 access</h2>
+<p>Dual-stack behavior depends on socket options and operating system.</p>
+<hr />
+<h1 id="333-integrated-socket-data-flow">333. Integrated Socket Data Flow</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Client process:
+192.0.2.10
+
+Server:
+203.0.113.20:443
+</code></pre></div>
+<hr />
+<h2 id="stage-1-resolver">Stage 1: Resolver</h2>
+<p>Client calls:</p>
+<div class="highlight"><pre><span></span><code>getaddrinfo("www.example.com", "443")
+</code></pre></div>
+<p>Result:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:443
+</code></pre></div>
+<hr />
+<h2 id="stage-2-socket-creation">Stage 2: Socket creation</h2>
+<p>Client creates:</p>
+<div class="highlight"><pre><span></span><code>AF_INET
+SOCK_STREAM
+TCP
+</code></pre></div>
+<p>Kernel returns file descriptor:</p>
+<div class="highlight"><pre><span></span><code>3
+</code></pre></div>
+<hr />
+<h2 id="stage-3-connect">Stage 3: Connect</h2>
+<p>Application calls:</p>
+<div class="highlight"><pre><span></span><code>connect(3, 203.0.113.20:443)
+</code></pre></div>
+<p>Kernel chooses:</p>
+<div class="highlight"><pre><span></span><code>Source IP:
+192.0.2.10
+
+Source port:
+49152
+</code></pre></div>
+<hr />
+<h2 id="stage-4-routing-and-handshake">Stage 4: Routing and handshake</h2>
+<p>Kernel:</p>
+<ol>
+<li>Selects default route.</li>
+<li>Resolves gateway MAC.</li>
+<li>Sends SYN.</li>
+<li>Receives SYN-ACK.</li>
+<li>Sends ACK.</li>
+<li>Marks socket established.</li>
+</ol>
+<hr />
+<h2 id="stage-5-application-write">Stage 5: Application write</h2>
+<p>Application sends an HTTP request.</p>
+<p>Bytes enter the socket send buffer.</p>
+<p>TCP divides and transmits them.</p>
+<hr />
+<h2 id="stage-6-server-listener">Stage 6: Server listener</h2>
+<p>Server kernel matches the SYN to its listener:</p>
+<div class="highlight"><pre><span></span><code>0.0.0.0:443
+</code></pre></div>
+<p>It completes the handshake and queues the connection.</p>
+<hr />
+<h2 id="stage-7-server-accept">Stage 7: Server accept</h2>
+<p>Server application calls:</p>
+<div class="highlight"><pre><span></span><code>accept()
+</code></pre></div>
+<p>and receives a connected descriptor for:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:443 ↔ 192.0.2.10:49152
+</code></pre></div>
+<hr />
+<h2 id="stage-8-server-read">Stage 8: Server read</h2>
+<p>Request bytes enter the server receive buffer.</p>
+<p>The application reads and parses them.</p>
+<hr />
+<h2 id="stage-9-response">Stage 9: Response</h2>
+<p>Server writes response bytes.</p>
+<p>Its kernel performs TCP transmission.</p>
+<p>Client kernel reassembles them and wakes the waiting process.</p>
+<hr />
+<h2 id="stage-10-closure">Stage 10: Closure</h2>
+<p>One side sends FIN.</p>
+<p>The other reads until <code>recv()</code> returns zero, then closes its side.</p>
+<p>Protocol states eventually disappear.</p>
+<hr />
+<h2 id="complete-diagram">Complete diagram</h2>
+<div class="mermaid">sequenceDiagram
+    participant CA as Client Application
+    participant CK as Client Kernel
+    participant NET as Network
+    participant SK as Server Kernel
+    participant SA as Server Application
+
+    SA-&gt;&gt;SK: socket, bind, listen, accept
+    CA-&gt;&gt;CK: getaddrinfo, socket, connect
+    CK-&gt;&gt;NET: SYN
+    NET-&gt;&gt;SK: SYN
+    SK--&gt;&gt;NET: SYN-ACK
+    NET--&gt;&gt;CK: SYN-ACK
+    CK-&gt;&gt;NET: ACK
+    NET-&gt;&gt;SK: ACK
+    SK--&gt;&gt;SA: accept returns
+
+    CA-&gt;&gt;CK: send request bytes
+    CK-&gt;&gt;NET: TCP segments
+    NET-&gt;&gt;SK: TCP segments
+    SK--&gt;&gt;SA: recv returns request bytes
+
+    SA-&gt;&gt;SK: send response bytes
+    SK-&gt;&gt;NET: TCP segments
+    NET-&gt;&gt;CK: TCP segments
+    CK--&gt;&gt;CA: recv returns response bytes
+
+    CA-&gt;&gt;CK: close
+    CK-&gt;&gt;NET: FIN
+    NET-&gt;&gt;SK: FIN
+    SK--&gt;&gt;SA: recv returns zero</div>
+<hr />
+<h1 id="334-part-review-questions">334. Part Review Questions</h1>
+<ol>
+<li>
+<p>Define a socket without calling it a port.</p>
+</li>
+<li>
+<p>How does a file descriptor relate to a socket?</p>
+</li>
+<li>
+<p>Distinguish:</p>
+</li>
+</ol>
+<ul>
+<li>Address family</li>
+<li>Socket type</li>
+<li>Transport protocol</li>
+</ul>
+<ol start="4">
+<li>
+<p>Which tuple identifies a TCP connection?</p>
+</li>
+<li>
+<p>Why can one listening port support thousands of clients?</p>
+</li>
+<li>
+<p>What does <code>socket()</code> create?</p>
+</li>
+<li>
+<p>What does <code>bind()</code> establish?</p>
+</li>
+<li>
+<p>What does <code>listen()</code> change?</p>
+</li>
+<li>
+<p>What does <code>accept()</code> return?</p>
+</li>
+<li>
+<p>Why does the accepted socket not replace the listener?</p>
+</li>
+<li>
+<p>Can the TCP handshake complete while the application has not yet called <code>accept()</code> successfully?</p>
+</li>
+<li>
+<p>What is the listener backlog?</p>
+</li>
+<li>
+<p>Why does backlog size not equal worker count?</p>
+</li>
+<li>
+<p>What kernel operations occur during <code>connect()</code>?</p>
+</li>
+<li>
+<p>How is a client's ephemeral port commonly selected?</p>
+</li>
+<li>
+<p>What packet produces an immediate TCP connection refusal?</p>
+</li>
+<li>
+<p>Why can a silent connection failure take much longer than refusal?</p>
+</li>
+<li>
+<p>How does <code>getaddrinfo()</code> differ from a direct DNS query?</p>
+</li>
+<li>
+<p>Why does <code>getaddrinfo()</code> return several candidates?</p>
+</li>
+<li>
+<p>What does binding to <code>0.0.0.0</code> mean?</p>
+</li>
+<li>
+<p>Why is a service bound to <code>127.0.0.1</code> not remotely reachable?</p>
+</li>
+<li>
+<p>What does <code>IPV6_V6ONLY</code> control?</p>
+</li>
+<li>
+<p>Why can <code>[::]:8080</code> behave differently across operating systems?</p>
+</li>
+<li>
+<p>Why does a UDP server not call <code>listen()</code> or <code>accept()</code>?</p>
+</li>
+<li>
+<p>How does UDP preserve message boundaries?</p>
+</li>
+<li>
+<p>What happens when a UDP receive buffer is smaller than the datagram?</p>
+</li>
+<li>
+<p>Why can two TCP <code>send()</code> calls become one <code>recv()</code> result?</p>
+</li>
+<li>
+<p>Why can one send become many receives?</p>
+</li>
+<li>
+<p>What does successful <code>send()</code> prove?</p>
+</li>
+<li>
+<p>What causes a TCP zero window?</p>
+</li>
+<li>
+<p>How can an application cause a growing receive queue?</p>
+</li>
+<li>
+<p>How can an unreachable peer cause a growing send queue?</p>
+</li>
+<li>
+<p>Distinguish blocking and nonblocking sockets.</p>
+</li>
+<li>
+<p>What does <code>EAGAIN</code> mean?</p>
+</li>
+<li>
+<p>Why can a readable socket indicate closure?</p>
+</li>
+<li>
+<p>Why does writable not prove remote application success?</p>
+</li>
+<li>
+<p>Distinguish:</p>
+</li>
+</ol>
+<ul>
+<li>Connect timeout</li>
+<li>Read timeout</li>
+<li>Idle timeout</li>
+<li>Total deadline</li>
+</ul>
+<ol start="38">
+<li>
+<p>What does TCP <code>recv()</code> returning zero mean?</p>
+</li>
+<li>
+<p>How does FIN differ from RST?</p>
+</li>
+<li>
+<p>What is a half-close?</p>
+</li>
+<li>
+<p>What does persistent <code>CLOSE-WAIT</code> usually indicate?</p>
+</li>
+<li>
+<p>Why does <code>TIME-WAIT</code> exist?</p>
+</li>
+<li>
+<p>How can file-descriptor exhaustion affect a server?</p>
+</li>
+<li>
+<p>Which commands can identify the process owning port 8080?</p>
+</li>
+<li>
+<p>What does <code>strace</code> reveal that packet capture does not?</p>
+</li>
+<li>
+<p>Trace 10,000 application bytes from <code>send()</code> to the network interface.</p>
+</li>
+<li>
+<p>Trace one incoming TCP segment from the network interface to <code>recv()</code>.</p>
+</li>
+<li>
+<p>Diagnose:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Listener exists on 127.0.0.1:8080.
+Local client succeeds.
+Remote client times out.
+</code></pre></div>
+<ol start="49">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>TCP state is ESTABLISHED.
+Receive queue grows.
+Advertised window becomes zero.
+</code></pre></div>
+<ol start="50">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Server has hundreds of CLOSE-WAIT sockets.
+New accepts eventually fail with too many open files.
+</code></pre></div>
+<ol start="51">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>UDP client sends successfully.
+No server is bound.
+Client waits forever because no timeout was configured.
+</code></pre></div>
+<ol start="52">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Server assumes one recv() contains one complete request.
+Large requests fail intermittently.
+</code></pre></div>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Part 13 — Bridges, VLANs, and Linux Virtual Networking</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+          <a class="pager-card next" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+  <script type="module">
+    try {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          darkMode: true,
+          background: '#0d0d0d',
+          primaryColor: '#1a1a1a',
+          primaryTextColor: '#f4f4f4',
+          primaryBorderColor: '#454545',
+          lineColor: '#a1a1aa',
+          secondaryColor: '#161616',
+          tertiaryColor: '#121212',
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '14px'
+        }
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+      if (window.ekbEnhanceDiagrams) window.ekbEnhanceDiagrams();
+    } catch (_) {}
+  </script>
+</body>
+</html>

@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Sessions, Cookies, and Tokens | Chapter IV: Authentication &amp; Authorization">
+  <title>Sessions, Cookies, and Tokens | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch04-07-sessions-cookies-and-tokens.html" data-article-title="Sessions, Cookies, and Tokens" data-chapter-numeral="Chapter IV" data-chapter-title="Authentication &amp; Authorization">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter IV</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch04-07-sessions-cookies-and-tokens.html" aria-current="page">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-4">Chapter IV: Authentication &amp; Authorization</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="7-sessions-cookies-and-tokens">7. Sessions, Cookies, and Tokens</h1>
+<p>Initial authentication answers:</p>
+<div class="highlight"><pre><span></span><code>Did the subject successfully prove an identity?
+</code></pre></div>
+<p>A session or token allows later requests to reuse that result without resending the original password, passkey assertion, or MFA code.</p>
+<p>The central transition is:</p>
+<div class="highlight"><pre><span></span><code>Authentication event
+→ authenticated security context
+→ reusable request credential
+</code></pre></div>
+<hr />
+<h2 id="7-1-why-sessions-exist">7.1 Why sessions exist</h2>
+<p>HTTP is fundamentally request-response oriented.</p>
+<p>A request does not automatically inherit identity from a previous request.</p>
+<p>Without a session mechanism:</p>
+<div class="highlight"><pre><span></span><code>Request 1: Alice logs in
+Request 2: server sees an unrelated request
+Request 3: server sees another unrelated request
+</code></pre></div>
+<p>The server needs a way to associate later requests with Alice’s successful login.</p>
+<p>A session provides that continuity.</p>
+<div class="mermaid">sequenceDiagram
+    actor Alice
+    participant Browser
+    participant App
+    participant SessionStore
+
+    Alice-&gt;&gt;Browser: Enter credentials
+    Browser-&gt;&gt;App: Login request
+    App-&gt;&gt;App: Verify credentials
+    App-&gt;&gt;SessionStore: Create session for Alice
+    App--&gt;&gt;Browser: Return session credential
+
+    Browser-&gt;&gt;App: Request + session credential
+    App-&gt;&gt;SessionStore: Resolve session
+    SessionStore--&gt;&gt;App: Alice's security context
+    App--&gt;&gt;Browser: Authenticated response</div>
+<hr />
+<h2 id="7-2-session-versus-session-credential">7.2 Session versus session credential</h2>
+<p>These are related but distinct.</p>
+<h3 id="session">Session</h3>
+<p>Server-side or logically maintained authentication state.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"session_id_hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sha256:..."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"subject_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-07-31T09:16:12Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"idle_expiry"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-07-31T09:46:12Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"absolute_expiry"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-07-31T17:16:12Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"authentication_methods"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"password"</span><span class="p">,</span><span class="w"> </span><span class="s2">"totp"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"active"</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="session-credential">Session credential</h3>
+<p>The value presented by the client to identify or prove possession of the session.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>session_id=s_E5f8m4...
+</code></pre></div>
+<p>The client usually holds the session credential.</p>
+<p>The server holds the associated session state.</p>
+<blockquote>
+<p>Stealing the session credential may be enough to impersonate the user even if the attacker does not know the original password.</p>
+</blockquote>
+<hr />
+<h2 id="7-3-opaque-session-identifiers">7.3 Opaque session identifiers</h2>
+<p>An opaque session identifier is a random value with no client-visible meaning.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>s_W7G6vH2qfC8n...
+</code></pre></div>
+<p>The client cannot decode the identity or permissions from it.</p>
+<p>The server uses it as a lookup key.</p>
+<div class="mermaid">flowchart LR
+    C[Client]
+    ID[Opaque session ID]
+    S[(Session Store)]
+    CTX[Security Context]
+
+    C --&gt;|Cookie| ID
+    ID --&gt;|Lookup| S
+    S --&gt; CTX</div>
+<h3 id="advantages">Advantages</h3>
+<ul>
+<li>Easy central revocation</li>
+<li>Session data can change immediately</li>
+<li>Small client credential</li>
+<li>Sensitive metadata stays server-side</li>
+<li>Straightforward inactivity tracking</li>
+</ul>
+<h3 id="costs">Costs</h3>
+<ul>
+<li>Requires session-store access</li>
+<li>Shared storage may be needed across application instances</li>
+<li>Store failure may affect all authenticated requests</li>
+<li>Replication and consistency must be designed</li>
+</ul>
+<hr />
+<h2 id="7-4-generating-a-session-identifier">7.4 Generating a session identifier</h2>
+<p>A session ID must be:</p>
+<ul>
+<li>Unpredictable</li>
+<li>Generated using a cryptographically secure random source</li>
+<li>Long enough to resist guessing</li>
+<li>Independent of user-controlled data</li>
+<li>Rotated at security-sensitive transitions</li>
+</ul>
+<p>A practical local generation command:</p>
+<div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">32</span>
+</code></pre></div>
+<h3 id="what-it-does">What it does</h3>
+<p>Generates 32 cryptographically secure random bytes and encodes them using Base64.</p>
+<h3 id="why-it-is-useful">Why it is useful</h3>
+<p>It demonstrates the type of randomness required for:</p>
+<ul>
+<li>Session identifiers</li>
+<li>Reset tokens</li>
+<li>API keys</li>
+<li>Nonces</li>
+</ul>
+<h3 id="important-arguments">Important arguments</h3>
+<ul>
+<li><code>rand</code>: generate random bytes</li>
+<li><code>-base64</code>: encode output as Base64</li>
+<li><code>32</code>: number of random bytes before encoding</li>
+</ul>
+<p>Illustrative output:</p>
+<div class="highlight"><pre><span></span><code>8Zi2M8xH5B+zPru31fDeVZz8hTvz4TfR0f5BmKwfRhA=
+</code></pre></div>
+<h3 id="safety">Safety</h3>
+<p>Do not manually generate production session IDs in shell scripts unless the architecture specifically requires it.</p>
+<p>Application frameworks usually provide safer session APIs.</p>
+<p>Standard Base64 includes characters such as <code>/</code>, <code>+</code>, and <code>=</code>. URL-safe encodings may be more convenient for cookies and URLs.</p>
+<hr />
+<h2 id="7-5-session-lookup">7.5 Session lookup</h2>
+<p>A request arrives with:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Cookie: session_id=s_W7G6vH2qfC8n...</span>
+</code></pre></div>
+<p>The application may compute:</p>
+<div class="highlight"><pre><span></span><code>lookup_key = SHA-256(session_id)
+</code></pre></div>
+<p>and query:</p>
+<div class="highlight"><pre><span></span><code>lookup_key
+→ session record
+</code></pre></div>
+<p>Storing a hash rather than the raw session ID can reduce the usefulness of a session-store leak.</p>
+<p>However:</p>
+<ul>
+<li>A weak or guessable session ID remains unsafe.</li>
+<li>The application still receives the raw ID.</li>
+<li>Logs can still leak the raw credential.</li>
+<li>A compromised runtime can still capture it.</li>
+<li>Hashing does not provide expiry or revocation by itself.</li>
+</ul>
+<hr />
+<h2 id="7-6-session-creation-step-by-step">7.6 Session creation step by step</h2>
+<p>After successful authentication:</p>
+<ol>
+<li>Generate a new random session ID.</li>
+<li>Create server-side session state.</li>
+<li>Bind it to the authenticated subject.</li>
+<li>Record authentication method and time.</li>
+<li>Set expiry values.</li>
+<li>Store status as active.</li>
+<li>Send the ID to the client in a protected cookie.</li>
+<li>Remove temporary login-state credentials.</li>
+<li>Record the session creation event.</li>
+</ol>
+<p>Conceptual pseudocode:</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_session</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">authentication_context</span><span class="p">):</span>
+    <span class="n">raw_id</span> <span class="o">=</span> <span class="n">secure_random_token</span><span class="p">()</span>
+
+    <span class="n">session</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"id_hash"</span><span class="p">:</span> <span class="n">sha256</span><span class="p">(</span><span class="n">raw_id</span><span class="p">),</span>
+        <span class="s2">"subject_id"</span><span class="p">:</span> <span class="n">user</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+        <span class="s2">"created_at"</span><span class="p">:</span> <span class="n">now</span><span class="p">(),</span>
+        <span class="s2">"last_seen_at"</span><span class="p">:</span> <span class="n">now</span><span class="p">(),</span>
+        <span class="s2">"absolute_expiry"</span><span class="p">:</span> <span class="n">now</span><span class="p">()</span> <span class="o">+</span> <span class="n">HOURS_8</span><span class="p">,</span>
+        <span class="s2">"idle_expiry"</span><span class="p">:</span> <span class="n">now</span><span class="p">()</span> <span class="o">+</span> <span class="n">MINUTES_30</span><span class="p">,</span>
+        <span class="s2">"auth_methods"</span><span class="p">:</span> <span class="n">authentication_context</span><span class="o">.</span><span class="n">methods</span><span class="p">,</span>
+        <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"active"</span><span class="p">,</span>
+    <span class="p">}</span>
+
+    <span class="n">session_store</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">session</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">make_cookie</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"session_id"</span><span class="p">,</span>
+        <span class="n">value</span><span class="o">=</span><span class="n">raw_id</span><span class="p">,</span>
+        <span class="n">secure</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">http_only</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">same_site</span><span class="o">=</span><span class="s2">"Lax"</span><span class="p">,</span>
+    <span class="p">)</span>
+</code></pre></div>
+<p>Real code must also address:</p>
+<ul>
+<li>Transaction failures</li>
+<li>Duplicate identifiers</li>
+<li>Key rotation</li>
+<li>Logging redaction</li>
+<li>Concurrent sessions</li>
+<li>Device metadata</li>
+<li>Revocation</li>
+<li>Session limits</li>
+</ul>
+<hr />
+<h2 id="7-7-session-fixation">7.7 Session fixation</h2>
+<p>A session fixation attack causes a victim to authenticate using a session identifier already known to the attacker.</p>
+<h3 id="vulnerable-flow">Vulnerable flow</h3>
+<div class="highlight"><pre><span></span><code>1. Attacker obtains session ID X.
+2. Attacker causes Alice's browser to use X.
+3. Alice logs in.
+4. Server upgrades session X to authenticated.
+5. Attacker uses X as Alice.
+</code></pre></div>
+<div class="mermaid">sequenceDiagram
+    actor Attacker
+    actor Alice
+    participant Browser
+    participant App
+
+    Attacker-&gt;&gt;Browser: Cause browser to use session X
+    Alice-&gt;&gt;App: Log in using session X
+    App-&gt;&gt;App: Mark session X authenticated
+    Attacker-&gt;&gt;App: Reuse session X
+    App--&gt;&gt;Attacker: Alice's authenticated access</div>
+<h3 id="defense">Defense</h3>
+<p>Generate a new session identifier after authentication.</p>
+<div class="highlight"><pre><span></span><code>Pre-login session X
+→ authentication succeeds
+→ invalidate X
+→ create authenticated session Y
+</code></pre></div>
+<p>Session IDs should also be rotated after:</p>
+<ul>
+<li>Privilege elevation</li>
+<li>Account recovery</li>
+<li>MFA completion</li>
+<li>Sensitive identity changes</li>
+<li>Administrative impersonation start or end</li>
+</ul>
+<hr />
+<h2 id="7-8-cookie-fundamentals">7.8 Cookie fundamentals</h2>
+<p>A cookie is a small name-value item stored by a user agent and sent with matching HTTP requests.</p>
+<p>Server response:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Set-Cookie: session_id=s_W7G6v...; Secure; HttpOnly; SameSite=Lax; Path=/</span>
+</code></pre></div>
+<p>Later request:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Cookie: session_id=s_W7G6v...</span>
+</code></pre></div>
+<p>The browser applies cookie matching rules based on:</p>
+<ul>
+<li>Domain</li>
+<li>Path</li>
+<li>Scheme security</li>
+<li>Expiry</li>
+<li>SameSite policy</li>
+<li>Browser rules</li>
+</ul>
+<hr />
+<h2 id="7-9-important-cookie-attributes">7.9 Important cookie attributes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Main effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Secure</code></td>
+<td>Cookie is sent only over secure HTTPS connections</td>
+</tr>
+<tr>
+<td><code>HttpOnly</code></td>
+<td>Normal client-side JavaScript cannot read the cookie</td>
+</tr>
+<tr>
+<td><code>SameSite</code></td>
+<td>Restricts some cross-site sending behavior</td>
+</tr>
+<tr>
+<td><code>Domain</code></td>
+<td>Controls which hosts receive the cookie</td>
+</tr>
+<tr>
+<td><code>Path</code></td>
+<td>Restricts URL paths receiving the cookie</td>
+</tr>
+<tr>
+<td><code>Max-Age</code></td>
+<td>Defines lifetime in seconds</td>
+</tr>
+<tr>
+<td><code>Expires</code></td>
+<td>Defines expiry at a specific time</td>
+</tr>
+<tr>
+<td><code>Partitioned</code></td>
+<td>Supports partitioned cookie behavior in compatible browsers</td>
+</tr>
+</tbody>
+</table></div>
+<p>Browser behavior evolves, so production design must be tested against supported browsers.</p>
+<hr />
+<h2 id="7-10-secure">7.10 <code>Secure</code></h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Set-Cookie: session_id=...; Secure</span>
+</code></pre></div>
+<p>The browser sends the cookie only over HTTPS.</p>
+<p>Without <code>Secure</code>, a browser might send the cookie over an unencrypted HTTP request.</p>
+<p><code>Secure</code> does not protect against:</p>
+<ul>
+<li>Server-side logging</li>
+<li>Browser compromise</li>
+<li>Malicious extensions</li>
+<li>XSS-driven authenticated actions</li>
+<li>Application bugs</li>
+<li>Theft from unprotected backups</li>
+</ul>
+<hr />
+<h2 id="7-11-httponly">7.11 <code>HttpOnly</code></h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Set-Cookie: session_id=...; HttpOnly</span>
+</code></pre></div>
+<p>This prevents normal page JavaScript from reading:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">document</span><span class="p">.</span><span class="nx">cookie</span>
+</code></pre></div>
+<p>for that cookie.</p>
+<p>It reduces direct cookie theft through many XSS attacks.</p>
+<p>It does not stop malicious JavaScript from causing the browser to send authenticated requests.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="nx">fetch</span><span class="p">(</span><span class="s2">"/account/delete"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span>
+<span class="p">});</span>
+</code></pre></div>
+<p>The browser may attach the <code>HttpOnly</code> cookie automatically.</p>
+<p>Therefore:</p>
+<div class="highlight"><pre><span></span><code>HttpOnly reduces credential extraction
+but
+does not remove XSS risk
+</code></pre></div>
+<hr />
+<h2 id="7-12-samesite">7.12 <code>SameSite</code></h2>
+<p>Typical values:</p>
+<ul>
+<li><code>Strict</code></li>
+<li><code>Lax</code></li>
+<li><code>None</code></li>
+</ul>
+<h3 id="strict"><code>Strict</code></h3>
+<p>The browser strongly restricts cookie sending on cross-site navigation.</p>
+<p>Security benefit:</p>
+<ul>
+<li>Stronger CSRF resistance</li>
+</ul>
+<p>Usability concern:</p>
+<ul>
+<li>Legitimate cross-site entry flows may lose session context</li>
+</ul>
+<h3 id="lax"><code>Lax</code></h3>
+<p>Allows cookies in some top-level navigation cases but restricts many cross-site subrequests.</p>
+<p>Often a practical default for ordinary web sessions.</p>
+<h3 id="none"><code>None</code></h3>
+<p>Allows cross-site cookie use.</p>
+<p>It normally requires:</p>
+<div class="highlight"><pre><span></span><code>SameSite=None; Secure
+</code></pre></div>
+<p>This may be needed for:</p>
+<ul>
+<li>Embedded applications</li>
+<li>Cross-site identity flows</li>
+<li>Third-party integrations</li>
+</ul>
+<p>It increases the need for deliberate CSRF protection.</p>
+<hr />
+<h2 id="7-13-cookie-domain-scope">7.13 Cookie domain scope</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Set-Cookie: session_id=...; Domain=example.com</span>
+</code></pre></div>
+<p>This may make the cookie available to multiple subdomains.</p>
+<p>Possible recipients include:</p>
+<div class="highlight"><pre><span></span><code>app.example.com
+admin.example.com
+legacy.example.com
+</code></pre></div>
+<p>A compromise of a less-trusted subdomain may affect broader session security.</p>
+<p>Prefer the narrowest domain scope that supports the application.</p>
+<p>A host-only cookie omits <code>Domain</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Set-Cookie: session_id=...; Path=/; Secure; HttpOnly</span>
+</code></pre></div>
+<p>It is restricted to the host that set it.</p>
+<hr />
+<h2 id="7-14-cookie-path-scope">7.14 Cookie path scope</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Set-Cookie: admin_session=...; Path=/admin</span>
+</code></pre></div>
+<p>The browser sends it only for matching paths.</p>
+<p>Path scoping can reduce unnecessary exposure, but it is not a strong isolation mechanism between mutually distrustful applications on the same origin.</p>
+<p>Applications sharing one origin also share important browser security boundaries such as:</p>
+<ul>
+<li>JavaScript origin</li>
+<li>Storage context</li>
+<li>Service workers</li>
+<li>Some cookie interactions</li>
+</ul>
+<p>Use separate origins when strong isolation is required.</p>
+<hr />
+<h2 id="7-15-cookie-prefixes">7.15 Cookie prefixes</h2>
+<p>Some browsers support cookie name prefixes with additional requirements.</p>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Set-Cookie: __Secure-session=...; Secure</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="err">Set-Cookie: __Host-session=...; Secure; Path=/</span>
+</code></pre></div>
+<p>A <code>__Host-</code> cookie is intended to have stricter host scoping and should not include a <code>Domain</code> attribute.</p>
+<p>These prefixes can help prevent certain cookie-overwrite and scope mistakes.</p>
+<p>They are defense in depth, not a replacement for secure application design.</p>
+<hr />
+<h2 id="7-16-session-cookies-versus-persistent-cookies">7.16 Session cookies versus persistent cookies</h2>
+<h3 id="session-cookie">Session cookie</h3>
+<p>No explicit long-term expiry is set.</p>
+<p>The browser treats it as a browsing-session cookie.</p>
+<p>Behavior across browser restart may vary due to session-restoration features.</p>
+<h3 id="persistent-cookie">Persistent cookie</h3>
+<p>Contains <code>Max-Age</code> or <code>Expires</code>.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Set-Cookie: session_id=...; Max-Age=28800</span>
+</code></pre></div>
+<p>The browser may retain it across restarts until expiry.</p>
+<p>Persistent sessions improve convenience but increase the time a stolen browser profile or device may retain access.</p>
+<hr />
+<h2 id="7-17-idle-and-absolute-expiry">7.17 Idle and absolute expiry</h2>
+<p>A robust session often has two time limits.</p>
+<h3 id="idle-expiry">Idle expiry</h3>
+<p>Session expires after inactivity.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>No accepted request for 30 minutes
+→ expire session
+</code></pre></div>
+<h3 id="absolute-expiry">Absolute expiry</h3>
+<p>Session expires after a maximum total lifetime.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Session older than 8 hours
+→ expire regardless of activity
+</code></pre></div>
+<p>Combined policy:</p>
+<div class="highlight"><pre><span></span><code>valid if:
+  now &lt; absolute_expiry
+  AND now &lt; idle_expiry
+</code></pre></div>
+<p>Without an absolute limit, continuous activity could keep a stolen session alive indefinitely.</p>
+<hr />
+<h2 id="7-18-updating-idle-expiry">7.18 Updating idle expiry</h2>
+<p>The server may update <code>last_seen_at</code> on each request.</p>
+<p>Naïve design:</p>
+<div class="highlight"><pre><span></span><code>Every request
+→ write session record
+</code></pre></div>
+<p>This can produce high write load.</p>
+<p>Possible optimization:</p>
+<div class="highlight"><pre><span></span><code>Update last_seen_at only if more than 5 minutes old
+</code></pre></div>
+<p>Tradeoff:</p>
+<ul>
+<li>Fewer writes</li>
+<li>Less precise inactivity timing</li>
+</ul>
+<p>Another approach stores activity in a fast cache and persists less frequently.</p>
+<hr />
+<h2 id="7-19-concurrent-sessions">7.19 Concurrent sessions</h2>
+<p>A user may have sessions on:</p>
+<ul>
+<li>Laptop</li>
+<li>Phone</li>
+<li>Tablet</li>
+<li>Multiple browsers</li>
+<li>API client</li>
+<li>Administrative workstation</li>
+</ul>
+<p>A session record should be independently identifiable.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>session A → laptop
+session B → phone
+session C → browser profile
+</code></pre></div>
+<p>Useful user controls:</p>
+<ul>
+<li>List active sessions</li>
+<li>Show approximate creation time</li>
+<li>Show device or client information</li>
+<li>Revoke one session</li>
+<li>Revoke all other sessions</li>
+<li>Detect unusual activity</li>
+</ul>
+<p>Device labels are hints, not reliable proof.</p>
+<p>User-agent strings and IP addresses can change or be forged.</p>
+<hr />
+<h2 id="7-20-session-revocation">7.20 Session revocation</h2>
+<p>Revocation can occur because of:</p>
+<ul>
+<li>Logout</li>
+<li>Password reset</li>
+<li>Account disablement</li>
+<li>Suspected compromise</li>
+<li>Administrator action</li>
+<li>Excessive risk</li>
+<li>Role change</li>
+<li>Device loss</li>
+<li>Session-limit enforcement</li>
+</ul>
+<p>For server-side sessions:</p>
+<div class="highlight"><pre><span></span><code>session.status = revoked
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>delete session record
+</code></pre></div>
+<p>The next lookup fails.</p>
+<p>Revocation speed depends on:</p>
+<ul>
+<li>Cache TTL</li>
+<li>Replication delay</li>
+<li>Local session caches</li>
+<li>Read consistency</li>
+<li>Whether every service checks the same store</li>
+</ul>
+<hr />
+<h2 id="7-21-logout">7.21 Logout</h2>
+<p>A complete logout flow commonly:</p>
+<ol>
+<li>Invalidates the server-side session.</li>
+<li>Sends an expired replacement cookie.</li>
+<li>Clears related browser state where appropriate.</li>
+<li>Records the logout event.</li>
+<li>Redirects to a non-sensitive page.</li>
+</ol>
+<p>Example response:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Set-Cookie: session_id=; Max-Age=0; Path=/; Secure; HttpOnly; SameSite=Lax</span>
+</code></pre></div>
+<p>Deleting only the browser cookie is insufficient if the server-side session remains valid.</p>
+<p>An attacker who copied the cookie earlier could continue using it.</p>
+<p>Deleting only the server-side session is secure for server enforcement, but stale client cookies may create confusing behavior.</p>
+<hr />
+<h2 id="7-22-logout-from-all-devices">7.22 Logout from all devices</h2>
+<p>A simple implementation deletes all sessions for the subject.</p>
+<div class="highlight"><pre><span></span><code><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">sessions</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">subject_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+<p>A scalable implementation might use a subject-level version.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>User session generation = 18
+Session issued with generation = 18
+</code></pre></div>
+<p>On global logout:</p>
+<div class="highlight"><pre><span></span><code>User session generation = 19
+</code></pre></div>
+<p>Any session carrying generation <code>18</code> is rejected.</p>
+<p>This can revoke many sessions without individually updating each one.</p>
+<hr />
+<h2 id="7-23-csrf">7.23 CSRF</h2>
+<p>Cross-Site Request Forgery abuses the browser’s automatic credential sending.</p>
+<p>Suppose Alice is logged in to:</p>
+<div class="highlight"><pre><span></span><code>bank.example
+</code></pre></div>
+<p>A malicious page causes her browser to submit:</p>
+<div class="highlight"><pre><span></span><code><span class="err">POST https://bank.example/transfer</span>
+<span class="err">Cookie: session_id=AliceSession</span>
+</code></pre></div>
+<p>The attacker may not know the cookie.</p>
+<p>The browser attaches it automatically.</p>
+<div class="mermaid">sequenceDiagram
+    actor Alice
+    participant Evil as evil.example
+    participant Browser
+    participant Bank as bank.example
+
+    Alice-&gt;&gt;Evil: Visit malicious page
+    Evil-&gt;&gt;Browser: Submit hidden request to bank.example
+    Browser-&gt;&gt;Bank: Request + Alice's cookie
+    Bank-&gt;&gt;Bank: Mistakes request for Alice's intent</div>
+<hr />
+<h2 id="7-24-csrf-defenses">7.24 CSRF defenses</h2>
+<p>Common defenses include:</p>
+<ul>
+<li>CSRF tokens</li>
+<li><code>SameSite</code> cookies</li>
+<li>Origin checking</li>
+<li>Referer checking as supplementary evidence</li>
+<li>Reauthentication for sensitive operations</li>
+<li>Avoiding state changes through safe HTTP methods</li>
+<li>Custom request headers for API requests</li>
+<li>User-interaction confirmation</li>
+</ul>
+<p>No single mechanism is universally sufficient for every architecture.</p>
+<hr />
+<h2 id="7-25-synchronizer-token-pattern">7.25 Synchronizer-token pattern</h2>
+<ol>
+<li>Server creates a random CSRF token bound to the session.</li>
+<li>Token is embedded in the form.</li>
+<li>Browser submits the form and token.</li>
+<li>Server compares submitted token with session state.</li>
+<li>Request is rejected if missing or incorrect.</li>
+</ol>
+<p>Form:</p>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">"post"</span> <span class="na">action</span><span class="o">=</span><span class="s">"/profile/email"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"hidden"</span> <span class="na">name</span><span class="o">=</span><span class="s">"csrf_token"</span> <span class="na">value</span><span class="o">=</span><span class="s">"RANDOM_TOKEN"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">name</span><span class="o">=</span><span class="s">"new_email"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"submit"</span><span class="p">&gt;</span>Change email<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>The attacker’s site cannot normally read the legitimate page to obtain the token because of browser same-origin protections.</p>
+<p>An XSS vulnerability in the legitimate application may bypass CSRF protections.</p>
+<hr />
+<h2 id="7-26-double-submit-cookie-pattern">7.26 Double-submit cookie pattern</h2>
+<p>The server or client creates a CSRF value stored in a cookie and also submits it separately.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Cookie:
+  csrf=RANDOM
+
+Request body or header:
+  csrf=RANDOM
+</code></pre></div>
+<p>The server checks that they match.</p>
+<p>A robust design should consider:</p>
+<ul>
+<li>Cookie injection</li>
+<li>Subdomain scope</li>
+<li>Signing or binding</li>
+<li>Origin validation</li>
+<li>Token predictability</li>
+</ul>
+<p>The exact construction matters; copying the pattern superficially can create bypasses.</p>
+<hr />
+<h2 id="7-27-xss-and-sessions">7.27 XSS and sessions</h2>
+<p>Cross-Site Scripting allows attacker-controlled JavaScript to run in the trusted application origin.</p>
+<p>Potential effects:</p>
+<ul>
+<li>Read non-<code>HttpOnly</code> tokens</li>
+<li>Make authenticated requests</li>
+<li>Read sensitive page content</li>
+<li>Alter transaction details</li>
+<li>Capture user input</li>
+<li>Trigger password or MFA prompts</li>
+<li>Persist through stored content</li>
+</ul>
+<p><code>HttpOnly</code> helps protect the session identifier from direct JavaScript extraction, but XSS may still operate through the victim’s active session.</p>
+<p>Major defenses include:</p>
+<ul>
+<li>Correct output encoding</li>
+<li>Safe templating</li>
+<li>Input handling</li>
+<li>Content Security Policy</li>
+<li>Avoiding dangerous DOM APIs</li>
+<li>Dependency management</li>
+<li>Trusted Types where supported</li>
+<li>Isolation of untrusted content</li>
+</ul>
+<hr />
+<h2 id="7-28-stateful-and-stateless-authentication">7.28 Stateful and stateless authentication</h2>
+<h3 id="stateful-session">Stateful session</h3>
+<p>The server stores per-session state.</p>
+<div class="highlight"><pre><span></span><code>Client token
+→ server lookup
+→ session context
+</code></pre></div>
+<h3 id="stateless-token">Stateless token</h3>
+<p>The token contains claims needed by the verifier.</p>
+<div class="highlight"><pre><span></span><code>Client token
+→ cryptographic verification
+→ claims
+</code></pre></div>
+<p>“Stateless” usually means:</p>
+<div class="highlight"><pre><span></span><code>No central per-request session lookup required
+</code></pre></div>
+<p>It does not mean the overall system has no state.</p>
+<p>State still exists in:</p>
+<ul>
+<li>Signing keys</li>
+<li>User accounts</li>
+<li>Authorization data</li>
+<li>Revocation systems</li>
+<li>Token issuance records</li>
+<li>Refresh-token stores</li>
+<li>Audit logs</li>
+</ul>
+<hr />
+<h2 id="7-29-signed-tokens">7.29 Signed tokens</h2>
+<p>A signed token contains data and a cryptographic signature.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>claims + metadata
+→ sign with issuer key
+→ token
+</code></pre></div>
+<p>Verifier:</p>
+<div class="highlight"><pre><span></span><code>token
+→ verify signature
+→ parse claims
+→ validate protocol rules
+</code></pre></div>
+<p>The signature provides:</p>
+<ul>
+<li>Integrity</li>
+<li>Evidence of issuance by a trusted key holder</li>
+</ul>
+<p>It does not provide confidentiality.</p>
+<p>Anyone holding a readable signed token may be able to decode its claims.</p>
+<hr />
+<h2 id="7-30-jwt-structure">7.30 JWT structure</h2>
+<p>A JSON Web Token commonly contains three Base64URL-encoded parts:</p>
+<div class="highlight"><pre><span></span><code>header.payload.signature
+</code></pre></div>
+<p>Example shape:</p>
+<div class="highlight"><pre><span></span><code>eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9
+.
+eyJzdWIiOiJ1XzEwNDgiLCJhdWQiOiJyZXBvcnRzLWFwaSJ9
+.
+SIGNATURE_BYTES
+</code></pre></div>
+<h3 id="header">Header</h3>
+<p>May contain:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"alg"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RS256"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"typ"</span><span class="p">:</span><span class="w"> </span><span class="s2">"JWT"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"kid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"key-2026-07"</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="payload">Payload</h3>
+<p>May contain:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"iss"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://identity.example.internal"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"sub"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"aud"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reports-api"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"iat"</span><span class="p">:</span><span class="w"> </span><span class="mi">1785489372</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"exp"</span><span class="p">:</span><span class="w"> </span><span class="mi">1785490272</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reports:read"</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="signature">Signature</h3>
+<p>Protects the encoded header and payload against modification.</p>
+<hr />
+<h2 id="7-31-jwt-is-a-format-not-an-authentication-system">7.31 JWT is a format, not an authentication system</h2>
+<p>JWT specifies a token representation.</p>
+<p>It does not by itself define:</p>
+<ul>
+<li>How the user logged in</li>
+<li>Why the issuer should be trusted</li>
+<li>Where the token is stored</li>
+<li>Which transport sends it</li>
+<li>How authorization is evaluated</li>
+<li>How revocation works</li>
+<li>Whether the token is an ID token or access token</li>
+<li>Which claims are required</li>
+<li>Whether encryption is used</li>
+</ul>
+<p>A valid JWT can still be unusable or unsafe if validation rules are wrong.</p>
+<hr />
+<h2 id="7-32-decoding-a-jwt-locally">7.32 Decoding a JWT locally</h2>
+<p>The following command decodes the payload for inspection without verifying the signature:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">TOKEN</span><span class="o">=</span><span class="s1">'HEADER.PAYLOAD.SIGNATURE'</span>
+
+python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<span class="s">import base64</span>
+<span class="s">import json</span>
+<span class="s">import sys</span>
+
+<span class="s">parts = sys.argv[1].split(".")</span>
+<span class="s">if len(parts) != 3:</span>
+<span class="s">    raise SystemExit("Expected a three-part JWT")</span>
+
+<span class="s">payload = parts[1]</span>
+<span class="s">payload += "=" * (-len(payload) % 4)</span>
+
+<span class="s">decoded = base64.urlsafe_b64decode(payload)</span>
+<span class="s">print(json.dumps(json.loads(decoded), indent=2))</span>
+<span class="s">PY</span>
+</code></pre></div>
+<h3 id="what-it-does_1">What it does</h3>
+<ul>
+<li>Splits a three-part JWT</li>
+<li>Base64URL-decodes its payload</li>
+<li>Parses the JSON</li>
+<li>Prints formatted claims</li>
+</ul>
+<h3 id="why-it-is-useful_1">Why it is useful</h3>
+<p>It helps inspect:</p>
+<ul>
+<li>Issuer</li>
+<li>Subject</li>
+<li>Audience</li>
+<li>Expiry</li>
+<li>Scopes</li>
+<li>Roles</li>
+<li>Token identifiers</li>
+</ul>
+<h3 id="critical-limitation">Critical limitation</h3>
+<p>This does <strong>not</strong> verify the signature.</p>
+<p>Decoded claims are untrusted until cryptographic and semantic validation succeeds.</p>
+<h3 id="safety_1">Safety</h3>
+<p>Tokens may contain sensitive identifiers and may be active bearer credentials.</p>
+<p>Avoid pasting production tokens into:</p>
+<ul>
+<li>Public websites</li>
+<li>Shared terminals</li>
+<li>Tickets</li>
+<li>Chat messages</li>
+<li>Screenshots</li>
+</ul>
+<hr />
+<h2 id="7-33-jwt-validation-step-by-step">7.33 JWT validation step by step</h2>
+<p>A verifier should generally:</p>
+<ol>
+<li>Parse token structure safely.</li>
+<li>Reject unsupported algorithms.</li>
+<li>Select an expected verification key.</li>
+<li>Verify the signature.</li>
+<li>Validate trusted issuer.</li>
+<li>Validate intended audience.</li>
+<li>Validate expiry.</li>
+<li>Validate not-before time if present.</li>
+<li>Validate token type or purpose.</li>
+<li>Validate required claims.</li>
+<li>Validate subject mapping.</li>
+<li>Apply authorization policy.</li>
+<li>Check revocation or token status where required.</li>
+</ol>
+<div class="mermaid">flowchart TD
+    T[Incoming token]
+    P[Parse]
+    A{Expected algorithm?}
+    K[Select trusted key]
+    S{Signature valid?}
+    I{Issuer valid?}
+    U{Audience valid?}
+    E{Time valid?}
+    Y{Correct token type?}
+    M[Map subject]
+    Z[Authorization]
+
+    T --&gt; P --&gt; A
+    A --&gt;|No| X1[Reject]
+    A --&gt;|Yes| K --&gt; S
+    S --&gt;|No| X2[Reject]
+    S --&gt;|Yes| I
+    I --&gt;|No| X3[Reject]
+    I --&gt;|Yes| U
+    U --&gt;|No| X4[Reject]
+    U --&gt;|Yes| E
+    E --&gt;|No| X5[Reject]
+    E --&gt;|Yes| Y
+    Y --&gt;|No| X6[Reject]
+    Y --&gt;|Yes| M --&gt; Z</div>
+<hr />
+<h2 id="7-34-signature-validation-is-not-enough">7.34 Signature validation is not enough</h2>
+<p>Suppose a token is correctly signed:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"iss"</span><span class="p">:</span><span class="w"> </span><span class="s2">"trusted-issuer"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"sub"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"aud"</span><span class="p">:</span><span class="w"> </span><span class="s2">"another-service"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The signature is valid, but the token was not intended for the current service.</p>
+<p>If the current service ignores <code>aud</code>, it may accept a token issued for another application.</p>
+<p>Similarly, a verifier must distinguish token purposes such as:</p>
+<ul>
+<li>Access token</li>
+<li>ID token</li>
+<li>Logout token</li>
+<li>Email-verification token</li>
+<li>Password-reset token</li>
+</ul>
+<p>A signed value must be validated for its intended context.</p>
+<hr />
+<h2 id="7-35-algorithm-confusion">7.35 Algorithm confusion</h2>
+<p>A verifier must not blindly trust the token’s declared algorithm.</p>
+<p>Unsafe mental model:</p>
+<div class="highlight"><pre><span></span><code>Token says alg=X
+→ verifier automatically accepts X
+</code></pre></div>
+<p>Safer model:</p>
+<div class="highlight"><pre><span></span><code>Application configuration expects algorithm X
+AND token declares compatible algorithm X
+→ verify using trusted key and implementation
+</code></pre></div>
+<p>The verifier should maintain an explicit allowlist.</p>
+<p>The token header is attacker-controlled input until verification succeeds.</p>
+<hr />
+<h2 id="7-36-key-identifiers">7.36 Key identifiers</h2>
+<p>A token header may contain:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"kid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"key-2026-07"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The verifier uses <code>kid</code> to select a verification key.</p>
+<p>Potential failure modes:</p>
+<ul>
+<li>Treating <code>kid</code> as a filesystem path</li>
+<li>Using it directly in SQL</li>
+<li>Fetching arbitrary URLs based on header values</li>
+<li>Accepting unknown keys without restriction</li>
+<li>Cache poisoning</li>
+<li>Incorrect key rotation</li>
+<li>Falling back to an unsafe default key</li>
+</ul>
+<p>The key identifier is not itself proof of trust.</p>
+<p>It is a selector within an already trusted key-management process.</p>
+<hr />
+<h2 id="7-37-claims">7.37 Claims</h2>
+<p>Common JWT claim names include:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iss</code></td>
+<td>Issuer</td>
+</tr>
+<tr>
+<td><code>sub</code></td>
+<td>Subject</td>
+</tr>
+<tr>
+<td><code>aud</code></td>
+<td>Intended audience</td>
+</tr>
+<tr>
+<td><code>exp</code></td>
+<td>Expiry time</td>
+</tr>
+<tr>
+<td><code>nbf</code></td>
+<td>Not valid before</td>
+</tr>
+<tr>
+<td><code>iat</code></td>
+<td>Issued at</td>
+</tr>
+<tr>
+<td><code>jti</code></td>
+<td>Token identifier</td>
+</tr>
+</tbody>
+</table></div>
+<p>Protocol-specific tokens may define additional claims.</p>
+<p>Custom claims might include:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tenant-42"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reports:read"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"roles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"financial_analyst"</span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A claim should have:</p>
+<ul>
+<li>Defined meaning</li>
+<li>Trusted issuer</li>
+<li>Expected data type</li>
+<li>Valid range</li>
+<li>Clear update behavior</li>
+<li>Clear authorization relevance</li>
+</ul>
+<hr />
+<h2 id="7-38-clock-skew">7.38 Clock skew</h2>
+<p>Distributed systems rarely have perfectly identical clocks.</p>
+<p>A verifier may allow a small time tolerance.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Accept token up to 60 seconds around boundary conditions
+</code></pre></div>
+<p>Excessive tolerance increases the effective token-validity window.</p>
+<p>Clock skew should be:</p>
+<ul>
+<li>Small</li>
+<li>Explicit</li>
+<li>Monitored</li>
+<li>Supported by time synchronization</li>
+<li>Consistent across services</li>
+</ul>
+<p>Do not “fix” widespread token expiry failures by adding large validation tolerances without correcting clock synchronization.</p>
+<hr />
+<h2 id="7-39-access-token-versus-session-cookie">7.39 Access token versus session cookie</h2>
+<p>These concepts can overlap, but common usage differs.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Browser session cookie</th>
+<th>API access token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Typical client</td>
+<td>Browser</td>
+<td>API client or service</td>
+</tr>
+<tr>
+<td>Typical transport</td>
+<td><code>Cookie</code> header</td>
+<td><code>Authorization</code> header</td>
+</tr>
+<tr>
+<td>Browser sends automatically</td>
+<td>Yes</td>
+<td>Usually application-controlled</td>
+</tr>
+<tr>
+<td>Common storage</td>
+<td>Cookie store</td>
+<td>Memory, secret store, application storage</td>
+</tr>
+<tr>
+<td>CSRF concern</td>
+<td>High when automatically sent</td>
+<td>Lower if not automatically attached</td>
+</tr>
+<tr>
+<td>XSS theft concern</td>
+<td>Reduced with <code>HttpOnly</code></td>
+<td>High if exposed to JavaScript</td>
+</tr>
+<tr>
+<td>Common format</td>
+<td>Opaque ID</td>
+<td>Opaque or structured</td>
+</tr>
+<tr>
+<td>Revocation</td>
+<td>Easy with server-side store</td>
+<td>Depends on design</td>
+</tr>
+</tbody>
+</table></div>
+<p>An access token stored in a cookie gains cookie-related behavior, including automatic transmission and CSRF considerations.</p>
+<p>A token’s security depends on both format and transport.</p>
+<hr />
+<h2 id="7-40-token-expiry">7.40 Token expiry</h2>
+<p>Short token expiry reduces the time a stolen token remains useful.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Issued at: 10:00
+Expires at: 10:15
+</code></pre></div>
+<p>After expiry, the client needs:</p>
+<ul>
+<li>Reauthentication</li>
+<li>Token refresh</li>
+<li>A new delegated token</li>
+<li>A new service credential</li>
+</ul>
+<p>Short lifetimes improve containment but increase issuance traffic and renewal dependency.</p>
+<hr />
+<h2 id="7-41-refresh-tokens">7.41 Refresh tokens</h2>
+<p>A refresh token obtains new access tokens without repeating full user authentication.</p>
+<p>Typical flow:</p>
+<div class="mermaid">sequenceDiagram
+    participant Client
+    participant Auth as Authorization Server
+    participant API
+
+    Client-&gt;&gt;Auth: Present refresh token
+    Auth-&gt;&gt;Auth: Validate client, token, grant, and policy
+    Auth--&gt;&gt;Client: New access token
+    Client-&gt;&gt;API: Request with access token
+    API--&gt;&gt;Client: Protected response</div>
+<p>Refresh tokens are often:</p>
+<ul>
+<li>Longer-lived</li>
+<li>More sensitive</li>
+<li>Restricted to the authorization server</li>
+<li>Stored more carefully</li>
+<li>Revocable</li>
+<li>Rotated after use</li>
+</ul>
+<p>A refresh token should not normally be sent to resource APIs.</p>
+<hr />
+<h2 id="7-42-refresh-token-rotation">7.42 Refresh-token rotation</h2>
+<p>With rotation:</p>
+<ol>
+<li>Client presents refresh token A.</li>
+<li>Server invalidates A.</li>
+<li>Server issues refresh token B.</li>
+<li>Later reuse of A is suspicious.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>A used once
+→ A invalid
+→ B active
+</code></pre></div>
+<p>If both A and B appear later, the server may infer:</p>
+<ul>
+<li>Token theft</li>
+<li>Client concurrency bug</li>
+<li>Retry race</li>
+<li>Storage rollback</li>
+</ul>
+<p>The system needs a deliberate response policy.</p>
+<p>Possible response:</p>
+<div class="highlight"><pre><span></span><code>Revoke the entire refresh-token family
+→ require reauthentication
+</code></pre></div>
+<hr />
+<h2 id="7-43-stateless-token-revocation-problem">7.43 Stateless-token revocation problem</h2>
+<p>A self-contained signed access token may be accepted without a database lookup.</p>
+<p>If it is valid for one hour:</p>
+<div class="highlight"><pre><span></span><code>Token issued at 10:00
+Account disabled at 10:05
+Token expires at 11:00
+</code></pre></div>
+<p>Without extra controls, the token may remain usable until 11:00.</p>
+<p>Possible approaches:</p>
+<ul>
+<li>Short token lifetime</li>
+<li>Denylist by token ID</li>
+<li>Subject-level revocation timestamp</li>
+<li>Token introspection</li>
+<li>Key rotation</li>
+<li>Audience-specific keys</li>
+<li>Real-time account-state checks</li>
+<li>Gateway validation</li>
+<li>Continuous access evaluation</li>
+</ul>
+<p>Each approach reintroduces some state, latency, or complexity.</p>
+<hr />
+<h2 id="7-44-token-introspection">7.44 Token introspection</h2>
+<p>Instead of validating a token entirely locally, a service asks the issuer or authorization server whether it is active.</p>
+<div class="mermaid">sequenceDiagram
+    participant Client
+    participant API
+    participant Auth as Authorization Server
+
+    Client-&gt;&gt;API: Request + access token
+    API-&gt;&gt;Auth: Introspect token
+    Auth--&gt;&gt;API: Active, subject, scope, expiry
+    API-&gt;&gt;API: Apply authorization
+    API--&gt;&gt;Client: Response</div>
+<p>Advantages:</p>
+<ul>
+<li>Faster revocation response</li>
+<li>Central status control</li>
+<li>Opaque tokens supported</li>
+<li>Claims need not be exposed to clients</li>
+</ul>
+<p>Costs:</p>
+<ul>
+<li>Network dependency</li>
+<li>Additional latency</li>
+<li>Central load</li>
+<li>Availability coupling</li>
+<li>Need for caching strategy</li>
+</ul>
+<hr />
+<h2 id="7-45-token-exchange-and-delegation">7.45 Token exchange and delegation</h2>
+<p>A frontend service may receive a user token but should not always forward it unchanged to every backend.</p>
+<p>A safer architecture may exchange it for a narrower token.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>User token:
+  audience = frontend
+  broad user context
+
+Exchanged token:
+  audience = reports-api
+  scope = reports:read
+  actor = frontend-service
+  subject = Alice
+  lifetime = 5 minutes
+</code></pre></div>
+<p>This limits:</p>
+<ul>
+<li>Audience</li>
+<li>Scope</li>
+<li>Lifetime</li>
+<li>Delegation path</li>
+</ul>
+<p>It also makes the acting service visible.</p>
+<hr />
+<h2 id="7-46-token-audience">7.46 Token audience</h2>
+<p>A token should identify its intended recipient.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"aud"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reports-api"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The billing API should reject it.</p>
+<p>Without audience restriction:</p>
+<div class="highlight"><pre><span></span><code>Token issued for low-risk service
+→ replayed to high-risk service
+</code></pre></div>
+<p>Audience validation limits cross-service token reuse.</p>
+<hr />
+<h2 id="7-47-token-scope">7.47 Token scope</h2>
+<p>Scopes describe delegated permissions.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>reports:read
+reports:download
+reports:write
+</code></pre></div>
+<p>A token containing:</p>
+<div class="highlight"><pre><span></span><code>reports:read
+</code></pre></div>
+<p>should not permit:</p>
+<div class="highlight"><pre><span></span><code>reports:delete
+</code></pre></div>
+<p>Scopes are authorization inputs, not necessarily complete authorization decisions.</p>
+<p>The service may still need to check:</p>
+<ul>
+<li>Which report</li>
+<li>Which tenant</li>
+<li>Resource ownership</li>
+<li>User status</li>
+<li>Data classification</li>
+<li>Context</li>
+</ul>
+<hr />
+<h2 id="7-48-token-storage-in-browsers">7.48 Token storage in browsers</h2>
+<p>Possible locations include:</p>
+<ul>
+<li><code>HttpOnly</code> cookie</li>
+<li>JavaScript memory</li>
+<li><code>sessionStorage</code></li>
+<li><code>localStorage</code></li>
+<li>IndexedDB</li>
+<li>Browser extension storage</li>
+</ul>
+<p>Each has different exposure.</p>
+<h3 id="httponly-cookie"><code>HttpOnly</code> cookie</h3>
+<p>Pros:</p>
+<ul>
+<li>Not directly readable by normal JavaScript</li>
+<li>Automatic browser handling</li>
+</ul>
+<p>Cons:</p>
+<ul>
+<li>Automatically sent</li>
+<li>CSRF considerations</li>
+<li>Cookie-scope complexity</li>
+</ul>
+<h3 id="javascript-memory">JavaScript memory</h3>
+<p>Pros:</p>
+<ul>
+<li>Lost on reload or process end</li>
+<li>Not persisted by default</li>
+</ul>
+<p>Cons:</p>
+<ul>
+<li>Accessible to executing application JavaScript</li>
+<li>XSS can access it</li>
+<li>Refresh handling is harder</li>
+</ul>
+<h3 id="localstorage"><code>localStorage</code></h3>
+<p>Pros:</p>
+<ul>
+<li>Easy persistence</li>
+<li>Simple API</li>
+</ul>
+<p>Cons:</p>
+<ul>
+<li>Accessible to JavaScript</li>
+<li>Long-lived</li>
+<li>XSS can extract tokens</li>
+<li>Shared across tabs for the origin</li>
+</ul>
+<p>There is no universally safe storage location in a compromised browser origin.</p>
+<p>Preventing XSS and limiting token power remain essential.</p>
+<hr />
+<h2 id="7-49-signed-cookies">7.49 Signed cookies</h2>
+<p>Instead of storing session data centrally, an application may place data in a signed cookie.</p>
+<p>Example conceptual value:</p>
+<div class="highlight"><pre><span></span><code>base64(session_data).signature
+</code></pre></div>
+<p>The server verifies the signature before trusting the data.</p>
+<p>Advantages:</p>
+<ul>
+<li>No central session lookup</li>
+<li>Easy horizontal scaling</li>
+<li>Fewer storage operations</li>
+</ul>
+<p>Risks and limitations:</p>
+<ul>
+<li>Revocation difficulty</li>
+<li>Cookie-size limits</li>
+<li>Claims may become stale</li>
+<li>Signing-key compromise affects all cookies</li>
+<li>Sensitive data is readable unless separately encrypted</li>
+<li>Key rotation requires careful support</li>
+<li>Client resends all data on every request</li>
+</ul>
+<p>A signature prevents modification, not reading.</p>
+<hr />
+<h2 id="7-50-encrypted-tokens">7.50 Encrypted tokens</h2>
+<p>Encrypted tokens hide their contents from clients and intermediaries that lack the decryption key.</p>
+<p>They may also be signed or use authenticated encryption.</p>
+<p>Encryption can protect confidentiality but does not solve:</p>
+<ul>
+<li>Expiry policy</li>
+<li>Revocation</li>
+<li>Audience validation</li>
+<li>Key rotation</li>
+<li>Replay</li>
+<li>Authorization correctness</li>
+<li>Secure client storage</li>
+</ul>
+<p>Encryption should be added for a defined confidentiality requirement, not merely because a token contains JSON.</p>
+<hr />
+<h2 id="7-51-distributed-session-storage">7.51 Distributed session storage</h2>
+<p>A load-balanced application may have instances:</p>
+<div class="highlight"><pre><span></span><code>app-1
+app-2
+app-3
+</code></pre></div>
+<p>If each stores sessions only in local memory:</p>
+<div class="highlight"><pre><span></span><code>Login handled by app-1
+Next request handled by app-2
+→ session not found
+</code></pre></div>
+<p>Possible solutions:</p>
+<ul>
+<li>Shared session store</li>
+<li>Sticky sessions</li>
+<li>Replicated local session state</li>
+<li>Stateless signed tokens</li>
+</ul>
+<hr />
+<h3 id="shared-store">Shared store</h3>
+<div class="mermaid">flowchart TD
+    LB[Load Balancer]
+    A1[App 1]
+    A2[App 2]
+    A3[App 3]
+    S[(Shared Session Store)]
+
+    LB --&gt; A1
+    LB --&gt; A2
+    LB --&gt; A3
+    A1 --&gt; S
+    A2 --&gt; S
+    A3 --&gt; S</div>
+<p>Advantages:</p>
+<ul>
+<li>Any instance can resolve any session</li>
+<li>Central revocation</li>
+<li>Consistent state</li>
+</ul>
+<p>Costs:</p>
+<ul>
+<li>Shared dependency</li>
+<li>Network latency</li>
+<li>Capacity planning</li>
+<li>Store security</li>
+<li>Replication behavior</li>
+</ul>
+<hr />
+<h3 id="sticky-sessions">Sticky sessions</h3>
+<p>The load balancer routes one client to the same application instance.</p>
+<p>Advantages:</p>
+<ul>
+<li>Simpler local session storage</li>
+</ul>
+<p>Costs:</p>
+<ul>
+<li>Uneven load</li>
+<li>Failover complexity</li>
+<li>Session loss when instance dies</li>
+<li>Proxy dependence</li>
+<li>Harder autoscaling</li>
+<li>Sticky mapping may be imperfect</li>
+</ul>
+<p>Sticky sessions do not replace secure session design.</p>
+<hr />
+<h2 id="7-52-session-store-consistency">7.52 Session-store consistency</h2>
+<p>Suppose:</p>
+<div class="highlight"><pre><span></span><code>Region A revokes session
+Region B still has stale replica
+</code></pre></div>
+<p>The user may remain authenticated in Region B.</p>
+<p>Consistency decisions include:</p>
+<ul>
+<li>Strongly consistent reads</li>
+<li>Primary-region validation</li>
+<li>Eventual replication</li>
+<li>Local caches</li>
+<li>Revocation event propagation</li>
+<li>Short cache TTL</li>
+<li>Risk-based regional restrictions</li>
+</ul>
+<p>Security-critical revocation may require stronger guarantees than ordinary session reads.</p>
+<hr />
+<h2 id="7-53-session-caching">7.53 Session caching</h2>
+<p>An application might cache:</p>
+<div class="highlight"><pre><span></span><code>session ID hash → security context
+</code></pre></div>
+<p>Benefits:</p>
+<ul>
+<li>Lower session-store latency</li>
+<li>Reduced central load</li>
+</ul>
+<p>Risks:</p>
+<ul>
+<li>Revocation delay</li>
+<li>Stale roles</li>
+<li>Stale account status</li>
+<li>Cache-key leakage</li>
+<li>Cross-tenant mistakes</li>
+<li>Memory pressure</li>
+</ul>
+<p>Cache entries should have:</p>
+<ul>
+<li>Bounded lifetime</li>
+<li>Correct tenant and issuer context</li>
+<li>Secure key handling</li>
+<li>Explicit invalidation where possible</li>
+</ul>
+<hr />
+<h2 id="7-54-session-binding-signals">7.54 Session binding signals</h2>
+<p>Some systems associate a session with:</p>
+<ul>
+<li>IP address</li>
+<li>User-agent family</li>
+<li>Device cookie</li>
+<li>Client certificate</li>
+<li>Geographic region</li>
+<li>TLS characteristics</li>
+</ul>
+<p>Strict IP binding often causes false failures because addresses change through:</p>
+<ul>
+<li>Mobile networks</li>
+<li>VPNs</li>
+<li>Corporate proxies</li>
+<li>IPv6 privacy addressing</li>
+<li>Carrier-grade NAT</li>
+</ul>
+<p>These signals are often better used for risk detection than exact equality enforcement.</p>
+<hr />
+<h2 id="7-55-step-up-authentication">7.55 Step-up authentication</h2>
+<p>A valid session may be insufficient for a sensitive action.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>View dashboard:
+  existing session allowed
+
+Change bank account:
+  require recent passkey verification
+</code></pre></div>
+<p>Security context may include:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"authenticated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-07-31T09:16:12Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"methods"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"password"</span><span class="p">,</span><span class="w"> </span><span class="s2">"totp"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"last_step_up_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-07-31T11:03:14Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"step_up_method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"passkey"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Policy:</p>
+<div class="highlight"><pre><span></span><code>ALLOW change_payment_destination
+IF:
+  passkey verified
+  AND last_step_up_at within 5 minutes
+</code></pre></div>
+<hr />
+<h2 id="7-56-impersonation-sessions">7.56 Impersonation sessions</h2>
+<p>Support or administrators may need to impersonate a user.</p>
+<p>A safe impersonation context should retain both identities:</p>
+<div class="highlight"><pre><span></span><code>actor = support-agent-17
+effective_subject = user-1048
+reason = support-case-7182
+</code></pre></div>
+<p>Do not overwrite the actor identity with the target user.</p>
+<p>Audit logs should show:</p>
+<ul>
+<li>Who initiated impersonation</li>
+<li>Which user was impersonated</li>
+<li>Why</li>
+<li>When it began and ended</li>
+<li>Which actions occurred</li>
+<li>Whether sensitive actions were blocked</li>
+</ul>
+<hr />
+<h2 id="7-57-practical-cookie-inspection-with-curl">7.57 Practical cookie inspection with <code>curl</code></h2>
+<p>Store cookies from a response:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sS<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-D<span class="w"> </span>response-headers.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-c<span class="w"> </span>cookies.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://app.example.internal/login<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>response-body.html
+</code></pre></div>
+<h3 id="what-it-does_2">What it does</h3>
+<ul>
+<li>Sends an HTTPS request</li>
+<li>Writes response headers to a file</li>
+<li>Saves cookies to a cookie jar</li>
+<li>Saves the response body separately</li>
+</ul>
+<h3 id="important-flags">Important flags</h3>
+<ul>
+<li><code>-sS</code>: quiet progress output but show errors</li>
+<li><code>-D FILE</code>: write response headers</li>
+<li><code>-c FILE</code>: write cookies</li>
+<li><code>-o FILE</code>: write response body</li>
+</ul>
+<h3 id="why-it-is-useful_2">Why it is useful</h3>
+<p>It separates:</p>
+<ul>
+<li>Headers</li>
+<li>Cookies</li>
+<li>Body</li>
+</ul>
+<p>This makes redirect and cookie debugging easier.</p>
+<h3 id="safety_2">Safety</h3>
+<p><code>cookies.txt</code> may contain active credentials.</p>
+<p>Use restrictive permissions:</p>
+<div class="highlight"><pre><span></span><code>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>cookies.txt<span class="w"> </span>response-headers.txt
+</code></pre></div>
+<p>Delete the files when no longer needed.</p>
+<hr />
+<h2 id="7-58-send-stored-cookies">7.58 Send stored cookies</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sS<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-b<span class="w"> </span>cookies.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-D<span class="w"> </span>-<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://app.example.internal/reports<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>/dev/null
+</code></pre></div>
+<h3 id="what-it-does_3">What it does</h3>
+<p>Sends applicable cookies from the cookie jar and prints response headers.</p>
+<h3 id="important-flags_1">Important flags</h3>
+<ul>
+<li><code>-b FILE</code>: read cookies</li>
+<li><code>-D -</code>: print response headers to standard output</li>
+<li><code>-o /dev/null</code>: discard response body</li>
+</ul>
+<h3 id="output-interpretation">Output interpretation</h3>
+<div class="highlight"><pre><span></span><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">200</span> <span class="ne">OK</span>
+</code></pre></div>
+<p>may indicate the cookie was accepted.</p>
+<div class="highlight"><pre><span></span><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">302</span> <span class="ne">Found</span>
+<span class="na">Location</span><span class="o">:</span> <span class="l">/login</span>
+</code></pre></div>
+<p>may indicate:</p>
+<ul>
+<li>Cookie not sent</li>
+<li>Cookie rejected</li>
+<li>Session expired</li>
+<li>Session lookup failed</li>
+<li>Account policy rejected the session</li>
+</ul>
+<hr />
+<h2 id="7-59-inspect-cookie-jar-contents">7.59 Inspect cookie-jar contents</h2>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>cookies.txt
+</code></pre></div>
+<p>An illustrative Netscape-format entry may look like:</p>
+<div class="highlight"><pre><span></span><code>app.example.internal    FALSE   /   TRUE    1785523200  session_id  REDACTED
+</code></pre></div>
+<p>Fields commonly represent:</p>
+<ul>
+<li>Domain</li>
+<li>Subdomain matching</li>
+<li>Path</li>
+<li>Secure flag</li>
+<li>Expiry</li>
+<li>Name</li>
+<li>Value</li>
+</ul>
+<h3 id="safety_3">Safety</h3>
+<p>Do not display production cookie files in screen shares or shared terminal sessions.</p>
+<p>Prefer redacted inspection:</p>
+<div class="highlight"><pre><span></span><code>awk<span class="w"> </span><span class="s1">'BEGIN { OFS="\t" }</span>
+<span class="s1">     /^#/ { next }</span>
+<span class="s1">     NF &gt;= 7 {</span>
+<span class="s1">       $7 = "[REDACTED]"</span>
+<span class="s1">       print</span>
+<span class="s1">     }'</span><span class="w"> </span>cookies.txt
+</code></pre></div>
+<hr />
+<h2 id="7-60-practical-session-debugging-checklist">7.60 Practical session debugging checklist</h2>
+<h3 id="client-side">Client side</h3>
+<p>Check:</p>
+<ul>
+<li>Was <code>Set-Cookie</code> returned?</li>
+<li>Did the browser accept it?</li>
+<li>Does domain match?</li>
+<li>Does path match?</li>
+<li>Is <code>Secure</code> used over HTTPS?</li>
+<li>Is SameSite behavior blocking the flow?</li>
+<li>Is the cookie expired?</li>
+<li>Is another cookie with the same name interfering?</li>
+</ul>
+<h3 id="proxy-side">Proxy side</h3>
+<p>Check:</p>
+<ul>
+<li>Is <code>Set-Cookie</code> preserved?</li>
+<li>Are headers rewritten?</li>
+<li>Is HTTPS correctly communicated upstream?</li>
+<li>Are multiple cookie headers handled correctly?</li>
+<li>Does cache behavior expose or suppress cookies?</li>
+</ul>
+<h3 id="application-side">Application side</h3>
+<p>Check:</p>
+<ul>
+<li>Was session creation committed?</li>
+<li>Is the session ID generated securely?</li>
+<li>Is lookup hashing consistent?</li>
+<li>Are signing keys consistent across instances?</li>
+<li>Is the session already expired?</li>
+<li>Is account state checked?</li>
+<li>Is session rotation invalidating the wrong record?</li>
+</ul>
+<h3 id="store-side">Store side</h3>
+<p>Check:</p>
+<ul>
+<li>Record exists</li>
+<li>Replication is current</li>
+<li>TTL is correct</li>
+<li>Eviction occurred</li>
+<li>Store capacity is sufficient</li>
+<li>Key namespace is correct</li>
+<li>Tenant context is included</li>
+</ul>
+<hr />
+<h2 id="questions-sessions-cookies-and-tokens">Questions: Sessions, Cookies, and Tokens</h2>
+<ol>
+<li>Why is rotating the session ID after login necessary even when the pre-login session ID was randomly generated?</li>
+<li>How can <code>HttpOnly</code> prevent one form of session theft while still allowing malicious JavaScript to perform authenticated actions?</li>
+<li>Why can an application with valid cookie settings still be vulnerable to CSRF?</li>
+<li>How do idle expiry and absolute expiry address different risks?</li>
+<li>What consistency problem appears when session revocation is replicated asynchronously across regions?</li>
+<li>Why does a valid JWT signature not prove that the token is intended for the current API?</li>
+<li>Which JWT fields should be considered attacker-controlled before signature verification?</li>
+<li>Why does decoding a JWT reveal claims without proving their authenticity?</li>
+<li>How does refresh-token rotation help detect token reuse?</li>
+<li>Why are short-lived access tokens not equivalent to immediate revocation?</li>
+<li>When is an opaque token plus introspection preferable to a self-contained signed token?</li>
+<li>How can a shared session store become both a performance bottleneck and a security-critical dependency?</li>
+<li>Why can strict IP-address session binding create failures for legitimate mobile users?</li>
+<li>How should audit logs represent administrator impersonation without losing the initiating actor?</li>
+<li>What failure would occur if one application instance signs cookies with key A while another verifies only with key B?</li>
+<li>Why is a signed cookie readable even when it cannot be modified?</li>
+<li>How can a browser reject a correctly formed cookie because of its surrounding request context?</li>
+<li>Which revocation strategy would you choose for a globally distributed service requiring near-immediate administrator lockout?</li>
+<li>Why should an access token intended for <code>reports-api</code> be rejected by <code>billing-api</code> even when both trust the same issuer?</li>
+<li>How can authorization claims inside a long-lived token become stale without any cryptographic failure?</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch04-06-password-authentication-internals.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Password Authentication Internals</span>
+  <span class="pager-sub">Chapter IV: Authentication &amp; Authorization</span>
+</a>
+          <a class="pager-card next" href="ch04-08-authorization-models.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Authorization Models</span>
+  <span class="pager-sub">Chapter IV: Authentication &amp; Authorization</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch04-06-password-authentication-internals.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch04-08-authorization-models.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+  <script type="module">
+    try {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          darkMode: true,
+          background: '#0d0d0d',
+          primaryColor: '#1a1a1a',
+          primaryTextColor: '#f4f4f4',
+          primaryBorderColor: '#454545',
+          lineColor: '#a1a1aa',
+          secondaryColor: '#161616',
+          tertiaryColor: '#121212',
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '14px'
+        }
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+      if (window.ekbEnhanceDiagrams) window.ekbEnhanceDiagrams();
+    } catch (_) {}
+  </script>
+</body>
+</html>

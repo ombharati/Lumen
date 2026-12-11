@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Files, Directories, File Descriptors, and File Systems | Chapter II: Operating Systems">
+  <title>Files, Directories, File Descriptors, and File Systems | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch02-09-files-directories-file-descriptors-and-file-systems.html" data-article-title="Files, Directories, File Descriptors, and File Systems" data-chapter-numeral="Chapter II" data-chapter-title="Operating Systems">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter II</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch02-09-files-directories-file-descriptors-and-file-systems.html" aria-current="page">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-2">Chapter II: Operating Systems</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="files-directories-file-descriptors-and-file-systems">Files, Directories, File Descriptors, and File Systems</h1>
+<p>Memory is temporary. When a process ends or the computer loses power, ordinary process memory usually disappears.</p>
+<p>Applications therefore need a way to preserve information across:</p>
+<ul>
+<li>Process termination</li>
+<li>User logouts</li>
+<li>Computer restarts</li>
+<li>Power loss</li>
+</ul>
+<p>The operating system provides <strong>files</strong> and <strong>file systems</strong> for persistent data.</p>
+<div class="highlight"><pre><span></span><code>Application
+    │
+    │ reads and writes logical files
+    ▼
+Operating-system file interface
+    │
+    ▼
+File system
+    │
+    ▼
+Storage device
+</code></pre></div>
+<hr />
+<h1 id="9-1-what-is-a-file">9.1 What Is a File?</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>A <strong>file</strong> is an operating-system abstraction representing a named collection of data and associated information.</p>
+<p>Examples include:</p>
+<ul>
+<li>A text document</li>
+<li>An image</li>
+<li>A video</li>
+<li>An installed program</li>
+<li>A configuration file</li>
+<li>A database</li>
+<li>A system log</li>
+</ul>
+<p>A file commonly has:</p>
+<ul>
+<li>Contents</li>
+<li>A name</li>
+<li>A size</li>
+<li>An owner</li>
+<li>Permissions</li>
+<li>Timestamps</li>
+<li>A location within a directory structure</li>
+<li>File-system-specific metadata</li>
+</ul>
+<hr />
+<h2 id="why-files-exist">Why files exist</h2>
+<p>Raw storage devices do not naturally present information as:</p>
+<div class="highlight"><pre><span></span><code>report.pdf
+holiday.jpg
+notes.txt
+</code></pre></div>
+<p>At a lower level, storage is organized as addressable blocks or device-specific storage units.</p>
+<p>Applications and users need a more meaningful abstraction.</p>
+<p>The file abstraction solves questions such as:</p>
+<ul>
+<li>Which data belongs together?</li>
+<li>What is it called?</li>
+<li>How large is it?</li>
+<li>Who may access it?</li>
+<li>Where does its content begin and end?</li>
+<li>How can it survive after a program closes?</li>
+</ul>
+<hr />
+<h2 id="mental-model-a-labeled-document-folder">Mental model: a labeled document folder</h2>
+<p>Think of a file as a labeled document held by a records department.</p>
+<p>The user sees:</p>
+<div class="highlight"><pre><span></span><code>project-report.txt
+</code></pre></div>
+<p>The records department tracks:</p>
+<ul>
+<li>Where its pages are stored</li>
+<li>Who owns it</li>
+<li>Who may read it</li>
+<li>When it was modified</li>
+<li>How many pages it contains</li>
+</ul>
+<p>The user does not need to know the exact shelf and box for every page.</p>
+<hr />
+<h2 id="simplified-model-versus-exact-reality">Simplified model versus exact reality</h2>
+<h3 id="simplified-model">Simplified model</h3>
+<blockquote>
+<p>A file is a named sequence of bytes stored on a disk.</p>
+</blockquote>
+<p>This is a useful foundation.</p>
+<h3 id="more-exact-reality">More exact reality</h3>
+<p>Depending on the operating system and file type, a file may represent or interact with:</p>
+<ul>
+<li>Ordinary stored data</li>
+<li>A device</li>
+<li>A communication channel</li>
+<li>A generated information source</li>
+<li>A remote network resource</li>
+<li>A memory-backed object</li>
+</ul>
+<p>For now, focus on ordinary persistent files.</p>
+<hr />
+<h1 id="9-2-file-contents-and-file-format">9.2 File Contents and File Format</h1>
+<p>The operating system generally treats an ordinary file’s contents as raw data.</p>
+<p>It may know:</p>
+<ul>
+<li>The file’s size</li>
+<li>Storage location</li>
+<li>Permissions</li>
+<li>Timestamps</li>
+</ul>
+<p>But it may not understand the meaning of the data.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>Same bytes
+   │
+   ├── Image viewer interprets them as an image
+   ├── Text editor may display unreadable symbols
+   └── File-inspection tool may identify a format
+</code></pre></div>
+<p>The <strong>file format</strong> defines how an application should interpret the contents.</p>
+<p>Examples:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File format</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plain text</td>
+<td>Character data</td>
+</tr>
+<tr>
+<td>JPEG</td>
+<td>Compressed image information</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>Structured document information</td>
+</tr>
+<tr>
+<td>Executable format</td>
+<td>Program instructions and loading metadata</td>
+</tr>
+</tbody>
+</table></div>
+<p>The file system stores the data. Applications usually interpret its higher-level meaning.</p>
+<hr />
+<h1 id="9-3-file-metadata">9.3 File Metadata</h1>
+<p><strong>Metadata</strong> is information about a file rather than the file’s main contents.</p>
+<p>Common metadata includes:</p>
+<ul>
+<li>File size</li>
+<li>Owner</li>
+<li>Permissions</li>
+<li>Creation or modification times</li>
+<li>File type</li>
+<li>Storage-location information</li>
+<li>Whether the file is a directory</li>
+<li>File-system flags</li>
+</ul>
+<div class="highlight"><pre><span></span><code>File: report.txt
+
+Contents:
+“Operating systems manage resources...”
+
+Metadata:
+Size: 37 bytes
+Owner: user A
+Permissions: readable and writable by owner
+Modified: particular date and time
+</code></pre></div>
+<hr />
+<h2 id="why-metadata-exists">Why metadata exists</h2>
+<p>The OS needs information for tasks such as:</p>
+<ul>
+<li>Enforcing permissions</li>
+<li>Finding file contents</li>
+<li>Listing directories</li>
+<li>Detecting changes</li>
+<li>Managing storage</li>
+<li>Identifying file types</li>
+<li>Recovering file-system state</li>
+</ul>
+<p>Metadata is normally managed by the file system rather than embedded entirely inside the file’s visible contents.</p>
+<hr />
+<h1 id="9-4-what-is-a-directory">9.4 What Is a Directory?</h1>
+<h2 id="what-it-is_1">What it is</h2>
+<p>A <strong>directory</strong> is a file-system object that organizes names and references to other file-system objects.</p>
+<p>Directories may contain entries referring to:</p>
+<ul>
+<li>Files</li>
+<li>Other directories</li>
+<li>Links</li>
+<li>Special file-system objects</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Documents/
+├── notes.txt
+├── report.pdf
+└── Projects/
+    ├── design.txt
+    └── diagram.png
+</code></pre></div>
+<hr />
+<h2 id="why-directories-exist">Why directories exist</h2>
+<p>Without directories, every file might need one globally unique name.</p>
+<p>A system containing thousands or millions of files would become difficult to organize.</p>
+<p>Directories solve several problems:</p>
+<ul>
+<li>Grouping related files</li>
+<li>Allowing repeated filenames in different locations</li>
+<li>Providing hierarchical organization</li>
+<li>Applying permissions to collections</li>
+<li>Giving applications predictable locations</li>
+</ul>
+<hr />
+<h2 id="mental-model-filing-cabinets-and-folders">Mental model: filing cabinets and folders</h2>
+<p>A directory is like a folder in a filing cabinet.</p>
+<p>A folder may contain:</p>
+<ul>
+<li>Documents</li>
+<li>Other folders</li>
+<li>Labels pointing to stored records</li>
+</ul>
+<p>The directory does not necessarily contain all file data physically inside itself.</p>
+<p>It mainly organizes names and references.</p>
+<hr />
+<h1 id="9-5-directory-entries">9.5 Directory Entries</h1>
+<p>A directory contains <strong>directory entries</strong>.</p>
+<p>A directory entry associates a name with a file-system object.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Directory: Projects
+
+Entry name       Refers to
+--------------------------------
+design.txt    →  file object 512
+diagram.png   →  file object 847
+archive       →  directory object 930
+</code></pre></div>
+<p>The name and the underlying file object are related but distinct.</p>
+<p>This distinction becomes important when files are renamed or linked.</p>
+<hr />
+<h1 id="9-6-paths">9.6 Paths</h1>
+<p>A <strong>path</strong> describes how to locate a file or directory through the directory hierarchy.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Documents/Projects/design.txt
+</code></pre></div>
+<p>The path can be read as:</p>
+<ol>
+<li>Find <code>Documents</code>.</li>
+<li>Inside it, find <code>Projects</code>.</li>
+<li>Inside that, find <code>design.txt</code>.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Documents
+    │
+    ▼
+Projects
+    │
+    ▼
+design.txt
+</code></pre></div>
+<hr />
+<h2 id="absolute-path">Absolute path</h2>
+<p>An <strong>absolute path</strong> begins from a file system’s defined starting point, commonly called its root.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>/root-start/Documents/Projects/design.txt
+</code></pre></div>
+<p>It identifies a location independently of the process’s current directory.</p>
+<hr />
+<h2 id="relative-path">Relative path</h2>
+<p>A <strong>relative path</strong> is interpreted starting from some existing directory, often the process’s current working directory.</p>
+<p>Suppose the current directory is:</p>
+<div class="highlight"><pre><span></span><code>Documents
+</code></pre></div>
+<p>Then:</p>
+<div class="highlight"><pre><span></span><code>Projects/design.txt
+</code></pre></div>
+<p>can locate the same file.</p>
+<hr />
+<h2 id="current-working-directory">Current working directory</h2>
+<p>A process may have a <strong>current working directory</strong>.</p>
+<p>This acts as the starting point for many relative paths.</p>
+<div class="highlight"><pre><span></span><code>Process working directory:
+Documents/Projects
+
+Relative path:
+design.txt
+</code></pre></div>
+<p>The OS combines them conceptually:</p>
+<div class="highlight"><pre><span></span><code>Documents/Projects/design.txt
+</code></pre></div>
+<hr />
+<h1 id="9-7-special-path-components">9.7 Special Path Components</h1>
+<p>Many file systems recognize concepts similar to:</p>
+<div class="highlight"><pre><span></span><code>.   current directory
+..  parent directory
+</code></pre></div>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Documents/Projects/.
+</code></pre></div>
+<p>still refers to <code>Projects</code>.</p>
+<div class="highlight"><pre><span></span><code>Documents/Projects/..
+</code></pre></div>
+<p>refers to <code>Documents</code>.</p>
+<p>Exact path syntax differs among operating systems.</p>
+<hr />
+<h1 id="9-8-a-filename-is-not-the-whole-identity-of-a-file">9.8 A Filename Is Not the Whole Identity of a File</h1>
+<p>A filename is a name within a particular directory.</p>
+<p>Consider:</p>
+<div class="highlight"><pre><span></span><code>Work/report.txt
+School/report.txt
+</code></pre></div>
+<p>Both entries use the name <code>report.txt</code>, but they may refer to different files.</p>
+<div class="highlight"><pre><span></span><code>Work/report.txt   → File A
+School/report.txt → File B
+</code></pre></div>
+<p>Therefore:</p>
+<blockquote>
+<p>A filename alone is not necessarily enough to uniquely identify a file.</p>
+</blockquote>
+<p>Its directory context matters.</p>
+<hr />
+<h1 id="9-9-what-is-a-file-system">9.9 What Is a File System?</h1>
+<h2 id="what-it-is_2">What it is</h2>
+<p>A <strong>file system</strong> is the operating-system mechanism and on-storage data structure used to organize files, directories, metadata, and free storage space.</p>
+<p>It defines matters such as:</p>
+<ul>
+<li>How files are represented</li>
+<li>How directories map names to objects</li>
+<li>How storage blocks are assigned</li>
+<li>How free space is tracked</li>
+<li>How metadata is stored</li>
+<li>How damage may be detected or recovered</li>
+<li>How permissions and timestamps are represented</li>
+</ul>
+<hr />
+<h2 id="why-file-systems-exist">Why file systems exist</h2>
+<p>A storage device provides capacity, but capacity alone does not provide organization.</p>
+<p>Without a file system, the OS would not automatically know:</p>
+<ul>
+<li>Which blocks belong to which file</li>
+<li>Which blocks are free</li>
+<li>Where a file ends</li>
+<li>Which names exist</li>
+<li>How directories are connected</li>
+<li>What permissions apply</li>
+<li>Whether stored structures are consistent</li>
+</ul>
+<p>The file system turns raw storage capacity into manageable persistent objects.</p>
+<hr />
+<h2 id="mental-model-a-warehouse-inventory-system">Mental model: a warehouse inventory system</h2>
+<p>Consider a warehouse containing many numbered storage spaces.</p>
+<p>The file system acts as the inventory system that records:</p>
+<ul>
+<li>Which spaces are free</li>
+<li>Which spaces hold each item</li>
+<li>Which customer owns an item</li>
+<li>Which label refers to which item</li>
+<li>Whether an item spans several spaces</li>
+<li>When the records were last updated</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Warehouse</th>
+<th>File system</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Storage spaces</td>
+<td>Storage blocks</td>
+</tr>
+<tr>
+<td>Stored item</td>
+<td>File data</td>
+</tr>
+<tr>
+<td>Item label</td>
+<td>Filename</td>
+</tr>
+<tr>
+<td>Inventory record</td>
+<td>File metadata</td>
+</tr>
+<tr>
+<td>Sections and aisles</td>
+<td>Directories</td>
+</tr>
+<tr>
+<td>Free-space map</td>
+<td>Free-block tracking</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="9-10-storage-blocks">9.10 Storage Blocks</h1>
+<p>Storage devices commonly transfer data in blocks rather than as individual conceptual files.</p>
+<p>A file may occupy several blocks:</p>
+<div class="highlight"><pre><span></span><code>File: image.jpg
+
+Logical file data:
+[Part 1][Part 2][Part 3][Part 4]
+
+Possible storage locations:
+Block 51  → Part 1
+Block 900 → Part 2
+Block 14  → Part 3
+Block 72  → Part 4
+</code></pre></div>
+<p>The blocks do not always need to be physically adjacent.</p>
+<p>The file system records how the pieces belong together.</p>
+<hr />
+<h2 id="why-files-may-become-scattered">Why files may become scattered</h2>
+<p>As files are created, expanded, and deleted:</p>
+<div class="highlight"><pre><span></span><code>[Used][Free][Used][Free][Used][Free]
+</code></pre></div>
+<p>A new file may be placed into several available regions.</p>
+<p>This resembles memory fragmentation, although storage and memory management use different mechanisms and policies.</p>
+<hr />
+<h1 id="9-11-logical-file-position-versus-physical-storage-position">9.11 Logical File Position Versus Physical Storage Position</h1>
+<p>An application sees a file as a logical sequence:</p>
+<div class="highlight"><pre><span></span><code>Byte 0
+Byte 1
+Byte 2
+...
+Byte N
+</code></pre></div>
+<p>It may request:</p>
+<blockquote>
+<p>Read 1,000 bytes beginning at logical position 5,000.</p>
+</blockquote>
+<p>The file system translates that logical position into storage locations.</p>
+<div class="highlight"><pre><span></span><code>Application file offset 5000
+             │
+             ▼
+File-system mapping
+             │
+             ▼
+Relevant storage block
+</code></pre></div>
+<p>The application usually does not need to know the physical storage address.</p>
+<hr />
+<h1 id="9-12-file-offset">9.12 File Offset</h1>
+<p>An open file is often associated with a <strong>file offset</strong>, also called a file position.</p>
+<p>The offset indicates where the next sequential read or write will occur.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Initial offset: 0
+Read 100 bytes
+New offset: 100
+Read 50 bytes
+New offset: 150
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>File:
+[0────────────────────────────500]
+
+Current offset:
+                 ▲
+                150
+</code></pre></div>
+<p>Applications may also request access at a specific position without relying entirely on one shared sequential offset.</p>
+<hr />
+<h1 id="9-13-opening-a-file">9.13 Opening a File</h1>
+<p>A process normally does not repeatedly supply a complete pathname for every byte it reads.</p>
+<p>Instead, it first <strong>opens</strong> the file.</p>
+<p>Opening establishes a kernel-managed relationship between the process and the file.</p>
+<div class="highlight"><pre><span></span><code>Pathname
+   │
+   │ open request
+   ▼
+Kernel resolves path and checks permission
+   │
+   ▼
+Process receives a file descriptor
+</code></pre></div>
+<hr />
+<h2 id="why-opening-exists">Why opening exists</h2>
+<p>Opening allows the kernel to:</p>
+<ul>
+<li>Resolve the path once</li>
+<li>Verify permissions</li>
+<li>Record access mode</li>
+<li>Track the current offset</li>
+<li>Prepare internal file-system state</li>
+<li>Associate future requests with the correct object</li>
+</ul>
+<p>This makes later reads and writes more efficient and controlled.</p>
+<hr />
+<h1 id="9-14-what-is-a-file-descriptor">9.14 What Is a File Descriptor?</h1>
+<h2 id="what-it-is_3">What it is</h2>
+<p>A <strong>file descriptor</strong> is a small process-local identifier representing an open file or another OS-managed input/output resource.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Process file-descriptor table
+
+Descriptor 0 → input source
+Descriptor 1 → output destination
+Descriptor 2 → error destination
+Descriptor 3 → notes.txt
+Descriptor 4 → network connection
+</code></pre></div>
+<p>The exact conventions vary, but small integers are commonly used.</p>
+<hr />
+<h2 id="why-file-descriptors-exist">Why file descriptors exist</h2>
+<p>The process needs a simple way to refer to resources that the kernel controls.</p>
+<p>Instead of sending a full path and repeating permission checks for every read, the process can say:</p>
+<blockquote>
+<p>Read from descriptor 3.</p>
+</blockquote>
+<p>The kernel uses the process’s descriptor table to find the corresponding open resource.</p>
+<hr />
+<h2 id="mental-model-coat-check-ticket">Mental model: coat-check ticket</h2>
+<p>At a coat-check desk:</p>
+<ol>
+<li>You hand over your coat.</li>
+<li>The attendant stores it.</li>
+<li>You receive ticket <code>37</code>.</li>
+<li>Later, you present ticket <code>37</code>.</li>
+<li>The attendant uses internal records to find your coat.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Coat check</th>
+<th>File access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coat</td>
+<td>File or resource</td>
+</tr>
+<tr>
+<td>Ticket number</td>
+<td>File descriptor</td>
+</tr>
+<tr>
+<td>Attendant’s table</td>
+<td>Kernel descriptor table</td>
+</tr>
+<tr>
+<td>Handing over coat</td>
+<td>Opening resource</td>
+</tr>
+<tr>
+<td>Returning ticket</td>
+<td>Closing descriptor</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ticket is meaningful only within the relevant coat-check system.</p>
+<p>Similarly, a file descriptor is generally meaningful only inside its process.</p>
+<hr />
+<h1 id="9-15-file-descriptors-are-process-local">9.15 File Descriptors Are Process-Local</h1>
+<p>Process A may have:</p>
+<div class="highlight"><pre><span></span><code>Descriptor 3 → report.txt
+</code></pre></div>
+<p>Process B may have:</p>
+<div class="highlight"><pre><span></span><code>Descriptor 3 → network connection
+</code></pre></div>
+<p>The number <code>3</code> does not globally identify one file.</p>
+<div class="highlight"><pre><span></span><code>Process A descriptor 3 ≠ Process B descriptor 3
+</code></pre></div>
+<p>The kernel first identifies the calling process, then looks up the descriptor in that process’s table.</p>
+<hr />
+<h1 id="9-16-a-file-descriptor-is-not-the-file-itself">9.16 A File Descriptor Is Not the File Itself</h1>
+<p>A descriptor is a reference to an open kernel-managed object.</p>
+<div class="highlight"><pre><span></span><code>File descriptor
+      │
+      ▼
+Process descriptor-table entry
+      │
+      ▼
+Kernel open-file state
+      │
+      ▼
+File-system object
+      │
+      ▼
+Stored file data
+</code></pre></div>
+<p>Closing a descriptor removes the process’s reference. It does not normally delete the underlying file.</p>
+<hr />
+<h1 id="9-17-open-file-state">9.17 Open-File State</h1>
+<p>The kernel may maintain information such as:</p>
+<ul>
+<li>Which file is open</li>
+<li>Access mode</li>
+<li>Current offset</li>
+<li>Status flags</li>
+<li>References from processes</li>
+<li>File-system-specific state</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Open-file state
+├── Target file
+├── Current offset
+├── Read/write mode
+├── Status options
+└── Reference count
+</code></pre></div>
+<p>A process descriptor points toward this state.</p>
+<hr />
+<h1 id="9-18-step-by-step-opening-a-file">9.18 Step-by-Step: Opening a File</h1>
+<p>Suppose a text editor opens:</p>
+<div class="highlight"><pre><span></span><code>Documents/notes.txt
+</code></pre></div>
+<h2 id="step-1-application-prepares-the-path">Step 1: Application prepares the path</h2>
+<p>The editor identifies the requested pathname and desired access, such as reading.</p>
+<p><strong>Component:</strong> Application
+<strong>Mode:</strong> User mode</p>
+<hr />
+<h2 id="step-2-application-makes-an-open-system-call">Step 2: Application makes an open system call</h2>
+<p>Control enters the kernel.</p>
+<p><strong>Mode:</strong> User → kernel</p>
+<hr />
+<h2 id="step-3-kernel-validates-application-memory">Step 3: Kernel validates application memory</h2>
+<p>The path text itself resides in process memory.</p>
+<p>The kernel verifies that it can safely read the supplied information.</p>
+<hr />
+<h2 id="step-4-kernel-determines-the-starting-directory">Step 4: Kernel determines the starting directory</h2>
+<p>If the path is relative, the kernel begins from the process’s current working directory.</p>
+<p>If absolute, it begins from the file-system root or equivalent starting point.</p>
+<hr />
+<h2 id="step-5-kernel-resolves-each-path-component">Step 5: Kernel resolves each path component</h2>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Documents
+    │
+    ▼
+notes.txt
+</code></pre></div>
+<p>For each component, the kernel:</p>
+<ul>
+<li>Finds the directory entry</li>
+<li>Checks that the current object is a directory when needed</li>
+<li>Checks traversal permissions</li>
+<li>Moves to the referenced next object</li>
+</ul>
+<hr />
+<h2 id="step-6-kernel-finds-the-final-file-object">Step 6: Kernel finds the final file object</h2>
+<p>The file system retrieves the file’s metadata.</p>
+<hr />
+<h2 id="step-7-kernel-checks-permissions">Step 7: Kernel checks permissions</h2>
+<p>It determines whether the process may perform the requested operation.</p>
+<p>Questions may include:</p>
+<ul>
+<li>Is reading allowed?</li>
+<li>Is writing allowed?</li>
+<li>Is the file protected?</li>
+<li>Does the current user identity have access?</li>
+</ul>
+<hr />
+<h2 id="step-8-kernel-creates-open-file-state">Step 8: Kernel creates open-file state</h2>
+<p>The kernel records:</p>
+<ul>
+<li>File reference</li>
+<li>Initial offset</li>
+<li>Access mode</li>
+<li>Requested options</li>
+</ul>
+<hr />
+<h2 id="step-9-kernel-allocates-a-descriptor">Step 9: Kernel allocates a descriptor</h2>
+<p>A free entry is selected in the process’s descriptor table.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Descriptor 5 → notes.txt
+</code></pre></div>
+<hr />
+<h2 id="step-10-kernel-returns-the-descriptor">Step 10: Kernel returns the descriptor</h2>
+<p><strong>Mode:</strong> Kernel → user</p>
+<p>The application now uses descriptor <code>5</code> for later file operations.</p>
+<hr />
+<h2 id="flow-diagram">Flow diagram</h2>
+<div class="highlight"><pre><span></span><code>Application supplies path
+          │
+          ▼
+System call enters kernel
+          │
+          ▼
+Resolve directories and filename
+          │
+          ▼
+Check permissions
+          │
+          ▼
+Create open-file state
+          │
+          ▼
+Add descriptor-table entry
+          │
+          ▼
+Return descriptor
+</code></pre></div>
+<hr />
+<h1 id="9-19-step-by-step-reading-from-a-file-descriptor">9.19 Step-by-Step: Reading from a File Descriptor</h1>
+<p>Suppose the process wants the next 4,096 bytes from descriptor <code>5</code>.</p>
+<h2 id="step-1-application-prepares-the-request">Step 1: Application prepares the request</h2>
+<p>It provides:</p>
+<ul>
+<li>Descriptor number</li>
+<li>Amount requested</li>
+<li>Destination memory region</li>
+</ul>
+<p><strong>Mode:</strong> User mode</p>
+<hr />
+<h2 id="step-2-read-system-call-enters-the-kernel">Step 2: Read system call enters the kernel</h2>
+<p><strong>Mode:</strong> User → kernel</p>
+<hr />
+<h2 id="step-3-kernel-validates-the-descriptor">Step 3: Kernel validates the descriptor</h2>
+<p>The kernel looks up descriptor <code>5</code> in the calling process’s table.</p>
+<p>Possible failure:</p>
+<div class="highlight"><pre><span></span><code>Descriptor 5 does not exist
+</code></pre></div>
+<p>The kernel returns an error.</p>
+<hr />
+<h2 id="step-4-kernel-validates-access-mode">Step 4: Kernel validates access mode</h2>
+<p>A descriptor opened only for writing cannot normally be used for reading.</p>
+<hr />
+<h2 id="step-5-kernel-validates-destination-memory">Step 5: Kernel validates destination memory</h2>
+<p>The kernel checks that the process supplied a valid writable memory region.</p>
+<hr />
+<h2 id="step-6-kernel-checks-current-file-offset">Step 6: Kernel checks current file offset</h2>
+<p>Suppose the offset is:</p>
+<div class="highlight"><pre><span></span><code>8,192
+</code></pre></div>
+<p>The read begins from that logical file position.</p>
+<hr />
+<h2 id="step-7-file-system-identifies-the-required-data">Step 7: File system identifies the required data</h2>
+<p>It translates the logical file range into the relevant cached pages or storage blocks.</p>
+<hr />
+<h2 id="step-8-kernel-checks-the-file-cache">Step 8: Kernel checks the file cache</h2>
+<h3 id="data-already-cached">Data already cached</h3>
+<p>The kernel can supply it from RAM.</p>
+<h3 id="data-not-cached">Data not cached</h3>
+<p>Storage I/O may be required.</p>
+<hr />
+<h2 id="step-9-if-necessary-the-thread-waits">Step 9: If necessary, the thread waits</h2>
+<p>The storage driver starts the device operation.</p>
+<p>The calling thread changes:</p>
+<div class="highlight"><pre><span></span><code>RUNNING → WAITING
+</code></pre></div>
+<p>The scheduler runs another thread.</p>
+<hr />
+<h2 id="step-10-storage-completion-generates-an-interrupt">Step 10: Storage completion generates an interrupt</h2>
+<p>The kernel processes the completed I/O.</p>
+<p>The original thread becomes ready.</p>
+<hr />
+<h2 id="step-11-data-is-made-available-to-the-process">Step 11: Data is made available to the process</h2>
+<p>The kernel transfers or maps the requested information into the process’s destination memory.</p>
+<hr />
+<h2 id="step-12-file-offset-advances">Step 12: File offset advances</h2>
+<p>If 4,096 bytes were read:</p>
+<div class="highlight"><pre><span></span><code>Old offset: 8,192
+New offset: 12,288
+</code></pre></div>
+<hr />
+<h2 id="step-13-system-call-returns">Step 13: System call returns</h2>
+<p>The kernel reports:</p>
+<ul>
+<li>Number of bytes read</li>
+<li>End-of-file condition</li>
+<li>Or an error</li>
+</ul>
+<p><strong>Mode:</strong> Kernel → user</p>
+<hr />
+<h1 id="9-20-end-of-file">9.20 End of File</h1>
+<p>A file has a logical end.</p>
+<p>Suppose the application asks for 4,096 bytes, but only 500 remain.</p>
+<p>The kernel may return:</p>
+<div class="highlight"><pre><span></span><code>500 bytes read
+</code></pre></div>
+<p>A later read may indicate:</p>
+<div class="highlight"><pre><span></span><code>No more data: end of file
+</code></pre></div>
+<p>End of file is not necessarily an error. It means the current reading position has reached the file’s logical end.</p>
+<hr />
+<h1 id="9-21-partial-reads-and-writes">9.21 Partial Reads and Writes</h1>
+<p>A request to read or write a certain amount does not always complete the full amount in one operation.</p>
+<p>For example, an application may request:</p>
+<div class="highlight"><pre><span></span><code>Read 4,096 bytes
+</code></pre></div>
+<p>but receive:</p>
+<div class="highlight"><pre><span></span><code>1,500 bytes
+</code></pre></div>
+<p>Possible reasons include:</p>
+<ul>
+<li>Reaching end of file</li>
+<li>Device or communication behavior</li>
+<li>Signal or event interruption</li>
+<li>Resource limitations</li>
+<li>Non-blocking operation</li>
+<li>File-system constraints</li>
+</ul>
+<p>Applications must treat the returned amount as authoritative.</p>
+<hr />
+<h1 id="9-22-writing-to-a-file">9.22 Writing to a File</h1>
+<p>Writing generally follows a similar pattern.</p>
+<div class="highlight"><pre><span></span><code>Application data
+      │
+      ▼
+Write system call
+      │
+      ▼
+Kernel validates descriptor and memory
+      │
+      ▼
+File-system data and metadata updated
+      │
+      ▼
+Storage eventually updated
+</code></pre></div>
+<hr />
+<h2 id="step-by-step-writing-data">Step-by-Step: Writing Data</h2>
+<p>Suppose a text editor saves new document contents.</p>
+<h3 id="step-1-application-prepares-data">Step 1: Application prepares data</h3>
+<p>The edited document exists in process memory.</p>
+<h3 id="step-2-application-makes-a-write-request">Step 2: Application makes a write request</h3>
+<p>It provides:</p>
+<ul>
+<li>File descriptor</li>
+<li>Source memory region</li>
+<li>Amount to write</li>
+</ul>
+<h3 id="step-3-kernel-validates-the-descriptor_1">Step 3: Kernel validates the descriptor</h3>
+<p>The file must be open with suitable write access.</p>
+<h3 id="step-4-kernel-validates-source-memory">Step 4: Kernel validates source memory</h3>
+<p>The process must own readable memory containing the data.</p>
+<h3 id="step-5-file-system-determines-placement">Step 5: File system determines placement</h3>
+<p>The file system may need to:</p>
+<ul>
+<li>Reuse existing blocks</li>
+<li>Allocate additional blocks</li>
+<li>Update file size</li>
+<li>Update modification time</li>
+<li>Update allocation metadata</li>
+</ul>
+<h3 id="step-6-data-may-enter-an-os-cache">Step 6: Data may enter an OS cache</h3>
+<p>The write may initially update RAM-backed file-system cache.</p>
+<h3 id="step-7-file-offset-advances">Step 7: File offset advances</h3>
+<p>The next sequential write continues from the new position.</p>
+<h3 id="step-8-system-call-returns">Step 8: System call returns</h3>
+<p>The application is told how much data the OS accepted.</p>
+<h3 id="step-9-storage-may-be-updated-later">Step 9: Storage may be updated later</h3>
+<p>The OS may defer physical storage writes for efficiency.</p>
+<p>This distinction is critical.</p>
+<hr />
+<h1 id="9-23-buffered-and-cached-writes">9.23 Buffered and Cached Writes</h1>
+<p>A successful write request does not always mean the data has already reached the physical storage medium.</p>
+<p>A common simplified sequence is:</p>
+<div class="highlight"><pre><span></span><code>Application
+    │ write
+    ▼
+Kernel file cache in RAM
+    │ later
+    ▼
+Storage device
+</code></pre></div>
+<p>The operating system may report success after accepting the data into protected memory buffers.</p>
+<hr />
+<h2 id="why-writes-are-buffered">Why writes are buffered</h2>
+<p>Buffering allows the OS to:</p>
+<ul>
+<li>Combine many small writes</li>
+<li>Reorder device operations</li>
+<li>Reduce storage overhead</li>
+<li>Let the application continue sooner</li>
+<li>Improve overall performance</li>
+</ul>
+<hr />
+<h2 id="the-risk">The risk</h2>
+<p>If power fails before dirty cached data reaches persistent storage, recent changes may be lost.</p>
+<div class="highlight"><pre><span></span><code>Application writes data
+        │
+        ▼
+Data exists only in RAM cache
+        │
+        ▼
+Power failure
+        │
+        ▼
+Data may be lost
+</code></pre></div>
+<p>Applications requiring stronger persistence guarantees must request them through appropriate OS mechanisms.</p>
+<hr />
+<h1 id="9-24-cache-versus-buffer">9.24 Cache Versus Buffer</h1>
+<p>These terms are often used loosely.</p>
+<h2 id="cache">Cache</h2>
+<p>Keeps copies of data so future access can be faster.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Previously read file data retained in RAM
+</code></pre></div>
+<hr />
+<h2 id="buffer">Buffer</h2>
+<p>Temporarily holds data while it moves between components that operate differently.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Application produces small pieces
+Buffer collects them
+Storage receives a larger combined write
+</code></pre></div>
+<p>One memory region may serve both roles, so the distinction is conceptual rather than always physically separate.</p>
+<hr />
+<h1 id="9-25-the-page-cache-or-file-cache">9.25 The Page Cache or File Cache</h1>
+<p>Operating systems commonly use unused RAM to cache file contents.</p>
+<div class="highlight"><pre><span></span><code>Storage file
+    │ first read
+    ▼
+RAM file cache
+    │ later read
+    ▼
+Application receives data quickly
+</code></pre></div>
+<hr />
+<h2 id="why-use-ram-for-file-caching">Why use RAM for file caching?</h2>
+<p>RAM is much faster than persistent storage.</p>
+<p>If data has been read recently, keeping it in RAM can avoid another device operation.</p>
+<hr />
+<h2 id="is-cached-memory-wasted">Is cached memory wasted?</h2>
+<p>No.</p>
+<p>Cached file pages can often be reclaimed when applications need memory.</p>
+<div class="highlight"><pre><span></span><code>RAM used for cache
+       │
+       │ application needs memory
+       ▼
+Discard clean cache page
+       │
+       ▼
+Frame reused
+</code></pre></div>
+<p>Using otherwise idle RAM for cache usually improves performance.</p>
+<hr />
+<h1 id="9-26-memory-mapped-files">9.26 Memory-Mapped Files</h1>
+<p>A file can sometimes be connected directly to a process’s virtual address space.</p>
+<p>This is called <strong>memory mapping</strong> a file.</p>
+<div class="highlight"><pre><span></span><code>Process virtual pages
+        │
+        ▼
+File-backed mapping
+        │
+        ▼
+File data
+</code></pre></div>
+<p>The process accesses the mapped region using ordinary memory operations.</p>
+<p>The virtual-memory system and file system cooperate to load pages when needed.</p>
+<hr />
+<h2 id="step-by-step-concept">Step-by-step concept</h2>
+<ol>
+<li>Process requests a file mapping.</li>
+<li>Kernel creates virtual-memory mappings associated with the file.</li>
+<li>Process accesses a mapped page.</li>
+<li>If absent, a page fault occurs.</li>
+<li>Kernel loads the corresponding file data.</li>
+<li>Page table is updated.</li>
+<li>Memory access retries.</li>
+<li>Modified pages may later be written back.</li>
+</ol>
+<hr />
+<h2 id="why-memory-mapped-files-exist">Why memory-mapped files exist</h2>
+<p>They can provide:</p>
+<ul>
+<li>Convenient random access</li>
+<li>Integration with virtual-memory paging</li>
+<li>Efficient sharing</li>
+<li>Reduced copying in some situations</li>
+<li>Shared file-backed memory among processes</li>
+</ul>
+<p>They do not eliminate all file-system or storage work.</p>
+<hr />
+<h1 id="9-27-closing-a-file-descriptor">9.27 Closing a File Descriptor</h1>
+<p>When a process no longer needs an open descriptor, it should close it.</p>
+<div class="highlight"><pre><span></span><code>Descriptor 5 → notes.txt
+       │ close
+       ▼
+Descriptor-table entry removed
+</code></pre></div>
+<hr />
+<h2 id="step-by-step">Step-by-step</h2>
+<ol>
+<li>Application requests that descriptor <code>5</code> be closed.</li>
+<li>Control enters the kernel.</li>
+<li>Kernel verifies the descriptor exists.</li>
+<li>The descriptor-table entry is removed.</li>
+<li>Kernel reduces the open object’s reference count.</li>
+<li>If no references remain, associated open-file state can be released.</li>
+<li>Pending errors or finalization work may be reported.</li>
+<li>The descriptor number may later be reused.</li>
+</ol>
+<hr />
+<h2 id="closing-is-not-deleting">Closing is not deleting</h2>
+<p>Closing means:</p>
+<blockquote>
+<p>This process no longer needs this open reference.</p>
+</blockquote>
+<p>Deleting means:</p>
+<blockquote>
+<p>Remove a directory name and possibly allow the file’s storage to be reclaimed.</p>
+</blockquote>
+<p>These are different operations.</p>
+<hr />
+<h1 id="9-28-file-descriptor-leaks">9.28 File-Descriptor Leaks</h1>
+<p>A <strong>file-descriptor leak</strong> occurs when a process repeatedly opens resources but fails to close descriptors it no longer needs.</p>
+<div class="highlight"><pre><span></span><code>Time ─────────────────────────────────────▶
+
+Open descriptors:
+10 → 20 → 50 → 200 → 1,000 → limit reached
+</code></pre></div>
+<p>Possible effects:</p>
+<ul>
+<li>New files cannot be opened.</li>
+<li>Network connections fail.</li>
+<li>Pipes cannot be created.</li>
+<li>Kernel resources are exhausted.</li>
+<li>The application becomes unreliable.</li>
+</ul>
+<p>The OS normally reclaims descriptors when the process terminates, but not while the leaking process remains alive.</p>
+<hr />
+<h1 id="9-29-standard-input-output-and-error">9.29 Standard Input, Output, and Error</h1>
+<p>Many operating systems give a newly started process predefined descriptors representing:</p>
+<ul>
+<li>Standard input</li>
+<li>Standard output</li>
+<li>Standard error</li>
+</ul>
+<p>A common conceptual arrangement is:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Descriptor</th>
+<th>Conventional role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td>Standard input</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Standard output</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Standard error</td>
+</tr>
+</tbody>
+</table></div>
+<p>These conventions are especially common in Unix-like systems.</p>
+<hr />
+<h2 id="why-they-exist">Why they exist</h2>
+<p>An application can read input and produce output without knowing exactly where those streams lead.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>Standard input  → keyboard, file, or another process
+Standard output → terminal, file, or another process
+Standard error  → terminal, log, or another destination
+</code></pre></div>
+<p>This allows flexible composition.</p>
+<hr />
+<h2 id="important-mental-model">Important mental model</h2>
+<p>A descriptor does not necessarily refer to a regular file.</p>
+<p>It may refer to:</p>
+<ul>
+<li>Terminal input</li>
+<li>A network connection</li>
+<li>A pipe</li>
+<li>A device</li>
+<li>A communication endpoint</li>
+</ul>
+<p>The descriptor is a general kernel-managed I/O handle.</p>
+<hr />
+<h1 id="9-30-files-and-devices">9.30 Files and Devices</h1>
+<p>Some operating systems expose devices through file-like interfaces.</p>
+<p>For example, software may use file-style operations such as:</p>
+<ul>
+<li>Open</li>
+<li>Read</li>
+<li>Write</li>
+<li>Close</li>
+</ul>
+<p>even when the underlying object is a device rather than persistent storage.</p>
+<div class="highlight"><pre><span></span><code>Application
+    │ read/write interface
+    ▼
+File-like kernel object
+    │
+    ▼
+Device driver
+    │
+    ▼
+Hardware
+</code></pre></div>
+<p>This provides a consistent abstraction, although devices do not behave exactly like ordinary files.</p>
+<hr />
+<h1 id="9-31-renaming-a-file">9.31 Renaming a File</h1>
+<p>Renaming often changes a directory entry rather than rewriting the file’s contents.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Before:
+notes.txt → File object 512
+
+After:
+ideas.txt → File object 512
+</code></pre></div>
+<p>The underlying file data may remain unchanged.</p>
+<p>This is why renaming can often be much faster than copying all file contents.</p>
+<hr />
+<h1 id="9-32-deleting-a-file">9.32 Deleting a File</h1>
+<p>Deleting a file usually begins by removing a directory entry.</p>
+<div class="highlight"><pre><span></span><code>Directory entry:
+notes.txt → File object 512
+</code></pre></div>
+<p>After deletion:</p>
+<div class="highlight"><pre><span></span><code>notes.txt entry removed
+</code></pre></div>
+<p>Whether the data is immediately reclaimed depends on whether other references remain.</p>
+<hr />
+<h2 id="open-file-after-deletion">Open file after deletion</h2>
+<p>In some file-system designs, a process may continue using an already open file even after its directory name is removed.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Directory name removed
+        │
+        ▼
+Open descriptor still refers to file object
+        │
+        ▼
+Process can continue using it
+</code></pre></div>
+<p>The storage is reclaimed only when:</p>
+<ul>
+<li>No directory links remain</li>
+<li>No open references remain</li>
+<li>File-system rules permit reclamation</li>
+</ul>
+<p>This shows that a filename and an open file object are not identical.</p>
+<hr />
+<h1 id="9-33-links">9.33 Links</h1>
+<p>A <strong>link</strong> allows one file-system object to be reachable through another name or reference.</p>
+<p>Two broad concepts are useful.</p>
+<h2 id="direct-or-hard-link-concept">Direct or hard link concept</h2>
+<p>Multiple directory entries refer to the same underlying file object.</p>
+<div class="highlight"><pre><span></span><code>name-A.txt ─┐
+            ├──▶ Same file object
+name-B.txt ─┘
+</code></pre></div>
+<p>Changing the file through either name changes the same underlying contents.</p>
+<hr />
+<h2 id="symbolic-link-concept">Symbolic-link concept</h2>
+<p>One file-system object stores a path referring to another location.</p>
+<div class="highlight"><pre><span></span><code>shortcut.txt
+      │ contains reference path
+      ▼
+Documents/original.txt
+</code></pre></div>
+<p>If the destination moves or disappears, the symbolic link may become broken.</p>
+<p>Exact rules differ across file systems.</p>
+<hr />
+<h1 id="9-34-mounting-file-systems">9.34 Mounting File Systems</h1>
+<p>A computer may use several storage devices or file systems.</p>
+<p>The OS can attach a file system into the overall directory hierarchy. This is commonly called <strong>mounting</strong>.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Main directory tree
+├── Documents
+├── Applications
+└── ExternalDrive
+    └── contents of another file system
+</code></pre></div>
+<p>The user sees one navigable hierarchy, even though different sections may come from different devices or file-system types.</p>
+<p>Other operating systems may expose separate drive or volume names instead of one unified tree.</p>
+<hr />
+<h1 id="9-35-volumes-and-partitions">9.35 Volumes and Partitions</h1>
+<p>These terms are related but not identical.</p>
+<h2 id="physical-device">Physical device</h2>
+<p>The actual SSD, hard disk, or other hardware.</p>
+<h2 id="partition">Partition</h2>
+<p>A defined region of a physical storage device.</p>
+<h2 id="volume">Volume</h2>
+<p>A logical storage unit presented to the operating system.</p>
+<h2 id="file-system">File system</h2>
+<p>The organization placed on a volume or equivalent storage object.</p>
+<p>A simplified model:</p>
+<div class="highlight"><pre><span></span><code>Physical SSD
+├── Partition A
+│   └── File system A
+└── Partition B
+    └── File system B
+</code></pre></div>
+<p>Real storage stacks may also include:</p>
+<ul>
+<li>Encryption</li>
+<li>RAID</li>
+<li>Logical-volume management</li>
+<li>Network storage</li>
+<li>Virtual disks</li>
+</ul>
+<hr />
+<h1 id="9-36-free-space-management">9.36 Free-Space Management</h1>
+<p>The file system must know which storage blocks are unused.</p>
+<p>A simplified free-space map might look like:</p>
+<div class="highlight"><pre><span></span><code>Block 0: used
+Block 1: free
+Block 2: free
+Block 3: used
+Block 4: used
+Block 5: free
+</code></pre></div>
+<p>When a file grows, the file system selects free blocks.</p>
+<p>When storage is reclaimed, those blocks return to the free-space system.</p>
+<hr />
+<h2 id="what-happens-when-storage-is-full">What happens when storage is full?</h2>
+<p>Possible effects include:</p>
+<ul>
+<li>New files cannot be created.</li>
+<li>Existing files cannot grow.</li>
+<li>Applications cannot save work.</li>
+<li>Logs cannot be updated.</li>
+<li>Databases may fail.</li>
+<li>The OS may become unstable if critical components cannot write data.</li>
+</ul>
+<p>A successful file open does not guarantee that all future writes will succeed.</p>
+<hr />
+<h1 id="9-37-file-system-consistency">9.37 File-System Consistency</h1>
+<p>The file system maintains several related pieces of information:</p>
+<ul>
+<li>Directory entries</li>
+<li>File metadata</li>
+<li>Allocated data blocks</li>
+<li>Free-space records</li>
+<li>Timestamps</li>
+<li>Permission state</li>
+</ul>
+<p>A single operation may require several updates.</p>
+<p>For example, creating a file may involve:</p>
+<ol>
+<li>Allocate a file metadata object.</li>
+<li>Add a directory entry.</li>
+<li>Allocate data blocks.</li>
+<li>Update free-space tracking.</li>
+<li>Update timestamps.</li>
+</ol>
+<p>If power fails halfway through, these structures could disagree.</p>
+<hr />
+<h1 id="9-38-journaling">9.38 Journaling</h1>
+<p>Some file systems use a <strong>journal</strong> to help recover from interrupted updates.</p>
+<p>The simplified idea is:</p>
+<ol>
+<li>Record the planned metadata change in a journal.</li>
+<li>Perform the actual file-system updates.</li>
+<li>Mark the operation complete.</li>
+<li>After a crash, inspect the journal.</li>
+<li>Replay or discard incomplete operations safely.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Planned change
+      │
+      ▼
+Journal record
+      │
+      ▼
+Apply file-system updates
+      │
+      ▼
+Mark complete
+</code></pre></div>
+<hr />
+<h2 id="what-journaling-solves">What journaling solves</h2>
+<p>It reduces the risk that a crash leaves core file-system structures inconsistent.</p>
+<hr />
+<h2 id="what-journaling-does-not-guarantee">What journaling does not guarantee</h2>
+<p>Journaling does not automatically guarantee:</p>
+<ul>
+<li>Every recent application write survives</li>
+<li>No file data is lost</li>
+<li>No application-level corruption occurs</li>
+<li>Storage hardware never fails</li>
+</ul>
+<p>Different file systems journal different types of information.</p>
+<hr />
+<h1 id="9-39-copying-versus-moving">9.39 Copying Versus Moving</h1>
+<h2 id="copying">Copying</h2>
+<p>Creates new file data or a new independently managed file.</p>
+<div class="highlight"><pre><span></span><code>Original file
+      │ copy
+      ├── Original remains
+      └── New file created
+</code></pre></div>
+<p>This may require reading and writing the entire file.</p>
+<hr />
+<h2 id="moving-within-one-file-system">Moving within one file system</h2>
+<p>May only require changing directory entries.</p>
+<div class="highlight"><pre><span></span><code>Old directory entry removed
+New directory entry created
+Underlying file object remains
+</code></pre></div>
+<p>This can be fast.</p>
+<hr />
+<h2 id="moving-between-file-systems">Moving between file systems</h2>
+<p>May require:</p>
+<ol>
+<li>Copy file contents to the destination.</li>
+<li>Verify success.</li>
+<li>Remove the source.</li>
+</ol>
+<p>This behaves more like copy followed by deletion.</p>
+<hr />
+<h1 id="9-40-file-permissions-introductory-model">9.40 File Permissions: Introductory Model</h1>
+<p>The kernel checks file-system permissions when a process requests operations.</p>
+<p>Common permission categories include:</p>
+<ul>
+<li>Read</li>
+<li>Write</li>
+<li>Execute</li>
+<li>Directory traversal</li>
+<li>File creation or deletion</li>
+</ul>
+<p>The decision may depend on:</p>
+<ul>
+<li>Process user identity</li>
+<li>Group membership</li>
+<li>File owner</li>
+<li>Access-control lists</li>
+<li>Elevated privileges</li>
+<li>Application sandbox rules</li>
+<li>File-system policy</li>
+</ul>
+<p>Security and permissions receive a fuller section later.</p>
+<hr />
+<h1 id="9-41-directory-permissions-are-distinct">9.41 Directory Permissions Are Distinct</h1>
+<p>Permissions on a directory may control operations such as:</p>
+<ul>
+<li>Listing its entries</li>
+<li>Looking up a contained name</li>
+<li>Creating files inside it</li>
+<li>Removing entries</li>
+<li>Traversing through it</li>
+</ul>
+<p>A process may have permission to read a file but still be unable to locate it through an inaccessible directory.</p>
+<div class="highlight"><pre><span></span><code>Accessible file
+      │
+      ✕ parent directory cannot be traversed
+      │
+Process cannot reach file through that path
+</code></pre></div>
+<hr />
+<h1 id="9-42-step-by-step-what-happens-when-a-process-reads-a-file">9.42 Step-by-Step: What Happens When a Process Reads a File</h1>
+<p>This walkthrough combines paths, descriptors, caching, system calls, scheduling, and device management.</p>
+<p>Assume a text editor wants to read:</p>
+<div class="highlight"><pre><span></span><code>Documents/report.txt
+</code></pre></div>
+<hr />
+<h2 id="stage-1-application-chooses-the-file">Stage 1: Application chooses the file</h2>
+<p>The text editor receives the path from the user interface.</p>
+<p><strong>Component:</strong> Application
+<strong>Mode:</strong> User mode</p>
+<hr />
+<h2 id="stage-2-application-requests-that-the-file-be-opened">Stage 2: Application requests that the file be opened</h2>
+<p>The editor makes an open system call containing:</p>
+<ul>
+<li>Path</li>
+<li>Desired read access</li>
+<li>Relevant options</li>
+</ul>
+<p><strong>Component:</strong> System-call interface
+<strong>Mode:</strong> User → kernel</p>
+<hr />
+<h2 id="stage-3-kernel-resolves-the-path">Stage 3: Kernel resolves the path</h2>
+<p>The file-system layer walks through:</p>
+<div class="highlight"><pre><span></span><code>Documents
+    │
+    ▼
+report.txt
+</code></pre></div>
+<p>For each component, it consults directory entries and permissions.</p>
+<p><strong>Component:</strong> Kernel file-system layer</p>
+<hr />
+<h2 id="stage-4-kernel-finds-file-metadata">Stage 4: Kernel finds file metadata</h2>
+<p>The file system obtains:</p>
+<ul>
+<li>File identity</li>
+<li>Size</li>
+<li>Permissions</li>
+<li>Storage mapping</li>
+<li>Timestamps</li>
+</ul>
+<hr />
+<h2 id="stage-5-kernel-checks-access">Stage 5: Kernel checks access</h2>
+<p>It verifies that the calling process may read the file.</p>
+<p><strong>Component:</strong> Security and file-system permission mechanisms</p>
+<hr />
+<h2 id="stage-6-kernel-creates-open-file-state">Stage 6: Kernel creates open-file state</h2>
+<p>It records:</p>
+<ul>
+<li>File reference</li>
+<li>Read mode</li>
+<li>Initial offset, commonly zero</li>
+<li>Relevant status flags</li>
+</ul>
+<hr />
+<h2 id="stage-7-process-receives-a-file-descriptor">Stage 7: Process receives a file descriptor</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Descriptor 6 → report.txt
+</code></pre></div>
+<p><strong>Mode:</strong> Kernel → user</p>
+<hr />
+<h2 id="stage-8-application-requests-file-data">Stage 8: Application requests file data</h2>
+<p>The editor asks to read a block of data using descriptor <code>6</code>.</p>
+<p><strong>Mode:</strong> User → kernel</p>
+<hr />
+<h2 id="stage-9-kernel-validates-descriptor-and-memory">Stage 9: Kernel validates descriptor and memory</h2>
+<p>It checks:</p>
+<ul>
+<li>Descriptor exists</li>
+<li>Descriptor permits reading</li>
+<li>Destination buffer belongs to the process</li>
+<li>Requested length is valid</li>
+</ul>
+<hr />
+<h2 id="stage-10-file-system-checks-the-cache">Stage 10: File system checks the cache</h2>
+<h3 id="cache-hit">Cache hit</h3>
+<p>The requested file pages already exist in RAM.</p>
+<p>The kernel can supply them without device I/O.</p>
+<h3 id="cache-miss">Cache miss</h3>
+<p>The file system identifies the required storage blocks.</p>
+<hr />
+<h2 id="stage-11-storage-driver-prepares-the-operation">Stage 11: Storage driver prepares the operation</h2>
+<p>The kernel sends a device-level request through the storage driver.</p>
+<p><strong>Component:</strong> Driver</p>
+<hr />
+<h2 id="stage-12-calling-thread-waits">Stage 12: Calling thread waits</h2>
+<p>Because storage is slower than the CPU:</p>
+<div class="highlight"><pre><span></span><code>Editor thread:
+RUNNING → WAITING
+</code></pre></div>
+<p><strong>Component:</strong> Scheduler</p>
+<hr />
+<h2 id="stage-13-another-ready-thread-runs">Stage 13: Another ready thread runs</h2>
+<p>The CPU may run:</p>
+<ul>
+<li>A music thread</li>
+<li>A browser thread</li>
+<li>Another editor thread</li>
+<li>Kernel background work</li>
+</ul>
+<hr />
+<h2 id="stage-14-storage-device-retrieves-data">Stage 14: Storage device retrieves data</h2>
+<p>The SSD or other device reads the relevant blocks.</p>
+<p><strong>Component:</strong> Storage controller and device</p>
+<hr />
+<h2 id="stage-15-device-reports-completion">Stage 15: Device reports completion</h2>
+<p>A hardware interrupt transfers control to the kernel.</p>
+<p><strong>Component:</strong> Interrupt controller, CPU, and driver</p>
+<hr />
+<h2 id="stage-16-kernel-completes-the-request">Stage 16: Kernel completes the request</h2>
+<p>It verifies completion, updates cache state, and associates the returned data with the pending file read.</p>
+<hr />
+<h2 id="stage-17-editor-thread-becomes-ready">Stage 17: Editor thread becomes ready</h2>
+<div class="highlight"><pre><span></span><code>WAITING → READY
+</code></pre></div>
+<hr />
+<h2 id="stage-18-scheduler-eventually-selects-the-editor">Stage 18: Scheduler eventually selects the editor</h2>
+<p>The thread’s context is restored.</p>
+<div class="highlight"><pre><span></span><code>READY → RUNNING
+</code></pre></div>
+<hr />
+<h2 id="stage-19-data-is-delivered-to-process-memory">Stage 19: Data is delivered to process memory</h2>
+<p>The kernel makes the read data available in the editor’s valid destination region.</p>
+<hr />
+<h2 id="stage-20-file-offset-is-advanced">Stage 20: File offset is advanced</h2>
+<p>The next sequential read begins after the returned data.</p>
+<hr />
+<h2 id="stage-21-system-call-returns">Stage 21: System call returns</h2>
+<p>The application receives:</p>
+<ul>
+<li>The data</li>
+<li>Number of bytes read</li>
+<li>Or an error</li>
+</ul>
+<p><strong>Mode:</strong> Kernel → user</p>
+<hr />
+<h2 id="stage-22-application-interprets-the-contents">Stage 22: Application interprets the contents</h2>
+<p>The text editor decodes the bytes as text and updates its document model.</p>
+<p><strong>Component:</strong> Application</p>
+<hr />
+<h2 id="stage-23-application-requests-display-updates">Stage 23: Application requests display updates</h2>
+<p>The graphics system eventually displays the document.</p>
+<hr />
+<h2 id="complete-flow">Complete flow</h2>
+<div class="highlight"><pre><span></span><code>Text editor
+    │ open system call
+    ▼
+Kernel resolves path and permissions
+    │
+    ▼
+File descriptor returned
+    │
+    │ read system call
+    ▼
+File-system cache checked
+    │ cache miss
+    ▼
+Storage driver
+    │
+    ▼
+Storage hardware
+    │ completion interrupt
+    ▼
+Kernel wakes editor thread
+    │
+    ▼
+Data returned to editor
+    │
+    ▼
+Editor interprets and displays text
+</code></pre></div>
+<hr />
+<h1 id="9-43-step-by-step-what-happens-when-a-process-saves-a-file">9.43 Step-by-Step: What Happens When a Process Saves a File</h1>
+<p>Suppose the editor saves modifications.</p>
+<h2 id="stage-1-application-prepares-new-contents">Stage 1: Application prepares new contents</h2>
+<p>The document exists in process memory.</p>
+<hr />
+<h2 id="stage-2-application-opens-or-reuses-a-writable-descriptor">Stage 2: Application opens or reuses a writable descriptor</h2>
+<p>The kernel checks write permission.</p>
+<hr />
+<h2 id="stage-3-application-requests-writes">Stage 3: Application requests writes</h2>
+<p>Data moves conceptually:</p>
+<div class="highlight"><pre><span></span><code>Process memory
+      │
+      ▼
+Kernel file cache
+</code></pre></div>
+<hr />
+<h2 id="stage-4-file-system-updates-logical-state">Stage 4: File system updates logical state</h2>
+<p>It may modify:</p>
+<ul>
+<li>File size</li>
+<li>File data pages</li>
+<li>Timestamps</li>
+<li>Block allocation records</li>
+</ul>
+<hr />
+<h2 id="stage-5-kernel-reports-accepted-bytes">Stage 5: Kernel reports accepted bytes</h2>
+<p>The application may receive success before every byte reaches persistent storage.</p>
+<hr />
+<h2 id="stage-6-kernel-schedules-storage-writes">Stage 6: Kernel schedules storage writes</h2>
+<p>Dirty cached pages are written later.</p>
+<div class="highlight"><pre><span></span><code>Dirty RAM pages
+      │
+      ▼
+Storage driver
+      │
+      ▼
+Storage device
+</code></pre></div>
+<hr />
+<h2 id="stage-7-device-reports-completion-or-error">Stage 7: Device reports completion or error</h2>
+<p>The kernel updates its records.</p>
+<hr />
+<h2 id="stage-8-application-closes-the-descriptor">Stage 8: Application closes the descriptor</h2>
+<p>Kernel references are released.</p>
+<hr />
+<h2 id="failure-concern">Failure concern</h2>
+<p>A crash can occur between:</p>
+<div class="highlight"><pre><span></span><code>Application sees write success
+</code></pre></div>
+<p>and:</p>
+<div class="highlight"><pre><span></span><code>Physical storage safely contains all changes
+</code></pre></div>
+<p>Applications such as databases and editors may use careful save strategies to reduce corruption risk.</p>
+<hr />
+<h1 id="9-44-safer-save-pattern">9.44 Safer Save Pattern</h1>
+<p>An application should not always overwrite an important file in place.</p>
+<p>A simplified safer strategy is:</p>
+<ol>
+<li>Write new contents to a temporary file.</li>
+<li>Ensure the new file is complete.</li>
+<li>Request required persistence guarantees.</li>
+<li>Replace the old directory entry with the new file.</li>
+<li>Remove obsolete temporary data.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Old valid file remains
+        │
+        ▼
+Write complete temporary version
+        │
+        ▼
+Replace name atomically where supported
+        │
+        ▼
+New valid file becomes current
+</code></pre></div>
+<p>This reduces the risk of leaving a half-written file, although exact guarantees depend on the file system and OS.</p>
+<hr />
+<h1 id="9-45-what-happens-when-a-process-crashes-with-files-open">9.45 What Happens When a Process Crashes with Files Open?</h1>
+<p>When a process crashes:</p>
+<ol>
+<li>The kernel stops its threads.</li>
+<li>Its file descriptors are closed by the OS.</li>
+<li>Kernel open-reference counts are reduced.</li>
+<li>File locks may be released according to OS rules.</li>
+<li>Process memory disappears.</li>
+<li>Already accepted cached writes may still be written later.</li>
+<li>Data that existed only in application memory is lost.</li>
+<li>Partially completed application-level file formats may remain inconsistent.</li>
+</ol>
+<hr />
+<h2 id="important-distinction">Important distinction</h2>
+<p>The OS can clean up kernel resources.</p>
+<p>It cannot necessarily repair the logical contents of an application file.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Database update:
+Step 1 completed
+Step 2 completed
+Process crashes before Step 3
+</code></pre></div>
+<p>The file system may remain structurally valid, while the database’s internal data is logically inconsistent.</p>
+<p>Applications needing strong consistency must implement their own recovery methods.</p>
+<hr />
+<h1 id="9-46-file-system-integrity-versus-file-content-integrity">9.46 File-System Integrity Versus File-Content Integrity</h1>
+<p>These are different.</p>
+<h2 id="file-system-integrity">File-system integrity</h2>
+<p>The file system correctly knows:</p>
+<ul>
+<li>Which files exist</li>
+<li>Which blocks belong to them</li>
+<li>Which blocks are free</li>
+<li>How directories are organized</li>
+</ul>
+<h2 id="file-content-integrity">File-content integrity</h2>
+<p>The contents of a particular file represent a complete, meaningful application state.</p>
+<p>A file system can be healthy while a document or database file is incomplete.</p>
+<div class="highlight"><pre><span></span><code>File system:
+File exists and blocks are valid
+
+Application file:
+Contents represent half-completed update
+</code></pre></div>
+<hr />
+<h1 id="9-47-what-can-go-wrong">9.47 What Can Go Wrong?</h1>
+<h2 id="file-not-found">File not found</h2>
+<p>Possible causes:</p>
+<ul>
+<li>Incorrect path</li>
+<li>File was renamed</li>
+<li>File was deleted</li>
+<li>Wrong current working directory</li>
+<li>Broken symbolic link</li>
+<li>Unmounted storage</li>
+</ul>
+<hr />
+<h2 id="permission-denied">Permission denied</h2>
+<p>The process lacks required permission for:</p>
+<ul>
+<li>Reading</li>
+<li>Writing</li>
+<li>Executing</li>
+<li>Directory traversal</li>
+<li>Creating or removing entries</li>
+</ul>
+<hr />
+<h2 id="descriptor-is-invalid">Descriptor is invalid</h2>
+<p>The application may:</p>
+<ul>
+<li>Use a descriptor that was never opened</li>
+<li>Use one after closing it</li>
+<li>Confuse descriptors between processes</li>
+<li>Attempt the wrong operation</li>
+</ul>
+<hr />
+<h2 id="storage-is-full">Storage is full</h2>
+<p>A write may fail after the file was opened successfully.</p>
+<hr />
+<h2 id="device-failure">Device failure</h2>
+<p>The storage device may:</p>
+<ul>
+<li>Return errors</li>
+<li>Lose data</li>
+<li>Become disconnected</li>
+<li>Stop responding</li>
+</ul>
+<hr />
+<h2 id="partial-write">Partial write</h2>
+<p>Only</p>
+<ul>
+<li>Stop responding</li>
+</ul>
+<hr />
+<h2 id="partial-write_1">Partial write</h2>
+<p>Only some requested data is accepted.</p>
+<p>The application must handle the returned amount correctly.</p>
+<hr />
+<h2 id="file-descriptor-leak">File-descriptor leak</h2>
+<p>Too many descriptors remain open.</p>
+<hr />
+<h2 id="lost-buffered-writes">Lost buffered writes</h2>
+<p>Power failure occurs before dirty data reaches persistent storage.</p>
+<hr />
+<h2 id="file-corruption">File corruption</h2>
+<p>Possible causes include:</p>
+<ul>
+<li>Interrupted updates</li>
+<li>Application defects</li>
+<li>File-system bugs</li>
+<li>Hardware failure</li>
+<li>Unsafe device removal</li>
+<li>Faulty RAM</li>
+<li>Malicious modification</li>
+</ul>
+<hr />
+<h2 id="race-between-processes">Race between processes</h2>
+<p>Two processes may modify the same file without coordination.</p>
+<p>Possible result:</p>
+<div class="highlight"><pre><span></span><code>Process A reads old file
+Process B writes new file
+Process A writes based on old data
+Process B’s changes are lost
+</code></pre></div>
+<p>Synchronization and locking are needed for some shared-file workflows.</p>
+<hr />
+<h2 id="name-changes-during-access">Name changes during access</h2>
+<p>A file may be renamed or deleted after one process opens it.</p>
+<p>An already open descriptor may still refer to the original file object.</p>
+<p>The pathname and the open reference can therefore diverge.</p>
+<hr />
+<h1 id="9-48-common-misconceptions">9.48 Common Misconceptions</h1>
+<h2 id="misconception-a-file-is-stored-as-one-continuous-region">Misconception: “A file is stored as one continuous region”</h2>
+<p>Not necessarily.</p>
+<p>Its data may occupy scattered storage blocks.</p>
+<hr />
+<h2 id="misconception-a-directory-physically-contains-all-file-contents">Misconception: “A directory physically contains all file contents”</h2>
+<p>A directory mainly maps names to file-system objects.</p>
+<p>The file data may reside elsewhere.</p>
+<hr />
+<h2 id="misconception-a-file-descriptor-is-a-filename">Misconception: “A file descriptor is a filename”</h2>
+<p>A descriptor is a process-local reference to an already opened resource.</p>
+<hr />
+<h2 id="misconception-descriptor-3-means-the-same-file-in-every-process">Misconception: “Descriptor 3 means the same file in every process”</h2>
+<p>Descriptor tables are normally process-specific.</p>
+<hr />
+<h2 id="misconception-closing-a-file-deletes-it">Misconception: “Closing a file deletes it”</h2>
+<p>Closing removes an open reference.</p>
+<p>Deletion removes a directory entry and may eventually reclaim storage.</p>
+<hr />
+<h2 id="misconception-deleting-a-filename-instantly-destroys-every-open-use-of-the-file">Misconception: “Deleting a filename instantly destroys every open use of the file”</h2>
+<p>Some systems allow existing open descriptors to continue using the underlying file object.</p>
+<hr />
+<h2 id="misconception-a-successful-write-means-the-data-is-physically-safe-on-storage">Misconception: “A successful write means the data is physically safe on storage”</h2>
+<p>The data may still exist only in RAM-backed caches.</p>
+<hr />
+<h2 id="misconception-the-os-understands-every-file-format">Misconception: “The OS understands every file format”</h2>
+<p>The file system usually manages bytes and metadata.</p>
+<p>Applications interpret formats such as JPEG, PDF, or database structures.</p>
+<hr />
+<h2 id="misconception-the-extension-determines-the-true-file-type">Misconception: “The extension determines the true file type”</h2>
+<p>A filename extension is mainly a naming convention.</p>
+<p>The file contents may not match it.</p>
+<hr />
+<h2 id="misconception-available-ram-used-for-file-cache-is-wasted">Misconception: “Available RAM used for file cache is wasted”</h2>
+<p>Cached data can improve performance and may be reclaimed when memory is needed.</p>
+<hr />
+<h2 id="misconception-a-file-system-journal-preserves-every-recent-file-change">Misconception: “A file-system journal preserves every recent file change”</h2>
+<p>A journal primarily assists consistency and recovery. Exact data guarantees depend on the file system and write policy.</p>
+<hr />
+<h2 id="misconception-one-process-writing-a-file-is-automatically-coordinated-with-every-other-process">Misconception: “One process writing a file is automatically coordinated with every other process”</h2>
+<p>The OS provides mechanisms, but applications often need explicit locking or transaction logic.</p>
+<hr />
+<h1 id="9-49-real-world-analogy-library-records-system">9.49 Real-World Analogy: Library Records System</h1>
+<p>Consider a large library.</p>
+<h2 id="file">File</h2>
+<p>A book or document collection.</p>
+<h2 id="directory">Directory</h2>
+<p>A catalog section grouping related records.</p>
+<h2 id="filename">Filename</h2>
+<p>The title used in a particular catalog section.</p>
+<h2 id="path">Path</h2>
+<p>Instructions for navigating through catalog sections.</p>
+<h2 id="file-system_1">File system</h2>
+<p>The complete catalog, shelf-allocation, ownership, and tracking system.</p>
+<h2 id="file-descriptor">File descriptor</h2>
+<p>A temporary claim ticket issued after a reader requests access to a particular book.</p>
+<h2 id="file-offset">File offset</h2>
+<p>The reader’s current page or position.</p>
+<h2 id="file-cache">File cache</h2>
+<p>A frequently requested book placed at the service desk instead of returned immediately to distant storage.</p>
+<h2 id="closing">Closing</h2>
+<p>Returning the claim ticket.</p>
+<h2 id="deleting">Deleting</h2>
+<p>Removing the book’s catalog entry and eventually reclaiming its shelf space.</p>
+<hr />
+<h1 id="9-50-connection-to-earlier-concepts">9.50 Connection to Earlier Concepts</h1>
+<h2 id="connection-to-system-calls">Connection to system calls</h2>
+<p>Processes use system calls to:</p>
+<ul>
+<li>Open files</li>
+<li>Read and write data</li>
+<li>Change file position</li>
+<li>Inspect metadata</li>
+<li>Close descriptors</li>
+<li>Create and remove files</li>
+</ul>
+<hr />
+<h2 id="connection-to-user-and-kernel-mode">Connection to user and kernel mode</h2>
+<p>Applications prepare requests in user mode.</p>
+<p>The kernel validates paths, descriptors, permissions, and memory.</p>
+<hr />
+<h2 id="connection-to-virtual-memory">Connection to virtual memory</h2>
+<p>File data may be:</p>
+<ul>
+<li>Copied into process memory</li>
+<li>Cached in RAM</li>
+<li>Memory mapped into virtual pages</li>
+<li>Loaded through page faults</li>
+</ul>
+<hr />
+<h2 id="connection-to-scheduling">Connection to scheduling</h2>
+<p>A thread waiting for storage I/O moves to the waiting state.</p>
+<p>Another thread runs until device completion.</p>
+<hr />
+<h2 id="connection-to-interrupts">Connection to interrupts</h2>
+<p>Storage devices commonly notify the kernel when an operation finishes.</p>
+<hr />
+<h2 id="connection-to-processes">Connection to processes</h2>
+<p>Each process has its own:</p>
+<ul>
+<li>Descriptor table</li>
+<li>Current working directory</li>
+<li>Permission identity</li>
+<li>Open-resource references</li>
+</ul>
+<hr />
+<h2 id="connection-to-memory">Connection to memory</h2>
+<p>The OS often uses RAM as a file cache.</p>
+<p>Memory pressure may cause clean cached file pages to be discarded and reloaded later.</p>
+<hr />
+<h1 id="9-51-simplified-model-versus-technical-reality">9.51 Simplified Model Versus Technical Reality</h1>
+<h2 id="simplified-mental-model">Simplified mental model</h2>
+<div class="highlight"><pre><span></span><code>File:
+named persistent data
+
+Directory:
+names organized into a hierarchy
+
+File descriptor:
+process-local handle to an open resource
+
+File system:
+organization that maps files to storage
+</code></pre></div>
+<p>This is the model to retain.</p>
+<hr />
+<h2 id="more-exact-reality_1">More exact reality</h2>
+<p>Real file systems may include:</p>
+<ul>
+<li>Journaling</li>
+<li>Copy-on-write storage</li>
+<li>Snapshots</li>
+<li>Compression</li>
+<li>Encryption</li>
+<li>Deduplication</li>
+<li>Network access</li>
+<li>Distributed storage</li>
+<li>Access-control lists</li>
+<li>Symbolic and hard links</li>
+<li>Multiple caches</li>
+<li>Memory-mapped files</li>
+<li>Sparse files</li>
+<li>Checksums</li>
+<li>Transactional updates</li>
+</ul>
+<p>A file may represent a device or communication stream rather than persistent data.</p>
+<p>A pathname can change while an open descriptor remains valid.</p>
+<p>A successful write can have several possible durability meanings.</p>
+<p>The central principle remains:</p>
+<blockquote>
+<p>Applications use logical names and file descriptors, while the kernel and file system manage permissions, metadata, caching, and physical storage placement.</p>
+</blockquote>
+<hr />
+<h1 id="9-52-core-mental-model">9.52 Core Mental Model</h1>
+<h2 id="opening">Opening</h2>
+<div class="highlight"><pre><span></span><code>Path
+ │
+ ▼
+Kernel resolves directories
+ │
+ ▼
+Permission check
+ │
+ ▼
+Open-file state created
+ │
+ ▼
+File descriptor returned
+</code></pre></div>
+<h2 id="reading">Reading</h2>
+<div class="highlight"><pre><span></span><code>File descriptor
+      │
+      ▼
+Kernel finds open file
+      │
+      ▼
+File cache checked
+   ┌──┴──┐
+   │     │
+ Hit    Miss
+   │     │
+Return  Storage I/O
+data      │
+          ▼
+       Interrupt
+          │
+          ▼
+       Thread wakes
+</code></pre></div>
+<h2 id="writing">Writing</h2>
+<div class="highlight"><pre><span></span><code>Application data
+      │
+      ▼
+Kernel accepts write
+      │
+      ▼
+File-system cache becomes dirty
+      │
+      ▼
+Storage updated later
+</code></pre></div>
+<h2 id="closing_1">Closing</h2>
+<div class="highlight"><pre><span></span><code>Descriptor
+    │
+    ▼
+Descriptor-table entry removed
+    │
+    ▼
+Kernel reference released
+</code></pre></div>
+<h2 id="final-distinctions">Final distinctions</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Essential meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File</strong></td>
+<td>Named collection of data and metadata</td>
+</tr>
+<tr>
+<td><strong>Directory</strong></td>
+<td>Mapping from names to file-system objects</td>
+</tr>
+<tr>
+<td><strong>Path</strong></td>
+<td>Route through the directory hierarchy</td>
+</tr>
+<tr>
+<td><strong>File descriptor</strong></td>
+<td>Process-local identifier for an open resource</td>
+</tr>
+<tr>
+<td><strong>File offset</strong></td>
+<td>Current logical position in an open file</td>
+</tr>
+<tr>
+<td><strong>File system</strong></td>
+<td>Structure and rules organizing persistent storage</td>
+</tr>
+<tr>
+<td><strong>File cache</strong></td>
+<td>RAM used to speed file access</td>
+</tr>
+<tr>
+<td><strong>Close</strong></td>
+<td>Release an open reference</td>
+</tr>
+<tr>
+<td><strong>Delete</strong></td>
+<td>Remove a name and eventually reclaim the file</td>
+</tr>
+</tbody>
+</table></div>
+<p>The next section examines <strong>input/output and device management</strong>—how the OS communicates with keyboards, displays, disks, networks, audio devices, and other hardware.</p>
+<h1 id="learning-check">Learning Check</h1>
+<p>Do not look for answers yet.</p>
+<h2 id="conceptual-questions">Conceptual questions</h2>
+<ol>
+<li>What is the difference between a pathname, a file descriptor, and the underlying file object?</li>
+<li>What responsibilities belong to a file system rather than to the storage hardware itself?</li>
+<li>Why can two processes both have a file descriptor numbered <code>3</code> referring to different resources?</li>
+</ol>
+<h2 id="cause-and-effect-questions">Cause-and-effect questions</h2>
+<ol start="4">
+<li>Why might a successful file-write system call still be followed by data loss during an immediate power failure?</li>
+<li>Why can a process continue reading an already opened file even after its directory name has been removed on some systems?</li>
+</ol>
+<h2 id="misconception-question">Misconception question</h2>
+<ol start="6">
+<li>A student says, “Closing a file descriptor deletes the file because the process no longer has access to it.” What is wrong with this explanation?</li>
+</ol>
+<h2 id="scenario-based-question">Scenario-based question</h2>
+<ol start="7">
+<li>A text editor opens a large document that is not present in the file cache. Describe path resolution, permission checks, descriptor creation, storage I/O, thread-state changes, interrupt handling, caching, and the eventual return of data to the editor.</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch02-08-stack-heap-paging-and-page-faults.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Stack, Heap, Paging, and Page Faults</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+          <a class="pager-card next" href="ch02-10-input-and-output-and-device-management.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Input/Output and Device Management</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch02-08-stack-heap-paging-and-page-faults.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch02-10-input-and-output-and-device-management.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

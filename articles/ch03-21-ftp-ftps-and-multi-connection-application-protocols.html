@@ -1,0 +1,3037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Part 21 — FTP, FTPS, and Multi-Connection Application Protocols | Chapter III: Computer Networking">
+  <title>Part 21 — FTP, FTPS, and Multi-Connection Application Protocols | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html" data-article-title="Part 21 — FTP, FTPS, and Multi-Connection Application Protocols" data-chapter-numeral="Chapter III" data-chapter-title="Computer Networking">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter III</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html" aria-current="page">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-3">Chapter III: Computer Networking</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="part-21-ftp-ftps-and-multi-connection-application-protocols">Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</h1>
+<h1 id="569-why-ftp-is-architecturally-interesting">569. Why FTP Is Architecturally Interesting</h1>
+<h2 id="569-1-file-transfer-protocol">569.1 File Transfer Protocol</h2>
+<p>FTP stands for <strong>File Transfer Protocol</strong>.</p>
+<p>It is an application protocol designed for operations such as:</p>
+<ul>
+<li>Listing directories</li>
+<li>Uploading files</li>
+<li>Downloading files</li>
+<li>Renaming files</li>
+<li>Deleting files</li>
+<li>Creating directories</li>
+<li>Querying file metadata</li>
+</ul>
+<p>FTP is especially useful for learning because it commonly uses <strong>separate control and data connections</strong>.</p>
+<hr />
+<h2 id="569-2-control-and-data-separation">569.2 Control and data separation</h2>
+<p>An FTP session commonly has:</p>
+<div class="highlight"><pre><span></span><code>Control connection
+    ↓
+Commands and replies
+
+Separate data connection
+    ↓
+Directory listing or file content
+</code></pre></div>
+<p>This differs from protocols such as HTTP, where request metadata and response body ordinarily travel through the same transport connection.</p>
+<hr />
+<h2 id="569-3-common-control-port">569.3 Common control port</h2>
+<p>A traditional FTP server commonly listens for its control connection on:</p>
+<div class="highlight"><pre><span></span><code>TCP port 21
+</code></pre></div>
+<p>The data connection uses other ports chosen according to active or passive mode.</p>
+<hr />
+<h2 id="569-4-ftp-is-not-encrypted-by-default">569.4 FTP is not encrypted by default</h2>
+<p>Traditional FTP does not inherently protect:</p>
+<ul>
+<li>Username</li>
+<li>Password</li>
+<li>Commands</li>
+<li>Directory names</li>
+<li>File contents</li>
+</ul>
+<p>An on-path observer can ordinarily read or modify this information.</p>
+<p>Encrypted alternatives include:</p>
+<ul>
+<li>FTP protected with TLS, commonly called FTPS</li>
+<li>SFTP, which is a separate protocol carried through SSH</li>
+</ul>
+<hr />
+<h2 id="569-5-ftp-is-not-sftp">569.5 FTP is not SFTP</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>FTP</th>
+<th>SFTP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File Transfer Protocol</td>
+<td>SSH File Transfer Protocol</td>
+</tr>
+<tr>
+<td>Separate control and data behavior</td>
+<td>SSH subsystem over one SSH transport</td>
+</tr>
+<tr>
+<td>Common control port TCP 21</td>
+<td>Commonly TCP 22</td>
+</tr>
+<tr>
+<td>Plaintext by default</td>
+<td>Encrypted by SSH</td>
+</tr>
+<tr>
+<td>Active/passive connection modes</td>
+<td>No FTP active/passive model</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="569-6-why-multiple-connections-matter">569.6 Why multiple connections matter</h2>
+<p>FTP exposes networking issues involving:</p>
+<ul>
+<li>NAT</li>
+<li>Stateful firewalls</li>
+<li>Server-advertised addresses</li>
+<li>Client-advertised addresses</li>
+<li>Inbound versus outbound TCP</li>
+<li>Port ranges</li>
+<li>Application-aware middleboxes</li>
+<li>IPv4 address translation</li>
+<li>Proxying</li>
+<li>TLS inspection limitations</li>
+</ul>
+<p>A successful control login does not prove that file transfer will work.</p>
+<hr />
+<h2 id="questions">Questions</h2>
+<ol>
+<li>What is the primary architectural distinction between FTP and HTTP?</li>
+<li>Which TCP port commonly carries FTP control traffic?</li>
+<li>Does traditional FTP encrypt passwords?</li>
+<li>Is SFTP an encrypted mode of FTP?</li>
+<li>Why can an FTP login succeed while a directory listing fails?</li>
+</ol>
+<hr />
+<h1 id="570-ftp-control-connection">570. FTP Control Connection</h1>
+<h2 id="570-1-client-initiation">570.1 Client initiation</h2>
+<p>The client normally initiates the control connection:</p>
+<div class="highlight"><pre><span></span><code>Client ephemeral port
+    →
+Server TCP port 21
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:49152
+    →
+203.0.113.20:21
+</code></pre></div>
+<hr />
+<h2 id="570-2-persistent-session">570.2 Persistent session</h2>
+<p>The control connection commonly remains open while the user performs several operations:</p>
+<div class="highlight"><pre><span></span><code>Login
+Change directory
+List files
+Download file
+Upload file
+Logout
+</code></pre></div>
+<hr />
+<h2 id="570-3-text-commands-and-numeric-replies">570.3 Text commands and numeric replies</h2>
+<p>Traditional FTP control messages are line-oriented text.</p>
+<p>Example server greeting:</p>
+<div class="highlight"><pre><span></span><code>220 FTP server ready
+</code></pre></div>
+<p>Client command:</p>
+<div class="highlight"><pre><span></span><code>USER alice
+</code></pre></div>
+<p>Server reply:</p>
+<div class="highlight"><pre><span></span><code>331 Password required
+</code></pre></div>
+<p>Client command:</p>
+<div class="highlight"><pre><span></span><code>PASS example-password
+</code></pre></div>
+<p>Server reply:</p>
+<div class="highlight"><pre><span></span><code>230 Login successful
+</code></pre></div>
+<p>Without TLS, these values are visible in packet capture.</p>
+<hr />
+<h2 id="570-4-three-digit-reply-codes">570.4 Three-digit reply codes</h2>
+<p>FTP replies commonly begin with a three-digit numeric code.</p>
+<p>The first digit broadly identifies outcome class.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">First digit</th>
+<th>General meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><code>1</code></td>
+<td>Preliminary positive reply</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>2</code></td>
+<td>Successful completion</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>3</code></td>
+<td>More information or another command required</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>4</code></td>
+<td>Temporary negative result</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>5</code></td>
+<td>Permanent negative result</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="570-5-example-sequence">570.5 Example sequence</h2>
+<div class="mermaid">sequenceDiagram
+    participant C as FTP Client
+    participant S as FTP Server
+
+    C-&gt;&gt;S: TCP connection to port 21
+    S--&gt;&gt;C: 220 Service ready
+    C-&gt;&gt;S: USER alice
+    S--&gt;&gt;C: 331 Password required
+    C-&gt;&gt;S: PASS ...
+    S--&gt;&gt;C: 230 Login successful</div>
+<hr />
+<h2 id="570-6-control-success-proves-only-one-path">570.6 Control success proves only one path</h2>
+<p>A successful <code>230</code> proves:</p>
+<ul>
+<li>Control TCP connection works</li>
+<li>FTP server parsed commands</li>
+<li>Authentication succeeded</li>
+<li>The account is accepted</li>
+</ul>
+<p>It does not prove:</p>
+<ul>
+<li>Data connection can be created</li>
+<li>Directory listing works</li>
+<li>File permissions allow transfer</li>
+<li>Passive address is correct</li>
+<li>Active inbound connection is permitted</li>
+<li>Storage has space</li>
+</ul>
+<hr />
+<h2 id="questions_1">Questions</h2>
+<ol>
+<li>Which side normally initiates the FTP control connection?</li>
+<li>What does reply class <code>3xx</code> broadly indicate?</li>
+<li>What does <code>230</code> commonly signify?</li>
+<li>Why is a successful login insufficient to prove file transfer works?</li>
+<li>Which FTP data is visible before TLS protection?</li>
+</ol>
+<hr />
+<h1 id="571-ftp-commands">571. FTP Commands</h1>
+<h2 id="571-1-authentication-commands">571.1 Authentication commands</h2>
+<p>Common commands include:</p>
+<div class="highlight"><pre><span></span><code>USER
+PASS
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>USER alice
+PASS secret
+</code></pre></div>
+<hr />
+<h2 id="571-2-navigation-and-metadata">571.2 Navigation and metadata</h2>
+<p>Common commands:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PWD</code></td>
+<td>Print current remote directory</td>
+</tr>
+<tr>
+<td><code>CWD</code></td>
+<td>Change remote directory</td>
+</tr>
+<tr>
+<td><code>CDUP</code></td>
+<td>Move to parent directory</td>
+</tr>
+<tr>
+<td><code>SYST</code></td>
+<td>Ask about server system type</td>
+</tr>
+<tr>
+<td><code>FEAT</code></td>
+<td>Request supported features</td>
+</tr>
+<tr>
+<td><code>TYPE</code></td>
+<td>Select transfer representation</td>
+</tr>
+<tr>
+<td><code>SIZE</code></td>
+<td>Ask for file size</td>
+</tr>
+<tr>
+<td><code>MDTM</code></td>
+<td>Ask for modification time</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="571-3-data-transfer-commands">571.3 Data-transfer commands</h2>
+<p>Commands that commonly require a data connection include:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LIST</code></td>
+<td>Detailed directory listing</td>
+</tr>
+<tr>
+<td><code>NLST</code></td>
+<td>Name list</td>
+</tr>
+<tr>
+<td><code>RETR</code></td>
+<td>Retrieve a file</td>
+</tr>
+<tr>
+<td><code>STOR</code></td>
+<td>Store or upload a file</td>
+</tr>
+<tr>
+<td><code>APPE</code></td>
+<td>Append to a file</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="571-4-file-management-commands">571.4 File-management commands</h2>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>DELE
+RNFR
+RNTO
+MKD
+RMD
+</code></pre></div>
+<p>These can modify server data.</p>
+<p>Use only on authorized systems and paths.</p>
+<hr />
+<h2 id="571-5-session-termination">571.5 Session termination</h2>
+<div class="highlight"><pre><span></span><code>QUIT
+</code></pre></div>
+<p>requests orderly session termination.</p>
+<p>Server commonly responds with a success code and closes the control connection.</p>
+<hr />
+<h2 id="571-6-commands-do-not-imply-shell-access">571.6 Commands do not imply shell access</h2>
+<p>FTP commands are interpreted by the FTP server.</p>
+<p>They are not arbitrary operating-system shell commands.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>CWD /data
+</code></pre></div>
+<p>is an FTP operation, not a shell <code>cd</code> executed in an interactive login.</p>
+<hr />
+<h2 id="questions_2">Questions</h2>
+<ol>
+<li>Which commands commonly trigger a data connection?</li>
+<li>What does <code>RETR</code> do?</li>
+<li>What does <code>STOR</code> do?</li>
+<li>Does FTP provide an ordinary shell?</li>
+<li>Which command ends the control session?</li>
+</ol>
+<hr />
+<h1 id="572-ftp-reply-codes">572. FTP Reply Codes</h1>
+<h2 id="572-1-preliminary-reply">572.1 Preliminary reply</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>150 Opening data connection
+</code></pre></div>
+<p>This means the requested operation is beginning, but it has not completed.</p>
+<hr />
+<h2 id="572-2-completion-reply">572.2 Completion reply</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>226 Transfer complete
+</code></pre></div>
+<p>This indicates that the data-transfer operation completed successfully from the FTP server's protocol perspective.</p>
+<hr />
+<h2 id="572-3-authentication-replies">572.3 Authentication replies</h2>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>331 User name okay, need password
+230 User logged in
+530 Not logged in
+</code></pre></div>
+<hr />
+<h2 id="572-4-data-connection-failures">572.4 Data-connection failures</h2>
+<p>Possible replies include concepts such as:</p>
+<div class="highlight"><pre><span></span><code>425 Cannot open data connection
+426 Connection closed; transfer aborted
+</code></pre></div>
+<p>Exact text varies by server.</p>
+<hr />
+<h2 id="572-5-file-operation-failures">572.5 File-operation failures</h2>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>550 File unavailable
+553 File name not allowed
+</code></pre></div>
+<p>Possible reasons include:</p>
+<ul>
+<li>File absent</li>
+<li>Permission denied</li>
+<li>Path policy</li>
+<li>Invalid name</li>
+<li>Storage rule</li>
+<li>Account restriction</li>
+</ul>
+<hr />
+<h2 id="572-6-temporary-versus-permanent-failure">572.6 Temporary versus permanent failure</h2>
+<p>A <code>4xx</code> response suggests retry may later succeed.</p>
+<p>A <code>5xx</code> response indicates the current command or state is not accepted without some change.</p>
+<p>Application retry decisions still require understanding the exact operation.</p>
+<hr />
+<h2 id="questions_3">Questions</h2>
+<ol>
+<li>How does <code>150</code> differ from <code>226</code>?</li>
+<li>What does <code>425</code> broadly indicate?</li>
+<li>Does <code>550</code> necessarily mean the network path failed?</li>
+<li>Which class broadly indicates temporary failure?</li>
+<li>Why must both preliminary and completion replies be observed?</li>
+</ol>
+<hr />
+<h1 id="573-ftp-data-connections">573. FTP Data Connections</h1>
+<h2 id="573-1-separate-transport-connection">573.1 Separate transport connection</h2>
+<p>A command such as:</p>
+<div class="highlight"><pre><span></span><code>LIST
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>RETR report.pdf
+</code></pre></div>
+<p>commonly creates a separate TCP connection for the listing or file content.</p>
+<hr />
+<h2 id="573-2-one-operation-one-data-connection">573.2 One operation, one data connection</h2>
+<p>Traditional FTP commonly creates a new data connection for each transfer operation.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Control connection remains open
+
+LIST
+    ↓
+Data connection 1
+
+RETR file-a
+    ↓
+Data connection 2
+
+RETR file-b
+    ↓
+Data connection 3
+</code></pre></div>
+<hr />
+<h2 id="573-3-control-and-data-have-separate-tuples">573.3 Control and data have separate tuples</h2>
+<p>Example control tuple:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:49152
+    →
+203.0.113.20:21
+</code></pre></div>
+<p>Possible passive data tuple:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:49153
+    →
+203.0.113.20:50001
+</code></pre></div>
+<p>Possible active data tuple:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:20
+    →
+192.0.2.10:50000
+</code></pre></div>
+<p>Exact active source-port behavior can vary with implementation and protocol mode.</p>
+<hr />
+<h2 id="573-4-independent-failure">573.4 Independent failure</h2>
+<p>The control TCP state can remain:</p>
+<div class="highlight"><pre><span></span><code>ESTABLISHED
+</code></pre></div>
+<p>while a data connection:</p>
+<ul>
+<li>Times out</li>
+<li>Is refused</li>
+<li>Uses wrong address</li>
+<li>Is blocked</li>
+<li>Resets during transfer</li>
+</ul>
+<hr />
+<h2 id="573-5-directory-listings-use-data-connections">573.5 Directory listings use data connections</h2>
+<p>A user may assume directory listing is control metadata.</p>
+<p>In traditional FTP, commands such as <code>LIST</code> transfer the listing through a data connection.</p>
+<p>Therefore:</p>
+<div class="highlight"><pre><span></span><code>Login succeeds
+PWD succeeds
+LIST hangs
+</code></pre></div>
+<p>strongly suggests a data-path issue.</p>
+<hr />
+<h2 id="questions_4">Questions</h2>
+<ol>
+<li>Does <code>LIST</code> normally return file names through the control connection?</li>
+<li>Can the control connection remain healthy during data failure?</li>
+<li>Does each file necessarily reuse one persistent data connection?</li>
+<li>Why are control and data tuples different?</li>
+<li>Which symptom strongly suggests the data connection is failing?</li>
+</ol>
+<hr />
+<h1 id="574-active-ftp">574. Active FTP</h1>
+<h2 id="574-1-core-idea">574.1 Core idea</h2>
+<p>In active mode, the client tells the server where to connect for data.</p>
+<p>The server initiates the data TCP connection toward the client.</p>
+<div class="highlight"><pre><span></span><code>Control:
+Client → Server
+
+Data:
+Server → Client
+</code></pre></div>
+<hr />
+<h2 id="574-2-ipv4-port-command">574.2 IPv4 <code>PORT</code> command</h2>
+<p>Traditional IPv4 active mode can use a command such as:</p>
+<div class="highlight"><pre><span></span><code>PORT h1,h2,h3,h4,p1,p2
+</code></pre></div>
+<p>The address is:</p>
+<div class="highlight"><pre><span></span><code>h1.h2.h3.h4
+</code></pre></div>
+<p>The TCP port is calculated as:</p>
+<div class="highlight"><pre><span></span><code>p1 × 256 + p2
+</code></pre></div>
+<hr />
+<h2 id="574-3-example-port-calculation">574.3 Example port calculation</h2>
+<p>Command:</p>
+<div class="highlight"><pre><span></span><code>PORT 192,0,2,10,195,80
+</code></pre></div>
+<p>Address:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10
+</code></pre></div>
+<p>Port:</p>
+<div class="highlight"><pre><span></span><code>195 × 256 + 80
+= 49920 + 80
+= 50000
+</code></pre></div>
+<p>The server is asked to connect to:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:50000
+</code></pre></div>
+<hr />
+<h2 id="574-4-active-mode-flow">574.4 Active-mode flow</h2>
+<div class="mermaid">sequenceDiagram
+    participant C as FTP Client
+    participant S as FTP Server
+
+    C-&gt;&gt;S: Control connection to TCP 21
+    C-&gt;&gt;C: Listen on local data port 50000
+    C-&gt;&gt;S: PORT ...50000
+    C-&gt;&gt;S: LIST
+    S-&gt;&gt;C: New TCP data connection to port 50000
+    S--&gt;&gt;C: Directory listing
+    S-&gt;&gt;C: Close data connection
+    S--&gt;&gt;C: 226 Transfer complete</div>
+<hr />
+<h2 id="574-5-why-active-mode-is-difficult-through-nat">574.5 Why active mode is difficult through NAT</h2>
+<p>A private client can advertise:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:50000
+</code></pre></div>
+<p>The public FTP server cannot route directly to that private address.</p>
+<p>Even if the address is translated, the server is initiating a new inbound connection through the client's NAT device.</p>
+<p>Without appropriate translation state or an application-aware helper, the connection commonly fails.</p>
+<hr />
+<h2 id="574-6-stateful-policy-issue">574.6 Stateful policy issue</h2>
+<p>The client network sees:</p>
+<div class="highlight"><pre><span></span><code>Unexpected inbound TCP SYN
+from FTP server
+to client data port
+</code></pre></div>
+<p>A stateful firewall may reject it because it is not part of the existing control TCP connection.</p>
+<hr />
+<h2 id="questions_5">Questions</h2>
+<ol>
+<li>Which side initiates the active-mode data connection?</li>
+<li>How is the port derived from <code>p1,p2</code>?</li>
+<li>What port is represented by <code>195,80</code>?</li>
+<li>Why is a private client address unusable to a public server?</li>
+<li>Why can a firewall block active mode even when control login works?</li>
+</ol>
+<hr />
+<h1 id="575-extended-active-mode">575. Extended Active Mode</h1>
+<h2 id="575-1-eprt">575.1 <code>EPRT</code></h2>
+<p>The extended active-mode command is:</p>
+<div class="highlight"><pre><span></span><code>EPRT
+</code></pre></div>
+<p>It supports a more flexible address format and can represent IPv4 or IPv6 endpoints.</p>
+<hr />
+<h2 id="575-2-conceptual-syntax">575.2 Conceptual syntax</h2>
+<p>An example form is:</p>
+<div class="highlight"><pre><span></span><code>EPRT |1|192.0.2.10|50000|
+</code></pre></div>
+<p>The fields identify:</p>
+<ul>
+<li>Address-family protocol</li>
+<li>Network address</li>
+<li>TCP port</li>
+</ul>
+<p>The delimiter need not always be the vertical bar, but a delimiter structures the command.</p>
+<hr />
+<h2 id="575-3-ipv6-example">575.3 IPv6 example</h2>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>EPRT |2|2001:db8::10|50000|
+</code></pre></div>
+<p>This requests an IPv6 data connection to the client.</p>
+<hr />
+<h2 id="575-4-why-extended-mode-exists">575.4 Why extended mode exists</h2>
+<p>Traditional <code>PORT</code> embeds an IPv4 address as four decimal octets.</p>
+<p>It cannot naturally represent IPv6.</p>
+<p><code>EPRT</code> provides an address-family-aware form.</p>
+<hr />
+<h2 id="questions_6">Questions</h2>
+<ol>
+<li>Which command supports extended active mode?</li>
+<li>Why cannot traditional <code>PORT</code> represent IPv6?</li>
+<li>Which information appears in an <code>EPRT</code> command?</li>
+<li>Does <code>EPRT</code> remove the need for inbound reachability to the client?</li>
+<li>Can NAT still complicate extended active mode?</li>
+</ol>
+<hr />
+<h1 id="576-passive-ftp">576. Passive FTP</h1>
+<h2 id="576-1-core-idea">576.1 Core idea</h2>
+<p>In passive mode, the server tells the client where to connect for data.</p>
+<p>The client initiates both TCP connections.</p>
+<div class="highlight"><pre><span></span><code>Control:
+Client → Server
+
+Data:
+Client → Server
+</code></pre></div>
+<p>This is generally easier through client-side NAT and stateful firewalls.</p>
+<hr />
+<h2 id="576-2-ipv4-pasv-command">576.2 IPv4 <code>PASV</code> command</h2>
+<p>Client sends:</p>
+<div class="highlight"><pre><span></span><code>PASV
+</code></pre></div>
+<p>Server replies with an address and port.</p>
+<p>Conceptual response:</p>
+<div class="highlight"><pre><span></span><code>227 Entering Passive Mode (203,0,113,20,195,81)
+</code></pre></div>
+<p>Port calculation:</p>
+<div class="highlight"><pre><span></span><code>195 × 256 + 81
+= 50001
+</code></pre></div>
+<p>The client connects to:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:50001
+</code></pre></div>
+<hr />
+<h2 id="576-3-passive-flow">576.3 Passive flow</h2>
+<div class="mermaid">sequenceDiagram
+    participant C as FTP Client
+    participant S as FTP Server
+
+    C-&gt;&gt;S: Control connection to TCP 21
+    C-&gt;&gt;S: PASV
+    S-&gt;&gt;S: Listen on passive port 50001
+    S--&gt;&gt;C: 227 ... port 50001
+    C-&gt;&gt;S: New TCP connection to port 50001
+    C-&gt;&gt;S: LIST
+    S--&gt;&gt;C: Directory listing on data connection
+    S-&gt;&gt;C: Close data connection
+    S--&gt;&gt;C: 226 Transfer complete</div>
+<p>The precise ordering between the data connect and transfer command can vary by client behavior, but both are coordinated through the control session.</p>
+<hr />
+<h2 id="576-4-firewall-requirements">576.4 Firewall requirements</h2>
+<p>The server side must allow:</p>
+<ul>
+<li>TCP port 21</li>
+<li>Configured passive data-port range</li>
+</ul>
+<p>Example conceptual range:</p>
+<div class="highlight"><pre><span></span><code>50000–50100
+</code></pre></div>
+<p>Opening only TCP 21 permits login but not passive data transfers.</p>
+<hr />
+<h2 id="576-5-why-passive-mode-is-common">576.5 Why passive mode is common</h2>
+<p>Client NAT easily permits:</p>
+<div class="highlight"><pre><span></span><code>Client outbound control connection
+Client outbound data connection
+</code></pre></div>
+<p>Both are initiated from inside.</p>
+<p>The server must be configured to advertise an externally reachable address and port.</p>
+<hr />
+<h2 id="questions_7">Questions</h2>
+<ol>
+<li>Which side initiates the passive data connection?</li>
+<li>What port is represented by <code>195,81</code>?</li>
+<li>Why is passive mode easier for clients behind NAT?</li>
+<li>Which server ports must be permitted?</li>
+<li>Can passive login work when the passive port range is blocked?</li>
+</ol>
+<hr />
+<h1 id="577-extended-passive-mode">577. Extended Passive Mode</h1>
+<h2 id="577-1-epsv">577.1 <code>EPSV</code></h2>
+<p>The extended passive-mode command is:</p>
+<div class="highlight"><pre><span></span><code>EPSV
+</code></pre></div>
+<p>The server reply normally provides only the port.</p>
+<p>Conceptual response:</p>
+<div class="highlight"><pre><span></span><code>229 Entering Extended Passive Mode (|||50001|)
+</code></pre></div>
+<hr />
+<h2 id="577-2-address-reuse">577.2 Address reuse</h2>
+<p>The client connects to the same server address used for the control connection, but on the advertised passive port.</p>
+<p>This avoids embedding an IP address in the control reply.</p>
+<hr />
+<h2 id="577-3-ipv6-compatibility">577.3 IPv6 compatibility</h2>
+<p>Because the response does not contain an IPv4 address, <code>EPSV</code> works naturally with IPv6.</p>
+<hr />
+<h2 id="577-4-nat-benefit">577.4 NAT benefit</h2>
+<p>A server behind NAT cannot accidentally advertise an unusable private IP in the <code>EPSV</code> response because no IP address is embedded.</p>
+<p>The server and NAT still need correct passive-port forwarding.</p>
+<hr />
+<h2 id="577-5-client-behavior">577.5 Client behavior</h2>
+<p>Modern clients may prefer <code>EPSV</code>, including for IPv4.</p>
+<p>Fallback behavior depends on client and server capability.</p>
+<hr />
+<h2 id="questions_8">Questions</h2>
+<ol>
+<li>Which extended command requests passive mode?</li>
+<li>What information does the server return?</li>
+<li>Which address does the client use?</li>
+<li>Why is <code>EPSV</code> suitable for IPv6?</li>
+<li>Does <code>EPSV</code> eliminate the need to permit the passive port?</li>
+</ol>
+<hr />
+<h1 id="578-active-and-passive-comparison">578. Active and Passive Comparison</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Active mode</th>
+<th>Passive mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control initiator</td>
+<td>Client</td>
+<td>Client</td>
+</tr>
+<tr>
+<td>Data initiator</td>
+<td>Server</td>
+<td>Client</td>
+</tr>
+<tr>
+<td>Client advertises data endpoint</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Server advertises data endpoint</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Client-side NAT difficulty</td>
+<td>High</td>
+<td>Lower</td>
+</tr>
+<tr>
+<td>Server passive range required</td>
+<td>No ordinary passive range</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Inbound connection to client</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Common modern preference</td>
+<td>Less common</td>
+<td>More common</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="578-1-both-modes-still-use-two-paths">578.1 Both modes still use two paths</h2>
+<p>Passive mode does not mean:</p>
+<div class="highlight"><pre><span></span><code>One TCP connection
+</code></pre></div>
+<p>It still creates:</p>
+<ul>
+<li>Control TCP connection</li>
+<li>Data TCP connection</li>
+</ul>
+<p>The difference is who initiates the data connection.</p>
+<hr />
+<h2 id="578-2-neither-mode-inherently-encrypts">578.2 Neither mode inherently encrypts</h2>
+<p>Active and passive describe connection direction.</p>
+<p>They do not indicate whether TLS is used.</p>
+<hr />
+<h2 id="578-3-the-better-mode-depends-on-topology">578.3 The better mode depends on topology</h2>
+<p>Passive mode is commonly easier for Internet clients behind NAT.</p>
+<p>Active mode may still work in controlled environments with:</p>
+<ul>
+<li>Public client addresses</li>
+<li>Permitted inbound policy</li>
+<li>Correct protocol helpers</li>
+<li>Explicit network design</li>
+</ul>
+<hr />
+<h2 id="questions_9">Questions</h2>
+<ol>
+<li>What single property most clearly distinguishes active and passive mode?</li>
+<li>Does passive mode use only one TCP connection?</li>
+<li>Does active mode imply encryption?</li>
+<li>Which mode is usually easier through client NAT?</li>
+<li>Why can active mode work in a controlled internal network?</li>
+</ol>
+<hr />
+<h1 id="579-ftp-through-client-side-nat">579. FTP Through Client-Side NAT</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Client:
+192.168.1.10
+
+Client public NAT:
+198.51.100.25
+
+FTP server:
+203.0.113.20
+</code></pre></div>
+<hr />
+<h2 id="579-1-control-connection">579.1 Control connection</h2>
+<p>Private tuple:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:49152
+    →
+203.0.113.20:21
+</code></pre></div>
+<p>Translated tuple:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:61000
+    →
+203.0.113.20:21
+</code></pre></div>
+<p>This works as an ordinary outbound TCP connection.</p>
+<hr />
+<h2 id="579-2-active-mode-advertisement-problem">579.2 Active-mode advertisement problem</h2>
+<p>The client sends:</p>
+<div class="highlight"><pre><span></span><code>PORT 192,168,1,10,...
+</code></pre></div>
+<p>The server reads the private address from the application payload.</p>
+<p>Ordinary address translation of the outer packet header does not automatically rewrite arbitrary application payload text.</p>
+<hr />
+<h2 id="579-3-inbound-connection-problem">579.3 Inbound connection problem</h2>
+<p>Even if the server somehow learns:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:50000
+</code></pre></div>
+<p>the NAT router needs a mapping directing that inbound connection to:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:50000
+</code></pre></div>
+<p>The control connection's mapping is for a different tuple.</p>
+<hr />
+<h2 id="579-4-ftp-helper-concept">579.4 FTP helper concept</h2>
+<p>Some NAT or firewall implementations inspect FTP control commands.</p>
+<p>They can:</p>
+<ul>
+<li>Detect <code>PORT</code></li>
+<li>Rewrite embedded addresses</li>
+<li>Create temporary permitted data mappings</li>
+<li>Associate the data connection with the control session</li>
+</ul>
+<p>This is an application-layer gateway or connection-tracking helper behavior.</p>
+<hr />
+<h2 id="579-5-encryption-conflict">579.5 Encryption conflict</h2>
+<p>If the FTP control channel is encrypted with TLS, a middlebox cannot ordinarily read and rewrite <code>PORT</code> or <code>PASV</code> commands.</p>
+<p>This makes explicit address and passive-range configuration more important.</p>
+<hr />
+<h2 id="questions_10">Questions</h2>
+<ol>
+<li>Why does the control connection translate easily?</li>
+<li>Why is a private address inside <code>PORT</code> not fixed by ordinary header NAT?</li>
+<li>Why does the data connection need separate state?</li>
+<li>What does an FTP helper inspect?</li>
+<li>Why does TLS prevent a middlebox from rewriting FTP commands?</li>
+</ol>
+<hr />
+<h1 id="580-ftp-server-behind-nat">580. FTP Server Behind NAT</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Internal FTP server:
+10.0.0.20
+
+Public address:
+198.51.100.50
+</code></pre></div>
+<hr />
+<h2 id="580-1-control-forwarding">580.1 Control forwarding</h2>
+<p>The edge device can forward:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.50:21
+    →
+10.0.0.20:21
+</code></pre></div>
+<p>This allows clients to establish the control connection.</p>
+<hr />
+<h2 id="580-2-passive-listener">580.2 Passive listener</h2>
+<p>The server chooses:</p>
+<div class="highlight"><pre><span></span><code>10.0.0.20:50001
+</code></pre></div>
+<p>The edge device must also forward:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.50:50001
+    →
+10.0.0.20:50001
+</code></pre></div>
+<hr />
+<h2 id="580-3-advertised-address-problem">580.3 Advertised-address problem</h2>
+<p>If the server responds:</p>
+<div class="highlight"><pre><span></span><code>227 Entering Passive Mode (10,0,0,20,...)
+</code></pre></div>
+<p>the remote client may attempt to connect directly to private address <code>10.0.0.20</code>.</p>
+<p>That address is not reachable across the public Internet.</p>
+<hr />
+<h2 id="580-4-correct-external-advertisement">580.4 Correct external advertisement</h2>
+<p>The server or proxy should advertise:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.50
+</code></pre></div>
+<p>for passive IPv4 operation, or use a mode such as <code>EPSV</code> that reuses the control-connection address.</p>
+<hr />
+<h2 id="580-5-fixed-passive-range">580.5 Fixed passive range</h2>
+<p>The server is commonly configured with a predictable passive range:</p>
+<div class="highlight"><pre><span></span><code>50000–50100
+</code></pre></div>
+<p>The NAT and policy devices forward or permit the same range.</p>
+<p>A random unrestricted port selection makes policy difficult.</p>
+<hr />
+<h2 id="580-6-double-nat">580.6 Double NAT</h2>
+<p>If another upstream translation exists, the advertised address and forwarded ports must correspond to the address visible to clients.</p>
+<p>Home-router forwarding alone may not work through provider CGNAT.</p>
+<hr />
+<h2 id="questions_11">Questions</h2>
+<ol>
+<li>Why does forwarding only TCP 21 not provide complete passive FTP?</li>
+<li>Which address must an Internet client receive in a passive reply?</li>
+<li>Why is a fixed passive range useful?</li>
+<li>How does <code>EPSV</code> reduce address-advertisement problems?</li>
+<li>Why can CGNAT prevent server-side passive FTP hosting?</li>
+</ol>
+<hr />
+<h1 id="581-ftp-bounce-and-endpoint-validation">581. FTP Bounce and Endpoint Validation</h1>
+<h2 id="581-1-arbitrary-active-target-risk">581.1 Arbitrary active target risk</h2>
+<p>In traditional active mode, a client tells the server where to create the data connection.</p>
+<p>Without restrictions, a client might request that the server connect to an unrelated third-party host and port.</p>
+<p>This behavior is associated with the historical concept of an FTP bounce.</p>
+<hr />
+<h2 id="581-2-server-side-validation">581.2 Server-side validation</h2>
+<p>Modern servers commonly restrict active-mode targets to:</p>
+<ul>
+<li>The control client's address</li>
+<li>Approved networks</li>
+<li>Permitted ports</li>
+<li>Policy-defined destinations</li>
+</ul>
+<hr />
+<h2 id="581-3-passive-address-validation">581.3 Passive-address validation</h2>
+<p>Clients may distrust a passive reply that advertises an unexpected address.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>Control server:
+203.0.113.20
+
+PASV reply:
+10.0.0.20
+</code></pre></div>
+<p>Some clients ignore the embedded private address and reuse the control address.</p>
+<p>Others fail or behave according to configuration.</p>
+<hr />
+<h2 id="581-4-security-and-correctness-overlap">581.4 Security and correctness overlap</h2>
+<p>Validating advertised addresses helps prevent:</p>
+<ul>
+<li>Third-party connection abuse</li>
+<li>Misrouting</li>
+<li>Private-address failures</li>
+<li>Incorrect NAT configuration</li>
+<li>Unexpected data paths</li>
+</ul>
+<hr />
+<h2 id="questions_12">Questions</h2>
+<ol>
+<li>What risk exists when a server connects to any client-specified target?</li>
+<li>How can a server limit active-mode abuse?</li>
+<li>Why may a client reject a surprising passive address?</li>
+<li>Can address validation also improve NAT correctness?</li>
+<li>Why should control-peer and data-peer relationships be checked?</li>
+</ol>
+<hr />
+<h1 id="582-ftp-transfer-representation">582. FTP Transfer Representation</h1>
+<h2 id="582-1-type-command">582.1 <code>TYPE</code> command</h2>
+<p>FTP can select a transfer representation with:</p>
+<div class="highlight"><pre><span></span><code>TYPE
+</code></pre></div>
+<p>Common choices include:</p>
+<div class="highlight"><pre><span></span><code>TYPE I
+TYPE A
+</code></pre></div>
+<hr />
+<h2 id="582-2-image-or-binary-type">582.2 Image or binary type</h2>
+<div class="highlight"><pre><span></span><code>TYPE I
+</code></pre></div>
+<p>transfers file bytes without text newline conversion.</p>
+<p>Use it for:</p>
+<ul>
+<li>Images</li>
+<li>Archives</li>
+<li>Executables</li>
+<li>PDFs</li>
+<li>Most modern file transfers</li>
+</ul>
+<hr />
+<h2 id="582-3-ascii-type">582.3 ASCII type</h2>
+<div class="highlight"><pre><span></span><code>TYPE A
+</code></pre></div>
+<p>represents text transfer and can perform line-ending conversion according to FTP rules.</p>
+<p>This can alter file bytes.</p>
+<hr />
+<h2 id="582-4-corruption-scenario">582.4 Corruption scenario</h2>
+<p>A binary file transferred in text mode may be damaged by newline conversion or control interpretation.</p>
+<p>Hash comparison can detect this.</p>
+<hr />
+<h2 id="582-5-modern-client-behavior">582.5 Modern client behavior</h2>
+<p>Modern clients often select binary mode automatically for general transfer.</p>
+<p>Do not assume a successful <code>226</code> means the destination bytes equal the source bytes.</p>
+<p>Verify integrity when it matters.</p>
+<hr />
+<h2 id="questions_13">Questions</h2>
+<ol>
+<li>Which type preserves ordinary binary bytes?</li>
+<li>What can ASCII mode modify?</li>
+<li>Why can a transfer receive <code>226</code> but yield a corrupted file?</li>
+<li>Which file types should normally use binary mode?</li>
+<li>How can byte integrity be verified?</li>
+</ol>
+<hr />
+<h1 id="583-ftp-directory-listings">583. FTP Directory Listings</h1>
+<h2 id="583-1-traditional-listing">583.1 Traditional listing</h2>
+<p>The <code>LIST</code> command requests a human-oriented directory listing.</p>
+<p>Output may resemble:</p>
+<div class="highlight"><pre><span></span><code>-rw-r--r-- 1 alice users 1234 Jul 30 10:00 report.txt
+</code></pre></div>
+<p>The exact format is server-dependent.</p>
+<hr />
+<h2 id="583-2-parsing-problem">583.2 Parsing problem</h2>
+<p>Because <code>LIST</code> output can vary by operating system and server, automated clients can have difficulty parsing it reliably.</p>
+<p>Differences include:</p>
+<ul>
+<li>Date format</li>
+<li>Permission syntax</li>
+<li>Ownership fields</li>
+<li>Symbolic links</li>
+<li>Localization</li>
+<li>Time zones</li>
+</ul>
+<hr />
+<h2 id="583-3-machine-readable-listing">583.3 Machine-readable listing</h2>
+<p>Modern FTP servers may support a structured command such as:</p>
+<div class="highlight"><pre><span></span><code>MLSD
+</code></pre></div>
+<p>with machine-readable facts.</p>
+<p>Conceptual result:</p>
+<div class="highlight"><pre><span></span><code>type=file;size=1234;modify=20260730100000; report.txt
+</code></pre></div>
+<hr />
+<h2 id="583-4-feature-discovery">583.4 Feature discovery</h2>
+<p>The client can send:</p>
+<div class="highlight"><pre><span></span><code>FEAT
+</code></pre></div>
+<p>to learn whether features such as machine-readable listings or TLS are supported.</p>
+<hr />
+<h2 id="questions_14">Questions</h2>
+<ol>
+<li>Why is <code>LIST</code> difficult for automated parsing?</li>
+<li>Which command can provide machine-readable directory data?</li>
+<li>How can a client discover supported extensions?</li>
+<li>Does listing data travel through the control connection?</li>
+<li>Why can localization affect directory parsing?</li>
+</ol>
+<hr />
+<h1 id="584-ftp-resume-and-partial-transfers">584. FTP Resume and Partial Transfers</h1>
+<h2 id="584-1-restart-marker">584.1 Restart marker</h2>
+<p>FTP supports restarting transfers from an offset using a command such as:</p>
+<div class="highlight"><pre><span></span><code>REST 1048576
+</code></pre></div>
+<p>followed by a transfer command.</p>
+<p>This requests transfer beginning around byte offset 1,048,576, subject to server support.</p>
+<hr />
+<h2 id="584-2-download-resume">584.2 Download resume</h2>
+<p>A client with the first part of a file can request the remaining bytes.</p>
+<p>Benefits:</p>
+<ul>
+<li>Avoid restarting large transfers</li>
+<li>Recover from transient network failure</li>
+<li>Save bandwidth</li>
+</ul>
+<hr />
+<h2 id="584-3-upload-resume">584.3 Upload resume</h2>
+<p>Some servers and clients support resuming uploads, but behavior and safety vary.</p>
+<p>Appending to the wrong remote content can corrupt the destination.</p>
+<hr />
+<h2 id="584-4-representation-consistency">584.4 Representation consistency</h2>
+<p>Resume is safe only if:</p>
+<ul>
+<li>Source file has not changed</li>
+<li>Transfer representation is compatible</li>
+<li>Existing destination prefix is correct</li>
+<li>Offset is interpreted consistently</li>
+</ul>
+<hr />
+<h2 id="584-5-integrity-verification">584.5 Integrity verification</h2>
+<p>Compare source and destination hashes through a trusted method where possible.</p>
+<p>Example local hash:</p>
+<div class="highlight"><pre><span></span><code>sha256sum<span class="w"> </span>downloaded-file
+</code></pre></div>
+<p>The remote side must provide or compute a trusted expected value separately.</p>
+<hr />
+<h2 id="questions_15">Questions</h2>
+<ol>
+<li>Which command requests a restart offset?</li>
+<li>Why can resume save bandwidth?</li>
+<li>What happens if the source file changed?</li>
+<li>Why is upload resume riskier?</li>
+<li>Does matching file size prove matching file content?</li>
+</ol>
+<hr />
+<h1 id="585-explicit-ftps">585. Explicit FTPS</h1>
+<h2 id="585-1-what-explicit-ftps-is">585.1 What explicit FTPS is</h2>
+<p>Explicit FTPS begins with a normal FTP control connection, commonly on TCP port 21.</p>
+<p>The client then requests TLS protection using an FTP command such as:</p>
+<div class="highlight"><pre><span></span><code>AUTH TLS
+</code></pre></div>
+<hr />
+<h2 id="585-2-upgrade-sequence">585.2 Upgrade sequence</h2>
+<p>Conceptually:</p>
+<div class="mermaid">sequenceDiagram
+    participant C as FTPS Client
+    participant S as FTPS Server
+
+    C-&gt;&gt;S: TCP connection to port 21
+    S--&gt;&gt;C: 220 Service ready
+    C-&gt;&gt;S: AUTH TLS
+    S--&gt;&gt;C: Ready to negotiate TLS
+    C-&gt;&gt;S: TLS handshake
+    C-&gt;&gt;S: Protected FTP commands</div>
+<hr />
+<h2 id="585-3-before-tls-begins">585.3 Before TLS begins</h2>
+<p>The initial server greeting and <code>AUTH TLS</code> command are visible.</p>
+<p>After a successful TLS handshake, credentials and later commands are protected.</p>
+<hr />
+<h2 id="585-4-tls-certificate-validation">585.4 TLS certificate validation</h2>
+<p>The client should validate:</p>
+<ul>
+<li>Server hostname</li>
+<li>Certificate chain</li>
+<li>Validity period</li>
+<li>Certificate usage</li>
+<li>Server proof</li>
+</ul>
+<p>Using FTPS without proper certificate validation loses important server-authentication protection.</p>
+<hr />
+<h2 id="585-5-explicit-request-required">585.5 Explicit request required</h2>
+<p>A plain FTP client that never sends <code>AUTH TLS</code> may continue unencrypted if the server permits it.</p>
+<p>Server policy can require TLS before authentication.</p>
+<hr />
+<h2 id="questions_16">Questions</h2>
+<ol>
+<li>Which command begins explicit TLS negotiation?</li>
+<li>Which port commonly carries explicit FTPS control?</li>
+<li>What remains visible before the TLS upgrade?</li>
+<li>Must certificate validation still occur?</li>
+<li>Why should the server require TLS before accepting passwords?</li>
+</ol>
+<hr />
+<h1 id="586-implicit-ftps">586. Implicit FTPS</h1>
+<h2 id="586-1-immediate-tls">586.1 Immediate TLS</h2>
+<p>Implicit FTPS expects TLS negotiation immediately after TCP connection.</p>
+<p>There is no initial plaintext FTP greeting before TLS.</p>
+<hr />
+<h2 id="586-2-common-port-convention">586.2 Common port convention</h2>
+<p>Implicit FTPS commonly uses:</p>
+<div class="highlight"><pre><span></span><code>TCP port 990
+</code></pre></div>
+<p>This is a convention and can be changed.</p>
+<hr />
+<h2 id="586-3-protocol-mismatch">586.3 Protocol mismatch</h2>
+<p>If a plain FTP client connects to an implicit FTPS port, it cannot interpret the immediate TLS bytes as an FTP greeting.</p>
+<p>If an FTPS client expects immediate TLS on a plain FTP port, negotiation also fails.</p>
+<hr />
+<h2 id="586-4-explicit-versus-implicit">586.4 Explicit versus implicit</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Explicit FTPS</th>
+<th>Implicit FTPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Common control port</td>
+<td>TCP 21</td>
+<td>TCP 990</td>
+</tr>
+<tr>
+<td>Initial state</td>
+<td>Plain FTP control</td>
+<td>TLS immediately</td>
+</tr>
+<tr>
+<td>TLS requested by FTP command</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Plain greeting visible</td>
+<td>Usually yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Modern configuration preference</td>
+<td>Common</td>
+<td>Still used</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="questions_17">Questions</h2>
+<ol>
+<li>When does TLS begin in implicit FTPS?</li>
+<li>Which port is conventionally associated with it?</li>
+<li>Why does a plain FTP client fail on an implicit FTPS port?</li>
+<li>Does implicit FTPS use SSH?</li>
+<li>Which mode begins with <code>AUTH TLS</code>?</li>
+</ol>
+<hr />
+<h1 id="587-ftps-data-channel-protection">587. FTPS Data-Channel Protection</h1>
+<h2 id="587-1-control-tls-is-not-enough">587.1 Control TLS is not enough</h2>
+<p>FTP has separate control and data connections.</p>
+<p>Protecting the control channel does not automatically define whether the data channel is encrypted.</p>
+<hr />
+<h2 id="587-2-protection-level">587.2 Protection level</h2>
+<p>FTP-over-TLS commonly uses commands that negotiate data-channel protection.</p>
+<p>A common protected mode is conceptually:</p>
+<div class="highlight"><pre><span></span><code>Private data channel
+</code></pre></div>
+<p>The data connection then performs its own TLS negotiation.</p>
+<hr />
+<h2 id="587-3-two-tls-connections">587.3 Two TLS connections</h2>
+<p>For one transfer, the client may have:</p>
+<div class="highlight"><pre><span></span><code>Control TCP connection
+└── TLS session
+
+Data TCP connection
+└── Separate TLS session
+</code></pre></div>
+<p>The data-channel TLS state is related by application policy but is a distinct transport connection.</p>
+<hr />
+<h2 id="587-4-certificate-and-session-behavior">587.4 Certificate and session behavior</h2>
+<p>The data connection reaches the same FTP service environment but may use another port.</p>
+<p>Implementations can use TLS session reuse or other checks to bind data connections to the authenticated control session.</p>
+<p>Exact policy varies.</p>
+<hr />
+<h2 id="587-5-middlebox-limitation">587.5 Middlebox limitation</h2>
+<p>Once control commands are encrypted, a NAT helper cannot inspect:</p>
+<div class="highlight"><pre><span></span><code>PORT
+PASV
+EPRT
+EPSV
+</code></pre></div>
+<p>Therefore:</p>
+<ul>
+<li>Passive ranges</li>
+<li>Public addresses</li>
+<li>NAT forwarding</li>
+<li>Stateful policy</li>
+</ul>
+<p>must be configured explicitly.</p>
+<hr />
+<h2 id="questions_18">Questions</h2>
+<ol>
+<li>Does TLS on the control channel automatically encrypt file data?</li>
+<li>How many TLS-protected TCP connections may one transfer use?</li>
+<li>Why can data-channel session reuse be useful?</li>
+<li>Why do FTP helpers struggle with FTPS?</li>
+<li>Which explicit network configuration becomes more important?</li>
+</ol>
+<hr />
+<h1 id="588-ftps-certificate-names-and-passive-ports">588. FTPS Certificate Names and Passive Ports</h1>
+<h2 id="588-1-hostname-validation">588.1 Hostname validation</h2>
+<p>Client connects to:</p>
+<div class="highlight"><pre><span></span><code>ftp.example.com
+</code></pre></div>
+<p>The certificate must cover:</p>
+<div class="highlight"><pre><span></span><code>ftp.example.com
+</code></pre></div>
+<p>The passive data connection may use another TCP port but ordinarily represents the same authenticated service identity.</p>
+<hr />
+<h2 id="588-2-direct-ip-test">588.2 Direct-IP test</h2>
+<p>Connecting to:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.50
+</code></pre></div>
+<p>can fail certificate validation when the certificate covers only:</p>
+<div class="highlight"><pre><span></span><code>ftp.example.com
+</code></pre></div>
+<p>A fixed-address diagnostic should preserve the intended hostname where the client supports that behavior.</p>
+<hr />
+<h2 id="588-3-passive-address-mismatch">588.3 Passive address mismatch</h2>
+<p>The control connection can resolve to one public address while the server advertises another passive address.</p>
+<p>The client then needs:</p>
+<ul>
+<li>Route to the advertised address</li>
+<li>Certificate and service behavior compatible with the design</li>
+<li>Correct NAT forwarding</li>
+<li>Policy permitting the port</li>
+</ul>
+<hr />
+<h2 id="588-4-multi-homed-service">588.4 Multi-homed service</h2>
+<p>A load-balanced or multi-address FTPS service must ensure that the data connection reaches infrastructure that understands the control session.</p>
+<p>A random passive endpoint with no shared session state can reject the data connection.</p>
+<hr />
+<h2 id="questions_19">Questions</h2>
+<ol>
+<li>Which name should the certificate cover?</li>
+<li>Why can direct-IP FTPS fail?</li>
+<li>Does using another passive port change the requested server identity automatically?</li>
+<li>Why must passive data reach session-aware infrastructure?</li>
+<li>What can happen if the server advertises an unreachable secondary address?</li>
+</ol>
+<hr />
+<h1 id="589-ftp-versus-ftps-versus-sftp">589. FTP Versus FTPS Versus SFTP</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>FTP</th>
+<th>FTPS</th>
+<th>SFTP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base protocol</td>
+<td>FTP</td>
+<td>FTP plus TLS</td>
+<td>SSH file-transfer subsystem</td>
+</tr>
+<tr>
+<td>Common control port</td>
+<td>TCP 21</td>
+<td>TCP 21 explicit, TCP 990 implicit</td>
+<td>TCP 22</td>
+</tr>
+<tr>
+<td>Separate data connection</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No FTP-style data connection</td>
+</tr>
+<tr>
+<td>Active/passive modes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Encryption</td>
+<td>No by default</td>
+<td>TLS</td>
+<td>SSH</td>
+</tr>
+<tr>
+<td>Server identity</td>
+<td>None cryptographically by default</td>
+<td>TLS certificate</td>
+<td>SSH host key</td>
+</tr>
+<tr>
+<td>NAT complexity</td>
+<td>High</td>
+<td>High, often harder for helpers</td>
+<td>Similar to ordinary SSH</td>
+</tr>
+<tr>
+<td>Commands</td>
+<td>FTP commands</td>
+<td>FTP commands</td>
+<td>SFTP protocol operations</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="589-1-same-goal-different-architecture">589.1 Same goal, different architecture</h2>
+<p>All three can transfer files.</p>
+<p>They are not wire-compatible.</p>
+<p>A server supporting SFTP does not automatically support FTP or FTPS.</p>
+<hr />
+<h2 id="589-2-client-selection-matters">589.2 Client selection matters</h2>
+<p>A URL or client configuration must identify the correct protocol.</p>
+<p>Examples can include conceptual schemes:</p>
+<div class="highlight"><pre><span></span><code>ftp://
+ftps://
+sftp://
+</code></pre></div>
+<p>Tool interpretation of FTPS scheme names can vary, so consult the client's documentation.</p>
+<hr />
+<h2 id="questions_20">Questions</h2>
+<ol>
+<li>Which protocol uses an SSH host key?</li>
+<li>Which two protocols retain FTP active/passive behavior?</li>
+<li>Which protocol commonly uses one SSH transport connection?</li>
+<li>Can an SFTP client connect to an FTP-only server?</li>
+<li>Why is “secure FTP” an ambiguous phrase?</li>
+</ol>
+<hr />
+<h1 id="590-observing-ftp-with-curl">590. Observing FTP with Curl</h1>
+<h2 id="590-1-directory-listing">590.1 Directory listing</h2>
+<p>For an authorized FTP server:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ftp://ftp.example.com/
+</code></pre></div>
+<p>Verbose output can show:</p>
+<ul>
+<li>DNS resolution</li>
+<li>Control TCP connection</li>
+<li>FTP commands</li>
+<li>Passive-mode negotiation</li>
+<li>Data TCP connection</li>
+<li>Directory output</li>
+<li>Completion reply</li>
+</ul>
+<hr />
+<h2 id="590-2-download-a-file">590.2 Download a file</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>downloaded-file.bin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ftp://ftp.example.com/path/file.bin
+</code></pre></div>
+<p>Review the destination path to avoid overwriting important files.</p>
+<hr />
+<h2 id="590-3-credentials">590.3 Credentials</h2>
+<p>Interactive or protected credential mechanisms are preferable to embedding credentials directly in the URL or shell command.</p>
+<p>Credentials placed on a command line can leak through:</p>
+<ul>
+<li>Shell history</li>
+<li>Process inspection</li>
+<li>Logs</li>
+<li>Error output</li>
+</ul>
+<hr />
+<h2 id="590-4-force-active-mode">590.4 Force active mode</h2>
+<p>Curl can be instructed to use an active FTP data endpoint with an option such as:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ftp-port<span class="w"> </span>-<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ftp://ftp.example.com/
+</code></pre></div>
+<p>Exact behavior depends on curl and the local network.</p>
+<p>Active mode can fail behind NAT.</p>
+<hr />
+<h2 id="590-5-prefer-extended-passive-behavior">590.5 Prefer extended passive behavior</h2>
+<p>Modern curl commonly attempts appropriate passive negotiation automatically.</p>
+<p>Verbose output reveals whether it uses:</p>
+<div class="highlight"><pre><span></span><code>EPSV
+PASV
+</code></pre></div>
+<hr />
+<h2 id="590-6-ftps">590.6 FTPS</h2>
+<p>Explicit TLS example where supported:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ssl-reqd<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ftp://ftp.example.com/
+</code></pre></div>
+<p>Client options and URL handling vary by curl build and version.</p>
+<p>Certificate validation should remain enabled.</p>
+<hr />
+<h2 id="questions_21">Questions</h2>
+<ol>
+<li>What does curl verbose FTP output reveal beyond login?</li>
+<li>Why should credentials not be embedded in URLs?</li>
+<li>Which curl option can request active mode?</li>
+<li>Which commands reveal passive negotiation?</li>
+<li>What does requiring TLS protect?</li>
+</ol>
+<hr />
+<h1 id="591-observing-ftp-with-a-text-client">591. Observing FTP with a Text Client</h1>
+<h2 id="591-1-interactive-ftp-client">591.1 Interactive FTP client</h2>
+<p>Where installed:</p>
+<div class="highlight"><pre><span></span><code>ftp<span class="w"> </span>ftp.example.com
+</code></pre></div>
+<p>Commands can include:</p>
+<div class="highlight"><pre><span></span><code>user
+pwd
+cd
+ls
+get
+put
+binary
+passive
+quit
+</code></pre></div>
+<p>Exact command set depends on client implementation.</p>
+<hr />
+<h2 id="591-2-plaintext-warning">591.2 Plaintext warning</h2>
+<p>Traditional interactive FTP clients can send credentials and data without encryption.</p>
+<p>Use only in a controlled lab or with non-sensitive test accounts and data.</p>
+<hr />
+<h2 id="591-3-passive-mode-toggle">591.3 Passive mode toggle</h2>
+<p>Many clients have a command such as:</p>
+<div class="highlight"><pre><span></span><code>passive
+</code></pre></div>
+<p>that toggles or reports passive behavior.</p>
+<p>Verbose or debug mode can reveal control commands.</p>
+<hr />
+<h2 id="591-4-binary-mode">591.4 Binary mode</h2>
+<p>Before retrieving arbitrary files:</p>
+<div class="highlight"><pre><span></span><code>binary
+</code></pre></div>
+<p>requests binary representation.</p>
+<hr />
+<h2 id="questions_22">Questions</h2>
+<ol>
+<li>Why is a traditional FTP client unsuitable for sensitive credentials?</li>
+<li>Which command commonly selects binary transfer?</li>
+<li>How can active versus passive behavior be changed?</li>
+<li>Does <code>ls</code> necessarily use the control connection?</li>
+<li>Why should debug output be handled carefully?</li>
+</ol>
+<hr />
+<h1 id="592-capturing-ftp-control-and-data">592. Capturing FTP Control and Data</h1>
+<h2 id="592-1-control-capture">592.1 Control capture</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nA<span class="w"> </span>-i<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host 203.0.113.20 and tcp port 21'</span>
+</code></pre></div>
+<p>For plain FTP, this can reveal:</p>
+<ul>
+<li>Username</li>
+<li>Password</li>
+<li>Commands</li>
+<li>Paths</li>
+<li>Passive addresses</li>
+<li>Transfer replies</li>
+</ul>
+<p>Use only on authorized test traffic.</p>
+<hr />
+<h2 id="592-2-capture-known-passive-port">592.2 Capture known passive port</h2>
+<p>If the server advertises:</p>
+<div class="highlight"><pre><span></span><code>50001
+</code></pre></div>
+<p>capture:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host 203.0.113.20 and tcp port 50001'</span>
+</code></pre></div>
+<hr />
+<h2 id="592-3-capture-control-and-passive-range">592.3 Capture control and passive range</h2>
+<p>For a controlled range:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host 203.0.113.20 and</span>
+<span class="s1">   (tcp port 21 or</span>
+<span class="s1">    tcp portrange 50000-50100)'</span>
+</code></pre></div>
+<hr />
+<h2 id="592-4-active-mode-capture">592.4 Active-mode capture</h2>
+<p>If the client listens on port <code>50000</code>:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host 203.0.113.20 and</span>
+<span class="s1">   (tcp port 21 or tcp port 50000)'</span>
+</code></pre></div>
+<p>Look for the server-initiated SYN toward the client.</p>
+<hr />
+<h2 id="592-5-ftps-capture">592.5 FTPS capture</h2>
+<p>With FTPS, control and data contents are encrypted.</p>
+<p>Visible information still includes:</p>
+<ul>
+<li>IP addresses</li>
+<li>TCP ports</li>
+<li>Connection direction</li>
+<li>TLS handshakes</li>
+<li>Packet sizes</li>
+<li>Timing</li>
+<li>Resets</li>
+<li>Retransmissions</li>
+</ul>
+<hr />
+<h2 id="592-6-multi-point-evidence">592.6 Multi-point evidence</h2>
+<p>For server-behind-NAT failures, capture:</p>
+<ul>
+<li>Client external interface</li>
+<li>NAT public interface</li>
+<li>NAT private interface</li>
+<li>Server interface</li>
+</ul>
+<p>This reveals where the data SYN disappears or which address is advertised.</p>
+<hr />
+<h2 id="questions_23">Questions</h2>
+<ol>
+<li>Which plain FTP information can appear in an ASCII capture?</li>
+<li>How can the passive data port be learned?</li>
+<li>What packet identifies an active-mode data attempt?</li>
+<li>What remains visible with FTPS?</li>
+<li>Why are captures on both sides of NAT useful?</li>
+</ol>
+<hr />
+<h1 id="593-passive-ftp-packet-walkthrough">593. Passive FTP Packet Walkthrough</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Client:
+192.0.2.10
+
+Server:
+203.0.113.20
+
+Control client port:
+49152
+
+Passive server port:
+50001
+</code></pre></div>
+<hr />
+<h2 id="593-1-control-handshake">593.1 Control handshake</h2>
+<div class="highlight"><pre><span></span><code>192.0.2.10:49152
+    →
+203.0.113.20:21
+</code></pre></div>
+<p>TCP handshake completes.</p>
+<hr />
+<h2 id="593-2-login">593.2 Login</h2>
+<p>Control messages:</p>
+<div class="highlight"><pre><span></span><code>USER alice
+PASS ...
+</code></pre></div>
+<p>Server replies:</p>
+<div class="highlight"><pre><span></span><code>230 Login successful
+</code></pre></div>
+<hr />
+<h2 id="593-3-passive-request">593.3 Passive request</h2>
+<p>Client sends:</p>
+<div class="highlight"><pre><span></span><code>EPSV
+</code></pre></div>
+<p>Server replies:</p>
+<div class="highlight"><pre><span></span><code>229 Entering Extended Passive Mode (|||50001|)
+</code></pre></div>
+<hr />
+<h2 id="593-4-data-tcp-handshake">593.4 Data TCP handshake</h2>
+<p>Client opens:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:49153
+    →
+203.0.113.20:50001
+</code></pre></div>
+<p>This is independent of the control TCP connection.</p>
+<hr />
+<h2 id="593-5-listing-request">593.5 Listing request</h2>
+<p>Client sends:</p>
+<div class="highlight"><pre><span></span><code>LIST
+</code></pre></div>
+<p>on the control connection.</p>
+<p>Server replies:</p>
+<div class="highlight"><pre><span></span><code>150 Opening data connection
+</code></pre></div>
+<hr />
+<h2 id="593-6-listing-data">593.6 Listing data</h2>
+<p>Server sends directory bytes over:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:50001
+    →
+192.0.2.10:49153
+</code></pre></div>
+<hr />
+<h2 id="593-7-data-closure">593.7 Data closure</h2>
+<p>The data TCP connection closes after the listing.</p>
+<p>The control connection remains established.</p>
+<hr />
+<h2 id="593-8-completion">593.8 Completion</h2>
+<p>Server sends on control:</p>
+<div class="highlight"><pre><span></span><code>226 Transfer complete
+</code></pre></div>
+<hr />
+<h2 id="593-9-diagram">593.9 Diagram</h2>
+<div class="mermaid">sequenceDiagram
+    participant C as FTP Client
+    participant S as FTP Server
+
+    C-&gt;&gt;S: Control TCP handshake to port 21
+    C-&gt;&gt;S: USER / PASS
+    S--&gt;&gt;C: 230 Login successful
+    C-&gt;&gt;S: EPSV
+    S--&gt;&gt;C: 229 Port 50001
+    C-&gt;&gt;S: Data TCP handshake to port 50001
+    C-&gt;&gt;S: LIST on control connection
+    S--&gt;&gt;C: 150 Opening data connection
+    S--&gt;&gt;C: Directory data on data connection
+    S--&gt;&gt;C: Data connection FIN
+    S--&gt;&gt;C: 226 Transfer complete on control</div>
+<hr />
+<h2 id="questions_24">Questions</h2>
+<ol>
+<li>Which command chooses the passive port?</li>
+<li>Which connection carries <code>LIST</code>?</li>
+<li>Which connection carries the directory bytes?</li>
+<li>Does the control connection close after the listing?</li>
+<li>Which reply confirms final transfer completion?</li>
+</ol>
+<hr />
+<h1 id="594-active-ftp-packet-walkthrough">594. Active FTP Packet Walkthrough</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Client:
+192.0.2.10
+
+Server:
+203.0.113.20
+
+Client data listener:
+50000
+</code></pre></div>
+<hr />
+<h2 id="594-1-control-connection">594.1 Control connection</h2>
+<p>Client establishes:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:49152
+    →
+203.0.113.20:21
+</code></pre></div>
+<hr />
+<h2 id="594-2-client-data-listener">594.2 Client data listener</h2>
+<p>Client creates:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:50000
+LISTEN
+</code></pre></div>
+<hr />
+<h2 id="594-3-address-advertisement">594.3 Address advertisement</h2>
+<p>Client sends:</p>
+<div class="highlight"><pre><span></span><code>EPRT |1|192.0.2.10|50000|
+</code></pre></div>
+<p>or equivalent <code>PORT</code> command.</p>
+<hr />
+<h2 id="594-4-transfer-request">594.4 Transfer request</h2>
+<p>Client sends:</p>
+<div class="highlight"><pre><span></span><code>RETR report.pdf
+</code></pre></div>
+<hr />
+<h2 id="594-5-server-data-connection">594.5 Server data connection</h2>
+<p>Server initiates:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:server-data-source
+    →
+192.0.2.10:50000
+</code></pre></div>
+<p>The source is historically associated with TCP port 20 in traditional active FTP, but implementations and extended behavior can vary.</p>
+<p>Do not require port 20 as a universal observation.</p>
+<hr />
+<h2 id="594-6-file-data">594.6 File data</h2>
+<p>Server transmits the file over the server-initiated connection.</p>
+<p>The control connection carries status replies.</p>
+<hr />
+<h2 id="594-7-closure-and-completion">594.7 Closure and completion</h2>
+<p>Data connection closes.</p>
+<p>Server returns:</p>
+<div class="highlight"><pre><span></span><code>226 Transfer complete
+</code></pre></div>
+<p>on the control connection.</p>
+<hr />
+<h2 id="questions_25">Questions</h2>
+<ol>
+<li>Which endpoint listens for active data?</li>
+<li>Which side sends the data SYN?</li>
+<li>Is server source port 20 universally guaranteed?</li>
+<li>Which connection carries <code>RETR</code>?</li>
+<li>Why can the data SYN be rejected by a client firewall?</li>
+</ol>
+<hr />
+<h1 id="595-passive-ftp-failure-scenarios">595. Passive FTP Failure Scenarios</h1>
+<h2 id="595-1-passive-port-blocked">595.1 Passive port blocked</h2>
+<p>Control login succeeds.</p>
+<p>Server advertises:</p>
+<div class="highlight"><pre><span></span><code>50001
+</code></pre></div>
+<p>Client sends SYN to port 50001.</p>
+<p>No reply arrives.</p>
+<p>Likely area:</p>
+<ul>
+<li>Server policy</li>
+<li>NAT forwarding</li>
+<li>Upstream filtering</li>
+<li>Server not actually listening</li>
+<li>Return path</li>
+</ul>
+<hr />
+<h2 id="595-2-passive-port-refused">595.2 Passive port refused</h2>
+<p>Client sends SYN.</p>
+<p>Server or intermediary returns RST.</p>
+<p>Possible causes:</p>
+<ul>
+<li>No listener on advertised port</li>
+<li>Passive listener closed too early</li>
+<li>Wrong destination address</li>
+<li>Port forwarded to wrong host</li>
+<li>Server process failure</li>
+</ul>
+<hr />
+<h2 id="595-3-private-address-advertised">595.3 Private address advertised</h2>
+<p>Server reply contains:</p>
+<div class="highlight"><pre><span></span><code>10.0.0.20
+</code></pre></div>
+<p>Remote client attempts that private address or rejects the response.</p>
+<p>Control works; data fails before reaching the public server.</p>
+<hr />
+<h2 id="595-4-wrong-public-address-advertised">595.4 Wrong public address advertised</h2>
+<p>A multi-homed or NAT server advertises an old public IP.</p>
+<p>The client connects elsewhere.</p>
+<p>Possible symptoms:</p>
+<ul>
+<li>Timeout</li>
+<li>Wrong server</li>
+<li>Certificate mismatch under FTPS</li>
+<li>Immediate refusal</li>
+</ul>
+<hr />
+<h2 id="595-5-passive-range-mismatch">595.5 Passive range mismatch</h2>
+<p>FTP server configured:</p>
+<div class="highlight"><pre><span></span><code>50000–50100
+</code></pre></div>
+<p>Firewall permits:</p>
+<div class="highlight"><pre><span></span><code>51000–51100
+</code></pre></div>
+<p>Login works, every data operation fails.</p>
+<hr />
+<h2 id="595-6-listener-race-or-exhaustion">595.6 Listener race or exhaustion</h2>
+<p>Server returns a passive port but cannot maintain the listener because of:</p>
+<ul>
+<li>Resource exhaustion</li>
+<li>Port collision</li>
+<li>Process limit</li>
+<li>Too many concurrent transfers</li>
+<li>Short timeout</li>
+</ul>
+<hr />
+<h2 id="questions_26">Questions</h2>
+<ol>
+<li>What packet pattern indicates a silently blocked passive port?</li>
+<li>What does an RST on the passive port suggest?</li>
+<li>Why is a private passive address unusable remotely?</li>
+<li>How can FTPS expose a wrong-public-address problem?</li>
+<li>Why must the configured and permitted passive ranges match?</li>
+</ol>
+<hr />
+<h1 id="596-active-ftp-failure-scenarios">596. Active FTP Failure Scenarios</h1>
+<h2 id="596-1-client-behind-nat">596.1 Client behind NAT</h2>
+<p>Client advertises private address:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10
+</code></pre></div>
+<p>Server cannot route to it.</p>
+<hr />
+<h2 id="596-2-client-policy-rejects-inbound-data-syn">596.2 Client policy rejects inbound data SYN</h2>
+<p>Server initiates toward client data port.</p>
+<p>Client firewall sees an unsolicited inbound connection and drops it.</p>
+<hr />
+<h2 id="596-3-nat-lacks-mapping">596.3 NAT lacks mapping</h2>
+<p>Server reaches the public client address and chosen port.</p>
+<p>The NAT router has no destination mapping to the internal client.</p>
+<hr />
+<h2 id="596-4-wrong-client-address-selected">596.4 Wrong client address selected</h2>
+<p>A multi-homed client advertises:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10
+</code></pre></div>
+<p>but the control connection uses another interface or VPN path.</p>
+<p>Server sends data to the wrong network.</p>
+<hr />
+<h2 id="596-5-listener-absent">596.5 Listener absent</h2>
+<p>Client advertises port 50000 but fails to create or retain the listener.</p>
+<p>Server receives RST or times out.</p>
+<hr />
+<h2 id="596-6-server-disallows-active-mode">596.6 Server disallows active mode</h2>
+<p>The server rejects <code>PORT</code> or <code>EPRT</code> based on:</p>
+<ul>
+<li>Security policy</li>
+<li>Address mismatch</li>
+<li>Unsupported command</li>
+<li>Account restriction</li>
+</ul>
+<hr />
+<h2 id="questions_27">Questions</h2>
+<ol>
+<li>Why is active mode difficult behind NAT?</li>
+<li>Which side's policy must permit the inbound data SYN?</li>
+<li>What happens if no client listener exists?</li>
+<li>How can multi-homing advertise the wrong source address?</li>
+<li>Why may a server reject an otherwise valid <code>EPRT</code>?</li>
+</ol>
+<hr />
+<h1 id="597-ftp-transfer-failure-scenarios">597. FTP Transfer Failure Scenarios</h1>
+<h2 id="597-1-authentication-succeeds-file-unavailable">597.1 Authentication succeeds, file unavailable</h2>
+<p>Server returns:</p>
+<div class="highlight"><pre><span></span><code>550
+</code></pre></div>
+<p>Possible causes:</p>
+<ul>
+<li>File does not exist</li>
+<li>User lacks permission</li>
+<li>Path is outside permitted area</li>
+<li>Server maps the virtual path differently</li>
+<li>File is locked or restricted</li>
+</ul>
+<hr />
+<h2 id="597-2-transfer-starts-then-resets">597.2 Transfer starts, then resets</h2>
+<p>Observed:</p>
+<div class="highlight"><pre><span></span><code>150
+Data begins
+TCP RST
+426
+</code></pre></div>
+<p>Possible causes:</p>
+<ul>
+<li>Application crash</li>
+<li>Policy timeout</li>
+<li>Storage failure</li>
+<li>Network interruption</li>
+<li>Client abort</li>
+<li>Protocol error</li>
+</ul>
+<hr />
+<h2 id="597-3-destination-disk-full">597.3 Destination disk full</h2>
+<p>Download can fail locally after network bytes arrive.</p>
+<p>Upload can fail remotely after partial data is received.</p>
+<p>Network captures alone may not reveal the filesystem reason.</p>
+<hr />
+<h2 id="597-4-ascii-corruption">597.4 ASCII corruption</h2>
+<p>Transfer completes with <code>226</code>, but hash differs.</p>
+<p>Cause may be text-mode conversion rather than packet loss.</p>
+<hr />
+<h2 id="597-5-large-files-fail">597.5 Large files fail</h2>
+<p>Small files succeed.</p>
+<p>Investigate:</p>
+<ul>
+<li>Idle timeout</li>
+<li>Long-transfer policy</li>
+<li>NAT state</li>
+<li>MTU</li>
+<li>Storage capacity</li>
+<li>File-size limit</li>
+<li>Proxy timeout</li>
+<li>TLS rekey or session behavior</li>
+<li>TCP loss</li>
+</ul>
+<hr />
+<h2 id="597-6-control-timeout-during-transfer">597.6 Control timeout during transfer</h2>
+<p>Some middleboxes or servers may consider the control connection idle while a long data transfer runs.</p>
+<p>The data transfer may finish while the control session has been removed, creating confusing completion behavior.</p>
+<hr />
+<h2 id="questions_28">Questions</h2>
+<ol>
+<li>Does <code>550</code> imply data-network failure?</li>
+<li>What does <code>150</code> followed by <code>426</code> indicate?</li>
+<li>Why can disk full be invisible in packet capture?</li>
+<li>How can a transfer finish successfully but alter bytes?</li>
+<li>Why might long transfers fail while small ones work?</li>
+</ol>
+<hr />
+<h1 id="598-ftp-troubleshooting-workflow">598. FTP Troubleshooting Workflow</h1>
+<p>Assume login works but directory listing fails.</p>
+<hr />
+<h2 id="step-1-identify-protocol">Step 1: Identify protocol</h2>
+<p>Determine whether the client is using:</p>
+<ul>
+<li>FTP</li>
+<li>Explicit FTPS</li>
+<li>Implicit FTPS</li>
+<li>SFTP</li>
+</ul>
+<p>Do not troubleshoot SFTP with FTP active/passive assumptions.</p>
+<hr />
+<h2 id="step-2-identify-control-endpoint">Step 2: Identify control endpoint</h2>
+<p>Record:</p>
+<ul>
+<li>Server hostname</li>
+<li>Resolved addresses</li>
+<li>TCP control port</li>
+<li>IPv4 or IPv6</li>
+<li>NAT or proxy path</li>
+</ul>
+<hr />
+<h2 id="step-3-test-control-tcp">Step 3: Test control TCP</h2>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-vz<span class="w"> </span>ftp.example.com<span class="w"> </span><span class="m">21</span>
+</code></pre></div>
+<p>For implicit FTPS:</p>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-vz<span class="w"> </span>ftp.example.com<span class="w"> </span><span class="m">990</span>
+</code></pre></div>
+<p>TCP success does not validate FTP or TLS.</p>
+<hr />
+<h2 id="step-4-observe-protocol-greeting">Step 4: Observe protocol greeting</h2>
+<p>For plain or explicit FTP in an authorized lab:</p>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>ftp.example.com<span class="w"> </span><span class="m">21</span>
+</code></pre></div>
+<p>Look for:</p>
+<div class="highlight"><pre><span></span><code>220
+</code></pre></div>
+<p>Exit without sending credentials.</p>
+<hr />
+<h2 id="step-5-use-verbose-client-output">Step 5: Use verbose client output</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>ftp://ftp.example.com/
+</code></pre></div>
+<p>Record:</p>
+<ul>
+<li><code>EPSV</code> or <code>PASV</code></li>
+<li>Advertised address</li>
+<li>Advertised port</li>
+<li>Data-connection attempt</li>
+<li>FTP reply codes</li>
+</ul>
+<hr />
+<h2 id="step-6-determine-data-mode">Step 6: Determine data mode</h2>
+<h3 id="passive">Passive</h3>
+<p>Client initiates toward server-advertised port.</p>
+<h3 id="active">Active</h3>
+<p>Server initiates toward client-advertised port.</p>
+<p>This determines which network direction must work.</p>
+<hr />
+<h2 id="step-7-test-passive-port">Step 7: Test passive port</h2>
+<p>If server advertises <code>50001</code>:</p>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-vz<span class="w"> </span>ftp.example.com<span class="w"> </span><span class="m">50001</span>
+</code></pre></div>
+<p>This test is meaningful only while the server has created the temporary passive listener.</p>
+<p>A passive port may not remain open outside the negotiated operation.</p>
+<p>Packet capture is more authoritative.</p>
+<hr />
+<h2 id="step-8-capture-control-and-data">Step 8: Capture control and data</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>any<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host SERVER_ADDRESS and</span>
+<span class="s1">   (tcp port 21 or</span>
+<span class="s1">    tcp portrange 50000-50100)'</span>
+</code></pre></div>
+<p>Adjust to the actual range.</p>
+<hr />
+<h2 id="step-9-inspect-address-correctness">Step 9: Inspect address correctness</h2>
+<p>For <code>PASV</code>, compare:</p>
+<ul>
+<li>Control destination address</li>
+<li>Advertised passive address</li>
+<li>Client route to advertised address</li>
+<li>NAT public address</li>
+<li>Certificate identity for FTPS</li>
+</ul>
+<hr />
+<h2 id="step-10-inspect-server-listener-and-range">Step 10: Inspect server listener and range</h2>
+<p>On a controlled server:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-ltnp
+</code></pre></div>
+<p>During a passive operation, confirm the advertised passive port is listening.</p>
+<hr />
+<h2 id="step-11-inspect-server-logs">Step 11: Inspect server logs</h2>
+<p>Correlate:</p>
+<ul>
+<li>Login</li>
+<li>Passive port allocation</li>
+<li>Active target rejection</li>
+<li>File permissions</li>
+<li>Transfer start</li>
+<li>Transfer completion</li>
+<li>Storage errors</li>
+<li>TLS errors</li>
+</ul>
+<hr />
+<h2 id="step-12-verify-file-representation-and-integrity">Step 12: Verify file representation and integrity</h2>
+<p>Use binary mode where appropriate.</p>
+<p>Compare:</p>
+<ul>
+<li>File size</li>
+<li>Hash</li>
+<li>Completion reply</li>
+<li>Application exit status</li>
+</ul>
+<hr />
+<h1 id="599-ftps-troubleshooting-workflow">599. FTPS Troubleshooting Workflow</h1>
+<p>Assume explicit FTPS should work on TCP 21.</p>
+<hr />
+<h2 id="step-1-confirm-tcp-listener">Step 1: Confirm TCP listener</h2>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-vz<span class="w"> </span>ftp.example.com<span class="w"> </span><span class="m">21</span>
+</code></pre></div>
+<hr />
+<h2 id="step-2-confirm-ftp-greeting">Step 2: Confirm FTP greeting</h2>
+<p>A normal explicit FTPS service begins with an FTP greeting before TLS.</p>
+<hr />
+<h2 id="step-3-verify-tls-upgrade-support">Step 3: Verify TLS upgrade support</h2>
+<p>Use an FTPS-aware client and inspect whether:</p>
+<div class="highlight"><pre><span></span><code>AUTH TLS
+</code></pre></div>
+<p>is accepted.</p>
+<p>A plain TLS client connecting immediately to TCP 21 may fail because explicit FTPS expects a plaintext FTP negotiation first.</p>
+<hr />
+<h2 id="step-4-validate-certificate">Step 4: Validate certificate</h2>
+<p>Confirm:</p>
+<ul>
+<li>Hostname coverage</li>
+<li>Trust chain</li>
+<li>Validity interval</li>
+<li>Correct server certificate</li>
+<li>Client clock</li>
+</ul>
+<hr />
+<h2 id="step-5-verify-protected-login">Step 5: Verify protected login</h2>
+<p>Ensure the client does not send credentials before TLS when security policy requires encryption.</p>
+<hr />
+<h2 id="step-6-determine-data-channel-protection">Step 6: Determine data-channel protection</h2>
+<p>Confirm whether data connections are:</p>
+<ul>
+<li>Plain</li>
+<li>TLS-protected</li>
+<li>Rejected because protection level is wrong</li>
+</ul>
+<hr />
+<h2 id="step-7-inspect-passive-range">Step 7: Inspect passive range</h2>
+<p>Because the encrypted control channel hides passive commands from middleboxes, configure and permit the range explicitly.</p>
+<hr />
+<h2 id="step-8-compare-control-and-data-tls">Step 8: Compare control and data TLS</h2>
+<p>A successful control-channel handshake does not prove the data-channel TLS handshake succeeds.</p>
+<p>Capture both connection tuples and inspect server logs.</p>
+<hr />
+<h2 id="step-9-check-session-binding">Step 9: Check session binding</h2>
+<p>Some servers require the data TLS connection to reuse or correspond to the control TLS session.</p>
+<p>A client lacking the expected behavior may authenticate control successfully but fail every transfer.</p>
+<hr />
+<h2 id="questions_29">Questions</h2>
+<ol>
+<li>Why should a generic TLS client not immediately speak TLS to explicit FTPS port 21?</li>
+<li>Does successful control TLS prove data TLS works?</li>
+<li>Why must passive ranges be explicit with encrypted control?</li>
+<li>What server policy can bind data connections to the control session?</li>
+<li>Which certificate identity should be validated?</li>
+</ol>
+<hr />
+<h1 id="600-ftp-server-side-observation">600. FTP Server-Side Observation</h1>
+<h2 id="600-1-control-listener">600.1 Control listener</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-ltnp<span class="w"> </span><span class="s1">'sport = :21'</span>
+</code></pre></div>
+<p>For implicit FTPS:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-ltnp<span class="w"> </span><span class="s1">'sport = :990'</span>
+</code></pre></div>
+<hr />
+<h2 id="600-2-passive-listener-during-transfer">600.2 Passive listener during transfer</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-ltnp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'sport &gt;= :50000 and sport &lt;= :50100'</span>
+</code></pre></div>
+<p>Filter syntax support can vary.</p>
+<p>A simpler alternative is:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-ltnp<span class="w"> </span><span class="p">|</span>
+<span class="w">  </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">':(500[0-9]{2}|50100)\b'</span>
+</code></pre></div>
+<p>Interpret shell filters carefully.</p>
+<hr />
+<h2 id="600-3-active-outbound-connection">600.3 Active outbound connection</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-tnp
+</code></pre></div>
+<p>Look for a server-side connection toward the client's advertised data port.</p>
+<hr />
+<h2 id="600-4-logs">600.4 Logs</h2>
+<p>Server logs can reveal:</p>
+<ul>
+<li>Passive port selected</li>
+<li>Client address</li>
+<li>Active-mode target</li>
+<li>Authentication result</li>
+<li>File path</li>
+<li>Transfer size</li>
+<li>TLS negotiation</li>
+<li>Permission error</li>
+<li>Transfer abort</li>
+</ul>
+<hr />
+<h2 id="600-5-process-and-descriptor-limits">600.5 Process and descriptor limits</h2>
+<p>A busy FTP service can exhaust:</p>
+<ul>
+<li>Passive ports</li>
+<li>File descriptors</li>
+<li>Worker processes</li>
+<li>Memory</li>
+<li>Storage</li>
+<li>Per-user sessions</li>
+</ul>
+<p>A healthy control listener can remain while new data operations fail.</p>
+<hr />
+<h2 id="questions_30">Questions</h2>
+<ol>
+<li>Which command confirms the control listener?</li>
+<li>When should a passive data listener exist?</li>
+<li>What server-side state reveals an active data attempt?</li>
+<li>Why can passive-port exhaustion affect only transfers?</li>
+<li>Which logs explain filesystem permission failures?</li>
+</ol>
+<hr />
+<h1 id="601-ftp-namespace-lab">601. FTP Namespace Lab</h1>
+<h2 id="objective">Objective</h2>
+<p>Observe separate control and data connections in a controlled environment.</p>
+<p>This lab requires an FTP server package or container image that is already trusted and available in the local environment. Package installation and server-specific configuration differ by distribution, so the network design is shown independently of one implementation.</p>
+<hr />
+<h2 id="601-1-topology">601.1 Topology</h2>
+<div class="mermaid">flowchart LR
+    C[Client namespace&lt;br/&gt;192.0.2.10]
+    S[Server namespace&lt;br/&gt;192.0.2.20&lt;br/&gt;Control 21&lt;br/&gt;Passive 50000–50010]
+
+    C &lt;--&gt; S</div>
+<hr />
+<h2 id="601-2-create-namespaces">601.2 Create namespaces</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>ftp-client
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>ftp-server
+</code></pre></div>
+<hr />
+<h2 id="601-3-create-veth-pair">601.3 Create veth pair</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>fc0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>peer<span class="w"> </span>name<span class="w"> </span>fs0
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>fc0<span class="w"> </span>netns<span class="w"> </span>ftp-client
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>fs0<span class="w"> </span>netns<span class="w"> </span>ftp-server
+</code></pre></div>
+<hr />
+<h2 id="601-4-configure-addresses">601.4 Configure addresses</h2>
+<p>Client:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ftp-client<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.10/24<span class="w"> </span>dev<span class="w"> </span>fc0
+</code></pre></div>
+<p>Server:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ftp-server<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.20/24<span class="w"> </span>dev<span class="w"> </span>fs0
+</code></pre></div>
+<hr />
+<h2 id="601-5-enable-interfaces">601.5 Enable interfaces</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ftp-client<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>lo<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ftp-client<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>fc0<span class="w"> </span>up
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ftp-server<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>lo<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ftp-server<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>fs0<span class="w"> </span>up
+</code></pre></div>
+<hr />
+<h2 id="601-6-verify-basic-ip-connectivity">601.6 Verify basic IP connectivity</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ftp-client<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">192</span>.0.2.20
+</code></pre></div>
+<hr />
+<h2 id="601-7-server-requirements">601.7 Server requirements</h2>
+<p>Configure the chosen FTP server inside <code>ftp-server</code> to:</p>
+<ul>
+<li>Listen on <code>192.0.2.20:21</code></li>
+<li>Permit a non-sensitive lab account</li>
+<li>Use passive range <code>50000–50010</code></li>
+<li>Advertise <code>192.0.2.20</code></li>
+<li>Expose only temporary lab files</li>
+<li>Avoid anonymous write access</li>
+<li>Avoid using real credentials</li>
+</ul>
+<p>The exact configuration syntax is implementation-specific.</p>
+<hr />
+<h2 id="601-8-capture-control-and-data">601.8 Capture control and data</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ftp-client<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>tcpdump<span class="w"> </span>-nA<span class="w"> </span>-i<span class="w"> </span>fc0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host 192.0.2.20 and</span>
+<span class="s1">   (tcp port 21 or</span>
+<span class="s1">    tcp portrange 50000-50010)'</span>
+</code></pre></div>
+<hr />
+<h2 id="601-9-run-client">601.9 Run client</h2>
+<p>Where curl is available:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ftp-client<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>curl<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ftp://192.0.2.20/
+</code></pre></div>
+<p>Use only lab credentials and files.</p>
+<hr />
+<h2 id="601-10-observe">601.10 Observe</h2>
+<p>Identify:</p>
+<ol>
+<li>Control SYN to TCP 21</li>
+<li>Server greeting</li>
+<li>Authentication commands</li>
+<li><code>EPSV</code> or <code>PASV</code></li>
+<li>Passive data SYN</li>
+<li>Listing bytes</li>
+<li>Data FIN</li>
+<li><code>226</code> on control</li>
+<li>Control closure</li>
+</ol>
+<hr />
+<h2 id="601-11-break-passive-range">601.11 Break passive range</h2>
+<p>Temporarily apply a controlled policy that blocks the negotiated passive ports, or misconfigure the server's passive range.</p>
+<p>Expected result:</p>
+<div class="highlight"><pre><span></span><code>Control login succeeds
+Data SYN fails
+LIST or transfer fails
+</code></pre></div>
+<p>Restore the lab configuration immediately after observation.</p>
+<hr />
+<h2 id="601-12-cleanup">601.12 Cleanup</h2>
+<p>Stop the FTP server process.</p>
+<p>Then remove namespaces:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>delete<span class="w"> </span>ftp-client
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>delete<span class="w"> </span>ftp-server
+</code></pre></div>
+<p>Verify no external files or credentials were used.</p>
+<hr />
+<h2 id="review-questions">Review questions</h2>
+<ol>
+<li>Which connection remains open across several operations?</li>
+<li>Which command causes the passive port to be selected?</li>
+<li>What does the data SYN destination reveal?</li>
+<li>Why can blocking <code>50000–50010</code> leave login working?</li>
+<li>Which reply confirms transfer completion?</li>
+<li>Why should real credentials not be used in this plaintext lab?</li>
+<li>Which capture bytes expose the password?</li>
+<li>Does the directory listing use TCP 21?</li>
+</ol>
+<hr />
+<h1 id="602-ftp-performance-considerations">602. FTP Performance Considerations</h1>
+<h2 id="602-1-new-tcp-connection-per-operation">602.1 New TCP connection per operation</h2>
+<p>Creating a new data connection can add:</p>
+<ul>
+<li>TCP handshake latency</li>
+<li>Congestion-control startup</li>
+<li>NAT state</li>
+<li>Server socket processing</li>
+<li>TLS handshake for FTPS data channels</li>
+</ul>
+<p>This is noticeable for many small files.</p>
+<hr />
+<h2 id="602-2-many-small-files">602.2 Many small files</h2>
+<p>Transferring 10,000 small files can be slower than transferring one archive containing the same total bytes because of:</p>
+<ul>
+<li>Repeated data connections</li>
+<li>Repeated commands and replies</li>
+<li>Filesystem metadata operations</li>
+<li>TLS setup</li>
+<li>Per-file logging</li>
+<li>Directory operations</li>
+</ul>
+<hr />
+<h2 id="602-3-large-files">602.3 Large files</h2>
+<p>Large-transfer throughput depends on:</p>
+<ul>
+<li>TCP window</li>
+<li>RTT</li>
+<li>Packet loss</li>
+<li>Storage speed</li>
+<li>CPU</li>
+<li>Encryption</li>
+<li>Compression outside FTP</li>
+<li>Path MTU</li>
+<li>Server limits</li>
+</ul>
+<hr />
+<h2 id="602-4-parallel-transfers">602.4 Parallel transfers</h2>
+<p>Multiple data connections can increase aggregate throughput where:</p>
+<ul>
+<li>Server permits concurrency</li>
+<li>Network has capacity</li>
+<li>Storage supports parallel access</li>
+<li>Per-flow limitations exist</li>
+</ul>
+<p>They can also increase congestion and resource use.</p>
+<hr />
+<h2 id="602-5-tls-overhead">602.5 TLS overhead</h2>
+<p>FTPS adds cryptographic processing and handshake work.</p>
+<p>With modern implementations, bulk encryption may be efficient, but many short data connections can make setup cost more visible.</p>
+<hr />
+<h2 id="questions_31">Questions</h2>
+<ol>
+<li>Why are many small FTP files inefficient?</li>
+<li>Which new state is created per data connection?</li>
+<li>Can parallel transfers reduce performance?</li>
+<li>Why is FTPS setup overhead more visible for short transfers?</li>
+<li>Which non-network resource can limit a large transfer?</li>
+</ol>
+<hr />
+<h1 id="603-ftp-security-boundaries-at-this-level">603. FTP Security Boundaries at This Level</h1>
+<h2 id="603-1-plain-credentials">603.1 Plain credentials</h2>
+<p>Traditional FTP credentials travel in plaintext.</p>
+<p>Do not use FTP across untrusted networks for sensitive accounts or data.</p>
+<hr />
+<h2 id="603-2-anonymous-access">603.2 Anonymous access</h2>
+<p>Anonymous FTP can be appropriate for public read-only distribution.</p>
+<p>Write access creates risks involving:</p>
+<ul>
+<li>Unauthorized storage</li>
+<li>Malware distribution</li>
+<li>Resource exhaustion</li>
+<li>Illegal content</li>
+<li>Abuse of server bandwidth</li>
+</ul>
+<hr />
+<h2 id="603-3-path-restrictions">603.3 Path restrictions</h2>
+<p>FTP accounts should be restricted to intended directories and operations.</p>
+<p>A file-transfer account does not need broad operating-system access.</p>
+<hr />
+<h2 id="603-4-active-endpoint-restrictions">603.4 Active endpoint restrictions</h2>
+<p>Servers should validate active-mode destination addresses and ports.</p>
+<p>The server should not become a general-purpose connection relay.</p>
+<hr />
+<h2 id="603-5-passive-exposure">603.5 Passive exposure</h2>
+<p>A large passive port range increases the number of reachable server ports.</p>
+<p>Only the required range should be permitted, and passive listeners should exist only as needed.</p>
+<hr />
+<h2 id="603-6-tls-validation">603.6 TLS validation</h2>
+<p>FTPS without certificate validation encrypts traffic but may connect securely to the wrong endpoint.</p>
+<p>Encryption and identity verification are separate requirements.</p>
+<hr />
+<h2 id="603-7-sensitive-logs">603.7 Sensitive logs</h2>
+<p>FTP and FTPS logs can reveal:</p>
+<ul>
+<li>Usernames</li>
+<li>File paths</li>
+<li>Client addresses</li>
+<li>Transfer sizes</li>
+<li>Internal directory structure</li>
+<li>Passive ports</li>
+<li>Authentication outcomes</li>
+</ul>
+<p>Passwords should not be logged.</p>
+<hr />
+<h1 id="604-ftp-misconceptions">604. FTP Misconceptions</h1>
+<h2 id="misconception-1-tcp-port-21-carries-the-file-content">Misconception 1: TCP port 21 carries the file content</h2>
+<p>It commonly carries control commands and replies.</p>
+<p>File content uses a separate data connection.</p>
+<hr />
+<h2 id="misconception-2-successful-login-proves-ftp-works-completely">Misconception 2: Successful login proves FTP works completely</h2>
+<p>Data transfer can still fail independently.</p>
+<hr />
+<h2 id="misconception-3-passive-mode-uses-no-additional-ports">Misconception 3: Passive mode uses no additional ports</h2>
+<p>It uses a server-selected passive data port.</p>
+<hr />
+<h2 id="misconception-4-active-mode-means-the-client-connects-more-aggressively">Misconception 4: Active mode means the client connects more aggressively</h2>
+<p>It means the server initiates the data TCP connection toward the client.</p>
+<hr />
+<h2 id="misconception-5-port-20-is-always-the-active-data-source">Misconception 5: Port 20 is always the active data source</h2>
+<p>It is historically associated with traditional active FTP, but implementation behavior should be observed rather than assumed universally.</p>
+<hr />
+<h2 id="misconception-6-nat-rewrites-every-private-address-automatically">Misconception 6: NAT rewrites every private address automatically</h2>
+<p>Ordinary NAT rewrites packet headers, not arbitrary application payload values.</p>
+<hr />
+<h2 id="misconception-7-ftps-and-sftp-are-interchangeable">Misconception 7: FTPS and SFTP are interchangeable</h2>
+<p>They are different protocols with different connection architecture.</p>
+<hr />
+<h2 id="misconception-8-control-channel-tls-guarantees-data-encryption">Misconception 8: Control-channel TLS guarantees data encryption</h2>
+<p>Data-channel protection must also be negotiated and used.</p>
+<hr />
+<h2 id="misconception-9-a-226-reply-proves-files-are-identical">Misconception 9: A <code>226</code> reply proves files are identical</h2>
+<p>Transfer representation or application behavior can still alter bytes.</p>
+<hr />
+<h2 id="misconception-10-directory-listing-is-control-only-metadata">Misconception 10: Directory listing is control-only metadata</h2>
+<p>Traditional listings commonly use a data connection.</p>
+<hr />
+<h1 id="605-integrated-ftp-walkthrough">605. Integrated FTP Walkthrough</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Client:
+192.168.1.10
+
+Client public NAT:
+198.51.100.25
+
+FTP hostname:
+ftp.example.com
+
+FTP server public address:
+203.0.113.20
+
+Server passive range:
+50000–50100
+
+Selected passive port:
+50001
+</code></pre></div>
+<hr />
+<h2 id="605-1-name-resolution">605.1 Name resolution</h2>
+<p>Client resolves:</p>
+<div class="highlight"><pre><span></span><code>ftp.example.com → 203.0.113.20
+</code></pre></div>
+<hr />
+<h2 id="605-2-control-connection">605.2 Control connection</h2>
+<p>Private tuple:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:49152
+    →
+203.0.113.20:21
+</code></pre></div>
+<p>Translated:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:61000
+    →
+203.0.113.20:21
+</code></pre></div>
+<hr />
+<h2 id="605-3-greeting-and-authentication">605.3 Greeting and authentication</h2>
+<p>Server sends:</p>
+<div class="highlight"><pre><span></span><code>220
+</code></pre></div>
+<p>Client sends:</p>
+<div class="highlight"><pre><span></span><code>USER
+PASS
+</code></pre></div>
+<p>Server sends:</p>
+<div class="highlight"><pre><span></span><code>230
+</code></pre></div>
+<p>For plain FTP, credentials are visible on the path.</p>
+<hr />
+<h2 id="605-4-passive-negotiation">605.4 Passive negotiation</h2>
+<p>Client sends:</p>
+<div class="highlight"><pre><span></span><code>EPSV
+</code></pre></div>
+<p>Server allocates TCP port:</p>
+<div class="highlight"><pre><span></span><code>50001
+</code></pre></div>
+<p>and replies:</p>
+<div class="highlight"><pre><span></span><code>229 ...50001
+</code></pre></div>
+<hr />
+<h2 id="605-5-passive-data-connection">605.5 Passive data connection</h2>
+<p>Private client tuple:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:49153
+    →
+203.0.113.20:50001
+</code></pre></div>
+<p>Translated:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:61001
+    →
+203.0.113.20:50001
+</code></pre></div>
+<p>Both client connections are outbound, so client-side NAT can create mappings naturally.</p>
+<hr />
+<h2 id="605-6-file-retrieval">605.6 File retrieval</h2>
+<p>Client sends on control:</p>
+<div class="highlight"><pre><span></span><code>TYPE I
+RETR report.pdf
+</code></pre></div>
+<p>Server sends:</p>
+<div class="highlight"><pre><span></span><code>150
+</code></pre></div>
+<hr />
+<h2 id="605-7-file-data">605.7 File data</h2>
+<p>Server transmits file bytes through the passive data connection.</p>
+<p>TCP provides:</p>
+<ul>
+<li>Ordered byte delivery</li>
+<li>Retransmission</li>
+<li>Flow control</li>
+<li>Congestion control</li>
+</ul>
+<p>FTP provides the file-transfer operation and status.</p>
+<hr />
+<h2 id="605-8-data-completion">605.8 Data completion</h2>
+<p>Data connection closes.</p>
+<p>Server sends on control:</p>
+<div class="highlight"><pre><span></span><code>226
+</code></pre></div>
+<hr />
+<h2 id="605-9-client-verification">605.9 Client verification</h2>
+<p>Client checks:</p>
+<ul>
+<li>Expected size</li>
+<li>Exit status</li>
+<li>Hash where available</li>
+<li>Local destination path</li>
+</ul>
+<hr />
+<h2 id="605-10-session-continues">605.10 Session continues</h2>
+<p>The control connection remains open for another command.</p>
+<p>A new file transfer will normally use a new data connection and possibly another passive port.</p>
+<hr />
+<h2 id="complete-diagram">Complete diagram</h2>
+<div class="mermaid">sequenceDiagram
+    participant C as FTP Client
+    participant N as Client NAT
+    participant S as FTP Server
+
+    C-&gt;&gt;N: Control SYN to server:21
+    N-&gt;&gt;S: Translated control SYN
+    S--&gt;&gt;C: FTP 220 through NAT
+    C-&gt;&gt;S: USER / PASS through control
+    S--&gt;&gt;C: 230 Login successful
+
+    C-&gt;&gt;S: EPSV
+    S--&gt;&gt;C: 229 Passive port 50001
+
+    C-&gt;&gt;N: Data SYN to server:50001
+    N-&gt;&gt;S: Translated data SYN
+    C-&gt;&gt;S: TYPE I and RETR on control
+    S--&gt;&gt;C: 150 Opening data transfer
+    S--&gt;&gt;C: File bytes through data connection
+    S--&gt;&gt;C: Data FIN
+    S--&gt;&gt;C: 226 Transfer complete on control</div>
+<hr />
+<h1 id="606-ftp-review-questions">606. FTP Review Questions</h1>
+<ol>
+<li>
+<p>What is FTP?</p>
+</li>
+<li>
+<p>Which TCP port commonly carries the control connection?</p>
+</li>
+<li>
+<p>Why does FTP commonly need two TCP connections?</p>
+</li>
+<li>
+<p>Which connection carries commands?</p>
+</li>
+<li>
+<p>Which connection carries file content?</p>
+</li>
+<li>
+<p>Does a directory listing commonly need a data connection?</p>
+</li>
+<li>
+<p>Which reply code commonly indicates successful login?</p>
+</li>
+<li>
+<p>How does <code>150</code> differ from <code>226</code>?</p>
+</li>
+<li>
+<p>What does <code>425</code> broadly indicate?</p>
+</li>
+<li>
+<p>What does <code>550</code> broadly indicate?</p>
+</li>
+<li>
+<p>What is active FTP?</p>
+</li>
+<li>
+<p>Which side initiates the active data connection?</p>
+</li>
+<li>
+<p>What does the <code>PORT</code> command communicate?</p>
+</li>
+<li>
+<p>Calculate the port represented by:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>200,10
+</code></pre></div>
+<ol start="15">
+<li>
+<p>Why does a private address in <code>PORT</code> fail across the Internet?</p>
+</li>
+<li>
+<p>Why can a stateful client firewall block active mode?</p>
+</li>
+<li>
+<p>What is <code>EPRT</code>?</p>
+</li>
+<li>
+<p>Why is <code>EPRT</code> suitable for IPv6?</p>
+</li>
+<li>
+<p>What is passive FTP?</p>
+</li>
+<li>
+<p>Which side initiates the passive data connection?</p>
+</li>
+<li>
+<p>What does <code>PASV</code> return?</p>
+</li>
+<li>
+<p>Calculate the passive port represented by:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>195,81
+</code></pre></div>
+<ol start="23">
+<li>
+<p>What does <code>EPSV</code> return?</p>
+</li>
+<li>
+<p>Why does <code>EPSV</code> avoid embedded-address problems?</p>
+</li>
+<li>
+<p>Why must the server permit a passive port range?</p>
+</li>
+<li>
+<p>Why is passive mode commonly easier through client-side NAT?</p>
+</li>
+<li>
+<p>Does passive mode eliminate the second TCP connection?</p>
+</li>
+<li>
+<p>Does active mode imply encryption?</p>
+</li>
+<li>
+<p>Why can login work when every transfer fails?</p>
+</li>
+<li>
+<p>What does an FTP NAT helper do?</p>
+</li>
+<li>
+<p>Why can FTPS prevent a helper from reading connection commands?</p>
+</li>
+<li>
+<p>Why must a server behind NAT advertise its public address?</p>
+</li>
+<li>
+<p>Why must passive data ports also be forwarded?</p>
+</li>
+<li>
+<p>How does CGNAT affect hosting an FTP server?</p>
+</li>
+<li>
+<p>What is an FTP bounce conceptually?</p>
+</li>
+<li>
+<p>Why should servers restrict active targets?</p>
+</li>
+<li>
+<p>What does <code>TYPE I</code> request?</p>
+</li>
+<li>
+<p>What does <code>TYPE A</code> permit?</p>
+</li>
+<li>
+<p>Why can ASCII mode corrupt a binary file?</p>
+</li>
+<li>
+<p>What is <code>MLSD</code> intended to improve?</p>
+</li>
+<li>
+<p>Why is <code>LIST</code> output difficult to parse?</p>
+</li>
+<li>
+<p>What does <code>REST</code> support?</p>
+</li>
+<li>
+<p>Why must a resumed transfer verify that the source did not change?</p>
+</li>
+<li>
+<p>What is explicit FTPS?</p>
+</li>
+<li>
+<p>Which command requests TLS in explicit FTPS?</p>
+</li>
+<li>
+<p>Which control port is commonly used?</p>
+</li>
+<li>
+<p>What is implicit FTPS?</p>
+</li>
+<li>
+<p>Which port is conventionally associated with it?</p>
+</li>
+<li>
+<p>Why can a plain FTP client not communicate correctly with an implicit FTPS service?</p>
+</li>
+<li>
+<p>Does control-channel TLS automatically protect file data?</p>
+</li>
+<li>
+<p>Why can one FTPS transfer involve two TLS handshakes?</p>
+</li>
+<li>
+<p>How does FTPS differ from SFTP?</p>
+</li>
+<li>
+<p>Which protocol uses SSH host keys?</p>
+</li>
+<li>
+<p>Which protocols use active and passive modes?</p>
+</li>
+<li>
+<p>Why is “secure FTP” ambiguous?</p>
+</li>
+<li>
+<p>Which curl output reveals the advertised passive port?</p>
+</li>
+<li>
+<p>Why should FTP credentials not appear directly in a shell command?</p>
+</li>
+<li>
+<p>Which packet identifies a passive data attempt?</p>
+</li>
+<li>
+<p>Which packet identifies an active data attempt?</p>
+</li>
+<li>
+<p>What remains visible in an FTPS capture?</p>
+</li>
+<li>
+<p>Diagnose:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>TCP 21 connects.
+Login succeeds.
+LIST hangs.
+No data SYN is visible.
+</code></pre></div>
+<ol start="62">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Server advertises passive port 50001.
+Client sends SYN.
+No reply returns.
+</code></pre></div>
+<ol start="63">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Server advertises 10.0.0.20 in PASV.
+Client is on the public Internet.
+</code></pre></div>
+<ol start="64">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Server uses passive ports 50000–50100.
+Firewall permits only TCP 21.
+</code></pre></div>
+<ol start="65">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Active client advertises 192.168.1.10:50000.
+Server is on the Internet.
+</code></pre></div>
+<ol start="66">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Server initiates active data SYN.
+Client firewall silently drops it.
+</code></pre></div>
+<ol start="67">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>FTPS control login succeeds.
+Every protected data connection is rejected.
+</code></pre></div>
+<ol start="68">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Transfer returns 226.
+Downloaded executable has a different hash.
+Client used ASCII mode.
+</code></pre></div>
+<ol start="69">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Small files work.
+Large transfers fail after several minutes.
+</code></pre></div>
+<ol start="70">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Explicit FTPS client attempts immediate TLS before reading the port-21 greeting.
+</code></pre></div>
+<ol start="71">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>SFTP client connects to TCP 21 and receives an FTP greeting.
+</code></pre></div>
+<ol start="72">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>FTPS certificate is trusted but covers ftp.example.com.
+Client connects using the public IP literal.
+</code></pre></div>
+<ol start="73">
+<li>Construct a passive FTP troubleshooting workflow that separates:</li>
+</ol>
+<ul>
+<li>DNS</li>
+<li>Control TCP</li>
+<li>Authentication</li>
+<li>Passive negotiation</li>
+<li>Advertised address</li>
+<li>Passive port policy</li>
+<li>Data TCP</li>
+<li>File permission</li>
+<li>Transfer representation</li>
+<li>Completion reply</li>
+</ul>
+<ol start="74">
+<li>Construct an active FTP troubleshooting workflow that separates:</li>
+</ol>
+<ul>
+<li>Client listener</li>
+<li>Advertised client address</li>
+<li>NAT mapping</li>
+<li>Inbound policy</li>
+<li>Server source path</li>
+<li>Data handshake</li>
+<li>Transfer status</li>
+</ul>
+<ol start="75">
+<li>Trace a passive FTP download through:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>DNS
+Control TCP
+NAT mapping
+FTP login
+EPSV
+Data TCP
+RETR
+File bytes
+Data close
+226 completion
+</code></pre></div>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Part 20 — SSH, Secure Remote Access, and Port Forwarding</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+          <a class="pager-card next" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+  <script type="module">
+    try {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          darkMode: true,
+          background: '#0d0d0d',
+          primaryColor: '#1a1a1a',
+          primaryTextColor: '#f4f4f4',
+          primaryBorderColor: '#454545',
+          lineColor: '#a1a1aa',
+          secondaryColor: '#161616',
+          tertiaryColor: '#121212',
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '14px'
+        }
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+      if (window.ekbEnhanceDiagrams) window.ekbEnhanceDiagrams();
+    } catch (_) {}
+  </script>
+</body>
+</html>

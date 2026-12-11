@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Input/Output and Device Management | Chapter II: Operating Systems">
+  <title>Input/Output and Device Management | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch02-10-input-and-output-and-device-management.html" data-article-title="Input/Output and Device Management" data-chapter-numeral="Chapter II" data-chapter-title="Operating Systems">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter II</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch02-10-input-and-output-and-device-management.html" aria-current="page">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-2">Chapter II: Operating Systems</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="input-output-and-device-management">Input/Output and Device Management</h1>
+<p>A computer must communicate with hardware outside the CPU and RAM.</p>
+<p>Examples include:</p>
+<ul>
+<li>Keyboard input</li>
+<li>Mouse movement</li>
+<li>Display output</li>
+<li>Audio playback</li>
+<li>Storage reads and writes</li>
+<li>Network communication</li>
+<li>Camera capture</li>
+<li>Printing</li>
+<li>USB devices</li>
+</ul>
+<p>These operations are collectively called <strong>input/output</strong>, usually shortened to <strong>I/O</strong>.</p>
+<div class="highlight"><pre><span></span><code>Input devices
+Keyboard, mouse, camera
+          │
+          ▼
+Operating system and applications
+          │
+          ▼
+Output devices
+Display, speakers, printer
+</code></pre></div>
+<p>The operating system coordinates I/O because devices are shared, hardware-specific, slower than the CPU, and capable of failing independently.</p>
+<hr />
+<h1 id="10-1-what-is-input-output">10.1 What Is Input/Output?</h1>
+<h2 id="input">Input</h2>
+<p><strong>Input</strong> is information entering the computer from an external source.</p>
+<p>Examples:</p>
+<ul>
+<li>A keypress</li>
+<li>Mouse movement</li>
+<li>Network data</li>
+<li>Microphone samples</li>
+<li>Data read from storage</li>
+<li>Camera frames</li>
+</ul>
+<hr />
+<h2 id="output">Output</h2>
+<p><strong>Output</strong> is information leaving the CPU and memory system toward another component.</p>
+<p>Examples:</p>
+<ul>
+<li>Pixels sent to a display</li>
+<li>Sound sent to speakers</li>
+<li>Data written to storage</li>
+<li>Network packets transmitted</li>
+<li>Pages sent to a printer</li>
+</ul>
+<hr />
+<h2 id="i-o-is-broader-than-human-interaction">I/O is broader than human interaction</h2>
+<p>Input and output do not always involve a person.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>SSD → RAM
+</code></pre></div>
+<p>is input from storage.</p>
+<div class="highlight"><pre><span></span><code>RAM → SSD
+</code></pre></div>
+<p>is output to storage.</p>
+<p>Similarly:</p>
+<div class="highlight"><pre><span></span><code>Network adapter → application
+</code></pre></div>
+<p>is input, while:</p>
+<div class="highlight"><pre><span></span><code>Application → network adapter
+</code></pre></div>
+<p>is output.</p>
+<hr />
+<h1 id="10-2-why-device-management-exists">10.2 Why Device Management Exists</h1>
+<p>Hardware devices vary greatly.</p>
+<p>A keyboard and an SSD differ in:</p>
+<ul>
+<li>Speed</li>
+<li>Data format</li>
+<li>Control commands</li>
+<li>Error behavior</li>
+<li>Timing</li>
+<li>Transfer size</li>
+<li>Communication method</li>
+</ul>
+<p>Applications should not need to understand every device model.</p>
+<p>The OS provides controlled and standardized interfaces.</p>
+<div class="highlight"><pre><span></span><code>Application request
+“Read some data”
+        │
+        ▼
+Operating system
+        │
+        ▼
+Device-specific driver
+        │
+        ▼
+Particular hardware device
+</code></pre></div>
+<hr />
+<h2 id="problems-device-management-solves">Problems device management solves</h2>
+<p>The operating system must handle:</p>
+<ul>
+<li>Hardware differences</li>
+<li>Sharing among processes</li>
+<li>Device permissions</li>
+<li>Slow device response</li>
+<li>Device failures</li>
+<li>Transfer coordination</li>
+<li>Interrupt handling</li>
+<li>Buffering</li>
+<li>Request ordering</li>
+<li>Device discovery and removal</li>
+</ul>
+<p>Without OS coordination, every application would need to solve these problems independently.</p>
+<hr />
+<h1 id="10-3-mental-model-a-shipping-department">10.3 Mental Model: A Shipping Department</h1>
+<p>Imagine a company where many employees need to send and receive packages.</p>
+<p>Employees do not individually:</p>
+<ul>
+<li>Drive delivery trucks</li>
+<li>Control loading docks</li>
+<li>Negotiate with every courier</li>
+<li>Track warehouse equipment</li>
+<li>Repair conveyor belts</li>
+</ul>
+<p>Instead, they submit requests to a shipping department.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Shipping department</th>
+<th>Computer system</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Employee</td>
+<td>Application</td>
+</tr>
+<tr>
+<td>Shipping request</td>
+<td>I/O request</td>
+</tr>
+<tr>
+<td>Shipping department</td>
+<td>OS I/O subsystem</td>
+</tr>
+<tr>
+<td>Courier specialist</td>
+<td>Device driver</td>
+</tr>
+<tr>
+<td>Truck or conveyor</td>
+<td>Hardware device</td>
+</tr>
+<tr>
+<td>Package queue</td>
+<td>Device request queue</td>
+</tr>
+<tr>
+<td>Delivery notification</td>
+<td>Interrupt</td>
+</tr>
+</tbody>
+</table></div>
+<p>The shipping department coordinates shared equipment and handles device-specific details.</p>
+<hr />
+<h1 id="10-4-major-categories-of-devices">10.4 Major Categories of Devices</h1>
+<p>Devices can be grouped conceptually by how they communicate.</p>
+<h2 id="character-or-stream-oriented-devices">Character or stream-oriented devices</h2>
+<p>These provide information as a stream of smaller units.</p>
+<p>Examples may include:</p>
+<ul>
+<li>Keyboard</li>
+<li>Serial connection</li>
+<li>Terminal</li>
+<li>Some sensors</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Data arrives over time:
+
+A → B → C → D
+</code></pre></div>
+<hr />
+<h2 id="block-oriented-devices">Block-oriented devices</h2>
+<p>These transfer data in addressable blocks.</p>
+<p>Examples include many storage devices.</p>
+<div class="highlight"><pre><span></span><code>Block 0
+Block 1
+Block 2
+...
+</code></pre></div>
+<p>Applications normally access files, while the file system and storage stack handle blocks.</p>
+<hr />
+<h2 id="network-devices">Network devices</h2>
+<p>Network adapters send and receive packets.</p>
+<div class="highlight"><pre><span></span><code>Packet 1
+Packet 2
+Packet 3
+</code></pre></div>
+<p>Packets may arrive:</p>
+<ul>
+<li>At unpredictable times</li>
+<li>Out of order at higher protocol levels</li>
+<li>With errors</li>
+<li>Faster than an application can process them</li>
+</ul>
+<p>The OS provides networking abstractions above the raw adapter.</p>
+<hr />
+<h2 id="human-interface-devices">Human-interface devices</h2>
+<p>These include:</p>
+<ul>
+<li>Keyboard</li>
+<li>Mouse</li>
+<li>Touchscreen</li>
+<li>Game controller</li>
+</ul>
+<p>They generate events based on user actions.</p>
+<hr />
+<h2 id="multimedia-devices">Multimedia devices</h2>
+<p>Examples:</p>
+<ul>
+<li>Audio input and output</li>
+<li>Cameras</li>
+<li>Graphics processors</li>
+<li>Video-capture hardware</li>
+</ul>
+<p>These often require continuous streams with timing constraints.</p>
+<hr />
+<h1 id="10-5-physical-device-controller-and-driver">10.5 Physical Device, Controller, and Driver</h1>
+<p>These three concepts should be separated.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Physical device</strong></td>
+<td>The hardware performing the operation</td>
+</tr>
+<tr>
+<td><strong>Controller</strong></td>
+<td>Hardware logic that manages communication with the device</td>
+</tr>
+<tr>
+<td><strong>Driver</strong></td>
+<td>Software that controls the device through the controller</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="example-storage">Example: storage</h2>
+<div class="highlight"><pre><span></span><code>Kernel
+  │
+  ▼
+Storage driver
+  │
+  ▼
+Storage controller
+  │
+  ▼
+SSD hardware
+</code></pre></div>
+<p>The controller may:</p>
+<ul>
+<li>Accept commands</li>
+<li>Transfer data</li>
+<li>Report errors</li>
+<li>Signal completion</li>
+<li>Manage low-level timing</li>
+</ul>
+<p>The driver understands how to communicate with that controller.</p>
+<hr />
+<h1 id="10-6-device-drivers">10.6 Device Drivers</h1>
+<h2 id="what-a-driver-is">What a driver is</h2>
+<p>A <strong>device driver</strong> is software that translates operating-system requests into operations understood by particular hardware.</p>
+<p>A driver may handle:</p>
+<ul>
+<li>Device initialization</li>
+<li>Data-transfer setup</li>
+<li>Command submission</li>
+<li>Interrupt handling</li>
+<li>Error reporting</li>
+<li>Power management</li>
+<li>Device-specific settings</li>
+</ul>
+<hr />
+<h2 id="why-drivers-exist">Why drivers exist</h2>
+<p>The OS wants to express general operations such as:</p>
+<ul>
+<li>Read</li>
+<li>Write</li>
+<li>Start</li>
+<li>Stop</li>
+<li>Configure</li>
+<li>Send packet</li>
+<li>Display image</li>
+</ul>
+<p>But different devices require different command sequences.</p>
+<div class="highlight"><pre><span></span><code>OS request:
+“Play this audio data”
+          │
+          ▼
+Audio driver:
+Prepare device-specific transfer
+          │
+          ▼
+Audio controller:
+Send samples to hardware
+</code></pre></div>
+<hr />
+<h2 id="driver-mental-model-specialized-equipment-operator">Driver mental model: specialized equipment operator</h2>
+<p>The operating system is a manager.</p>
+<p>The driver is a trained operator who knows one type of machine.</p>
+<p>The manager says:</p>
+<blockquote>
+<p>Print this document.</p>
+</blockquote>
+<p>The operator knows:</p>
+<ul>
+<li>How to start the printer</li>
+<li>Which commands it accepts</li>
+<li>How to detect paper errors</li>
+<li>How to report completion</li>
+</ul>
+<hr />
+<h1 id="10-7-device-independent-and-device-specific-layers">10.7 Device-Independent and Device-Specific Layers</h1>
+<p>The OS often separates general I/O behavior from device-specific behavior.</p>
+<div class="highlight"><pre><span></span><code>Application
+    │
+    ▼
+General OS I/O interface
+    │
+    ▼
+Device-independent subsystem
+    │
+    ▼
+Device-specific driver
+    │
+    ▼
+Hardware
+</code></pre></div>
+<hr />
+<h2 id="device-independent-layer">Device-independent layer</h2>
+<p>This may handle concepts such as:</p>
+<ul>
+<li>Permissions</li>
+<li>File descriptors or handles</li>
+<li>Buffering</li>
+<li>Request queues</li>
+<li>Error conventions</li>
+<li>Naming</li>
+<li>Process waiting and wake-up</li>
+<li>Common read and write operations</li>
+</ul>
+<hr />
+<h2 id="device-specific-layer">Device-specific layer</h2>
+<p>The driver handles:</p>
+<ul>
+<li>Hardware command formats</li>
+<li>Controller registers</li>
+<li>Device timing</li>
+<li>Device-specific errors</li>
+<li>Interrupt interpretation</li>
+<li>Transfer setup</li>
+</ul>
+<hr />
+<h2 id="why-this-separation-helps">Why this separation helps</h2>
+<p>Applications can use a common interface even when hardware changes.</p>
+<p>For example, a music player can request audio output without knowing the exact audio-controller model.</p>
+<hr />
+<h1 id="10-8-devices-are-much-slower-than-cpus">10.8 Devices Are Much Slower Than CPUs</h1>
+<p>A CPU can execute enormous numbers of instructions while waiting for many devices.</p>
+<p>A simplified relative model:</p>
+<div class="highlight"><pre><span></span><code>CPU operation:        extremely fast
+RAM access:           slower than CPU registers
+SSD access:           much slower than RAM
+Network response:     variable and often slower
+Human keypress:       extremely slow from CPU perspective
+</code></pre></div>
+<p>The exact speeds vary, but the gap is fundamental.</p>
+<hr />
+<h2 id="the-problem">The problem</h2>
+<p>If a CPU waited idly for every device operation:</p>
+<div class="highlight"><pre><span></span><code>CPU starts storage read
+        │
+        ▼
+CPU does nothing
+        │
+        ▼
+Storage finishes
+</code></pre></div>
+<p>most CPU capacity would be wasted.</p>
+<p>The OS instead allows:</p>
+<div class="highlight"><pre><span></span><code>Thread A waits for device
+        │
+        ▼
+Scheduler runs Thread B
+        │
+        ▼
+Device later signals completion
+</code></pre></div>
+<p>This connects I/O directly to scheduling.</p>
+<hr />
+<h1 id="10-9-device-registers-simplified-concept">10.9 Device Registers: Simplified Concept</h1>
+<p>A controller often exposes special control and status locations to the CPU.</p>
+<p>Conceptually, these might represent:</p>
+<ul>
+<li>Command</li>
+<li>Status</li>
+<li>Data</li>
+<li>Error condition</li>
+<li>Transfer address</li>
+<li>Transfer length</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Controller interface
+├── Command information
+├── Status information
+├── Data-transfer information
+└── Error information
+</code></pre></div>
+<p>The driver reads and writes these controller-visible locations according to the hardware specification.</p>
+<p>Applications normally cannot access them freely.</p>
+<hr />
+<h2 id="why-access-is-restricted">Why access is restricted</h2>
+<p>Uncontrolled access could:</p>
+<ul>
+<li>Corrupt device state</li>
+<li>Interfere with another process</li>
+<li>Damage stored data</li>
+<li>Leak private information</li>
+<li>Freeze the device</li>
+<li>Bypass OS permissions</li>
+</ul>
+<p>The kernel and drivers mediate access.</p>
+<hr />
+<h1 id="10-10-three-ways-data-can-be-transferred">10.10 Three Ways Data Can Be Transferred</h1>
+<p>At a foundational level, device transfer can be understood through three approaches:</p>
+<ol>
+<li>Programmed I/O</li>
+<li>Interrupt-driven I/O</li>
+<li>Direct memory access</li>
+</ol>
+<p>Real systems may combine these techniques.</p>
+<hr />
+<h1 id="10-11-programmed-i-o">10.11 Programmed I/O</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>With <strong>programmed I/O</strong>, the CPU actively moves or checks device data using instructions.</p>
+<p>A simplified pattern:</p>
+<div class="highlight"><pre><span></span><code>CPU asks device for status
+       │
+       ▼
+Ready?
+ ┌─────┴─────┐
+ │           │
+No          Yes
+ │           │
+Check       Transfer data
+again
+</code></pre></div>
+<hr />
+<h2 id="polling">Polling</h2>
+<p>The CPU may repeatedly check whether the device is ready.</p>
+<p>This repeated checking is called <strong>polling</strong>.</p>
+<div class="highlight"><pre><span></span><code>Ready? No
+Ready? No
+Ready? No
+Ready? Yes
+</code></pre></div>
+<hr />
+<h2 id="why-polling-can-be-inefficient">Why polling can be inefficient</h2>
+<p>If a device takes a long time, the CPU may waste many cycles repeatedly checking it.</p>
+<hr />
+<h2 id="when-polling-can-still-be-useful">When polling can still be useful</h2>
+<p>Polling may be useful when:</p>
+<ul>
+<li>The expected wait is extremely short</li>
+<li>Events occur very frequently</li>
+<li>Interrupt overhead would be excessive</li>
+<li>Hardware is simple</li>
+<li>Timing must be tightly controlled</li>
+</ul>
+<p>Interrupts are not automatically best in every situation.</p>
+<hr />
+<h1 id="10-12-interrupt-driven-i-o">10.12 Interrupt-Driven I/O</h1>
+<h2 id="what-it-is_1">What it is</h2>
+<p>With interrupt-driven I/O:</p>
+<ol>
+<li>The CPU starts a device operation.</li>
+<li>The CPU performs other work.</li>
+<li>The device later generates an interrupt.</li>
+<li>The kernel handles completion.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>CPU starts device
+      │
+      ▼
+CPU runs other work
+      │
+      ▼
+Device completes
+      │
+      ▼
+Interrupt
+      │
+      ▼
+Kernel handles result
+</code></pre></div>
+<hr />
+<h2 id="why-it-exists">Why it exists</h2>
+<p>The CPU does not need to continuously poll the device.</p>
+<p>This is effective when device events are relatively infrequent or unpredictable.</p>
+<hr />
+<h2 id="example-keyboard">Example: keyboard</h2>
+<p>The CPU does not need to ask millions of times per second:</p>
+<blockquote>
+<p>Has the user pressed a key yet?</p>
+</blockquote>
+<p>Instead, the keyboard controller signals the system when input occurs.</p>
+<hr />
+<h1 id="10-13-direct-memory-access">10.13 Direct Memory Access</h1>
+<h2 id="what-it-is_2">What it is</h2>
+<p><strong>Direct memory access</strong>, or <strong>DMA</strong>, allows a device controller to transfer data between the device and RAM without requiring the CPU to copy each individual unit.</p>
+<p>A simplified transfer:</p>
+<div class="highlight"><pre><span></span><code>Without DMA:
+
+Device → CPU → RAM
+Device → CPU → RAM
+Device → CPU → RAM
+</code></pre></div>
+<p>With DMA:</p>
+<div class="highlight"><pre><span></span><code>CPU configures transfer
+        │
+        ▼
+Device controller ↔ RAM
+        │
+        ▼
+Interrupt CPU when complete
+</code></pre></div>
+<hr />
+<h2 id="why-dma-exists">Why DMA exists</h2>
+<p>Large transfers would consume substantial CPU time if the CPU had to move every byte itself.</p>
+<p>DMA allows the CPU to:</p>
+<ul>
+<li>Start the operation</li>
+<li>Perform other work</li>
+<li>Handle completion later</li>
+</ul>
+<hr />
+<h2 id="step-by-step-dma-model">Step-by-step DMA model</h2>
+<ol>
+<li>The kernel prepares a memory region.</li>
+<li>The driver tells the controller:</li>
+</ol>
+<ul>
+<li>Where the data should go</li>
+<li>How much data to transfer</li>
+<li>Which direction to transfer
+3. The controller moves data between the device and RAM.
+4. The CPU runs other instructions meanwhile.
+5. The controller reports completion.
+6. The kernel checks the result.
+7. The waiting process may resume.</li>
+</ul>
+<hr />
+<h2 id="dma-does-not-mean-the-os-is-uninvolved">DMA does not mean the OS is uninvolved</h2>
+<p>The OS must still:</p>
+<ul>
+<li>Validate the request</li>
+<li>Prepare safe memory</li>
+<li>Configure the device</li>
+<li>Protect processes</li>
+<li>Handle completion</li>
+<li>Process errors</li>
+<li>Manage caches and mappings where necessary</li>
+</ul>
+<p>DMA reduces CPU copying work; it does not remove OS control.</p>
+<hr />
+<h1 id="10-14-step-by-step-reading-data-with-dma">10.14 Step-by-Step: Reading Data with DMA</h1>
+<p>Suppose a process reads a large file from storage.</p>
+<h2 id="step-1-process-requests-a-read">Step 1: Process requests a read</h2>
+<p>The thread makes a system call.</p>
+<p><strong>Mode:</strong> User → kernel</p>
+<hr />
+<h2 id="step-2-kernel-validates-the-request">Step 2: Kernel validates the request</h2>
+<p>It checks:</p>
+<ul>
+<li>File descriptor</li>
+<li>Permissions</li>
+<li>Requested size</li>
+<li>Destination memory</li>
+</ul>
+<hr />
+<h2 id="step-3-file-system-determines-required-storage-blocks">Step 3: File system determines required storage blocks</h2>
+<p>The kernel checks whether the data is already cached.</p>
+<p>Assume it is not.</p>
+<hr />
+<h2 id="step-4-driver-prepares-the-transfer">Step 4: Driver prepares the transfer</h2>
+<p>The storage driver creates a request describing:</p>
+<ul>
+<li>Device operation</li>
+<li>Storage location</li>
+<li>Transfer length</li>
+<li>Destination RAM region</li>
+</ul>
+<hr />
+<h2 id="step-5-controller-begins-dma">Step 5: Controller begins DMA</h2>
+<p>The controller transfers data from the storage device into RAM.</p>
+<div class="highlight"><pre><span></span><code>SSD → controller → RAM
+</code></pre></div>
+<p>The CPU does not copy every byte.</p>
+<hr />
+<h2 id="step-6-calling-thread-waits">Step 6: Calling thread waits</h2>
+<div class="highlight"><pre><span></span><code>RUNNING → WAITING
+</code></pre></div>
+<p>The scheduler chooses another ready thread.</p>
+<hr />
+<h2 id="step-7-device-finishes">Step 7: Device finishes</h2>
+<p>The controller generates an interrupt.</p>
+<hr />
+<h2 id="step-8-kernel-handles-the-interrupt">Step 8: Kernel handles the interrupt</h2>
+<p>It checks:</p>
+<ul>
+<li>Whether the transfer succeeded</li>
+<li>How much data arrived</li>
+<li>Whether an error occurred</li>
+</ul>
+<hr />
+<h2 id="step-9-original-thread-becomes-ready">Step 9: Original thread becomes ready</h2>
+<div class="highlight"><pre><span></span><code>WAITING → READY
+</code></pre></div>
+<hr />
+<h2 id="step-10-scheduler-resumes-the-thread">Step 10: Scheduler resumes the thread</h2>
+<p>The read system call returns with data or an error.</p>
+<hr />
+<h1 id="10-15-buffering">10.15 Buffering</h1>
+<h2 id="what-buffering-is">What buffering is</h2>
+<p>A <strong>buffer</strong> is temporary storage used while data moves between components.</p>
+<div class="highlight"><pre><span></span><code>Producer → Buffer → Consumer
+</code></pre></div>
+<p>Buffers help when the producer and consumer operate:</p>
+<ul>
+<li>At different speeds</li>
+<li>In different-sized units</li>
+<li>At irregular times</li>
+</ul>
+<hr />
+<h2 id="example-keyboard-input">Example: keyboard input</h2>
+<p>The user may press several keys before the application processes them.</p>
+<div class="highlight"><pre><span></span><code>Keyboard events
+A B C D
+   │
+   ▼
+Input buffer
+[A][B][C][D]
+   │
+   ▼
+Application reads events
+</code></pre></div>
+<p>Without buffering, input could be lost whenever the application was temporarily busy.</p>
+<hr />
+<h2 id="example-audio-output">Example: audio output</h2>
+<p>An application prepares audio data in advance.</p>
+<div class="highlight"><pre><span></span><code>Application → Audio buffer → Audio hardware
+</code></pre></div>
+<p>The hardware consumes samples at a steady rate.</p>
+<p>If the buffer becomes empty, sound may skip.</p>
+<p>This is called a <strong>buffer underrun</strong>.</p>
+<hr />
+<h1 id="10-16-buffer-underrun-and-buffer-overrun">10.16 Buffer Underrun and Buffer Overrun</h1>
+<h2 id="buffer-underrun">Buffer underrun</h2>
+<p>The consumer needs data, but the buffer is empty.</p>
+<div class="highlight"><pre><span></span><code>Audio device requests sample
+           │
+           ▼
+Buffer empty
+           │
+           ▼
+Audio gap or distortion
+</code></pre></div>
+<hr />
+<h2 id="buffer-overrun">Buffer overrun</h2>
+<p>The producer supplies data faster than the buffer can be emptied.</p>
+<div class="highlight"><pre><span></span><code>Network data arrives rapidly
+          │
+          ▼
+Receive buffer full
+          │
+          ▼
+New data may be dropped or delayed
+</code></pre></div>
+<hr />
+<h2 id="why-buffer-size-matters">Why buffer size matters</h2>
+<p>A larger buffer can absorb timing differences but may increase latency.</p>
+<p>A smaller buffer reduces latency but is easier to empty or overflow.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Buffer choice</th>
+<th>Benefit</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Larger</td>
+<td>Handles irregular delays better</td>
+<td>More latency and memory</td>
+</tr>
+<tr>
+<td>Smaller</td>
+<td>Lower latency</td>
+<td>Greater underrun or overrun risk</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="10-17-caching-versus-buffering">10.17 Caching Versus Buffering</h1>
+<p>These concepts overlap but have different primary purposes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Main purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Buffer</strong></td>
+<td>Temporarily hold data during transfer</td>
+</tr>
+<tr>
+<td><strong>Cache</strong></td>
+<td>Keep reusable data to avoid repeating slow work</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="buffer-example">Buffer example</h2>
+<p>Data waits before being written to a printer.</p>
+<hr />
+<h2 id="cache-example">Cache example</h2>
+<p>Recently read disk data remains in RAM in case it is requested again.</p>
+<hr />
+<h2 id="one-memory-region-can-serve-both-purposes">One memory region can serve both purposes</h2>
+<p>For example, a file-system page may temporarily hold data being transferred and later remain available as cached data.</p>
+<hr />
+<h1 id="10-18-spooling">10.18 Spooling</h1>
+<h2 id="what-it-is_3">What it is</h2>
+<p><strong>Spooling</strong> stores complete or partial jobs in a queue for a device that handles work sequentially.</p>
+<p>Printing is a classic example.</p>
+<div class="highlight"><pre><span></span><code>Application A print job ─┐
+Application B print job ─┼──▶ Print queue ──▶ Printer
+Application C print job ─┘
+</code></pre></div>
+<hr />
+<h2 id="why-spooling-exists">Why spooling exists</h2>
+<p>A printer:</p>
+<ul>
+<li>Is slow</li>
+<li>Usually handles one physical job at a time</li>
+<li>Should not be controlled directly by every application</li>
+</ul>
+<p>The OS or a print service stores jobs and sends them to the printer in an orderly way.</p>
+<hr />
+<h2 id="spooling-versus-buffering">Spooling versus buffering</h2>
+<p>A buffer usually smooths a data transfer.</p>
+<p>A spool often holds independent jobs waiting for a shared device.</p>
+<hr />
+<h1 id="10-19-blocking-i-o">10.19 Blocking I/O</h1>
+<h2 id="what-it-is_4">What it is</h2>
+<p>With <strong>blocking I/O</strong>, a thread requests an operation and waits until the operation can make sufficient progress or return a result.</p>
+<div class="highlight"><pre><span></span><code>Thread requests data
+        │
+        ▼
+Data unavailable
+        │
+        ▼
+Thread becomes waiting
+        │
+        ▼
+Data arrives
+        │
+        ▼
+Thread becomes ready
+</code></pre></div>
+<hr />
+<h2 id="why-blocking-i-o-exists">Why blocking I/O exists</h2>
+<p>It provides a simple mental model:</p>
+<blockquote>
+<p>Ask for data, then continue when it arrives.</p>
+</blockquote>
+<p>The scheduler ensures that the waiting thread does not consume CPU time unnecessarily.</p>
+<hr />
+<h2 id="limitation">Limitation</h2>
+<p>If an application has only one important thread, blocking on a slow operation may make the interface appear frozen.</p>
+<hr />
+<h1 id="10-20-non-blocking-i-o">10.20 Non-Blocking I/O</h1>
+<h2 id="what-it-is_5">What it is</h2>
+<p>With <strong>non-blocking I/O</strong>, the request returns quickly if it cannot proceed immediately.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Application asks for data
+          │
+          ▼
+Data ready?
+   ┌──────┴──────┐
+   │             │
+  Yes            No
+   │             │
+Return data   Return “not ready”
+</code></pre></div>
+<p>The application can perform other work and try again later.</p>
+<hr />
+<h2 id="problem-non-blocking-i-o-solves">Problem non-blocking I/O solves</h2>
+<p>One thread can manage many operations without waiting on each one individually.</p>
+<hr />
+<h2 id="possible-downside">Possible downside</h2>
+<p>If the application repeatedly checks too aggressively:</p>
+<div class="highlight"><pre><span></span><code>Ready? No
+Ready? No
+Ready? No
+Ready? No
+</code></pre></div>
+<p>it recreates inefficient polling.</p>
+<p>Operating systems therefore provide event-notification mechanisms.</p>
+<hr />
+<h1 id="10-21-asynchronous-i-o">10.21 Asynchronous I/O</h1>
+<h2 id="what-it-is_6">What it is</h2>
+<p>With <strong>asynchronous I/O</strong>, an application starts an operation and is notified later when it completes.</p>
+<div class="highlight"><pre><span></span><code>Application starts operation
+           │
+           ▼
+Application continues other work
+           │
+           ▼
+OS completes operation
+           │
+           ▼
+Application receives completion notification
+</code></pre></div>
+<hr />
+<h2 id="why-asynchronous-i-o-exists">Why asynchronous I/O exists</h2>
+<p>It is useful when an application manages:</p>
+<ul>
+<li>Many network connections</li>
+<li>Several file operations</li>
+<li>User-interface work</li>
+<li>High-throughput storage</li>
+<li>Multiple devices</li>
+</ul>
+<p>The thread does not have to block for every operation.</p>
+<hr />
+<h2 id="simplified-comparison">Simplified comparison</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>What happens when data is unavailable?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blocking</td>
+<td>Calling thread waits</td>
+</tr>
+<tr>
+<td>Non-blocking</td>
+<td>Request returns “not ready”</td>
+</tr>
+<tr>
+<td>Asynchronous</td>
+<td>Operation continues; completion is reported later</td>
+</tr>
+</tbody>
+</table></div>
+<p>Exact APIs and behavior vary across operating systems.</p>
+<hr />
+<h1 id="10-22-event-notification">10.22 Event Notification</h1>
+<p>An OS may let a process wait for any of several events.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>Wake me when:
+- Keyboard input arrives
+- Network data arrives
+- Timer expires
+- File operation completes
+</code></pre></div>
+<p>Instead of repeatedly checking each resource, the process waits efficiently.</p>
+<div class="highlight"><pre><span></span><code>Process registers interests
+          │
+          ▼
+Process waits
+          │
+          ▼
+One or more events occur
+          │
+          ▼
+Kernel wakes process
+</code></pre></div>
+<hr />
+<h1 id="10-23-device-request-queues">10.23 Device Request Queues</h1>
+<p>Several processes may request the same device.</p>
+<p>The OS or driver may maintain a request queue.</p>
+<div class="highlight"><pre><span></span><code>Storage request queue:
+
+Request A → Request B → Request C → Request D
+</code></pre></div>
+<p>The device handles requests according to scheduling and hardware capabilities.</p>
+<hr />
+<h2 id="why-queues-exist">Why queues exist</h2>
+<p>A device may not be able to complete every request immediately.</p>
+<p>Queues allow the OS to:</p>
+<ul>
+<li>Preserve pending work</li>
+<li>Prioritize requests</li>
+<li>Combine operations</li>
+<li>Reorder requests</li>
+<li>Apply fairness</li>
+<li>Control overload</li>
+</ul>
+<hr />
+<h1 id="10-24-device-scheduling">10.24 Device Scheduling</h1>
+<p>Device scheduling determines the order in which queued I/O requests are processed.</p>
+<p>Possible goals include:</p>
+<ul>
+<li>Low latency</li>
+<li>High throughput</li>
+<li>Fairness</li>
+<li>Priority support</li>
+<li>Reduced mechanical or controller overhead</li>
+<li>Meeting deadlines</li>
+</ul>
+<hr />
+<h2 id="example-storage-requests">Example: storage requests</h2>
+<p>Suppose requests target different storage locations.</p>
+<p>A scheduler might process them:</p>
+<ul>
+<li>In arrival order</li>
+<li>By priority</li>
+<li>In an order that improves device efficiency</li>
+<li>By application fairness</li>
+</ul>
+<p>Modern SSDs behave differently from mechanical hard drives, so optimal policies differ by device.</p>
+<hr />
+<h2 id="device-scheduling-versus-cpu-scheduling">Device scheduling versus CPU scheduling</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>CPU scheduling</th>
+<th>Device scheduling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chooses which thread uses a CPU</td>
+<td>Chooses which request uses a device</td>
+</tr>
+<tr>
+<td>Manages runnable execution</td>
+<td>Manages pending I/O</td>
+</tr>
+<tr>
+<td>Uses thread priorities and runtime</td>
+<td>Uses request type, location, priority, and device behavior</td>
+</tr>
+</tbody>
+</table></div>
+<p>They interact but are not the same mechanism.</p>
+<hr />
+<h1 id="10-25-device-sharing">10.25 Device Sharing</h1>
+<p>Some devices can serve several processes naturally.</p>
+<p>Examples:</p>
+<ul>
+<li>Storage</li>
+<li>Network adapter</li>
+<li>Display system</li>
+<li>Audio system</li>
+</ul>
+<p>The OS multiplexes their use.</p>
+<div class="highlight"><pre><span></span><code>Browser ──────┐
+Music player ─┼──▶ OS device management ──▶ Hardware
+Editor ───────┘
+</code></pre></div>
+<hr />
+<h2 id="exclusive-devices">Exclusive devices</h2>
+<p>Some resources may need temporary exclusive ownership.</p>
+<p>Examples might include:</p>
+<ul>
+<li>A specialized measurement device</li>
+<li>Certain cameras</li>
+<li>Some removable devices</li>
+<li>A device undergoing configuration</li>
+</ul>
+<p>The kernel or a system service may allow only one process to control it at a time.</p>
+<hr />
+<h1 id="10-26-multiplexing">10.26 Multiplexing</h1>
+<p><strong>Multiplexing</strong> means combining several logical users onto one physical resource.</p>
+<p>Examples:</p>
+<ul>
+<li>Several applications share one CPU through scheduling.</li>
+<li>Several processes share one network adapter.</li>
+<li>Several windows share one display.</li>
+<li>Several audio streams share one speaker system.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Logical streams:
+A ─┐
+B ─┼──▶ OS combines and coordinates ──▶ One device
+C ─┘
+</code></pre></div>
+<p>The OS separates inputs and combines outputs according to policy.</p>
+<hr />
+<h1 id="10-27-step-by-step-what-happens-when-a-key-is-pressed">10.27 Step-by-Step: What Happens When a Key Is Pressed</h1>
+<p>Suppose the user presses the letter <code>A</code> while a text editor is active.</p>
+<h2 id="stage-1-physical-keypress">Stage 1: Physical keypress</h2>
+<p>The keyboard detects the key’s movement.</p>
+<p><strong>Component:</strong> Keyboard hardware</p>
+<hr />
+<h2 id="stage-2-keyboard-generates-low-level-information">Stage 2: Keyboard generates low-level information</h2>
+<p>The device produces a hardware-specific key event.</p>
+<p>This does not necessarily directly mean the character <code>A</code>.</p>
+<p>It may represent a physical key position or device code.</p>
+<p><strong>Component:</strong> Keyboard controller</p>
+<hr />
+<h2 id="stage-3-information-reaches-the-computer">Stage 3: Information reaches the computer</h2>
+<p>The device or controller reports the event, commonly through an interrupt or an existing input-transfer mechanism.</p>
+<p><strong>Component:</strong> Hardware controller</p>
+<hr />
+<h2 id="stage-4-cpu-enters-the-kernel">Stage 4: CPU enters the kernel</h2>
+<p>An interrupt causes the CPU to pause its current execution and run a kernel handler.</p>
+<p><strong>Mode:</strong> User or kernel → kernel</p>
+<hr />
+<h2 id="stage-5-keyboard-driver-handles-device-data">Stage 5: Keyboard driver handles device data</h2>
+<p>The driver:</p>
+<ul>
+<li>Reads the device information</li>
+<li>Acknowledges the event</li>
+<li>Converts device-specific data into an OS-understood form</li>
+<li>Records it in an input buffer</li>
+</ul>
+<p><strong>Component:</strong> Driver</p>
+<hr />
+<h2 id="stage-6-input-subsystem-processes-the-event">Stage 6: Input subsystem processes the event</h2>
+<p>The OS considers:</p>
+<ul>
+<li>Which key changed state</li>
+<li>Modifier keys such as Shift</li>
+<li>Keyboard layout</li>
+<li>Repeated key behavior</li>
+<li>Which session should receive the event</li>
+</ul>
+<p>A physical key event and a text character are not always identical.</p>
+<hr />
+<h2 id="stage-7-graphical-system-determines-the-target">Stage 7: Graphical system determines the target</h2>
+<p>The system identifies which window or application currently has keyboard focus.</p>
+<p><strong>Component:</strong> Graphical environment or input service</p>
+<hr />
+<h2 id="stage-8-text-editor-receives-the-event">Stage 8: Text editor receives the event</h2>
+<p>The application may interpret the event as:</p>
+<ul>
+<li>Insert the character <code>a</code></li>
+<li>Insert <code>A</code> if Shift is active</li>
+<li>Activate a shortcut</li>
+<li>Ignore it in the current context</li>
+</ul>
+<p><strong>Component:</strong> Application
+<strong>Mode:</strong> User mode</p>
+<hr />
+<h2 id="stage-9-editor-changes-document-state">Stage 9: Editor changes document state</h2>
+<p>The document representation in process memory is updated.</p>
+<hr />
+<h2 id="stage-10-editor-requests-a-display-update">Stage 10: Editor requests a display update</h2>
+<p>The application asks the graphical system to redraw the changed area.</p>
+<hr />
+<h2 id="full-flow">Full flow</h2>
+<div class="highlight"><pre><span></span><code>Physical keypress
+       │
+       ▼
+Keyboard controller
+       │ interrupt
+       ▼
+Kernel keyboard driver
+       │
+       ▼
+OS input system
+       │
+       ▼
+Focused application
+       │
+       ▼
+Application updates document
+       │
+       ▼
+Graphics system redraws text
+</code></pre></div>
+<hr />
+<h1 id="10-28-physical-key-versus-character">10.28 Physical Key Versus Character</h1>
+<p>A common misconception is that a keyboard directly sends a letter such as <code>A</code>.</p>
+<p>More accurately:</p>
+<ol>
+<li>The keyboard reports a physical key event.</li>
+<li>The OS and input system interpret modifiers and layout.</li>
+<li>The application interprets the resulting event in context.</li>
+</ol>
+<p>The same physical key may produce:</p>
+<ul>
+<li><code>a</code></li>
+<li><code>A</code></li>
+<li>Another language character</li>
+<li>A shortcut command</li>
+<li>No visible character</li>
+</ul>
+<hr />
+<h1 id="10-29-step-by-step-displaying-a-window">10.29 Step-by-Step: Displaying a Window</h1>
+<p>Suppose an application wants to display a button.</p>
+<h2 id="stage-1-application-describes-the-interface">Stage 1: Application describes the interface</h2>
+<p>The application determines:</p>
+<ul>
+<li>Button position</li>
+<li>Text</li>
+<li>Size</li>
+<li>Current state</li>
+</ul>
+<p><strong>Component:</strong> Application</p>
+<hr />
+<h2 id="stage-2-application-uses-a-graphics-interface">Stage 2: Application uses a graphics interface</h2>
+<p>It sends drawing information to a graphics library, window system, or display service.</p>
+<hr />
+<h2 id="stage-3-graphical-system-coordinates-windows">Stage 3: Graphical system coordinates windows</h2>
+<p>The system considers:</p>
+<ul>
+<li>Window positions</li>
+<li>Which windows overlap</li>
+<li>Visibility</li>
+<li>Clipping</li>
+<li>Scaling</li>
+<li>Desktop composition</li>
+</ul>
+<hr />
+<h2 id="stage-4-graphics-commands-or-pixel-data-are-prepared">Stage 4: Graphics commands or pixel data are prepared</h2>
+<p>The work may be performed by:</p>
+<ul>
+<li>CPU</li>
+<li>Graphics processor</li>
+<li>Both</li>
+</ul>
+<hr />
+<h2 id="stage-5-graphics-driver-communicates-with-hardware">Stage 5: Graphics driver communicates with hardware</h2>
+<p>The driver submits approved commands and manages graphics memory.</p>
+<hr />
+<h2 id="stage-6-display-hardware-reads-the-completed-image">Stage 6: Display hardware reads the completed image</h2>
+<p>The display controller continuously reads image information and sends the visual signal to the monitor.</p>
+<hr />
+<h2 id="stage-7-screen-shows-the-button">Stage 7: Screen shows the button</h2>
+<div class="highlight"><pre><span></span><code>Application interface description
+             │
+             ▼
+Graphics and window system
+             │
+             ▼
+Graphics driver
+             │
+             ▼
+Graphics hardware and display
+</code></pre></div>
+<hr />
+<h1 id="10-30-display-refresh">10.30 Display Refresh</h1>
+<p>A display does not usually change only when an application draws once.</p>
+<p>The display hardware repeatedly refreshes the visible image.</p>
+<div class="highlight"><pre><span></span><code>Frame 1 → Frame 2 → Frame 3 → Frame 4
+</code></pre></div>
+<p>Applications and the graphical system must prepare new frames in time.</p>
+<p>If updates are late or poorly synchronized, possible effects include:</p>
+<ul>
+<li>Stuttering</li>
+<li>Tearing</li>
+<li>Delayed input response</li>
+<li>Dropped frames</li>
+</ul>
+<hr />
+<h1 id="10-31-step-by-step-playing-audio">10.31 Step-by-Step: Playing Audio</h1>
+<p>Suppose a music player plays a song.</p>
+<h2 id="stage-1-application-obtains-song-data">Stage 1: Application obtains song data</h2>
+<p>The data may come from a file or network.</p>
+<hr />
+<h2 id="stage-2-application-decodes-compressed-data">Stage 2: Application decodes compressed data</h2>
+<p>The CPU converts the encoded format into audio samples.</p>
+<hr />
+<h2 id="stage-3-application-submits-samples">Stage 3: Application submits samples</h2>
+<p>Samples are placed into an OS-controlled audio stream or buffer.</p>
+<hr />
+<h2 id="stage-4-audio-service-may-mix-streams">Stage 4: Audio service may mix streams</h2>
+<p>Several applications may produce audio simultaneously.</p>
+<div class="highlight"><pre><span></span><code>Music ───┐
+Browser ─┼──▶ Audio mixer ──▶ Output device
+Game ────┘
+</code></pre></div>
+<p>The OS or audio service combines them.</p>
+<hr />
+<h2 id="stage-5-driver-configures-audio-hardware">Stage 5: Driver configures audio hardware</h2>
+<p>The driver prepares buffers and transfer timing.</p>
+<hr />
+<h2 id="stage-6-hardware-consumes-samples-steadily">Stage 6: Hardware consumes samples steadily</h2>
+<p>DMA may transfer audio data from RAM to the audio controller.</p>
+<hr />
+<h2 id="stage-7-device-signals-progress">Stage 7: Device signals progress</h2>
+<p>Interrupts or timing events indicate that more data is needed.</p>
+<hr />
+<h2 id="stage-8-os-and-application-refill-buffers">Stage 8: OS and application refill buffers</h2>
+<p>If they are too late, the buffer empties and audio skips.</p>
+<hr />
+<h1 id="10-32-step-by-step-receiving-network-data">10.32 Step-by-Step: Receiving Network Data</h1>
+<p>Suppose a browser receives part of a webpage.</p>
+<h2 id="stage-1-network-signal-reaches-the-adapter">Stage 1: Network signal reaches the adapter</h2>
+<p>The hardware receives data from the network medium.</p>
+<hr />
+<h2 id="stage-2-adapter-validates-and-stores-packet-data">Stage 2: Adapter validates and stores packet data</h2>
+<p>The adapter may perform low-level checks and place data into a receive buffer.</p>
+<hr />
+<h2 id="stage-3-adapter-transfers-data-to-ram">Stage 3: Adapter transfers data to RAM</h2>
+<p>DMA is commonly used.</p>
+<div class="highlight"><pre><span></span><code>Network adapter → RAM
+</code></pre></div>
+<hr />
+<h2 id="stage-4-adapter-generates-an-interrupt-or-completion-event">Stage 4: Adapter generates an interrupt or completion event</h2>
+<p>The kernel is notified that data is available.</p>
+<hr />
+<h2 id="stage-5-network-driver-processes-the-event">Stage 5: Network driver processes the event</h2>
+<p>The driver identifies received packet data and reports it to the OS networking subsystem.</p>
+<hr />
+<h2 id="stage-6-networking-subsystem-interprets-protocol-information">Stage 6: Networking subsystem interprets protocol information</h2>
+<p>It determines:</p>
+<ul>
+<li>Which connection the data belongs to</li>
+<li>Whether data is valid</li>
+<li>Whether ordering or retransmission work is needed</li>
+<li>Which process should receive it</li>
+</ul>
+<hr />
+<h2 id="stage-7-waiting-browser-thread-becomes-ready">Stage 7: Waiting browser thread becomes ready</h2>
+<p>If the browser was waiting for network data:</p>
+<div class="highlight"><pre><span></span><code>WAITING → READY
+</code></pre></div>
+<hr />
+<h2 id="stage-8-browser-receives-data">Stage 8: Browser receives data</h2>
+<p>A system call completes or an asynchronous notification is delivered.</p>
+<hr />
+<h2 id="stage-9-browser-interprets-webpage-content">Stage 9: Browser interprets webpage content</h2>
+<p>The application updates its internal page and may request display changes.</p>
+<hr />
+<h1 id="10-33-device-discovery">10.33 Device Discovery</h1>
+<p>When a computer starts or a device is connected, the OS must determine:</p>
+<ul>
+<li>What device is present</li>
+<li>Which driver should manage it</li>
+<li>What capabilities it supports</li>
+<li>Whether it is trusted or permitted</li>
+<li>Which resources it needs</li>
+</ul>
+<p>This is called <strong>device discovery</strong> or <strong>enumeration</strong>.</p>
+<div class="highlight"><pre><span></span><code>Device appears
+     │
+     ▼
+Hardware reports identity
+     │
+     ▼
+OS selects driver
+     │
+     ▼
+Driver initializes device
+     │
+     ▼
+Device becomes available
+</code></pre></div>
+<hr />
+<h1 id="10-34-device-initialization">10.34 Device Initialization</h1>
+<p>A driver may need to:</p>
+<ol>
+<li>Reset the device.</li>
+<li>Read capability information.</li>
+<li>Allocate memory buffers.</li>
+<li>Configure interrupts.</li>
+<li>Set transfer modes.</li>
+<li>Register the device with the OS.</li>
+<li>Report readiness.</li>
+</ol>
+<p>Initialization can fail if:</p>
+<ul>
+<li>The driver is missing</li>
+<li>The driver is incompatible</li>
+<li>Hardware is defective</li>
+<li>Required resources are unavailable</li>
+<li>Security policy blocks the device</li>
+</ul>
+<hr />
+<h1 id="10-35-hot-plugging">10.35 Hot-Plugging</h1>
+<p><strong>Hot-plugging</strong> means connecting or removing a device while the computer remains powered on.</p>
+<p>Examples:</p>
+<ul>
+<li>USB drive</li>
+<li>Keyboard</li>
+<li>External display</li>
+<li>Camera</li>
+<li>Headphones</li>
+</ul>
+<hr />
+<h2 id="device-connection">Device connection</h2>
+<div class="highlight"><pre><span></span><code>Device connected
+      │
+      ▼
+Controller detects change
+      │
+      ▼
+Kernel notified
+      │
+      ▼
+Device identified
+      │
+      ▼
+Driver loaded or activated
+      │
+      ▼
+Applications may use device
+</code></pre></div>
+<hr />
+<h2 id="device-removal">Device removal</h2>
+<p>Removal is more difficult because operations may still be active.</p>
+<p>The OS must handle:</p>
+<ul>
+<li>Pending reads and writes</li>
+<li>Open descriptors</li>
+<li>Cached data</li>
+<li>Waiting processes</li>
+<li>Driver shutdown</li>
+<li>Error notification</li>
+</ul>
+<hr />
+<h1 id="10-36-why-safe-removal-matters">10.36 Why Safe Removal Matters</h1>
+<p>Suppose a removable storage device is disconnected while data remains buffered in RAM.</p>
+<div class="highlight"><pre><span></span><code>Application writes
+      │
+      ▼
+Kernel cache contains dirty data
+      │
+      ▼
+Device removed before write completes
+</code></pre></div>
+<p>Possible results:</p>
+<ul>
+<li>Lost data</li>
+<li>Incomplete files</li>
+<li>File-system corruption</li>
+<li>Application errors</li>
+</ul>
+<p>Safe removal allows the OS to:</p>
+<ul>
+<li>Finish pending writes</li>
+<li>Stop new requests</li>
+<li>Flush caches</li>
+<li>Unmount the file system</li>
+<li>Confirm that removal is safer</li>
+</ul>
+<hr />
+<h1 id="10-37-device-permissions">10.37 Device Permissions</h1>
+<p>Not every process should access every device.</p>
+<p>Examples of sensitive devices include:</p>
+<ul>
+<li>Camera</li>
+<li>Microphone</li>
+<li>Raw storage</li>
+<li>Location sensor</li>
+<li>Input devices</li>
+<li>Network interfaces</li>
+<li>Graphics resources</li>
+</ul>
+<p>The OS may check:</p>
+<ul>
+<li>User identity</li>
+<li>Application permissions</li>
+<li>Device ownership</li>
+<li>Sandbox rules</li>
+<li>Security policy</li>
+<li>Whether another process has exclusive control</li>
+</ul>
+<hr />
+<h2 id="why-device-permissions-matter">Why device permissions matter</h2>
+<p>A malicious application with unrestricted access could:</p>
+<ul>
+<li>Record audio</li>
+<li>Capture video</li>
+<li>Read raw storage</li>
+<li>Monitor keyboard input</li>
+<li>Send arbitrary network traffic</li>
+<li>Interfere with another device user</li>
+</ul>
+<p>Device access is therefore part of process isolation and security.</p>
+<hr />
+<h1 id="10-38-device-errors">10.38 Device Errors</h1>
+<p>Devices can fail independently of applications and the kernel.</p>
+<p>Possible errors include:</p>
+<ul>
+<li>Device disconnected</li>
+<li>Storage read failure</li>
+<li>Network packet loss</li>
+<li>Printer out of paper</li>
+<li>Camera unavailable</li>
+<li>Audio device busy</li>
+<li>Controller timeout</li>
+<li>Hardware overheating</li>
+<li>Invalid device response</li>
+</ul>
+<p>The driver translates hardware-specific failures into OS-level errors.</p>
+<div class="highlight"><pre><span></span><code>Hardware-specific error
+          │
+          ▼
+Driver interprets it
+          │
+          ▼
+Kernel reports standard error
+          │
+          ▼
+Application responds
+</code></pre></div>
+<hr />
+<h1 id="10-39-timeouts">10.39 Timeouts</h1>
+<p>A device may fail to respond.</p>
+<p>The OS should not necessarily wait forever.</p>
+<p>A <strong>timeout</strong> is a limit on how long the system waits for an expected event.</p>
+<div class="highlight"><pre><span></span><code>Start device operation
+        │
+        ▼
+Wait for completion
+   ┌────┴────┐
+   │         │
+Completes  Timeout expires
+   │         │
+Success   Error recovery
+</code></pre></div>
+<p>Possible timeout responses include:</p>
+<ul>
+<li>Retry operation</li>
+<li>Reset device</li>
+<li>Report failure</li>
+<li>Disable device</li>
+<li>Terminate a waiting request</li>
+</ul>
+<hr />
+<h1 id="10-40-retries">10.40 Retries</h1>
+<p>Some I/O failures are temporary.</p>
+<p>The OS or driver may retry an operation.</p>
+<p>Examples:</p>
+<ul>
+<li>Temporary network loss</li>
+<li>Device not immediately ready</li>
+<li>Recoverable storage error</li>
+<li>Busy controller</li>
+</ul>
+<p>However, unlimited retries can cause indefinite delays.</p>
+<p>The system must balance:</p>
+<ul>
+<li>Reliability</li>
+<li>Latency</li>
+<li>Resource use</li>
+<li>Risk of repeated failure</li>
+</ul>
+<hr />
+<h1 id="10-41-cancellation">10.41 Cancellation</h1>
+<p>A process may no longer need an I/O request.</p>
+<p>For example:</p>
+<ul>
+<li>User closes a window</li>
+<li>Network request is abandoned</li>
+<li>Process exits</li>
+<li>Timeout occurs</li>
+</ul>
+<p>Cancellation is not always immediate.</p>
+<p>The device may already be transferring data.</p>
+<div class="highlight"><pre><span></span><code>Application requests cancellation
+          │
+          ▼
+Has operation started?
+     ┌────┴────┐
+     │         │
+    No        Yes
+     │         │
+Remove     Stop if possible
+from queue or ignore result later
+</code></pre></div>
+<p>The exact behavior depends on the device and OS.</p>
+<hr />
+<h1 id="10-42-what-happens-when-a-process-exits-during-i-o">10.42 What Happens When a Process Exits During I/O?</h1>
+<p>Suppose a process has pending device requests when it crashes.</p>
+<p>The kernel may:</p>
+<ol>
+<li>Stop the process’s threads.</li>
+<li>Mark pending requests as canceled where possible.</li>
+<li>Allow already active hardware transfers to finish safely.</li>
+<li>Prevent completed data from being delivered to invalid process memory.</li>
+<li>Release file descriptors and device handles.</li>
+<li>Notify drivers that ownership has ended.</li>
+<li>Reclaim buffers and kernel records.</li>
+</ol>
+<p>The kernel must protect itself from completion events belonging to processes that no longer exist.</p>
+<hr />
+<h1 id="10-43-i-o-completion-and-process-memory">10.43 I/O Completion and Process Memory</h1>
+<p>A device must not write into arbitrary process memory after that memory has been released or reassigned.</p>
+<p>The OS therefore carefully manages memory used for device transfers.</p>
+<p>Possible strategies include:</p>
+<ul>
+<li>Kernel-owned buffers</li>
+<li>Temporarily protected process pages</li>
+<li>Mapped shared buffers</li>
+<li>Copying between kernel and user memory</li>
+<li>DMA mapping restrictions</li>
+</ul>
+<p>The foundational idea is:</p>
+<blockquote>
+<p>Device access to memory must remain valid for the entire transfer.</p>
+</blockquote>
+<hr />
+<h1 id="10-44-copying-data-between-kernel-and-process">10.44 Copying Data Between Kernel and Process</h1>
+<p>A simple I/O path may involve copying:</p>
+<div class="highlight"><pre><span></span><code>Device
+   │
+   ▼
+Kernel buffer
+   │
+   ▼
+Process buffer
+</code></pre></div>
+<p>Copying provides clear isolation, but it uses CPU time and memory bandwidth.</p>
+<p>Some I/O techniques reduce copying by sharing or mapping buffers more directly.</p>
+<hr />
+<h2 id="why-not-eliminate-every-copy">Why not eliminate every copy?</h2>
+<p>Copies can provide:</p>
+<ul>
+<li>Isolation</li>
+<li>Simpler lifetime management</li>
+<li>Validation</li>
+<li>Format conversion</li>
+<li>Protection from device behavior</li>
+<li>Easier buffering</li>
+</ul>
+<p>The best design depends on performance and safety requirements.</p>
+<hr />
+<h1 id="10-45-zero-copy-concept">10.45 Zero-Copy Concept</h1>
+<p><strong>Zero-copy</strong> refers to techniques that reduce unnecessary copying between memory regions.</p>
+<p>A simplified ordinary path:</p>
+<div class="highlight"><pre><span></span><code>Storage → kernel buffer → application buffer → network buffer
+</code></pre></div>
+<p>A reduced-copy design might allow data to move more directly:</p>
+<div class="highlight"><pre><span></span><code>Storage-backed memory → network device
+</code></pre></div>
+<p>The application still controls the operation, but the kernel may avoid copying the data through several intermediate buffers.</p>
+<p>This can improve performance for large transfers.</p>
+<p>“Zero-copy” does not always mean literally no data movement anywhere. It usually means fewer CPU-managed copies.</p>
+<hr />
+<h1 id="10-46-device-power-management">10.46 Device Power Management</h1>
+<p>Devices consume energy even when idle.</p>
+<p>The OS may place devices into lower-power states.</p>
+<p>Examples:</p>
+<ul>
+<li>Turn off an unused display</li>
+<li>Suspend a network adapter</li>
+<li>Stop an inactive storage device</li>
+<li>Reduce graphics-processor activity</li>
+<li>Disable unused sensors</li>
+</ul>
+<hr />
+<h2 id="tradeoff">Tradeoff</h2>
+<p>Waking a device takes time.</p>
+<div class="highlight"><pre><span></span><code>Active device:
+Higher power, fast response
+
+Sleeping device:
+Lower power, wake-up delay
+</code></pre></div>
+<p>The OS balances battery life against responsiveness.</p>
+<hr />
+<h1 id="10-47-what-can-go-wrong">10.47 What Can Go Wrong?</h1>
+<h2 id="driver-crash">Driver crash</h2>
+<p>A privileged driver defect can:</p>
+<ul>
+<li>Corrupt kernel memory</li>
+<li>Freeze the device</li>
+<li>Crash the whole system</li>
+<li>Damage data</li>
+</ul>
+<hr />
+<h2 id="device-hangs">Device hangs</h2>
+<p>The device stops responding.</p>
+<p>The OS may:</p>
+<ul>
+<li>Wait until timeout</li>
+<li>Retry</li>
+<li>Reset it</li>
+<li>Disable it</li>
+<li>Report failure</li>
+</ul>
+<hr />
+<h2 id="buffer-overflow">Buffer overflow</h2>
+<p>More data arrives than the available buffer can hold.</p>
+<p>Possible result:</p>
+<ul>
+<li>Dropped data</li>
+<li>Delayed processing</li>
+<li>Application failure</li>
+</ul>
+<hr />
+<h2 id="buffer-underrun_1">Buffer underrun</h2>
+<p>A device consumes output faster than software supplies it.</p>
+<p>Possible result:</p>
+<ul>
+<li>Audio skipping</li>
+<li>Video stuttering</li>
+<li>Transmission gaps</li>
+</ul>
+<hr />
+<h2 id="interrupt-storm">Interrupt storm</h2>
+<p>A device generates excessive interrupts.</p>
+<p>Possible result:</p>
+<ul>
+<li>High CPU use</li>
+<li>Poor responsiveness</li>
+<li>Reduced application progress</li>
+</ul>
+<hr />
+<h2 id="lost-interrupt-or-completion-event">Lost interrupt or completion event</h2>
+<p>A waiting thread may never be awakened.</p>
+<p>The operation may eventually time out.</p>
+<hr />
+<h2 id="incorrect-dma-setup">Incorrect DMA setup</h2>
+<p>A device may write to the wrong memory.</p>
+<p>Possible consequences:</p>
+<ul>
+<li>Data corruption</li>
+<li>Kernel failure</li>
+<li>Security breach</li>
+</ul>
+<p>Hardware and OS protections are used to reduce this risk.</p>
+<hr />
+<h2 id="device-removed-during-use">Device removed during use</h2>
+<p>Pending operations may fail.</p>
+<p>Data may be lost if cached writes have not completed.</p>
+<hr />
+<h2 id="request-starvation">Request starvation</h2>
+<p>Low-priority I/O requests may wait too long because higher-priority requests continuously arrive.</p>
+<hr />
+<h2 id="excessive-buffering">Excessive buffering</h2>
+<p>Large buffers may:</p>
+<ul>
+<li>Consume memory</li>
+<li>Increase latency</li>
+<li>Hide backpressure</li>
+<li>Delay error detection</li>
+</ul>
+<hr />
+<h2 id="insufficient-buffering">Insufficient buffering</h2>
+<p>Small buffers may:</p>
+<ul>
+<li>Overflow</li>
+<li>Underrun</li>
+<li>Cause frequent interrupts</li>
+<li>Reduce throughput</li>
+</ul>
+<hr />
+<h2 id="slow-consumer">Slow consumer</h2>
+<p>An application cannot process input as quickly as it arrives.</p>
+<p>The OS may:</p>
+<ul>
+<li>Queue data</li>
+<li>Apply backpressure</li>
+<li>Drop data</li>
+<li>Disconnect the source</li>
+<li>Report an error</li>
+</ul>
+<hr />
+<h1 id="10-48-backpressure">10.48 Backpressure</h1>
+<p><strong>Backpressure</strong> is a mechanism that slows or stops a producer when the consumer cannot keep up.</p>
+<div class="highlight"><pre><span></span><code>Producer sends rapidly
+        │
+        ▼
+Buffer nearly full
+        │
+        ▼
+System tells producer to slow down
+</code></pre></div>
+<p>Examples include:</p>
+<ul>
+<li>Network flow control</li>
+<li>Full output queues</li>
+<li>Storage write throttling</li>
+<li>Pipes that block writers</li>
+</ul>
+<p>Backpressure prevents unlimited buffer growth.</p>
+<hr />
+<h1 id="10-49-common-misconceptions">10.49 Common Misconceptions</h1>
+<h2 id="misconception-the-cpu-moves-every-byte-between-devices-and-ram">Misconception: “The CPU moves every byte between devices and RAM”</h2>
+<p>Not necessarily.</p>
+<p>DMA allows controllers to transfer large amounts of data directly between devices and memory after CPU setup.</p>
+<hr />
+<h2 id="misconception-an-interrupt-contains-all-the-device-data">Misconception: “An interrupt contains all the device data”</h2>
+<p>An interrupt commonly signals that an event occurred.</p>
+<p>The data itself may already be in RAM, a controller buffer, or a device queue.</p>
+<hr />
+<h2 id="misconception-a-driver-is-part-of-the-physical-device">Misconception: “A driver is part of the physical device”</h2>
+<p>A driver is software.</p>
+<p>The controller and device are hardware.</p>
+<hr />
+<h2 id="misconception-every-device-has-a-completely-different-application-interface">Misconception: “Every device has a completely different application interface”</h2>
+<p>The OS often provides common abstractions such as:</p>
+<ul>
+<li>Read</li>
+<li>Write</li>
+<li>File descriptors</li>
+<li>Event notifications</li>
+<li>Device handles</li>
+</ul>
+<p>Drivers hide much of the variation.</p>
+<hr />
+<h2 id="misconception-blocking-i-o-freezes-the-whole-computer">Misconception: “Blocking I/O freezes the whole computer”</h2>
+<p>Only the calling thread normally waits.</p>
+<p>Other threads can run.</p>
+<hr />
+<h2 id="misconception-non-blocking-i-o-is-always-faster">Misconception: “Non-blocking I/O is always faster”</h2>
+<p>It can improve concurrency, but it also adds complexity and may waste CPU time if implemented as aggressive polling.</p>
+<hr />
+<h2 id="misconception-asynchronous-i-o-means-the-operation-is-instantaneous">Misconception: “Asynchronous I/O means the operation is instantaneous”</h2>
+<p>It means the application does not have to wait synchronously.</p>
+<p>The device operation still takes time.</p>
+<hr />
+<h2 id="misconception-a-successful-write-means-the-physical-device-has-completed-it">Misconception: “A successful write means the physical device has completed it”</h2>
+<p>The OS or device may have accepted the data into a buffer while physical output remains pending.</p>
+<hr />
+<h2 id="misconception-larger-buffers-are-always-better">Misconception: “Larger buffers are always better”</h2>
+<p>Larger buffers reduce some overflow risks but increase memory use and latency.</p>
+<hr />
+<h2 id="misconception-interrupts-completely-replace-polling">Misconception: “Interrupts completely replace polling”</h2>
+<p>Many high-performance systems combine both.</p>
+<p>Interrupts may signal initial work, after which software polls a queue efficiently.</p>
+<hr />
+<h2 id="misconception-a-process-can-safely-disconnect-a-device-after-closing-one-file">Misconception: “A process can safely disconnect a device after closing one file”</h2>
+<p>Other processes, cached writes, or mounted file systems may still be using the device.</p>
+<hr />
+<h2 id="misconception-devices-operate-entirely-under-kernel-control-at-every-instant">Misconception: “Devices operate entirely under kernel control at every instant”</h2>
+<p>Once configured, many controllers perform substantial work independently and notify the kernel later.</p>
+<hr />
+<h1 id="10-50-real-world-analogy-restaurant-kitchen-orders">10.50 Real-World Analogy: Restaurant Kitchen Orders</h1>
+<p>Imagine a busy restaurant.</p>
+<h2 id="applications">Applications</h2>
+<p>Customers placing orders.</p>
+<h2 id="os-i-o-subsystem">OS I/O subsystem</h2>
+<p>The restaurant’s order-management system.</p>
+<h2 id="driver">Driver</h2>
+<p>A specialist who knows how to operate a particular machine, such as an industrial oven.</p>
+<h2 id="device">Device</h2>
+<p>The oven, mixer, or coffee machine.</p>
+<h2 id="request-queue">Request queue</h2>
+<p>Orders waiting for the machine.</p>
+<h2 id="buffer">Buffer</h2>
+<p>A counter holding prepared ingredients or finished dishes temporarily.</p>
+<h2 id="interrupt">Interrupt</h2>
+<p>A timer or bell indicating that cooking has finished.</p>
+<h2 id="dma">DMA</h2>
+<p>The machine moves food through an automated conveyor while staff perform other work.</p>
+<h2 id="blocking-request">Blocking request</h2>
+<p>A waiter waits at the kitchen until an order is ready.</p>
+<h2 id="asynchronous-request">Asynchronous request</h2>
+<p>The waiter submits the order and is notified later.</p>
+<h2 id="spooling">Spooling</h2>
+<p>Print orders are queued and processed one at a time by a single receipt printer.</p>
+<hr />
+<h1 id="10-51-connection-to-earlier-concepts">10.51 Connection to Earlier Concepts</h1>
+<h2 id="connection-to-hardware-and-the-kernel">Connection to hardware and the kernel</h2>
+<p>The kernel controls access to devices.</p>
+<p>Drivers translate general requests into hardware-specific commands.</p>
+<hr />
+<h2 id="connection-to-user-and-kernel-mode">Connection to user and kernel mode</h2>
+<p>Applications request I/O from user mode.</p>
+<p>The kernel validates the request and interacts with drivers in a privileged environment.</p>
+<hr />
+<h2 id="connection-to-system-calls">Connection to system calls</h2>
+<p>Processes use system calls to:</p>
+<ul>
+<li>Read</li>
+<li>Write</li>
+<li>Configure</li>
+<li>Wait for events</li>
+<li>Open devices</li>
+<li>Close resources</li>
+</ul>
+<hr />
+<h2 id="connection-to-interrupts">Connection to interrupts</h2>
+<p>Devices notify the kernel about:</p>
+<ul>
+<li>Completed operations</li>
+<li>New input</li>
+<li>Errors</li>
+<li>State changes</li>
+</ul>
+<hr />
+<h2 id="connection-to-scheduling">Connection to scheduling</h2>
+<p>A thread waiting for I/O moves:</p>
+<div class="highlight"><pre><span></span><code>RUNNING → WAITING
+</code></pre></div>
+<p>When the device completes:</p>
+<div class="highlight"><pre><span></span><code>WAITING → READY
+</code></pre></div>
+<hr />
+<h2 id="connection-to-context-switching">Connection to context switching</h2>
+<p>The scheduler can run another thread while the device works.</p>
+<p>A completion interrupt may lead to another scheduling decision.</p>
+<hr />
+<h2 id="connection-to-memory">Connection to memory</h2>
+<p>I/O uses memory for:</p>
+<ul>
+<li>Buffers</li>
+<li>Caches</li>
+<li>DMA regions</li>
+<li>Device queues</li>
+<li>Application data</li>
+</ul>
+<p>The OS must protect this memory during transfers.</p>
+<hr />
+<h2 id="connection-to-files">Connection to files</h2>
+<p>File reads and writes eventually become storage-device operations unless the requested data is satisfied from cache.</p>
+<hr />
+<h2 id="connection-to-process-isolation">Connection to process isolation</h2>
+<p>The OS prevents one process from:</p>
+<ul>
+<li>Controlling another process’s device operations</li>
+<li>Reading another process’s input</li>
+<li>Using unauthorized devices</li>
+<li>Corrupting memory through DMA</li>
+</ul>
+<hr />
+<h1 id="10-52-simplified-model-versus-technical-reality">10.52 Simplified Model Versus Technical Reality</h1>
+<h2 id="simplified-mental-model">Simplified mental model</h2>
+<div class="highlight"><pre><span></span><code>Application makes I/O request
+          │
+          ▼
+Kernel validates it
+          │
+          ▼
+Driver controls device
+          │
+          ▼
+Device performs operation
+          │
+          ▼
+Interrupt reports completion
+          │
+          ▼
+Waiting application resumes
+</code></pre></div>
+<p>This is the model to retain.</p>
+<hr />
+<h2 id="more-exact-reality">More exact reality</h2>
+<p>Modern I/O systems may include:</p>
+<ul>
+<li>Several driver layers</li>
+<li>Firmware</li>
+<li>Multiple request queues</li>
+<li>DMA engines</li>
+<li>Dedicated device processors</li>
+<li>Shared memory</li>
+<li>Memory-mapped device control</li>
+<li>Interrupt batching</li>
+<li>Polling</li>
+<li>Virtual devices</li>
+<li>Hypervisor mediation</li>
+<li>User-space drivers</li>
+<li>Remote devices</li>
+<li>Hardware command queues</li>
+<li>Error-recovery services</li>
+</ul>
+<p>Some operations complete entirely from cache.</p>
+<p>Some devices generate many completion events together.</p>
+<p>Some drivers run partly outside the kernel.</p>
+<p>The core principle remains:</p>
+<blockquote>
+<p>The operating system converts application-level I/O requests into safe, scheduled, device-specific operations while allowing the CPU to continue other work.</p>
+</blockquote>
+<hr />
+<h1 id="10-53-core-mental-model">10.53 Core Mental Model</h1>
+<h2 id="general-i-o-path">General I/O path</h2>
+<div class="highlight"><pre><span></span><code>Application
+    │ system call or OS interface
+    ▼
+Kernel I/O subsystem
+    │ validate and queue
+    ▼
+Device driver
+    │ device-specific command
+    ▼
+Controller and device
+    │ perform operation
+    ▼
+Interrupt or completion event
+    │
+    ▼
+Kernel wakes or notifies application
+</code></pre></div>
+<hr />
+<h2 id="blocking-i-o-state-flow">Blocking I/O state flow</h2>
+<div class="highlight"><pre><span></span><code>Thread RUNNING
+      │ requests slow I/O
+      ▼
+Thread WAITING
+      │ device completes
+      ▼
+Thread READY
+      │ scheduler selects it
+      ▼
+Thread RUNNING
+</code></pre></div>
+<hr />
+<h2 id="dma-model">DMA model</h2>
+<div class="highlight"><pre><span></span><code>CPU configures transfer
+        │
+        ▼
+Device controller ↔ RAM
+        │
+        ▼
+Interrupt on completion
+</code></pre></div>
+<hr />
+<h2 id="final-distinctions">Final distinctions</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Essential meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>I/O</strong></td>
+<td>Movement of information between the computer and devices</td>
+</tr>
+<tr>
+<td><strong>Driver</strong></td>
+<td>Software controlling a particular hardware type</td>
+</tr>
+<tr>
+<td><strong>Controller</strong></td>
+<td>Hardware managing device communication</td>
+</tr>
+<tr>
+<td><strong>Interrupt-driven I/O</strong></td>
+<td>Device notifies CPU when attention is needed</td>
+</tr>
+<tr>
+<td><strong>DMA</strong></td>
+<td>Controller transfers data between device and RAM</td>
+</tr>
+<tr>
+<td><strong>Buffer</strong></td>
+<td>Temporary transfer storage</td>
+</tr>
+<tr>
+<td><strong>Cache</strong></td>
+<td>Retained data for faster reuse</td>
+</tr>
+<tr>
+<td><strong>Spooling</strong></td>
+<td>Queuing jobs for a sequential shared device</td>
+</tr>
+<tr>
+<td><strong>Blocking I/O</strong></td>
+<td>Calling thread waits</td>
+</tr>
+<tr>
+<td><strong>Non-blocking I/O</strong></td>
+<td>Request returns if it cannot proceed</td>
+</tr>
+<tr>
+<td><strong>Asynchronous I/O</strong></td>
+<td>Completion is reported later</td>
+</tr>
+<tr>
+<td><strong>Backpressure</strong></td>
+<td>Slows producers when consumers cannot keep up</td>
+</tr>
+</tbody>
+</table></div>
+<p>The next section introduces <strong>concurrency and synchronization</strong>—how multiple threads and processes coordinate when they share data or resources.</p>
+<h1 id="learning-check">Learning Check</h1>
+<p>Do not look for answers yet.</p>
+<h2 id="conceptual-questions">Conceptual questions</h2>
+<ol>
+<li>What are the different roles of a device, hardware controller, and device driver?</li>
+<li>What problem does DMA solve, and what responsibilities still remain with the CPU and kernel?</li>
+<li>What is the difference between blocking, non-blocking, and asynchronous I/O?</li>
+</ol>
+<h2 id="cause-and-effect-questions">Cause-and-effect questions</h2>
+<ol start="4">
+<li>Why can a thread waiting for a storage device stop consuming CPU time without stopping the entire process or system?</li>
+<li>Why can increasing an audio buffer reduce skipping while also increasing latency?</li>
+</ol>
+<h2 id="misconception-question">Misconception question</h2>
+<ol start="6">
+<li>A student says, “When a device raises an interrupt, the interrupt itself carries all the requested data directly into the application.” What is wrong with this explanation?</li>
+</ol>
+<h2 id="scenario-based-question">Scenario-based question</h2>
+<ol start="7">
+<li>A music player reads song data from storage and plays it through speakers while a browser is also running. Explain the roles of system calls, file cache, storage driver, DMA, waiting and ready states, interrupts, audio buffers, audio driver, scheduling, and the CPU.</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Files, Directories, File Descriptors, and File Systems</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+          <a class="pager-card next" href="ch02-11-concurrency-and-synchronization.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Concurrency and Synchronization</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch02-09-files-directories-file-descriptors-and-file-systems.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch02-11-concurrency-and-synchronization.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

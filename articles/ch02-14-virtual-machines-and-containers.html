@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Virtual Machines and Containers | Chapter II: Operating Systems">
+  <title>Virtual Machines and Containers | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch02-14-virtual-machines-and-containers.html" data-article-title="Virtual Machines and Containers" data-chapter-numeral="Chapter II" data-chapter-title="Operating Systems">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter II</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch02-14-virtual-machines-and-containers.html" aria-current="page">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-2">Chapter II: Operating Systems</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="virtual-machines-and-containers">Virtual Machines and Containers</h1>
+<p>Operating systems isolate ordinary processes, but sometimes stronger or more structured separation is needed.</p>
+<p>Examples include:</p>
+<ul>
+<li>Running several operating systems on one computer</li>
+<li>Hosting unrelated customers on one server</li>
+<li>Packaging an application with its dependencies</li>
+<li>Testing software without changing the main system</li>
+<li>Restricting a service’s resource use</li>
+<li>Reproducing the same application environment on many machines</li>
+</ul>
+<p>Two major approaches are:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Core idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Virtual machine</strong></td>
+<td>Provide virtual hardware on which a separate operating system runs</td>
+</tr>
+<tr>
+<td><strong>Container</strong></td>
+<td>Isolate groups of processes that share the host operating-system kernel</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight"><pre><span></span><code>Physical hardware
+        │
+        ├── Virtual machines
+        │   └── Each can run its own guest OS kernel
+        │
+        └── Containers
+            └── Processes share the host kernel
+</code></pre></div>
+<p>The most important distinction is:</p>
+<blockquote>
+<p>A virtual machine contains a separate operating-system kernel.</p>
+<p>A container normally uses the host’s existing kernel.</p>
+</blockquote>
+<hr />
+<h1 id="14-1-why-virtualization-and-containers-exist">14.1 Why Virtualization and Containers Exist</h1>
+<p>A physical computer contains finite resources:</p>
+<ul>
+<li>CPU cores</li>
+<li>RAM</li>
+<li>Storage</li>
+<li>Network devices</li>
+<li>Graphics or accelerator hardware</li>
+</ul>
+<p>Traditionally, one operating system controlled the entire computer.</p>
+<p>However, organizations often want several isolated environments to share the same physical machine.</p>
+<p>Without virtualization, this might require:</p>
+<div class="highlight"><pre><span></span><code>Service A → physical server A
+Service B → physical server B
+Service C → physical server C
+</code></pre></div>
+<p>This can waste resources when each server is lightly used.</p>
+<p>Virtualization allows:</p>
+<div class="highlight"><pre><span></span><code>One physical server
+├── Environment A
+├── Environment B
+└── Environment C
+</code></pre></div>
+<p>Each environment can receive a controlled portion of the machine.</p>
+<hr />
+<h2 id="problems-these-technologies-solve">Problems these technologies solve</h2>
+<p>Virtual machines and containers can help provide:</p>
+<ul>
+<li>Isolation</li>
+<li>Resource limits</li>
+<li>Repeatable environments</li>
+<li>Workload consolidation</li>
+<li>Easier deployment</li>
+<li>Testing environments</li>
+<li>Dependency separation</li>
+<li>Failure containment</li>
+<li>Administrative boundaries</li>
+</ul>
+<p>They solve some of the same problems but at different layers.</p>
+<hr />
+<h1 id="14-2-foundational-layer-model">14.2 Foundational Layer Model</h1>
+<p>Start with the ordinary physical system:</p>
+<div class="highlight"><pre><span></span><code>Applications
+     │
+     ▼
+Operating-system kernel
+     │
+     ▼
+Physical hardware
+</code></pre></div>
+<p>A virtual machine adds a virtualization layer:</p>
+<div class="highlight"><pre><span></span><code>Guest applications
+        │
+        ▼
+Guest OS kernel
+        │
+        ▼
+Virtual hardware
+        │
+        ▼
+Hypervisor
+        │
+        ▼
+Physical hardware
+</code></pre></div>
+<p>A container instead remains above the host kernel:</p>
+<div class="highlight"><pre><span></span><code>Containerized applications
+          │
+          ▼
+Host OS kernel
+          │
+          ▼
+Physical hardware
+</code></pre></div>
+<hr />
+<h1 id="14-3-what-is-a-virtual-machine">14.3 What Is a Virtual Machine?</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>A <strong>virtual machine</strong>, or <strong>VM</strong>, is an isolated computing environment that behaves sufficiently like a computer for an operating system to run inside it.</p>
+<p>The VM may be presented with virtual versions of:</p>
+<ul>
+<li>CPU cores</li>
+<li>RAM</li>
+<li>Storage devices</li>
+<li>Network adapters</li>
+<li>Display hardware</li>
+<li>Firmware</li>
+<li>Interrupt controllers</li>
+<li>Other devices</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Virtual machine
+┌────────────────────────────┐
+│ Guest applications         │
+├────────────────────────────┤
+│ Guest operating system     │
+├────────────────────────────┤
+│ Virtual CPU and devices    │
+└────────────────────────────┘
+</code></pre></div>
+<p>The operating system running inside the VM is called the <strong>guest operating system</strong>.</p>
+<hr />
+<h2 id="why-virtual-machines-exist">Why virtual machines exist</h2>
+<p>A VM allows one physical machine to host several independent operating-system environments.</p>
+<div class="highlight"><pre><span></span><code>Physical server
+├── VM 1
+│   └── Guest OS A
+├── VM 2
+│   └── Guest OS B
+└── VM 3
+    └── Guest OS C
+</code></pre></div>
+<p>The guests may:</p>
+<ul>
+<li>Run different operating systems</li>
+<li>Use different kernel versions</li>
+<li>Have different users</li>
+<li>Use different file systems</li>
+<li>Follow different security policies</li>
+<li>Restart independently</li>
+</ul>
+<hr />
+<h2 id="mental-model-apartments-in-one-building">Mental model: apartments in one building</h2>
+<p>A physical server is like an apartment building.</p>
+<p>Each VM is a separate apartment with its own:</p>
+<ul>
+<li>Rooms</li>
+<li>Locks</li>
+<li>Electrical controls</li>
+<li>Residents</li>
+<li>Internal rules</li>
+</ul>
+<p>The building still has shared physical foundations, electricity, and plumbing.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Apartment building</th>
+<th>Virtualized computer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Building</td>
+<td>Physical machine</td>
+</tr>
+<tr>
+<td>Apartment</td>
+<td>Virtual machine</td>
+</tr>
+<tr>
+<td>Apartment utilities</td>
+<td>Virtual hardware</td>
+</tr>
+<tr>
+<td>Apartment residents</td>
+<td>Guest applications</td>
+</tr>
+<tr>
+<td>Apartment management</td>
+<td>Guest OS</td>
+</tr>
+<tr>
+<td>Building infrastructure manager</td>
+<td>Hypervisor</td>
+</tr>
+</tbody>
+</table></div>
+<p>Residents usually experience their apartment as an independent home even though the building is shared.</p>
+<hr />
+<h1 id="14-4-what-is-a-hypervisor">14.4 What Is a Hypervisor?</h1>
+<h2 id="what-it-is_1">What it is</h2>
+<p>A <strong>hypervisor</strong> is the software layer that creates and manages virtual machines.</p>
+<p>It controls how VMs use physical resources such as:</p>
+<ul>
+<li>CPU</li>
+<li>Memory</li>
+<li>Storage</li>
+<li>Network interfaces</li>
+<li>Interrupts</li>
+<li>Devices</li>
+</ul>
+<div class="highlight"><pre><span></span><code>VM A ─┐
+VM B ─┼──▶ Hypervisor ──▶ Physical hardware
+VM C ─┘
+</code></pre></div>
+<hr />
+<h2 id="what-problem-the-hypervisor-solves">What problem the hypervisor solves</h2>
+<p>Each guest OS behaves as though it controls a computer.</p>
+<p>But several guests cannot safely control the same physical hardware directly.</p>
+<p>The hypervisor must:</p>
+<ul>
+<li>Divide hardware resources</li>
+<li>Prevent one VM from accessing another VM’s memory</li>
+<li>Schedule virtual CPUs</li>
+<li>Present virtual devices</li>
+<li>Handle privileged guest operations</li>
+<li>Maintain isolation</li>
+</ul>
+<hr />
+<h1 id="14-5-hypervisor-types">14.5 Hypervisor Types</h1>
+<p>A common conceptual distinction is between two arrangements.</p>
+<h2 id="type-1-hypervisor-directly-over-hardware">Type 1: Hypervisor directly over hardware</h2>
+<div class="highlight"><pre><span></span><code>Virtual machines
+       │
+       ▼
+Hypervisor
+       │
+       ▼
+Physical hardware
+</code></pre></div>
+<p>The hypervisor acts as the main low-level system controlling the machine.</p>
+<p>This arrangement is common in servers and data centers.</p>
+<hr />
+<h2 id="type-2-hypervisor-hosted-by-another-os">Type 2: Hypervisor hosted by another OS</h2>
+<div class="highlight"><pre><span></span><code>Virtual machines
+       │
+       ▼
+Virtualization application
+       │
+       ▼
+Host operating system
+       │
+       ▼
+Physical hardware
+</code></pre></div>
+<p>The virtualization software runs as an application or system component on a host OS.</p>
+<p>This arrangement is common on personal computers used for testing or development.</p>
+<hr />
+<h2 id="simplified-comparison">Simplified comparison</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type 1</th>
+<th>Type 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hypervisor is close to hardware</td>
+<td>Hypervisor uses a host OS</td>
+</tr>
+<tr>
+<td>Common in servers</td>
+<td>Common on desktops</td>
+</tr>
+<tr>
+<td>Fewer host layers conceptually</td>
+<td>Easier integration with existing desktop</td>
+</tr>
+<tr>
+<td>Designed for workload hosting</td>
+<td>Often designed for user convenience</td>
+</tr>
+</tbody>
+</table></div>
+<p>Real implementations may not fit perfectly into one simple category.</p>
+<hr />
+<h1 id="14-6-host-and-guest">14.6 Host and Guest</h1>
+<h2 id="host">Host</h2>
+<p>The <strong>host</strong> is the physical system or controlling environment providing resources to virtual machines.</p>
+<h2 id="guest">Guest</h2>
+<p>The <strong>guest</strong> is the operating system and software running inside a VM.</p>
+<div class="highlight"><pre><span></span><code>Host system
+└── Virtual machine
+    └── Guest operating system
+        └── Guest applications
+</code></pre></div>
+<p>A host may run several guests.</p>
+<hr />
+<h1 id="14-7-virtual-cpus">14.7 Virtual CPUs</h1>
+<p>A VM receives one or more <strong>virtual CPUs</strong>, often called vCPUs.</p>
+<p>A guest scheduler treats these as processors on which guest threads can run.</p>
+<div class="highlight"><pre><span></span><code>Guest ready threads
+        │
+        ▼
+Guest scheduler
+        │
+        ▼
+Virtual CPUs
+        │
+        ▼
+Hypervisor scheduling
+        │
+        ▼
+Physical CPU cores
+</code></pre></div>
+<p>This creates two scheduling levels:</p>
+<ol>
+<li>The guest OS chooses which guest thread runs on a virtual CPU.</li>
+<li>The hypervisor chooses when that virtual CPU runs on a physical CPU.</li>
+</ol>
+<hr />
+<h2 id="example">Example</h2>
+<p>Suppose a VM has two virtual CPUs.</p>
+<p>The guest may run:</p>
+<div class="highlight"><pre><span></span><code>vCPU 1 → Guest Thread A
+vCPU 2 → Guest Thread B
+</code></pre></div>
+<p>But the hypervisor may need to share four physical cores among many VMs.</p>
+<p>A guest thread can be ready according to the guest scheduler while its virtual CPU is temporarily not scheduled by the hypervisor.</p>
+<hr />
+<h1 id="14-8-virtual-machine-memory">14.8 Virtual-Machine Memory</h1>
+<p>A guest OS believes it manages physical memory.</p>
+<p>However, what the guest considers “physical RAM” is usually another level of managed mapping.</p>
+<div class="highlight"><pre><span></span><code>Guest virtual address
+        │
+        ▼
+Guest page tables
+        │
+        ▼
+Guest physical address
+        │
+        ▼
+Hypervisor-controlled mapping
+        │
+        ▼
+Machine physical RAM
+</code></pre></div>
+<p>There may therefore be two translation stages.</p>
+<hr />
+<h2 id="guest-virtual-address">Guest virtual address</h2>
+<p>Used by an application inside the guest.</p>
+<h2 id="guest-physical-address">Guest physical address</h2>
+<p>The address the guest kernel believes refers to RAM assigned to the VM.</p>
+<h2 id="machine-physical-address">Machine physical address</h2>
+<p>The location in actual host hardware RAM.</p>
+<hr />
+<h2 id="why-this-extra-translation-exists">Why this extra translation exists</h2>
+<p>The guest OS must be able to manage memory normally while the hypervisor still isolates it from other VMs.</p>
+<div class="highlight"><pre><span></span><code>VM A guest physical page 10
+          │
+          ▼
+Machine physical frame 500
+
+VM B guest physical page 10
+          │
+          ▼
+Machine physical frame 900
+</code></pre></div>
+<p>Both guests can believe they own “physical page 10” without accessing the same machine frame.</p>
+<hr />
+<h1 id="14-9-hardware-assistance-for-virtualization">14.9 Hardware Assistance for Virtualization</h1>
+<p>Modern CPUs commonly include features designed to support virtualization.</p>
+<p>These features help the hypervisor:</p>
+<ul>
+<li>Run guest code efficiently</li>
+<li>Detect privileged guest operations</li>
+<li>Maintain additional memory translations</li>
+<li>Control interrupts</li>
+<li>Isolate virtual machines</li>
+</ul>
+<hr />
+<h2 id="why-hardware-assistance-matters">Why hardware assistance matters</h2>
+<p>Without hardware support, the hypervisor may need more complicated techniques to safely run guest kernels.</p>
+<p>Hardware virtualization allows much guest code to execute directly on the physical CPU while preserving control.</p>
+<div class="highlight"><pre><span></span><code>Ordinary guest instruction
+          │
+          ▼
+Runs efficiently on CPU
+
+Sensitive guest operation
+          │
+          ▼
+Hardware transfers control
+to hypervisor
+</code></pre></div>
+<p>The guest does not receive unrestricted control of the real machine.</p>
+<hr />
+<h1 id="14-10-privileged-instructions-inside-a-vm">14.10 Privileged Instructions Inside a VM</h1>
+<p>A guest kernel expects to execute privileged operations.</p>
+<p>For example, it may try to:</p>
+<ul>
+<li>Change memory mappings</li>
+<li>Configure interrupt handling</li>
+<li>Control a device</li>
+<li>Modify processor state</li>
+</ul>
+<p>On a physical system, these operations affect real hardware.</p>
+<p>Inside a VM, the hypervisor must ensure they affect only the virtual machine.</p>
+<div class="highlight"><pre><span></span><code>Guest kernel requests privileged operation
+              │
+              ▼
+Virtualization hardware or hypervisor
+              │
+              ▼
+Apply safe virtual effect
+</code></pre></div>
+<p>The guest believes it changed its machine state, while the hypervisor maintains the real boundary.</p>
+<hr />
+<h1 id="14-11-virtual-devices">14.11 Virtual Devices</h1>
+<p>A VM may be presented with virtual devices such as:</p>
+<ul>
+<li>Virtual disk</li>
+<li>Virtual network adapter</li>
+<li>Virtual display</li>
+<li>Virtual keyboard</li>
+<li>Virtual USB controller</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Guest application
+       │
+       ▼
+Guest device driver
+       │
+       ▼
+Virtual device
+       │
+       ▼
+Hypervisor or host I/O system
+       │
+       ▼
+Physical device
+</code></pre></div>
+<p>The guest OS uses drivers for the virtual hardware just as it would use drivers for physical hardware.</p>
+<hr />
+<h2 id="device-emulation">Device emulation</h2>
+<p>The hypervisor can imitate the behavior of a known physical device.</p>
+<h3 id="benefit">Benefit</h3>
+<p>An existing guest driver may work without modification.</p>
+<h3 id="cost">Cost</h3>
+<p>Imitating detailed hardware behavior may add overhead.</p>
+<hr />
+<h2 id="paravirtualized-device">Paravirtualized device</h2>
+<p>A virtual device may be designed specifically for efficient communication between the guest and hypervisor.</p>
+<p>The guest uses a virtualization-aware driver.</p>
+<div class="highlight"><pre><span></span><code>Guest OS
+   │ efficient virtual-device protocol
+   ▼
+Hypervisor
+</code></pre></div>
+<p>This can reduce the overhead of imitating older physical hardware.</p>
+<hr />
+<h2 id="direct-device-assignment">Direct device assignment</h2>
+<p>In some configurations, a physical device or part of one may be assigned more directly to a VM.</p>
+<h3 id="benefit_1">Benefit</h3>
+<p>Potentially high performance.</p>
+<h3 id="costs">Costs</h3>
+<ul>
+<li>More complex isolation</li>
+<li>Reduced sharing</li>
+<li>Hardware requirements</li>
+<li>More difficult migration</li>
+</ul>
+<hr />
+<h1 id="14-12-virtual-disks">14.12 Virtual Disks</h1>
+<p>A guest OS may see a virtual disk:</p>
+<div class="highlight"><pre><span></span><code>Guest sees:
+Virtual disk with blocks 0–N
+</code></pre></div>
+<p>The host may store that virtual disk as:</p>
+<ul>
+<li>A large host file</li>
+<li>A logical storage volume</li>
+<li>A network-backed volume</li>
+<li>A dedicated physical device</li>
+<li>A snapshot-based storage object</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Guest file
+    │
+    ▼
+Guest file system
+    │
+    ▼
+Virtual disk blocks
+    │
+    ▼
+Hypervisor storage layer
+    │
+    ▼
+Host file, volume, or device
+</code></pre></div>
+<p>This adds another storage-management layer.</p>
+<hr />
+<h1 id="14-13-step-by-step-starting-a-virtual-machine">14.13 Step-by-Step: Starting a Virtual Machine</h1>
+<p>Suppose a user starts a VM.</p>
+<h2 id="stage-1-vm-configuration-is-selected">Stage 1: VM configuration is selected</h2>
+<p>The configuration may describe:</p>
+<ul>
+<li>Number of virtual CPUs</li>
+<li>Amount of memory</li>
+<li>Virtual disks</li>
+<li>Network interfaces</li>
+<li>Firmware settings</li>
+<li>Attached devices</li>
+</ul>
+<p><strong>Component:</strong> Management application or service</p>
+<hr />
+<h2 id="stage-2-hypervisor-allocates-vm-resources">Stage 2: Hypervisor allocates VM resources</h2>
+<p>The hypervisor prepares:</p>
+<ul>
+<li>VM identity</li>
+<li>Virtual CPU state</li>
+<li>Memory mappings</li>
+<li>Virtual devices</li>
+<li>Security boundaries</li>
+<li>Scheduling information</li>
+</ul>
+<hr />
+<h2 id="stage-3-virtual-firmware-begins">Stage 3: Virtual firmware begins</h2>
+<p>The VM starts as though a computer has powered on.</p>
+<p>Virtual firmware performs initial setup and selects a boot device.</p>
+<hr />
+<h2 id="stage-4-guest-bootloader-starts">Stage 4: Guest bootloader starts</h2>
+<p>The bootloader reads the guest operating-system kernel from the virtual disk.</p>
+<hr />
+<h2 id="stage-5-guest-kernel-initializes">Stage 5: Guest kernel initializes</h2>
+<p>The guest kernel:</p>
+<ul>
+<li>Configures its virtual CPUs</li>
+<li>Sets up guest page tables</li>
+<li>Detects virtual devices</li>
+<li>Loads guest drivers</li>
+<li>Initializes its file systems</li>
+<li>Starts system services</li>
+</ul>
+<hr />
+<h2 id="stage-6-guest-user-environment-starts">Stage 6: Guest user environment starts</h2>
+<p>The guest may show:</p>
+<ul>
+<li>Login screen</li>
+<li>Command interface</li>
+<li>Desktop</li>
+<li>Server services</li>
+</ul>
+<hr />
+<h2 id="stage-7-guest-applications-run">Stage 7: Guest applications run</h2>
+<p>Applications make system calls to the guest kernel.</p>
+<p>The guest kernel controls the guest environment, while the hypervisor controls the underlying physical resources.</p>
+<hr />
+<h2 id="full-flow">Full flow</h2>
+<div class="highlight"><pre><span></span><code>Start VM request
+      │
+      ▼
+Hypervisor creates virtual hardware
+      │
+      ▼
+Virtual firmware starts
+      │
+      ▼
+Guest bootloader loads guest kernel
+      │
+      ▼
+Guest kernel initializes
+      │
+      ▼
+Guest services and applications start
+</code></pre></div>
+<p>A VM therefore performs an operating-system boot process.</p>
+<hr />
+<h1 id="14-14-step-by-step-a-file-read-inside-a-vm">14.14 Step-by-Step: A File Read Inside a VM</h1>
+<p>Suppose an application inside a guest reads a file.</p>
+<h2 id="stage-1-guest-application-makes-a-system-call">Stage 1: Guest application makes a system call</h2>
+<p>The system call enters the <strong>guest kernel</strong>.</p>
+<div class="highlight"><pre><span></span><code>Guest application
+        │
+        ▼
+Guest kernel
+</code></pre></div>
+<p>It does not directly enter the host kernel’s ordinary application system-call interface.</p>
+<hr />
+<h2 id="stage-2-guest-kernel-resolves-the-guest-file">Stage 2: Guest kernel resolves the guest file</h2>
+<p>The guest file system checks:</p>
+<ul>
+<li>Guest pathname</li>
+<li>Guest permissions</li>
+<li>Guest descriptor</li>
+<li>Guest file-system metadata</li>
+</ul>
+<hr />
+<h2 id="stage-3-guest-kernel-requests-virtual-disk-data">Stage 3: Guest kernel requests virtual-disk data</h2>
+<p>The guest storage driver sends a request to the virtual storage device.</p>
+<hr />
+<h2 id="stage-4-hypervisor-or-host-receives-the-virtual-i-o-request">Stage 4: Hypervisor or host receives the virtual I/O request</h2>
+<p>The virtualization layer translates it into access to:</p>
+<ul>
+<li>A host file</li>
+<li>A host volume</li>
+<li>A physical disk</li>
+<li>Network storage</li>
+</ul>
+<hr />
+<h2 id="stage-5-host-storage-stack-performs-physical-i-o">Stage 5: Host storage stack performs physical I/O</h2>
+<p>The host kernel or hypervisor uses:</p>
+<ul>
+<li>Physical storage driver</li>
+<li>DMA</li>
+<li>Interrupts</li>
+<li>Device queues</li>
+</ul>
+<hr />
+<h2 id="stage-6-completion-travels-back-upward">Stage 6: Completion travels back upward</h2>
+<div class="highlight"><pre><span></span><code>Physical storage completion
+          │
+          ▼
+Host or hypervisor
+          │
+          ▼
+Virtual storage device completion
+          │
+          ▼
+Guest interrupt
+          │
+          ▼
+Guest kernel
+</code></pre></div>
+<hr />
+<h2 id="stage-7-guest-thread-becomes-ready">Stage 7: Guest thread becomes ready</h2>
+<p>The guest scheduler eventually resumes the application thread.</p>
+<hr />
+<h2 id="stage-8-guest-system-call-returns">Stage 8: Guest system call returns</h2>
+<p>The application receives the file data.</p>
+<hr />
+<h2 id="layered-flow">Layered flow</h2>
+<div class="highlight"><pre><span></span><code>Guest application
+      │ system call
+      ▼
+Guest kernel and guest file system
+      │ virtual-device request
+      ▼
+Hypervisor or host virtualization layer
+      │ physical I/O request
+      ▼
+Host driver and physical storage
+</code></pre></div>
+<p>Each layer sees a different abstraction.</p>
+<hr />
+<h1 id="14-15-virtual-machine-isolation">14.15 Virtual-Machine Isolation</h1>
+<p>A VM provides an isolation boundary around:</p>
+<ul>
+<li>Guest memory</li>
+<li>Guest virtual CPUs</li>
+<li>Guest devices</li>
+<li>Guest operating-system state</li>
+<li>Guest processes</li>
+<li>Guest users</li>
+</ul>
+<div class="highlight"><pre><span></span><code>VM A                         VM B
+┌────────────────────┐      ┌────────────────────┐
+│ Guest applications │      │ Guest applications │
+│ Guest kernel       │      │ Guest kernel       │
+│ Guest memory       │      │ Guest memory       │
+└────────────────────┘      └────────────────────┘
+          │                         │
+          └────── Hypervisor ───────┘
+</code></pre></div>
+<p>One guest should not be able to access another guest’s memory or devices without an explicitly configured channel.</p>
+<hr />
+<h2 id="why-this-can-be-stronger-than-ordinary-process-isolation">Why this can be stronger than ordinary process isolation</h2>
+<p>A compromised application inside a VM may compromise its guest kernel.</p>
+<p>Even then, the attacker must cross the hypervisor boundary to control the host or another VM.</p>
+<div class="highlight"><pre><span></span><code>Application compromise
+        │
+        ▼
+Guest OS compromise
+        │
+        ✕ hypervisor boundary
+        ▼
+Host system
+</code></pre></div>
+<p>The hypervisor boundary provides an additional layer.</p>
+<p>It is not impossible to break, but it is a separate security boundary.</p>
+<hr />
+<h1 id="14-16-vm-snapshots">14.16 VM Snapshots</h1>
+<p>A <strong>snapshot</strong> records enough VM state to return to an earlier condition.</p>
+<p>It may include:</p>
+<ul>
+<li>Virtual-disk state</li>
+<li>Memory state</li>
+<li>Virtual CPU state</li>
+<li>Device state</li>
+<li>Configuration</li>
+</ul>
+<div class="highlight"><pre><span></span><code>VM state at time A
+       │ snapshot
+       ▼
+VM changes over time
+       │ restore
+       ▼
+Return toward state A
+</code></pre></div>
+<hr />
+<h2 id="why-snapshots-exist">Why snapshots exist</h2>
+<p>They are useful for:</p>
+<ul>
+<li>Testing</li>
+<li>Recovery</li>
+<li>Temporary experiments</li>
+<li>Software updates</li>
+<li>Reproducible environments</li>
+</ul>
+<hr />
+<h2 id="snapshot-limitations">Snapshot limitations</h2>
+<p>Snapshots are not automatically complete backups.</p>
+<p>Potential issues include:</p>
+<ul>
+<li>External services continue changing.</li>
+<li>Network peers do not return to an earlier state.</li>
+<li>Separate storage may not be included.</li>
+<li>Application consistency may require preparation.</li>
+<li>Snapshot chains consume storage.</li>
+</ul>
+<p>Restoring a VM does not reverse actions already sent outside it.</p>
+<hr />
+<h1 id="14-17-live-migration">14.17 Live Migration</h1>
+<p>Some virtualization systems can move a running VM from one physical host to another.</p>
+<p>Conceptually:</p>
+<ol>
+<li>Prepare VM on destination.</li>
+<li>Copy memory and device state.</li>
+<li>Track pages modified during copying.</li>
+<li>Briefly pause the VM.</li>
+<li>Transfer final state.</li>
+<li>Resume on destination.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Physical Host A              Physical Host B
+      VM ───── state transfer ─────▶ VM
+</code></pre></div>
+<p>This can support:</p>
+<ul>
+<li>Hardware maintenance</li>
+<li>Load balancing</li>
+<li>Failure prevention</li>
+<li>Data-center management</li>
+</ul>
+<p>Exact capabilities depend on shared storage, networking, hardware compatibility, and the hypervisor.</p>
+<hr />
+<h1 id="14-18-what-is-a-container">14.18 What Is a Container?</h1>
+<h2 id="what-it-is_2">What it is</h2>
+<p>A <strong>container</strong> is an isolated group of processes that runs using the host operating-system kernel.</p>
+<p>A container commonly receives a restricted view of:</p>
+<ul>
+<li>Processes</li>
+<li>File systems</li>
+<li>Network interfaces</li>
+<li>Hostnames</li>
+<li>Users</li>
+<li>Devices</li>
+<li>Resource limits</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Container
+┌───────────────────────────┐
+│ Application processes     │
+│ Libraries and files       │
+│ Restricted resource view  │
+└───────────────────────────┘
+             │
+             ▼
+      Host OS kernel
+</code></pre></div>
+<p>A container is not usually a complete virtual computer.</p>
+<p>It is an OS-level process-isolation environment.</p>
+<hr />
+<h1 id="14-19-a-container-is-not-simply-one-process">14.19 A Container Is Not Simply One Process</h1>
+<p>A container may contain:</p>
+<ul>
+<li>One application process</li>
+<li>Several worker processes</li>
+<li>Supporting services</li>
+<li>Helper processes</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Container
+├── Main service process
+├── Worker process A
+├── Worker process B
+└── Logging helper
+</code></pre></div>
+<p>The host kernel still manages these as host processes, but it presents them with container-specific views and restrictions.</p>
+<hr />
+<h1 id="14-20-container-mental-model-secured-work-areas">14.20 Container Mental Model: Secured Work Areas</h1>
+<p>Imagine one large factory floor managed by one central authority.</p>
+<p>Different teams receive fenced work areas.</p>
+<p>Each area may have:</p>
+<ul>
+<li>Its own tool collection</li>
+<li>Its own visible worker list</li>
+<li>Its own storage shelves</li>
+<li>Its own network address</li>
+<li>A resource quota</li>
+</ul>
+<div class="highlight"><pre><span></span><code>One factory
+├── Fenced area A
+├── Fenced area B
+└── Fenced area C
+</code></pre></div>
+<p>The teams share:</p>
+<ul>
+<li>The building</li>
+<li>Central safety systems</li>
+<li>Core utilities</li>
+<li>Factory management</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Factory</th>
+<th>Container system</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Central management</td>
+<td>Host kernel</td>
+</tr>
+<tr>
+<td>Fenced work area</td>
+<td>Container</td>
+</tr>
+<tr>
+<td>Workers</td>
+<td>Container processes</td>
+</tr>
+<tr>
+<td>Assigned shelves</td>
+<td>Container file-system view</td>
+</tr>
+<tr>
+<td>Resource quota</td>
+<td>CPU and memory limits</td>
+</tr>
+<tr>
+<td>Shared building failure</td>
+<td>Shared-kernel vulnerability</td>
+</tr>
+</tbody>
+</table></div>
+<p>Unlike separate apartments with separate internal management systems, containers share one central system.</p>
+<hr />
+<h1 id="14-21-the-shared-kernel-model">14.21 The Shared-Kernel Model</h1>
+<p>Consider two containers:</p>
+<div class="highlight"><pre><span></span><code>Container A               Container B
+┌────────────────┐        ┌────────────────┐
+│ Application A  │        │ Application B  │
+│ Libraries A    │        │ Libraries B    │
+└────────────────┘        └────────────────┘
+          │                       │
+          └────── Host kernel ────┘
+                       │
+                       ▼
+                  Physical hardware
+</code></pre></div>
+<p>When Application A makes a system call, it enters the host kernel.</p>
+<p>When Application B makes a system call, it enters the same host kernel.</p>
+<p>The kernel uses isolation rules to give each process a different view.</p>
+<hr />
+<h1 id="14-22-container-isolation-mechanisms">14.22 Container Isolation Mechanisms</h1>
+<p>Different operating systems use different mechanisms, but the main concepts include:</p>
+<ul>
+<li>Namespaces or isolated resource views</li>
+<li>Resource-control groups</li>
+<li>File-system isolation</li>
+<li>User and permission mapping</li>
+<li>Capability restrictions</li>
+<li>System-call filtering</li>
+<li>Security labels</li>
+<li>Network isolation</li>
+</ul>
+<p>The exact names differ, but the goals are stable.</p>
+<hr />
+<h1 id="14-23-isolated-namespaces">14.23 Isolated Namespaces</h1>
+<p>A <strong>namespace</strong> in this context is an isolated view of a class of operating-system resources.</p>
+<p>Examples may include separate views of:</p>
+<ul>
+<li>Process identifiers</li>
+<li>File-system mount points</li>
+<li>Network interfaces</li>
+<li>Hostnames</li>
+<li>Inter-process communication objects</li>
+<li>User identities</li>
+</ul>
+<hr />
+<h2 id="process-view-example">Process view example</h2>
+<p>Inside Container A:</p>
+<div class="highlight"><pre><span></span><code>Process 1 → Main application
+Process 2 → Worker
+</code></pre></div>
+<p>On the host, those same processes may have different identifiers:</p>
+<div class="highlight"><pre><span></span><code>Host process 7421 → Container A process 1
+Host process 7440 → Container A process 2
+</code></pre></div>
+<p>The container sees its own process namespace.</p>
+<hr />
+<h2 id="why-isolated-views-matter">Why isolated views matter</h2>
+<p>Without them, containerized processes could easily inspect and interfere with unrelated host or container resources.</p>
+<p>Namespaces make the environment appear more self-contained.</p>
+<hr />
+<h1 id="14-24-resource-controls">14.24 Resource Controls</h1>
+<p>Containers commonly use resource controls to limit consumption.</p>
+<p>Possible limits include:</p>
+<ul>
+<li>CPU time</li>
+<li>Memory</li>
+<li>Number of processes</li>
+<li>Storage I/O</li>
+<li>Network bandwidth</li>
+<li>Device access</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Container A:
+CPU limit    → 2 cores worth
+Memory limit → 2 GB
+
+Container B:
+CPU limit    → 1 core worth
+Memory limit → 512 MB
+</code></pre></div>
+<hr />
+<h2 id="why-limits-matter">Why limits matter</h2>
+<p>Isolation of names does not prevent resource exhaustion.</p>
+<p>Without limits, one container could consume nearly all host memory or CPU capacity.</p>
+<p>Resource controls protect availability among workloads.</p>
+<hr />
+<h1 id="14-25-container-file-systems">14.25 Container File Systems</h1>
+<p>A container commonly receives its own apparent root file-system view.</p>
+<p>Inside the container:</p>
+<div class="highlight"><pre><span></span><code>/
+├── application
+├── libraries
+├── configuration
+└── temporary data
+</code></pre></div>
+<p>This does not necessarily represent a separate physical disk.</p>
+<p>The container file system may be assembled from:</p>
+<ul>
+<li>Read-only image layers</li>
+<li>A writable container layer</li>
+<li>Host directories</li>
+<li>Persistent volumes</li>
+<li>Temporary memory-backed storage</li>
+</ul>
+<hr />
+<h1 id="14-26-container-images">14.26 Container Images</h1>
+<p>A <strong>container image</strong> is a packaged file-system and metadata template used to create containers.</p>
+<p>It may contain:</p>
+<ul>
+<li>Application executable</li>
+<li>Libraries</li>
+<li>Runtime</li>
+<li>Configuration defaults</li>
+<li>File-system layers</li>
+<li>Startup command</li>
+<li>Metadata</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Container image
+├── Base file-system layer
+├── Runtime layer
+├── Application layer
+└── Configuration metadata
+</code></pre></div>
+<p>The image is not the running container.</p>
+<hr />
+<h2 id="image-versus-container">Image versus container</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Container</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stored template</td>
+<td>Running environment</td>
+</tr>
+<tr>
+<td>Mostly read-only</td>
+<td>Has active processes and writable state</td>
+</tr>
+<tr>
+<td>Can create many instances</td>
+<td>One particular runtime instance</td>
+</tr>
+<tr>
+<td>Comparable to a program package</td>
+<td>Comparable to a running process group</td>
+</tr>
+</tbody>
+</table></div>
+<p>This resembles:</p>
+<div class="highlight"><pre><span></span><code>Program → Process
+Image   → Container
+</code></pre></div>
+<p>The comparison is useful but not exact.</p>
+<hr />
+<h1 id="14-27-layered-images">14.27 Layered Images</h1>
+<p>Container images often use layers.</p>
+<div class="highlight"><pre><span></span><code>Application files
+──────────────────
+Language runtime
+──────────────────
+System libraries
+──────────────────
+Base file-system
+</code></pre></div>
+<p>Several images can share unchanged layers on the host.</p>
+<p>This reduces storage use and transfer time.</p>
+<hr />
+<h2 id="writable-container-layer">Writable container layer</h2>
+<p>When a container modifies its image-based file system, the changes may go into a private writable layer.</p>
+<div class="highlight"><pre><span></span><code>Container writable changes
+──────────────────────────
+Read-only application layer
+──────────────────────────
+Read-only runtime layer
+──────────────────────────
+Read-only base layer
+</code></pre></div>
+<p>The original image remains unchanged.</p>
+<hr />
+<h1 id="14-28-persistent-volumes">14.28 Persistent Volumes</h1>
+<p>Container writable layers are often treated as temporary.</p>
+<p>Important data may instead be stored in a <strong>persistent volume</strong>.</p>
+<div class="highlight"><pre><span></span><code>Container process
+      │
+      ▼
+Mounted persistent volume
+      │
+      ▼
+Host or network storage
+</code></pre></div>
+<p>A replacement container can attach the same volume.</p>
+<hr />
+<h2 id="why-volumes-exist">Why volumes exist</h2>
+<p>Containers are often created and destroyed frequently.</p>
+<p>Application state that must survive should not depend solely on the life of one container instance.</p>
+<p>Examples:</p>
+<ul>
+<li>Database data</li>
+<li>Uploaded files</li>
+<li>Long-term logs</li>
+<li>User documents</li>
+</ul>
+<hr />
+<h1 id="14-29-step-by-step-starting-a-container">14.29 Step-by-Step: Starting a Container</h1>
+<p>Suppose a container runtime starts an application image.</p>
+<h2 id="stage-1-image-and-configuration-are-selected">Stage 1: Image and configuration are selected</h2>
+<p>Configuration may include:</p>
+<ul>
+<li>Image</li>
+<li>Startup command</li>
+<li>Environment settings</li>
+<li>CPU and memory limits</li>
+<li>Network configuration</li>
+<li>Mounted volumes</li>
+<li>Device access</li>
+<li>Security restrictions</li>
+</ul>
+<hr />
+<h2 id="stage-2-runtime-asks-the-host-kernel-for-isolation">Stage 2: Runtime asks the host kernel for isolation</h2>
+<p>The runtime creates or configures:</p>
+<ul>
+<li>Process namespace</li>
+<li>File-system view</li>
+<li>Network namespace</li>
+<li>Resource controls</li>
+<li>Credentials</li>
+<li>Security policy</li>
+</ul>
+<hr />
+<h2 id="stage-3-container-file-system-is-prepared">Stage 3: Container file system is prepared</h2>
+<p>The runtime combines:</p>
+<ul>
+<li>Image layers</li>
+<li>Writable layer</li>
+<li>Mounted volumes</li>
+</ul>
+<hr />
+<h2 id="stage-4-container-s-initial-process-is-created">Stage 4: Container’s initial process is created</h2>
+<p>The kernel creates an ordinary host process with the configured restrictions.</p>
+<p>There is normally no separate guest-kernel boot.</p>
+<hr />
+<h2 id="stage-5-application-begins-executing">Stage 5: Application begins executing</h2>
+<p>The application uses the host kernel for:</p>
+<ul>
+<li>System calls</li>
+<li>Scheduling</li>
+<li>Memory management</li>
+<li>File access</li>
+<li>Networking</li>
+<li>Device access</li>
+</ul>
+<hr />
+<h2 id="full-flow_1">Full flow</h2>
+<div class="highlight"><pre><span></span><code>Start container request
+          │
+          ▼
+Prepare image file system
+          │
+          ▼
+Configure isolated resource views
+          │
+          ▼
+Apply resource and security limits
+          │
+          ▼
+Create initial host process
+          │
+          ▼
+Application begins
+</code></pre></div>
+<p>Because no guest OS is booted, container startup can be relatively fast.</p>
+<hr />
+<h1 id="14-30-step-by-step-a-file-read-inside-a-container">14.30 Step-by-Step: A File Read Inside a Container</h1>
+<p>Suppose an application in a container reads:</p>
+<div class="highlight"><pre><span></span><code>/config/settings.txt
+</code></pre></div>
+<h2 id="stage-1-application-makes-a-system-call">Stage 1: Application makes a system call</h2>
+<p>The system call enters the <strong>host kernel</strong>.</p>
+<div class="highlight"><pre><span></span><code>Container process
+       │ system call
+       ▼
+Host kernel
+</code></pre></div>
+<hr />
+<h2 id="stage-2-kernel-interprets-the-process-s-file-system-view">Stage 2: Kernel interprets the process’s file-system view</h2>
+<p>The path <code>/config/settings.txt</code> is resolved within the container’s configured mount namespace or equivalent file-system view.</p>
+<hr />
+<h2 id="stage-3-kernel-applies-permissions">Stage 3: Kernel applies permissions</h2>
+<p>Checks may include:</p>
+<ul>
+<li>Process credentials</li>
+<li>Container user mapping</li>
+<li>File permissions</li>
+<li>Security labels</li>
+<li>Read-only mount restrictions</li>
+<li>Sandbox rules</li>
+</ul>
+<hr />
+<h2 id="stage-4-file-is-found-in-a-layer-or-volume">Stage 4: File is found in a layer or volume</h2>
+<p>The data might come from:</p>
+<ul>
+<li>Image layer</li>
+<li>Writable container layer</li>
+<li>Host-mounted directory</li>
+<li>Persistent volume</li>
+<li>Network storage</li>
+</ul>
+<hr />
+<h2 id="stage-5-host-file-system-and-device-stack-perform-i-o">Stage 5: Host file system and device stack perform I/O</h2>
+<p>The same host kernel handles:</p>
+<ul>
+<li>Page cache</li>
+<li>Storage driver</li>
+<li>DMA</li>
+<li>Interrupts</li>
+<li>Thread waiting and wake-up</li>
+</ul>
+<hr />
+<h2 id="stage-6-data-returns-to-the-container-process">Stage 6: Data returns to the container process</h2>
+<p>From the application’s perspective, it performed an ordinary file read.</p>
+<p>The isolation came from the host kernel’s configured view and policy.</p>
+<hr />
+<h1 id="14-31-containers-and-process-identifiers">14.31 Containers and Process Identifiers</h1>
+<p>A containerized process can have more than one visible identifier.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Inside container:
+PID 1
+
+On host:
+PID 8304
+</code></pre></div>
+<p>The container’s PID namespace presents a private numbering system.</p>
+<p>The host still tracks the underlying process globally.</p>
+<hr />
+<h2 id="why-a-container-has-a-process-1">Why a container has a process 1</h2>
+<p>The first process in a container often receives a special container-local PID.</p>
+<p>It may be responsible for:</p>
+<ul>
+<li>Starting child processes</li>
+<li>Handling termination signals</li>
+<li>Collecting child exit information</li>
+<li>Coordinating shutdown</li>
+</ul>
+<p>It is still managed by the host kernel.</p>
+<hr />
+<h1 id="14-32-containers-and-users">14.32 Containers and Users</h1>
+<p>A process may appear to run as an administrator-like user inside a container.</p>
+<p>That does not necessarily mean it has unrestricted authority on the host.</p>
+<p>A user namespace or similar mapping may translate:</p>
+<div class="highlight"><pre><span></span><code>Container user 0
+        │
+        ▼
+Unprivileged host identity
+</code></pre></div>
+<p>However, this protection depends on configuration and platform support.</p>
+<hr />
+<h2 id="privileged-containers">Privileged containers</h2>
+<p>A container can be given broad host authority.</p>
+<p>A highly privileged container may receive:</p>
+<ul>
+<li>Extensive device access</li>
+<li>Powerful kernel capabilities</li>
+<li>Host file-system mounts</li>
+<li>Host networking</li>
+<li>Ability to change sensitive kernel settings</li>
+</ul>
+<p>At that point, the container boundary may provide little security protection.</p>
+<hr />
+<h1 id="14-33-system-call-filtering">14.33 System-Call Filtering</h1>
+<p>Because container processes share the host kernel, restricting unnecessary system calls can reduce attack surface.</p>
+<div class="highlight"><pre><span></span><code>Container process makes system call
+              │
+              ▼
+Filtering policy
+        ┌─────┴─────┐
+        │           │
+     Allowed      Blocked
+</code></pre></div>
+<p>For example, an application that never needs to configure kernel modules should not be permitted to request such operations.</p>
+<p>Filtering is one layer of defense.</p>
+<hr />
+<h1 id="14-34-container-networking">14.34 Container Networking</h1>
+<p>A container may receive:</p>
+<ul>
+<li>Its own virtual network interface</li>
+<li>Its own network address</li>
+<li>Its own routing view</li>
+<li>Selected exposed ports</li>
+<li>Firewall rules</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Container process
+       │
+       ▼
+Virtual network interface
+       │
+       ▼
+Host networking
+       │
+       ▼
+Physical network adapter
+</code></pre></div>
+<p>The host kernel still handles the physical network device.</p>
+<hr />
+<h2 id="port-mapping">Port mapping</h2>
+<p>A host network port may be directed to a container service.</p>
+<div class="highlight"><pre><span></span><code>Host port 8080
+      │
+      ▼
+Container port 80
+      │
+      ▼
+Web service
+</code></pre></div>
+<p>This creates controlled external access.</p>
+<hr />
+<h1 id="14-35-container-scheduling">14.35 Container Scheduling</h1>
+<p>Container processes are ordinary schedulable host threads.</p>
+<div class="highlight"><pre><span></span><code>Container A threads ─┐
+Container B threads ─┼──▶ Host scheduler ──▶ CPU cores
+Host processes ──────┘
+</code></pre></div>
+<p>The host scheduler may apply:</p>
+<ul>
+<li>CPU quotas</li>
+<li>Priorities</li>
+<li>Affinity</li>
+<li>Weighting</li>
+<li>Core restrictions</li>
+</ul>
+<p>There is normally no separate container kernel scheduler.</p>
+<hr />
+<h1 id="14-36-container-memory">14.36 Container Memory</h1>
+<p>Container memory is managed by the host kernel.</p>
+<div class="highlight"><pre><span></span><code>Container process virtual address
+             │
+             ▼
+Host-managed page tables
+             │
+             ▼
+Physical RAM
+</code></pre></div>
+<p>Resource controls can track or restrict how much memory a container’s process group uses.</p>
+<hr />
+<h2 id="memory-limit-behavior">Memory-limit behavior</h2>
+<p>When a container exceeds its memory limit, possible outcomes include:</p>
+<ul>
+<li>Allocation failure</li>
+<li>Reclaim pressure</li>
+<li>Process termination</li>
+<li>Container workload failure</li>
+</ul>
+<p>The precise policy depends on the host and runtime.</p>
+<hr />
+<h1 id="14-37-containers-are-not-hardware-emulation">14.37 Containers Are Not Hardware Emulation</h1>
+<p>A container does not ordinarily pretend to provide a different CPU or a complete virtual motherboard.</p>
+<p>Its applications execute as host processes.</p>
+<p>This means container compatibility depends on:</p>
+<ul>
+<li>Host kernel interface</li>
+<li>CPU architecture</li>
+<li>Required system calls</li>
+<li>Available kernel features</li>
+</ul>
+<p>A container image built for a different CPU architecture may require emulation or translation.</p>
+<hr />
+<h1 id="14-38-virtualization-versus-emulation">14.38 Virtualization Versus Emulation</h1>
+<p>These concepts are related but distinct.</p>
+<h2 id="virtualization">Virtualization</h2>
+<p>Allows software designed for the underlying CPU architecture to run with controlled virtual hardware.</p>
+<p>Much code may execute directly on the physical CPU.</p>
+<h2 id="emulation">Emulation</h2>
+<p>Imitates another hardware architecture or device through software.</p>
+<div class="highlight"><pre><span></span><code>Guest instruction for Architecture A
+            │
+            ▼
+Emulator translates behavior
+            │
+            ▼
+Host Architecture B executes equivalent work
+</code></pre></div>
+<hr />
+<h2 id="tradeoff">Tradeoff</h2>
+<p>Emulation provides broader compatibility but can add substantial overhead.</p>
+<p>A VM may use:</p>
+<ul>
+<li>Hardware virtualization for CPU execution</li>
+<li>Device emulation for selected virtual devices</li>
+</ul>
+<p>The two techniques can be combined.</p>
+<hr />
+<h1 id="14-39-virtual-machine-versus-container">14.39 Virtual Machine Versus Container</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Virtual machine</th>
+<th>Container</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kernel</td>
+<td>Separate guest kernel</td>
+<td>Shares host kernel</td>
+</tr>
+<tr>
+<td>Hardware view</td>
+<td>Virtual hardware</td>
+<td>Host OS abstractions</td>
+</tr>
+<tr>
+<td>Startup</td>
+<td>Boots guest OS</td>
+<td>Starts isolated processes</td>
+</tr>
+<tr>
+<td>Typical startup speed</td>
+<td>Slower</td>
+<td>Faster</td>
+</tr>
+<tr>
+<td>Memory overhead</td>
+<td>Usually higher</td>
+<td>Usually lower</td>
+</tr>
+<tr>
+<td>OS flexibility</td>
+<td>Can run different guest OS kernels</td>
+<td>Must be compatible with host kernel</td>
+</tr>
+<tr>
+<td>Isolation boundary</td>
+<td>Hypervisor and guest boundary</td>
+<td>Host-kernel process isolation</td>
+</tr>
+<tr>
+<td>Packaging</td>
+<td>Entire guest system</td>
+<td>Application and user-space dependencies</td>
+</tr>
+<tr>
+<td>Failure scope</td>
+<td>Guest kernel failure usually stays in VM</td>
+<td>Host-kernel failure can affect all containers</td>
+</tr>
+<tr>
+<td>Density</td>
+<td>Lower</td>
+<td>Higher</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Strong OS separation</td>
+<td>Application deployment and scaling</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="14-40-startup-comparison">14.40 Startup Comparison</h1>
+<h2 id="virtual-machine">Virtual machine</h2>
+<div class="highlight"><pre><span></span><code>Create virtual hardware
+        │
+        ▼
+Run virtual firmware
+        │
+        ▼
+Load guest kernel
+        │
+        ▼
+Initialize guest services
+        │
+        ▼
+Start application
+</code></pre></div>
+<h2 id="container">Container</h2>
+<div class="highlight"><pre><span></span><code>Prepare isolated views
+        │
+        ▼
+Apply limits and policy
+        │
+        ▼
+Create host process
+        │
+        ▼
+Start application
+</code></pre></div>
+<p>The absence of a full guest boot is a major reason containers often start faster.</p>
+<hr />
+<h1 id="14-41-isolation-comparison">14.41 Isolation Comparison</h1>
+<h2 id="vm-boundary">VM boundary</h2>
+<div class="highlight"><pre><span></span><code>Application
+    │
+Guest kernel
+    │
+Hypervisor boundary
+    │
+Host or hardware
+</code></pre></div>
+<p>An attacker may need to compromise both:</p>
+<ol>
+<li>Guest environment</li>
+<li>Hypervisor boundary</li>
+</ol>
+<hr />
+<h2 id="container-boundary">Container boundary</h2>
+<div class="highlight"><pre><span></span><code>Application
+    │
+Host system-call interface
+    │
+Host kernel
+</code></pre></div>
+<p>The host kernel directly processes container system calls.</p>
+<p>A host-kernel vulnerability may therefore affect all containers.</p>
+<hr />
+<h2 id="important-conclusion">Important conclusion</h2>
+<p>Containers can provide strong practical isolation when correctly configured, but their boundary is different from a separate-kernel VM boundary.</p>
+<p>Security requirements determine which is appropriate.</p>
+<hr />
+<h1 id="14-42-resource-efficiency">14.42 Resource Efficiency</h1>
+<h2 id="vm-overhead">VM overhead</h2>
+<p>Each VM may contain:</p>
+<ul>
+<li>Guest kernel</li>
+<li>Guest services</li>
+<li>Guest file-system cache</li>
+<li>Guest device-management state</li>
+<li>Guest background processes</li>
+</ul>
+<p>This consumes additional memory and storage.</p>
+<hr />
+<h2 id="container-efficiency">Container efficiency</h2>
+<p>Containers share:</p>
+<ul>
+<li>Host kernel</li>
+<li>Many host services</li>
+<li>Sometimes image layers</li>
+<li>Physical device drivers</li>
+</ul>
+<p>This permits more environments on the same machine.</p>
+<div class="highlight"><pre><span></span><code>One host:
+10 heavier VMs
+or
+many lighter containers
+</code></pre></div>
+<p>Actual capacity depends on workload and configuration, not only the isolation technology.</p>
+<hr />
+<h1 id="14-43-noisy-neighbor-problem">14.43 “Noisy Neighbor” Problem</h1>
+<p>Several VMs or containers share physical resources.</p>
+<p>One workload may create excessive:</p>
+<ul>
+<li>CPU usage</li>
+<li>Memory pressure</li>
+<li>Storage I/O</li>
+<li>Network traffic</li>
+<li>Cache contention</li>
+</ul>
+<p>This can slow neighboring workloads.</p>
+<div class="highlight"><pre><span></span><code>Workload A consumes heavy storage I/O
+             │
+             ▼
+Workload B experiences higher latency
+</code></pre></div>
+<p>Resource limits and scheduling policies reduce but may not eliminate this interference.</p>
+<hr />
+<h1 id="14-44-combining-vms-and-containers">14.44 Combining VMs and Containers</h1>
+<p>Virtual machines and containers are often used together.</p>
+<p>A common arrangement is:</p>
+<div class="highlight"><pre><span></span><code>Physical server
+└── Hypervisor
+    ├── VM A
+    │   └── Containers A1, A2, A3
+    └── VM B
+        └── Containers B1, B2
+</code></pre></div>
+<hr />
+<h2 id="why-combine-them">Why combine them?</h2>
+<p>VMs provide:</p>
+<ul>
+<li>Stronger tenant or operating-system boundaries</li>
+<li>Separate kernels</li>
+<li>Independent guest administration</li>
+</ul>
+<p>Containers provide:</p>
+<ul>
+<li>Fast application deployment</li>
+<li>Efficient scaling</li>
+<li>Dependency packaging</li>
+<li>High workload density</li>
+</ul>
+<p>The technologies are complementary rather than mutually exclusive.</p>
+<hr />
+<h1 id="14-45-cloud-computing-connection">14.45 Cloud Computing Connection</h1>
+<p>Cloud providers commonly allocate computing environments using virtualization.</p>
+<p>A customer may receive:</p>
+<ul>
+<li>Virtual CPUs</li>
+<li>Virtual memory</li>
+<li>Virtual disks</li>
+<li>Virtual networks</li>
+<li>Virtual machines</li>
+</ul>
+<p>The provider manages physical hardware underneath.</p>
+<p>Containers may then run inside those customer VMs.</p>
+<div class="highlight"><pre><span></span><code>Cloud physical hardware
+        │
+        ▼
+Provider hypervisor
+        │
+        ▼
+Customer virtual machine
+        │
+        ▼
+Customer container platform
+        │
+        ▼
+Application containers
+</code></pre></div>
+<p>Each layer creates its own resource and security boundaries.</p>
+<hr />
+<h1 id="14-46-orchestration">14.46 Orchestration</h1>
+<p>When many containers run across many machines, a management system may coordinate them.</p>
+<p>This is called <strong>orchestration</strong>.</p>
+<p>An orchestrator may handle:</p>
+<ul>
+<li>Starting containers</li>
+<li>Restarting failed workloads</li>
+<li>Distributing them across hosts</li>
+<li>Updating application versions</li>
+<li>Service discovery</li>
+<li>Networking</li>
+<li>Storage attachment</li>
+<li>Resource allocation</li>
+<li>Scaling</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Desired state:
+Run five web-service containers
+          │
+          ▼
+Orchestrator
+          │
+          ├── Host A: two containers
+          ├── Host B: two containers
+          └── Host C: one container
+</code></pre></div>
+<hr />
+<h2 id="important-distinction">Important distinction</h2>
+<p>The container runtime starts and manages containers on one host.</p>
+<p>An orchestrator coordinates many workloads, often across many hosts.</p>
+<hr />
+<h1 id="14-47-step-by-step-containerized-web-request">14.47 Step-by-Step: Containerized Web Request</h1>
+<p>Suppose an external client sends a request to a web service running in a container.</p>
+<h2 id="stage-1-packet-reaches-physical-network-adapter">Stage 1: Packet reaches physical network adapter</h2>
+<p>The host kernel’s network driver handles the hardware event.</p>
+<hr />
+<h2 id="stage-2-host-networking-processes-the-packet">Stage 2: Host networking processes the packet</h2>
+<p>Firewall and routing rules determine where it should go.</p>
+<hr />
+<h2 id="stage-3-port-mapping-directs-it-to-the-container">Stage 3: Port mapping directs it to the container</h2>
+<div class="highlight"><pre><span></span><code>Host port
+    │
+    ▼
+Container network interface
+    │
+    ▼
+Web-service socket
+</code></pre></div>
+<hr />
+<h2 id="stage-4-container-process-becomes-ready">Stage 4: Container process becomes ready</h2>
+<p>If the service thread was waiting for network input:</p>
+<div class="highlight"><pre><span></span><code>WAITING → READY
+</code></pre></div>
+<hr />
+<h2 id="stage-5-host-scheduler-runs-the-service-thread">Stage 5: Host scheduler runs the service thread</h2>
+<p>The thread executes directly on a physical CPU under host scheduling.</p>
+<hr />
+<h2 id="stage-6-service-processes-request">Stage 6: Service processes request</h2>
+<p>It may:</p>
+<ul>
+<li>Read files</li>
+<li>Query a database</li>
+<li>Allocate memory</li>
+<li>Start worker threads</li>
+</ul>
+<p>All system calls enter the host kernel.</p>
+<hr />
+<h2 id="stage-7-response-is-written">Stage 7: Response is written</h2>
+<p>The host networking stack sends the response through the physical adapter.</p>
+<p>The container’s isolation affects its view and permissions, but the host kernel performs the core OS work.</p>
+<hr />
+<h1 id="14-48-step-by-step-vm-crash-versus-container-crash">14.48 Step-by-Step: VM Crash Versus Container Crash</h1>
+<h2 id="application-crash-inside-a-vm">Application crash inside a VM</h2>
+<ol>
+<li>Guest application performs an invalid operation.</li>
+<li>Guest CPU state reports an exception.</li>
+<li>Guest kernel handles it.</li>
+<li>Guest process is terminated.</li>
+<li>Other guest processes continue.</li>
+<li>Other VMs and the host normally continue.</li>
+</ol>
+<hr />
+<h2 id="guest-kernel-crash">Guest-kernel crash</h2>
+<ol>
+<li>Guest kernel encounters an unrecoverable failure.</li>
+<li>The entire VM may stop or restart.</li>
+<li>Other VMs normally continue.</li>
+<li>The hypervisor remains in control.</li>
+</ol>
+<hr />
+<h2 id="container-application-crash">Container application crash</h2>
+<ol>
+<li>Container process performs an invalid operation.</li>
+<li>Host kernel handles the exception.</li>
+<li>Faulting process or container workload stops.</li>
+<li>Other containers normally continue.</li>
+</ol>
+<hr />
+<h2 id="host-kernel-crash">Host-kernel crash</h2>
+<ol>
+<li>The shared host kernel fails.</li>
+<li>All containers using that kernel are affected.</li>
+<li>The physical host may restart.</li>
+</ol>
+<hr />
+<h2 id="comparison">Comparison</h2>
+<div class="highlight"><pre><span></span><code>VM guest-kernel crash:
+One VM affected
+
+Container host-kernel crash:
+All host containers potentially affected
+</code></pre></div>
+<p>This is a major architectural difference.</p>
+<hr />
+<h1 id="14-49-step-by-step-resource-limiting-a-container">14.49 Step-by-Step: Resource Limiting a Container</h1>
+<p>Suppose a container has a 1 GB memory limit.</p>
+<h2 id="stage-1-container-processes-allocate-memory">Stage 1: Container processes allocate memory</h2>
+<p>The host kernel maps pages normally.</p>
+<hr />
+<h2 id="stage-2-kernel-accounts-memory-to-the-container-group">Stage 2: Kernel accounts memory to the container group</h2>
+<p>The processes may collectively use:</p>
+<div class="highlight"><pre><span></span><code>800 MB
+</code></pre></div>
+<hr />
+<h2 id="stage-3-workload-requests-more-memory">Stage 3: Workload requests more memory</h2>
+<p>Usage approaches or exceeds:</p>
+<div class="highlight"><pre><span></span><code>1 GB
+</code></pre></div>
+<hr />
+<h2 id="stage-4-resource-control-policy-reacts">Stage 4: Resource-control policy reacts</h2>
+<p>The kernel may:</p>
+<ul>
+<li>Reclaim pages</li>
+<li>Slow allocations</li>
+<li>Return allocation failure</li>
+<li>Terminate one or more processes</li>
+</ul>
+<hr />
+<h2 id="stage-5-other-containers-retain-their-limits">Stage 5: Other containers retain their limits</h2>
+<p>The goal is to prevent one workload from consuming unrestricted host memory.</p>
+<p>Resource limits improve isolation of availability, though shared host pressure can still affect overall performance.</p>
+<hr />
+<h1 id="14-50-portability">14.50 Portability</h1>
+<p>Containers are often described as portable because an image packages application dependencies.</p>
+<p>This can reduce differences involving:</p>
+<ul>
+<li>Library versions</li>
+<li>Runtime versions</li>
+<li>Configuration files</li>
+<li>Directory layout</li>
+</ul>
+<p>However, portability is not absolute.</p>
+<p>A container still depends on:</p>
+<ul>
+<li>Compatible CPU architecture</li>
+<li>Compatible host kernel behavior</li>
+<li>Required kernel features</li>
+<li>External storage</li>
+<li>Network configuration</li>
+<li>Secrets</li>
+<li>Device access</li>
+</ul>
+<hr />
+<h2 id="vm-portability">VM portability</h2>
+<p>A VM packages a broader system environment, including a guest kernel.</p>
+<p>This can provide stronger consistency across hosts, but VM images are generally larger and more resource-intensive.</p>
+<hr />
+<h1 id="14-51-updates-and-replacement">14.51 Updates and Replacement</h1>
+<p>Containers are often treated as replaceable rather than modified permanently.</p>
+<p>A common pattern is:</p>
+<div class="highlight"><pre><span></span><code>Old container runs image version 1
+          │
+          ▼
+Create new image version 2
+          │
+          ▼
+Start new container
+          │
+          ▼
+Move traffic
+          │
+          ▼
+Stop old container
+</code></pre></div>
+<p>This supports reproducible deployment.</p>
+<p>Persistent state remains in external volumes or services.</p>
+<hr />
+<h2 id="vm-updates">VM updates</h2>
+<p>A VM may be updated like a traditional computer:</p>
+<ul>
+<li>Install packages</li>
+<li>Update guest kernel</li>
+<li>Restart guest services</li>
+<li>Reboot the VM</li>
+</ul>
+<p>VMs can also be replaced from images, but their lifecycle is often more system-oriented than process-oriented.</p>
+<hr />
+<h1 id="14-52-what-can-go-wrong">14.52 What Can Go Wrong?</h1>
+<h2 id="vm-escape">VM escape</h2>
+<p>A guest exploits a vulnerability in the hypervisor or virtual-device implementation and gains access outside the VM.</p>
+<p>Possible impact:</p>
+<ul>
+<li>Host compromise</li>
+<li>Access to other VMs</li>
+<li>Data theft</li>
+<li>Infrastructure control</li>
+</ul>
+<p>The hypervisor is part of the trusted computing base.</p>
+<hr />
+<h2 id="container-escape">Container escape</h2>
+<p>A containerized process exploits:</p>
+<ul>
+<li>Host-kernel vulnerability</li>
+<li>Runtime defect</li>
+<li>Misconfiguration</li>
+<li>Excessive capabilities</li>
+<li>Exposed host resource</li>
+</ul>
+<p>It then gains host or cross-container authority.</p>
+<hr />
+<h2 id="privileged-container">Privileged container</h2>
+<p>A container receives excessive host authority.</p>
+<p>Possible result:</p>
+<ul>
+<li>Host file-system modification</li>
+<li>Device control</li>
+<li>Kernel reconfiguration</li>
+<li>Escape from practical isolation</li>
+</ul>
+<hr />
+<h2 id="shared-kernel-vulnerability">Shared-kernel vulnerability</h2>
+<p>Because containers share one kernel, a kernel security defect may threaten every container on the host.</p>
+<hr />
+<h2 id="vulnerable-virtual-device">Vulnerable virtual device</h2>
+<p>Complex emulated devices increase the hypervisor attack surface.</p>
+<p>A malicious guest may send carefully constructed device commands.</p>
+<hr />
+<h2 id="resource-exhaustion">Resource exhaustion</h2>
+<p>A VM or container consumes excessive:</p>
+<ul>
+<li>CPU</li>
+<li>Memory</li>
+<li>Storage</li>
+<li>Network bandwidth</li>
+<li>I/O queue capacity</li>
+</ul>
+<p>Resource limits may be missing or incorrectly configured.</p>
+<hr />
+<h2 id="noisy-neighbor">Noisy neighbor</h2>
+<p>One workload reduces another workload’s performance without crossing a formal security boundary.</p>
+<hr />
+<h2 id="image-vulnerability">Image vulnerability</h2>
+<p>A container or VM image may contain:</p>
+<ul>
+<li>Outdated libraries</li>
+<li>Known vulnerabilities</li>
+<li>Malicious software</li>
+<li>Unnecessary services</li>
+<li>Embedded secrets</li>
+</ul>
+<p>Packaging an environment does not make it secure.</p>
+<hr />
+<h2 id="image-supply-chain-compromise">Image supply-chain compromise</h2>
+<p>An attacker modifies:</p>
+<ul>
+<li>Base image</li>
+<li>Package repository</li>
+<li>Build system</li>
+<li>Dependency</li>
+<li>Registry</li>
+<li>Signing key</li>
+</ul>
+<p>The compromised image may be deployed widely.</p>
+<hr />
+<h2 id="secret-embedded-in-image">Secret embedded in image</h2>
+<p>A password or key stored inside an image can be copied by anyone with image access.</p>
+<p>Secrets should normally be provided through controlled runtime mechanisms.</p>
+<hr />
+<h2 id="writable-state-loss">Writable-state loss</h2>
+<p>Important data is stored only in a container’s temporary writable layer.</p>
+<p>When the container is replaced, the data disappears.</p>
+<hr />
+<h2 id="snapshot-inconsistency">Snapshot inconsistency</h2>
+<p>A VM snapshot captures storage while an application is midway through an update.</p>
+<p>After restoration, the file system may be intact while application data is inconsistent.</p>
+<hr />
+<h2 id="time-confusion-after-pause-or-restore">Time confusion after pause or restore</h2>
+<p>A paused or restored VM may observe an unexpected change in time.</p>
+<p>Applications relying on timing must handle this carefully.</p>
+<hr />
+<h2 id="overcommitment">Overcommitment</h2>
+<p>A host promises more virtual CPUs or memory than can be used simultaneously.</p>
+<p>This can improve utilization when workloads are mostly idle.</p>
+<p>If all workloads become active together:</p>
+<ul>
+<li>Performance may collapse.</li>
+<li>Memory pressure may increase.</li>
+<li>Latency may become unpredictable.</li>
+</ul>
+<hr />
+<h2 id="incorrect-network-exposure">Incorrect network exposure</h2>
+<p>A service intended only for internal container communication is accidentally exposed to the public network.</p>
+<hr />
+<h2 id="host-mount-exposure">Host mount exposure</h2>
+<p>A container receives a writable mount of a sensitive host directory.</p>
+<p>The process can modify host data through that mount.</p>
+<hr />
+<h1 id="14-53-common-misconceptions">14.53 Common Misconceptions</h1>
+<h2 id="misconception-a-container-is-a-lightweight-virtual-machine">Misconception: “A container is a lightweight virtual machine”</h2>
+<p>The comparison is convenient but incomplete.</p>
+<p>A VM has virtual hardware and a separate guest kernel.</p>
+<p>A container is normally a restricted group of host-kernel processes.</p>
+<hr />
+<h2 id="misconception-each-container-has-its-own-kernel">Misconception: “Each container has its own kernel”</h2>
+<p>Containers normally share the host kernel.</p>
+<p>They may contain kernel-related files or utilities, but their system calls still reach the host kernel.</p>
+<hr />
+<h2 id="misconception-a-vm-is-just-an-ordinary-process">Misconception: “A VM is just an ordinary process”</h2>
+<p>A hosted VM may appear as one or more host processes, but it represents a complete virtual hardware environment containing a guest OS and many guest processes.</p>
+<hr />
+<h2 id="misconception-a-container-provides-no-isolation">Misconception: “A container provides no isolation”</h2>
+<p>Properly configured containers can provide substantial process, file-system, network, user, and resource isolation.</p>
+<p>The boundary is simply different from a separate-kernel VM.</p>
+<hr />
+<h2 id="misconception-a-container-is-automatically-secure-because-it-is-isolated">Misconception: “A container is automatically secure because it is isolated”</h2>
+<p>Container security depends on:</p>
+<ul>
+<li>Kernel security</li>
+<li>Runtime configuration</li>
+<li>Capabilities</li>
+<li>Mounted resources</li>
+<li>Network exposure</li>
+<li>Image contents</li>
+<li>Resource limits</li>
+</ul>
+<hr />
+<h2 id="misconception-root-inside-a-container-always-equals-unrestricted-host-administrator">Misconception: “Root inside a container always equals unrestricted host administrator”</h2>
+<p>User mappings and capability restrictions may reduce its host authority.</p>
+<p>However, privileged configurations can make container root extremely powerful.</p>
+<hr />
+<h2 id="misconception-vms-cannot-affect-one-another">Misconception: “VMs cannot affect one another”</h2>
+<p>They share physical resources and may affect performance.</p>
+<p>Hypervisor vulnerabilities and misconfigured shared storage or networking can also cross boundaries.</p>
+<hr />
+<h2 id="misconception-virtual-cpus-are-dedicated-physical-cores">Misconception: “Virtual CPUs are dedicated physical cores”</h2>
+<p>A virtual CPU may share physical CPU time with other VMs.</p>
+<p>Dedicated assignment is possible but not automatic.</p>
+<hr />
+<h2 id="misconception-allocating-8-gb-to-a-vm-means-8-gb-is-continuously-active-in-physical-ram">Misconception: “Allocating 8 GB to a VM means 8 GB is continuously active in physical RAM”</h2>
+<p>Hypervisors may use dynamic allocation, reclamation, sharing, or overcommitment.</p>
+<p>Exact guarantees depend on configuration.</p>
+<hr />
+<h2 id="misconception-snapshots-are-backups">Misconception: “Snapshots are backups”</h2>
+<p>Snapshots may depend on their original storage chain and may not include external data.</p>
+<p>They are useful recovery points but do not replace a complete backup strategy.</p>
+<hr />
+<h2 id="misconception-container-images-contain-all-application-state">Misconception: “Container images contain all application state”</h2>
+<p>Images contain packaged starting contents.</p>
+<p>Persistent runtime data commonly lives in volumes, databases, or external services.</p>
+<hr />
+<h2 id="misconception-a-container-runs-identically-on-every-machine">Misconception: “A container runs identically on every machine”</h2>
+<p>It still depends on compatible CPU architecture, kernel features, devices, networking, and external services.</p>
+<hr />
+<h2 id="misconception-virtualization-and-emulation-are-the-same">Misconception: “Virtualization and emulation are the same”</h2>
+<p>Virtualization often lets compatible instructions run directly with controlled privilege.</p>
+<p>Emulation imitates another hardware behavior and may translate instructions.</p>
+<hr />
+<h1 id="14-54-real-world-analogy-apartments-versus-fenced-offices">14.54 Real-World Analogy: Apartments Versus Fenced Offices</h1>
+<p>Consider one large building.</p>
+<h2 id="virtual-machines-apartments">Virtual machines: apartments</h2>
+<p>Each apartment has:</p>
+<ul>
+<li>Its own internal electrical panel</li>
+<li>Its own rooms</li>
+<li>Its own residents</li>
+<li>Its own internal management</li>
+<li>A strong wall separating it from other apartments</li>
+</ul>
+<p>The building owner still controls the shared foundation.</p>
+<p>This resembles a VM with its own guest operating system.</p>
+<hr />
+<h2 id="containers-fenced-offices-on-one-managed-floor">Containers: fenced offices on one managed floor</h2>
+<p>Each team receives:</p>
+<ul>
+<li>A separate workspace</li>
+<li>Separate cabinets</li>
+<li>Separate labels</li>
+<li>Resource limits</li>
+</ul>
+<p>But all teams share:</p>
+<ul>
+<li>The same building management</li>
+<li>The same safety system</li>
+<li>The same central utilities</li>
+<li>The same structural floor</li>
+</ul>
+<p>This resembles containers sharing one host kernel.</p>
+<hr />
+<h2 id="comparison_1">Comparison</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Building concept</th>
+<th>VM</th>
+<th>Container</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Separate internal management</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Shared building foundation</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Strong structural walls</td>
+<td>Hypervisor boundary</td>
+<td>Host-kernel isolation</td>
+</tr>
+<tr>
+<td>Independent utility controller</td>
+<td>Guest kernel</td>
+<td>Shared host kernel</td>
+</tr>
+<tr>
+<td>Startup</td>
+<td>Prepare entire apartment</td>
+<td>Admit workers to fenced area</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="14-55-connection-to-earlier-concepts">14.55 Connection to Earlier Concepts</h1>
+<h2 id="connection-to-hardware">Connection to hardware</h2>
+<p>A hypervisor divides physical CPU, memory, and devices among virtual machines.</p>
+<p>Containers use the host kernel’s existing hardware management.</p>
+<hr />
+<h2 id="connection-to-kernels">Connection to kernels</h2>
+<p>A VM has a guest kernel.</p>
+<p>A container shares the host kernel.</p>
+<p>This is the central distinction.</p>
+<hr />
+<h2 id="connection-to-user-and-kernel-mode">Connection to user and kernel mode</h2>
+<p>Inside a VM:</p>
+<div class="highlight"><pre><span></span><code>Guest application user mode
+          │
+          ▼
+Guest kernel mode
+          │
+          ▼
+Hypervisor control beneath it
+</code></pre></div>
+<p>Inside a container:</p>
+<div class="highlight"><pre><span></span><code>Container process user mode
+          │
+          ▼
+Host kernel mode
+</code></pre></div>
+<hr />
+<h2 id="connection-to-processes">Connection to processes</h2>
+<p>A container is built from host processes with additional isolation and resource controls.</p>
+<p>A VM contains its own guest processes managed by its guest kernel.</p>
+<hr />
+<h2 id="connection-to-cpu-scheduling">Connection to CPU scheduling</h2>
+<p>VMs introduce guest scheduling and hypervisor scheduling.</p>
+<p>Containers use host scheduling directly.</p>
+<hr />
+<h2 id="connection-to-virtual-memory">Connection to virtual memory</h2>
+<p>VMs may use two levels of address translation.</p>
+<p>Containers use host-managed process page tables.</p>
+<hr />
+<h2 id="connection-to-files">Connection to files</h2>
+<p>VMs may use virtual disks containing guest file systems.</p>
+<p>Containers commonly use layered host file-system views and mounted volumes.</p>
+<hr />
+<h2 id="connection-to-devices">Connection to devices</h2>
+<p>VMs receive virtual devices or assigned hardware.</p>
+<p>Containers generally access host-managed devices through restricted interfaces.</p>
+<hr />
+<h2 id="connection-to-security">Connection to security</h2>
+<p>VMs add a hypervisor boundary.</p>
+<p>Containers depend more directly on host-kernel isolation.</p>
+<p>Both require least privilege, resource limits, secure configuration, and updates.</p>
+<hr />
+<h2 id="connection-to-crashes">Connection to crashes</h2>
+<p>A guest-kernel crash normally affects one VM.</p>
+<p>A host-kernel crash can affect every container using that kernel.</p>
+<hr />
+<h1 id="14-56-simplified-model-versus-technical-reality">14.56 Simplified Model Versus Technical Reality</h1>
+<h2 id="simplified-mental-model">Simplified mental model</h2>
+<div class="highlight"><pre><span></span><code>Virtual machine:
+A virtual computer with its own operating-system kernel.
+
+Container:
+An isolated group of processes sharing the host kernel.
+</code></pre></div>
+<p>This is the model to retain.</p>
+<hr />
+<h2 id="more-exact-reality">More exact reality</h2>
+<p>Virtualization systems may include:</p>
+<ul>
+<li>Hardware-assisted CPU virtualization</li>
+<li>Nested page tables</li>
+<li>Device emulation</li>
+<li>Paravirtualized drivers</li>
+<li>Direct device assignment</li>
+<li>Live migration</li>
+<li>Memory overcommitment</li>
+<li>Nested virtualization</li>
+<li>Virtual firmware</li>
+<li>Distributed storage</li>
+</ul>
+<p>Container systems may include:</p>
+<ul>
+<li>Several kinds of namespaces</li>
+<li>Resource-control groups</li>
+<li>Capability restrictions</li>
+<li>System-call filters</li>
+<li>Security labels</li>
+<li>Layered file systems</li>
+<li>User mappings</li>
+<li>Virtual networks</li>
+<li>Orchestrators</li>
+<li>Runtime shims</li>
+</ul>
+<p>Some technologies combine VM and container ideas.</p>
+<p>For example, a container may run inside a small dedicated VM to gain a separate kernel boundary.</p>
+<p>The central architectural question remains:</p>
+<blockquote>
+<p>Does the workload have its own kernel, or does it share the host kernel?</p>
+</blockquote>
+<hr />
+<h1 id="14-57-core-mental-models">14.57 Core Mental Models</h1>
+<h2 id="virtual-machine-model">Virtual-machine model</h2>
+<div class="highlight"><pre><span></span><code>Guest application
+       │ system call
+       ▼
+Guest kernel
+       │ virtual hardware operation
+       ▼
+Hypervisor
+       │
+       ▼
+Physical hardware
+</code></pre></div>
+<hr />
+<h2 id="container-model">Container model</h2>
+<div class="highlight"><pre><span></span><code>Container application
+          │ system call
+          ▼
+Host kernel
+          │
+          ▼
+Physical hardware
+</code></pre></div>
+<hr />
+<h2 id="isolation-model">Isolation model</h2>
+<div class="highlight"><pre><span></span><code>VM isolation:
+Guest processes
+      │
+Guest kernel
+      │
+Hypervisor boundary
+      │
+Host
+
+Container isolation:
+Container processes
+      │
+Host-kernel isolation rules
+      │
+Host kernel
+</code></pre></div>
+<hr />
+<h2 id="startup-model">Startup model</h2>
+<div class="highlight"><pre><span></span><code>VM:
+Create hardware → boot guest OS → start application
+
+Container:
+Create isolated process environment → start application
+</code></pre></div>
+<hr />
+<h2 id="final-distinctions">Final distinctions</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Essential meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Host</strong></td>
+<td>System supplying underlying resources</td>
+</tr>
+<tr>
+<td><strong>Guest</strong></td>
+<td>OS running inside a virtual machine</td>
+</tr>
+<tr>
+<td><strong>Hypervisor</strong></td>
+<td>Layer that creates and isolates VMs</td>
+</tr>
+<tr>
+<td><strong>Virtual machine</strong></td>
+<td>Virtual hardware environment with a guest kernel</td>
+</tr>
+<tr>
+<td><strong>Virtual CPU</strong></td>
+<td>CPU execution resource presented to a VM</td>
+</tr>
+<tr>
+<td><strong>Virtual device</strong></td>
+<td>Device interface presented to a guest</td>
+</tr>
+<tr>
+<td><strong>Container</strong></td>
+<td>Isolated process group sharing the host kernel</td>
+</tr>
+<tr>
+<td><strong>Container image</strong></td>
+<td>Packaged template used to start containers</td>
+</tr>
+<tr>
+<td><strong>Volume</strong></td>
+<td>Storage intended to persist beyond one container</td>
+</tr>
+<tr>
+<td><strong>Namespace</strong></td>
+<td>Isolated view of an OS resource class</td>
+</tr>
+<tr>
+<td><strong>Resource control</strong></td>
+<td>Limit on CPU, memory, I/O, or other use</td>
+</tr>
+<tr>
+<td><strong>Orchestrator</strong></td>
+<td>System coordinating many container workloads</td>
+</tr>
+<tr>
+<td><strong>Emulation</strong></td>
+<td>Software imitation of hardware behavior</td>
+</tr>
+</tbody>
+</table></div>
+<p>The next section examines the <strong>boot process</strong>—how firmware, a bootloader, the kernel, drivers, system services, and the user environment start from a powered-off machine.</p>
+<h1 id="learning-check">Learning Check</h1>
+<p>Do not look for answers yet.</p>
+<h2 id="conceptual-questions">Conceptual questions</h2>
+<ol>
+<li>What is the central architectural difference between a virtual machine and a container?</li>
+<li>What roles do the guest kernel and hypervisor perform when an application runs inside a VM?</li>
+<li>How do container images, running containers, and persistent volumes differ?</li>
+</ol>
+<h2 id="cause-and-effect-questions">Cause-and-effect questions</h2>
+<ol start="4">
+<li>Why can containers usually start faster and use less memory than virtual machines?</li>
+<li>Why can a host-kernel vulnerability threaten several containers while a guest-kernel crash normally remains inside one VM?</li>
+</ol>
+<h2 id="misconception-question">Misconception question</h2>
+<ol start="6">
+<li>A student says, “A container is simply a small VM with its own lightweight kernel.” What is wrong with this explanation?</li>
+</ol>
+<h2 id="scenario-based-question">Scenario-based question</h2>
+<ol start="7">
+<li>A server runs two VMs. Each VM runs several containers. An application in one container reads a file from persistent storage. Trace the request through the container process, guest kernel, virtual storage device, hypervisor, host storage system, physical device, and back to the application.</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch02-13-security-permissions-and-process-isolation.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Security, Permissions, and Process Isolation</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+          <a class="pager-card next" href="ch02-15-the-boot-process.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">The Boot Process</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch02-13-security-permissions-and-process-isolation.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch02-15-the-boot-process.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Practical Reference Architectures and Implementation Blueprints | Chapter IV: Authentication &amp; Authorization">
+  <title>Practical Reference Architectures and Implementation Blueprints | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch04-16-practical-reference-architectures-and-implementation-blueprints.html" data-article-title="Practical Reference Architectures and Implementation Blueprints" data-chapter-numeral="Chapter IV" data-chapter-title="Authentication &amp; Authorization">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter IV</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html" aria-current="page">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-4">Chapter IV: Authentication &amp; Authorization</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="16-practical-reference-architectures-and-implementation-blueprints">16. Practical Reference Architectures and Implementation Blueprints</h1>
+<p>This section converts the earlier principles into concrete system designs.</p>
+<p>The goal is not to prescribe one universal stack.</p>
+<p>The goal is to show how to preserve the same security properties across different architectures:</p>
+<div class="highlight"><pre><span></span><code>Authenticate the correct principal
+→ establish bounded security context
+→ authorize every protected operation
+→ enforce the result
+→ preserve audit evidence
+→ support revocation and recovery
+</code></pre></div>
+<hr />
+<h1 id="16-1-architecture-selection-questions">16.1 Architecture-selection questions</h1>
+<p>Before choosing a mechanism, answer:</p>
+<ol>
+<li>Is the client a browser, native application, server, device, or administrator?</li>
+<li>Is the subject a human, workload, or both?</li>
+<li>Does the client safely store secrets?</li>
+<li>Does the application need delegated access to other APIs?</li>
+<li>Must credentials work offline?</li>
+<li>How quickly must revocation take effect?</li>
+<li>Is the system single-tenant or multi-tenant?</li>
+<li>Are requests synchronous, asynchronous, or both?</li>
+<li>Which components are exposed to untrusted networks?</li>
+<li>Which identity provider, directory, or cloud control plane already exists?</li>
+<li>Which operations require step-up authentication?</li>
+<li>Which identity or policy outages must existing sessions survive?</li>
+</ol>
+<hr />
+<h2 id="architecture-decision-matrix">Architecture decision matrix</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Common design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traditional server-rendered web app</td>
+<td>Server-side session cookie</td>
+</tr>
+<tr>
+<td>Browser app calling several APIs</td>
+<td>Backend-for-Frontend</td>
+</tr>
+<tr>
+<td>Native mobile or desktop client</td>
+<td>Authorization Code with PKCE</td>
+</tr>
+<tr>
+<td>Machine-to-machine API</td>
+<td>Workload identity, mTLS, or client credentials</td>
+</tr>
+<tr>
+<td>Internal Kubernetes workloads</td>
+<td>ServiceAccount plus workload identity</td>
+</tr>
+<tr>
+<td>Enterprise browser SSO</td>
+<td>OIDC or SAML</td>
+</tr>
+<tr>
+<td>Enterprise host login</td>
+<td>Kerberos, PAM, directory integration</td>
+</tr>
+<tr>
+<td>Short-lived delegated API access</td>
+<td>OAuth access token</td>
+</tr>
+<tr>
+<td>Rapid central revocation</td>
+<td>Server-side session or introspection</td>
+</tr>
+<tr>
+<td>Offline API validation</td>
+<td>Short-lived signed access token</td>
+</tr>
+<tr>
+<td>Highly sensitive administration</td>
+<td>Dedicated admin plane plus step-up</td>
+</tr>
+<tr>
+<td>Cross-service end-user propagation</td>
+<td>Token exchange or constrained delegation</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="16-2-reference-architecture-a-server-rendered-web-application">16.2 Reference Architecture A: Server-Rendered Web Application</h1>
+<p>Use case:</p>
+<div class="highlight"><pre><span></span><code>Browser
+→ server-rendered application
+→ application database
+</code></pre></div>
+<p>Examples:</p>
+<ul>
+<li>Internal reporting portal</li>
+<li>Administrative dashboard</li>
+<li>Customer account website</li>
+<li>Traditional monolithic business application</li>
+</ul>
+<p>Recommended identity pattern:</p>
+<div class="highlight"><pre><span></span><code>User authenticates
+→ application creates server-side session
+→ browser receives opaque cookie
+→ every protected request resolves session
+→ application authorizes resource
+</code></pre></div>
+<hr />
+<h2 id="component-diagram">Component diagram</h2>
+<div class="mermaid">flowchart LR
+    B[Browser]
+    W[Web Application]
+    S[(Session Store)]
+    U[(User Database)]
+    P[Authorization Module]
+    D[(Business Database)]
+    A[(Audit Log)]
+
+    B --&gt;|HTTPS + session cookie| W
+    W --&gt; S
+    W --&gt; U
+    W --&gt; P
+    W --&gt; D
+    W --&gt; A</div>
+<hr />
+<h1 id="16-3-login-flow">16.3 Login flow</h1>
+<div class="mermaid">sequenceDiagram
+    actor User
+    participant Browser
+    participant App
+    participant Users as User Store
+    participant Sessions as Session Store
+    participant Audit
+
+    User-&gt;&gt;Browser: Submit username and password
+    Browser-&gt;&gt;App: POST /login
+    App-&gt;&gt;App: Validate CSRF and input limits
+    App-&gt;&gt;Users: Load password-verification record
+    Users--&gt;&gt;App: User record or indistinguishable absence
+    App-&gt;&gt;App: Verify password
+    App-&gt;&gt;App: Check account and MFA policy
+    App-&gt;&gt;Sessions: Create random server-side session
+    Sessions--&gt;&gt;App: Session committed
+    App-&gt;&gt;Audit: Record successful authentication
+    App--&gt;&gt;Browser: Set-Cookie + redirect
+    Browser-&gt;&gt;App: GET /dashboard + cookie
+    App-&gt;&gt;Sessions: Resolve session
+    Sessions--&gt;&gt;App: Active security context
+    App--&gt;&gt;Browser: Dashboard</div>
+<hr />
+<h1 id="16-4-suggested-session-cookie">16.4 Suggested session cookie</h1>
+<p>Illustrative response:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Set-Cookie: __Host-session=RANDOM_OPAQUE_VALUE; Path=/; Secure; HttpOnly; SameSite=Lax</span>
+</code></pre></div>
+<p>Properties:</p>
+<ul>
+<li><code>__Host-</code> prefix requires host-only secure semantics in supporting browsers.</li>
+<li><code>Path=/</code> covers the application.</li>
+<li><code>Secure</code> restricts transmission to HTTPS.</li>
+<li><code>HttpOnly</code> prevents ordinary JavaScript access.</li>
+<li><code>SameSite=Lax</code> provides useful cross-site request restrictions while supporting common top-level navigation flows.</li>
+</ul>
+<p>Exact SameSite policy depends on application and federation architecture.</p>
+<hr />
+<h2 id="do-not-include-authority-in-the-cookie">Do not include authority in the cookie</h2>
+<p>Avoid:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"user"</span><span class="p">:</span><span class="w"> </span><span class="s2">"alice"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tenant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tenant-42"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>unless the entire structure is securely signed or encrypted and revocation semantics are deliberately designed.</p>
+<p>A safer server-side model uses:</p>
+<div class="highlight"><pre><span></span><code>Cookie:
+  random session identifier
+
+Server-side record:
+  user, authentication context, expiry, generation
+</code></pre></div>
+<hr />
+<h1 id="16-5-session-schema">16.5 Session schema</h1>
+<p>Illustrative SQL:</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">application_sessions</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">session_hash</span><span class="w">        </span><span class="n">BYTEA</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">user_id</span><span class="w">             </span><span class="n">UUID</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">tenant_id</span><span class="w">           </span><span class="n">UUID</span><span class="p">,</span>
+<span class="w">    </span><span class="n">created_at</span><span class="w">          </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">last_seen_at</span><span class="w">        </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">idle_expires_at</span><span class="w">     </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">absolute_expires_at</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">auth_time</span><span class="w">           </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">auth_methods</span><span class="w">        </span><span class="nb">TEXT</span><span class="p">[]</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">assurance_level</span><span class="w">     </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">session_generation</span><span class="w">  </span><span class="nb">BIGINT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">revoked_at</span><span class="w">          </span><span class="n">TIMESTAMPTZ</span><span class="p">,</span>
+<span class="w">    </span><span class="n">revocation_reason</span><span class="w">   </span><span class="nb">TEXT</span><span class="p">,</span>
+<span class="w">    </span><span class="n">device_id</span><span class="w">           </span><span class="n">UUID</span><span class="p">,</span>
+<span class="w">    </span><span class="n">source_risk_class</span><span class="w">   </span><span class="nb">TEXT</span>
+<span class="p">);</span>
+</code></pre></div>
+<p>Recommended properties:</p>
+<ul>
+<li>Store a hash of the session ID rather than the raw cookie value.</li>
+<li>Use random high-entropy session IDs.</li>
+<li>Record idle and absolute expiry separately.</li>
+<li>Preserve authentication time.</li>
+<li>Preserve authentication methods and assurance.</li>
+<li>Support explicit revocation.</li>
+<li>Include a generation or version for global invalidation.</li>
+<li>Do not store secrets that the session does not require.</li>
+</ul>
+<hr />
+<h1 id="16-6-session-creation-pseudocode">16.6 Session creation pseudocode</h1>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">secrets</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span><span class="p">,</span> <span class="n">timezone</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CreatedSession</span><span class="p">:</span>
+    <span class="n">cookie_value</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">stored_hash</span><span class="p">:</span> <span class="nb">bytes</span>
+    <span class="n">idle_expires_at</span><span class="p">:</span> <span class="n">datetime</span>
+    <span class="n">absolute_expires_at</span><span class="p">:</span> <span class="n">datetime</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">create_session</span><span class="p">(</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">idle_lifetime</span><span class="p">:</span> <span class="n">timedelta</span> <span class="o">=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">minutes</span><span class="o">=</span><span class="mi">30</span><span class="p">),</span>
+    <span class="n">absolute_lifetime</span><span class="p">:</span> <span class="n">timedelta</span> <span class="o">=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="mi">8</span><span class="p">),</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CreatedSession</span><span class="p">:</span>
+    <span class="n">now</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
+
+    <span class="c1"># 32 random bytes provide 256 bits before encoding.</span>
+    <span class="n">cookie_value</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_urlsafe</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span>
+    <span class="n">stored_hash</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">cookie_value</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"ascii"</span><span class="p">))</span><span class="o">.</span><span class="n">digest</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="n">CreatedSession</span><span class="p">(</span>
+        <span class="n">cookie_value</span><span class="o">=</span><span class="n">cookie_value</span><span class="p">,</span>
+        <span class="n">stored_hash</span><span class="o">=</span><span class="n">stored_hash</span><span class="p">,</span>
+        <span class="n">idle_expires_at</span><span class="o">=</span><span class="n">now</span> <span class="o">+</span> <span class="n">idle_lifetime</span><span class="p">,</span>
+        <span class="n">absolute_expires_at</span><span class="o">=</span><span class="n">now</span> <span class="o">+</span> <span class="n">absolute_lifetime</span><span class="p">,</span>
+    <span class="p">)</span>
+</code></pre></div>
+<p>The database insertion must complete before the cookie is returned.</p>
+<p>If insertion fails:</p>
+<div class="highlight"><pre><span></span><code>Do not issue the cookie
+Do not report successful login
+</code></pre></div>
+<hr />
+<h1 id="16-7-session-validation-pseudocode">16.7 Session validation pseudocode</h1>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hmac</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SecurityContext</span><span class="p">:</span>
+    <span class="n">user_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">tenant_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">auth_time</span><span class="p">:</span> <span class="n">datetime</span>
+    <span class="n">auth_methods</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">assurance_level</span><span class="p">:</span> <span class="nb">str</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SessionRepository</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_by_hash</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">session_hash</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">):</span> <span class="o">...</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_session</span><span class="p">(</span>
+    <span class="n">raw_cookie</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">repository</span><span class="p">:</span> <span class="n">SessionRepository</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">expected_generation</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SecurityContext</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">raw_cookie</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw_cookie</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">512</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="n">candidate_hash</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">raw_cookie</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"ascii"</span><span class="p">))</span><span class="o">.</span><span class="n">digest</span><span class="p">()</span>
+    <span class="n">session</span> <span class="o">=</span> <span class="n">repository</span><span class="o">.</span><span class="n">get_by_hash</span><span class="p">(</span><span class="n">candidate_hash</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">session</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="n">now</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">session</span><span class="o">.</span><span class="n">revoked_at</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">if</span> <span class="n">now</span> <span class="o">&gt;=</span> <span class="n">session</span><span class="o">.</span><span class="n">idle_expires_at</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">if</span> <span class="n">now</span> <span class="o">&gt;=</span> <span class="n">session</span><span class="o">.</span><span class="n">absolute_expires_at</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">if</span> <span class="n">session</span><span class="o">.</span><span class="n">session_generation</span> <span class="o">!=</span> <span class="n">expected_generation</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">return</span> <span class="n">SecurityContext</span><span class="p">(</span>
+        <span class="n">user_id</span><span class="o">=</span><span class="n">session</span><span class="o">.</span><span class="n">user_id</span><span class="p">,</span>
+        <span class="n">tenant_id</span><span class="o">=</span><span class="n">session</span><span class="o">.</span><span class="n">tenant_id</span><span class="p">,</span>
+        <span class="n">auth_time</span><span class="o">=</span><span class="n">session</span><span class="o">.</span><span class="n">auth_time</span><span class="p">,</span>
+        <span class="n">auth_methods</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">session</span><span class="o">.</span><span class="n">auth_methods</span><span class="p">),</span>
+        <span class="n">assurance_level</span><span class="o">=</span><span class="n">session</span><span class="o">.</span><span class="n">assurance_level</span><span class="p">,</span>
+    <span class="p">)</span>
+</code></pre></div>
+<p>The lookup should use an indexed fixed-length hash.</p>
+<p>Do not use a linear scan with constant-time comparison across all session records.</p>
+<hr />
+<h1 id="16-8-session-fixation-prevention">16.8 Session fixation prevention</h1>
+<p>After successful login:</p>
+<div class="highlight"><pre><span></span><code>Anonymous session identifier
+must not become
+authenticated session identifier unchanged
+</code></pre></div>
+<p>Instead:</p>
+<ol>
+<li>Invalidate or detach anonymous session.</li>
+<li>Generate a new random session ID.</li>
+<li>Transfer only explicitly safe state.</li>
+<li>Store authenticated session.</li>
+<li>Issue new cookie.</li>
+</ol>
+<p>Repeat rotation after:</p>
+<ul>
+<li>MFA completion</li>
+<li>Privilege elevation</li>
+<li>Impersonation entry</li>
+<li>Account recovery</li>
+<li>Significant identity change</li>
+</ul>
+<hr />
+<h1 id="16-9-csrf-protection">16.9 CSRF protection</h1>
+<p>A cookie-authenticated application should protect state-changing requests.</p>
+<p>Common controls:</p>
+<ul>
+<li>SameSite cookies</li>
+<li>Synchronizer token</li>
+<li>Double-submit pattern where correctly implemented</li>
+<li>Origin validation</li>
+<li>Referer validation as a supporting control</li>
+<li>Reauthentication for high-risk actions</li>
+</ul>
+<p>Illustrative form:</p>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">"post"</span> <span class="na">action</span><span class="o">=</span><span class="s">"/reports/71/delete"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"hidden"</span> <span class="na">name</span><span class="o">=</span><span class="s">"csrf_token"</span> <span class="na">value</span><span class="o">=</span><span class="s">"RANDOM_BOUND_VALUE"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"submit"</span><span class="p">&gt;</span>Delete report<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>The server checks that the token:</p>
+<ul>
+<li>Belongs to the current session</li>
+<li>Is unpredictable</li>
+<li>Is correct for the request model</li>
+<li>Uses constant-time comparison where appropriate</li>
+<li>Has not been replaced by an attacker-controlled value</li>
+</ul>
+<hr />
+<h1 id="16-10-object-authorization-in-the-monolith">16.10 Object authorization in the monolith</h1>
+<p>Unsafe:</p>
+<div class="highlight"><pre><span></span><code><span class="n">report</span> <span class="o">=</span> <span class="n">reports</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">report_id</span><span class="p">)</span>
+<span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">report</span><span class="p">)</span>
+</code></pre></div>
+<p>Safer:</p>
+<div class="highlight"><pre><span></span><code><span class="n">report</span> <span class="o">=</span> <span class="n">reports</span><span class="o">.</span><span class="n">get_authorized</span><span class="p">(</span>
+    <span class="n">report_id</span><span class="o">=</span><span class="n">report_id</span><span class="p">,</span>
+    <span class="n">subject_id</span><span class="o">=</span><span class="n">context</span><span class="o">.</span><span class="n">user_id</span><span class="p">,</span>
+    <span class="n">tenant_id</span><span class="o">=</span><span class="n">context</span><span class="o">.</span><span class="n">tenant_id</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="k">if</span> <span class="n">report</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="n">NotFoundOrForbidden</span><span class="p">()</span>
+</code></pre></div>
+<p>Database-level approach:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">report_id</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">body</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">reports</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">report_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">report_id</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">tenant_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">tenant_id</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="p">(</span>
+<span class="w">        </span><span class="n">owner_user_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">subject_id</span>
+<span class="w">        </span><span class="k">OR</span><span class="w"> </span><span class="n">department_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">ANY</span><span class="p">(:</span><span class="n">authorized_departments</span><span class="p">)</span>
+<span class="w">      </span><span class="p">);</span>
+</code></pre></div>
+<p>Authorization belongs in the data-access path, not only in the user interface.</p>
+<hr />
+<h1 id="16-11-logout-flow">16.11 Logout flow</h1>
+<div class="mermaid">sequenceDiagram
+    actor User
+    participant Browser
+    participant App
+    participant Sessions
+
+    User-&gt;&gt;Browser: Select logout
+    Browser-&gt;&gt;App: POST /logout + session cookie + CSRF token
+    App-&gt;&gt;Sessions: Mark session revoked
+    Sessions--&gt;&gt;App: Commit success
+    App--&gt;&gt;Browser: Expire session cookie
+    Browser-&gt;&gt;App: Later request without valid session
+    App--&gt;&gt;Browser: Redirect to login or return 401</div>
+<p>Cookie removal alone is insufficient if the server-side session remains active.</p>
+<hr />
+<h2 id="questions-server-rendered-application">Questions: Server-Rendered Application</h2>
+<ol>
+<li>Why should the session record be committed before returning <code>Set-Cookie</code>?</li>
+<li>What does hashing the stored session identifier protect against?</li>
+<li>Why should the session ID rotate after MFA completion?</li>
+<li>What is the difference between idle and absolute expiry?</li>
+<li>Why should object authorization be expressed in the data query where possible?</li>
+<li>How can a global session generation invalidate every session for one user?</li>
+<li>Why does deleting the browser cookie not revoke a copied cookie?</li>
+<li>Which state can be safely transferred from an anonymous session into an authenticated session?</li>
+<li>Why is <code>HttpOnly</code> not a complete defense against XSS-driven account actions?</li>
+<li>Which operations should require fresh step-up authentication?</li>
+</ol>
+<hr />
+<h1 id="16-12-reference-architecture-b-browser-application-with-bff">16.12 Reference Architecture B: Browser Application with BFF</h1>
+<p>Use case:</p>
+<div class="highlight"><pre><span></span><code>Browser JavaScript application
+→ Backend-for-Frontend
+→ internal APIs
+→ external identity provider
+</code></pre></div>
+<p>The BFF keeps OAuth tokens out of browser JavaScript.</p>
+<div class="mermaid">flowchart LR
+    B[Browser SPA]
+    F[BFF]
+    I[OIDC Provider]
+    A1[Reports API]
+    A2[Payments API]
+    S[(Session and Token Store)]
+
+    B --&gt;|Session cookie| F
+    F --&gt;|OIDC back channel| I
+    F --&gt;|Audience token| A1
+    F --&gt;|Audience token| A2
+    F --&gt; S</div>
+<hr />
+<h1 id="16-13-bff-security-boundaries">16.13 BFF security boundaries</h1>
+<p>Browser receives:</p>
+<div class="highlight"><pre><span></span><code>Opaque session cookie
+</code></pre></div>
+<p>BFF stores:</p>
+<div class="highlight"><pre><span></span><code>Access tokens
+Refresh token
+OIDC transaction state
+User identity
+Token expiries
+</code></pre></div>
+<p>APIs receive:</p>
+<div class="highlight"><pre><span></span><code>Audience-specific access token
+Authenticated BFF workload identity
+</code></pre></div>
+<hr />
+<h1 id="16-14-bff-login-sequence">16.14 BFF login sequence</h1>
+<div class="mermaid">sequenceDiagram
+    actor User
+    participant Browser
+    participant BFF
+    participant IdP
+    participant Store
+
+    User-&gt;&gt;Browser: Open application
+    Browser-&gt;&gt;BFF: GET /
+    BFF-&gt;&gt;BFF: Generate state, nonce, PKCE verifier
+    BFF-&gt;&gt;Store: Save login transaction
+    BFF--&gt;&gt;Browser: Redirect to IdP
+
+    Browser-&gt;&gt;IdP: Authorization request
+    IdP-&gt;&gt;User: Authenticate and obtain consent
+    IdP--&gt;&gt;Browser: Redirect with code and state
+    Browser-&gt;&gt;BFF: GET /callback?code=...&amp;state=...
+
+    BFF-&gt;&gt;Store: Load and consume transaction
+    BFF-&gt;&gt;BFF: Validate state
+    BFF-&gt;&gt;IdP: Exchange code + PKCE verifier
+    IdP--&gt;&gt;BFF: ID Token, access token, refresh token
+    BFF-&gt;&gt;BFF: Validate ID Token
+    BFF-&gt;&gt;Store: Create local session and protect tokens
+    BFF--&gt;&gt;Browser: Set session cookie and redirect</div>
+<hr />
+<h1 id="16-15-bff-api-call">16.15 BFF API call</h1>
+<div class="mermaid">sequenceDiagram
+    participant Browser
+    participant BFF
+    participant Store
+    participant API
+
+    Browser-&gt;&gt;BFF: GET /bff/reports/71 + session cookie
+    BFF-&gt;&gt;Store: Resolve session and API token
+    Store--&gt;&gt;BFF: User context + token metadata
+    BFF-&gt;&gt;BFF: Check CSRF/origin where applicable
+    BFF-&gt;&gt;API: GET /reports/71 + access token
+    API-&gt;&gt;API: Validate token and authorize resource
+    API--&gt;&gt;BFF: Report
+    BFF--&gt;&gt;Browser: Report</div>
+<p>The BFF should not become an authorization bypass.</p>
+<p>The API should still enforce its own resource policy.</p>
+<hr />
+<h1 id="16-16-token-storage-schema">16.16 Token storage schema</h1>
+<p>Illustrative fields:</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">oauth_token_grants</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">grant_id</span><span class="w">                   </span><span class="n">UUID</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">session_hash</span><span class="w">               </span><span class="n">BYTEA</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">issuer</span><span class="w">                     </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">subject</span><span class="w">                    </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">client_id</span><span class="w">                  </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">refresh_token_ciphertext</span><span class="w">   </span><span class="n">BYTEA</span><span class="p">,</span>
+<span class="w">    </span><span class="n">refresh_token_key_version</span><span class="w">  </span><span class="nb">TEXT</span><span class="p">,</span>
+<span class="w">    </span><span class="n">refresh_token_expires_at</span><span class="w">   </span><span class="n">TIMESTAMPTZ</span><span class="p">,</span>
+<span class="w">    </span><span class="n">token_family_id</span><span class="w">            </span><span class="n">UUID</span><span class="p">,</span>
+<span class="w">    </span><span class="n">revoked_at</span><span class="w">                 </span><span class="n">TIMESTAMPTZ</span><span class="p">,</span>
+<span class="w">    </span><span class="n">created_at</span><span class="w">                 </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">updated_at</span><span class="w">                 </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+<span class="p">);</span>
+</code></pre></div>
+<p>Access tokens may be:</p>
+<ul>
+<li>Cached in encrypted server-side storage</li>
+<li>Requested through token exchange</li>
+<li>Kept in memory with bounded lifetime</li>
+<li>Reobtained using refresh token</li>
+</ul>
+<p>Do not store more tokens than required.</p>
+<hr />
+<h1 id="16-17-token-refresh-coordination">16.17 Token refresh coordination</h1>
+<p>Pseudocode:</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">TokenCache</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_valid_token</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">grant_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">audience</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">cache_key</span> <span class="o">=</span> <span class="p">(</span><span class="n">grant_id</span><span class="p">,</span> <span class="n">audience</span><span class="p">)</span>
+
+        <span class="n">token</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">cache_key</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">token</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">token</span><span class="o">.</span><span class="n">expires_in_seconds</span> <span class="o">&gt;</span> <span class="mi">60</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">token</span><span class="o">.</span><span class="n">value</span>
+
+        <span class="c1"># The lock implements single-flight refresh for this grant and audience.</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">lock</span><span class="p">(</span><span class="n">cache_key</span><span class="p">):</span>
+            <span class="n">token</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">cache_key</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">token</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">token</span><span class="o">.</span><span class="n">expires_in_seconds</span> <span class="o">&gt;</span> <span class="mi">60</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">token</span><span class="o">.</span><span class="n">value</span>
+
+            <span class="n">refreshed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">refresh_from_issuer</span><span class="p">(</span>
+                <span class="n">grant_id</span><span class="o">=</span><span class="n">grant_id</span><span class="p">,</span>
+                <span class="n">audience</span><span class="o">=</span><span class="n">audience</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">cache_key</span><span class="p">,</span> <span class="n">refreshed</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">refreshed</span><span class="o">.</span><span class="n">value</span>
+</code></pre></div>
+<p>The cache key must include:</p>
+<ul>
+<li>Grant</li>
+<li>Audience</li>
+<li>Scope or permission set</li>
+<li>Tenant where relevant</li>
+<li>Token type</li>
+</ul>
+<hr />
+<h1 id="16-18-bff-csrf-model">16.18 BFF CSRF model</h1>
+<p>The BFF uses cookies, so browser-originated state-changing calls still need CSRF controls.</p>
+<p>Possible policy:</p>
+<div class="highlight"><pre><span></span><code>GET and HEAD:
+  no state change
+
+POST, PUT, PATCH, DELETE:
+  require:
+    session cookie
+    CSRF token
+    accepted Origin
+    JSON content type where applicable
+</code></pre></div>
+<p>Do not treat an access token stored inside the BFF as automatic CSRF protection.</p>
+<p>The browser sends the session cookie automatically.</p>
+<hr />
+<h1 id="16-19-bff-route-allowlist">16.19 BFF route allowlist</h1>
+<p>Avoid creating a fully generic proxy:</p>
+<div class="highlight"><pre><span></span><code>/bff/proxy?url=https://arbitrary-target
+</code></pre></div>
+<p>This can produce:</p>
+<ul>
+<li>SSRF</li>
+<li>Token leakage</li>
+<li>Audience confusion</li>
+<li>Cross-service privilege escalation</li>
+<li>Uncontrolled methods and headers</li>
+</ul>
+<p>Prefer explicit routes:</p>
+<div class="highlight"><pre><span></span><code>GET  /bff/reports/{id}
+POST /bff/payments
+GET  /bff/profile
+</code></pre></div>
+<p>Each route selects:</p>
+<ul>
+<li>Fixed downstream service</li>
+<li>Fixed or bounded method</li>
+<li>Intended token audience</li>
+<li>Allowed request headers</li>
+<li>Response transformation</li>
+</ul>
+<hr />
+<h1 id="16-20-token-exchange-at-the-bff">16.20 Token exchange at the BFF</h1>
+<p>For a downstream API, the BFF may request:</p>
+<div class="highlight"><pre><span></span><code>subject = Alice
+actor = finance-web BFF
+audience = reports-api
+scope = reports.read
+lifetime = 5 minutes
+</code></pre></div>
+<p>The API learns both:</p>
+<div class="highlight"><pre><span></span><code>Alice is the subject
+finance-web is the actor
+</code></pre></div>
+<p>This is safer than forwarding one general-purpose user token everywhere.</p>
+<hr />
+<h2 id="questions-bff-architecture">Questions: BFF Architecture</h2>
+<ol>
+<li>Why does a BFF reduce token exposure in browser JavaScript?</li>
+<li>Why does a BFF still require CSRF protection?</li>
+<li>Why should the downstream API authorize the report again?</li>
+<li>Which fields belong in the token-cache key?</li>
+<li>What problem does single-flight token refresh solve?</li>
+<li>Why is a generic BFF URL proxy dangerous?</li>
+<li>How does token exchange preserve both subject and actor?</li>
+<li>What should happen if the BFF refresh token is stolen?</li>
+<li>Why should tokens for reports-api and payments-api have different audiences?</li>
+<li>How can a BFF outage affect existing browser sessions even when the IdP remains healthy?</li>
+</ol>
+<hr />
+<h1 id="16-21-reference-architecture-c-native-mobile-or-desktop-application">16.21 Reference Architecture C: Native Mobile or Desktop Application</h1>
+<p>Use case:</p>
+<div class="highlight"><pre><span></span><code>Native application
+→ external browser
+→ authorization server
+→ APIs
+</code></pre></div>
+<p>Recommended flow:</p>
+<div class="highlight"><pre><span></span><code>Authorization Code
++
+PKCE
++
+system browser
++
+application redirect
+</code></pre></div>
+<hr />
+<h2 id="architecture">Architecture</h2>
+<div class="mermaid">flowchart LR
+    A[Native Application]
+    B[System Browser]
+    I[Authorization Server]
+    API[Resource API]
+    K[Platform Secure Storage]
+
+    A --&gt; B
+    B --&gt; I
+    I --&gt; B
+    B --&gt; A
+    A --&gt; K
+    A --&gt; API</div>
+<p>The native application is normally a public client.</p>
+<p>It cannot safely depend on an embedded static client secret.</p>
+<hr />
+<h1 id="16-22-native-application-flow">16.22 Native application flow</h1>
+<div class="mermaid">sequenceDiagram
+    actor User
+    participant App as Native App
+    participant Browser as System Browser
+    participant AS as Authorization Server
+    participant API
+
+    App-&gt;&gt;App: Generate state and PKCE verifier
+    App-&gt;&gt;Browser: Open authorization URL
+    Browser-&gt;&gt;AS: Authorization request + PKCE challenge
+    AS-&gt;&gt;User: Authenticate
+    AS--&gt;&gt;Browser: Redirect with code and state
+    Browser-&gt;&gt;App: Invoke registered app redirect
+    App-&gt;&gt;App: Validate state
+    App-&gt;&gt;AS: Code + PKCE verifier
+    AS--&gt;&gt;App: Access and refresh tokens
+    App-&gt;&gt;App: Store refresh token in secure platform storage
+    App-&gt;&gt;API: Access token
+    API--&gt;&gt;App: Protected result</div>
+<hr />
+<h1 id="16-23-redirect-choices">16.23 Redirect choices</h1>
+<p>Possible patterns:</p>
+<ul>
+<li>Claimed HTTPS redirect</li>
+<li>Application-specific URI scheme</li>
+<li>Loopback redirect for desktop application</li>
+</ul>
+<p>Security requirements:</p>
+<ul>
+<li>Only the intended application should receive the callback where possible.</li>
+<li><code>state</code> must bind the response to the original transaction.</li>
+<li>PKCE must prevent a stolen authorization code from being redeemed by another application.</li>
+<li>Redirect URI must match registration policy.</li>
+<li>Authorization codes must be short-lived and single-use.</li>
+</ul>
+<hr />
+<h1 id="16-24-native-token-storage">16.24 Native token storage</h1>
+<p>Use platform-provided secure storage where available.</p>
+<p>Examples of desired properties:</p>
+<ul>
+<li>Access controlled by application identity</li>
+<li>Device lock integration</li>
+<li>Hardware-backed protection where available</li>
+<li>Backup behavior understood</li>
+<li>Data removed on account logout where required</li>
+</ul>
+<p>Do not assume “secure storage” prevents malware running with equivalent device privileges.</p>
+<hr />
+<h1 id="16-25-native-logout">16.25 Native logout</h1>
+<p>Logout may involve:</p>
+<ol>
+<li>Delete local access and refresh tokens.</li>
+<li>Revoke refresh token or token family.</li>
+<li>Clear local application session state.</li>
+<li>Optionally initiate provider logout.</li>
+<li>Preserve or remove account-selection hints according to privacy policy.</li>
+</ol>
+<p>Deleting only the access token is insufficient if the refresh token remains.</p>
+<hr />
+<h1 id="16-26-offline-operation">16.26 Offline operation</h1>
+<p>A native app may retain locally cached data while offline.</p>
+<p>Authentication and authorization questions become:</p>
+<div class="highlight"><pre><span></span><code>May the user open cached data without contacting server?
+How long after account disablement?
+Must device unlock be required?
+Is data encrypted at rest?
+Can screenshots or backups expose it?
+</code></pre></div>
+<p>Offline access is a separate authorization policy.</p>
+<hr />
+<h2 id="questions-native-applications">Questions: Native Applications</h2>
+<ol>
+<li>Why is a native application generally considered a public client?</li>
+<li>What attack does PKCE mitigate?</li>
+<li>Why should the system browser normally be used instead of an embedded password form?</li>
+<li>Which callback patterns can a native application use?</li>
+<li>Why must the redirect response still be checked with <code>state</code>?</li>
+<li>What must logout delete besides the current access token?</li>
+<li>How does offline cached data change revocation semantics?</li>
+<li>What security assumptions are introduced by device secure storage?</li>
+<li>Why does a client secret compiled into an application provide weak authentication?</li>
+<li>How can a malicious application attempt to intercept a custom-scheme redirect?</li>
+</ol>
+<hr />
+<h1 id="16-27-reference-architecture-d-machine-to-machine-api">16.27 Reference Architecture D: Machine-to-Machine API</h1>
+<p>Use case:</p>
+<div class="highlight"><pre><span></span><code>batch-exporter
+→ reports-api
+</code></pre></div>
+<p>No human is directly present.</p>
+<p>Preferred mechanisms:</p>
+<ul>
+<li>Workload-issued mTLS certificate</li>
+<li>Short-lived OAuth client credential</li>
+<li>Cloud workload federation</li>
+<li>Signed request</li>
+<li>Kerberos service credential in enterprise environments</li>
+</ul>
+<p>Avoid permanent shared API keys where a stronger workload identity is available.</p>
+<hr />
+<h2 id="architecture_1">Architecture</h2>
+<div class="mermaid">flowchart LR
+    B[Batch Exporter]
+    I[Workload Identity Issuer]
+    T[Authorization Server]
+    R[Reports API]
+    P[Policy Engine]
+
+    B --&gt; I
+    B --&gt; T
+    B --&gt;|mTLS + audience token| R
+    R --&gt; P</div>
+<hr />
+<h1 id="16-28-combined-mtls-and-token-model">16.28 Combined mTLS and token model</h1>
+<p>mTLS answers:</p>
+<div class="highlight"><pre><span></span><code>Which workload established this transport connection?
+</code></pre></div>
+<p>OAuth token answers:</p>
+<div class="highlight"><pre><span></span><code>Which delegated or application authority is presented for this API?
+</code></pre></div>
+<p>Policy can require both:</p>
+<div class="highlight"><pre><span></span><code>transport identity = batch-exporter
+AND
+token client = batch-exporter
+AND
+audience = reports-api
+AND
+scope includes reports.export
+</code></pre></div>
+<p>This prevents a valid token stolen by another workload from being sufficient.</p>
+<hr />
+<h1 id="16-29-client-credentials-request">16.29 Client-credentials request</h1>
+<p>Illustrative command:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sS<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-u<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLIENT_ID</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">CLIENT_SECRET</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/x-www-form-urlencoded'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--data-urlencode<span class="w"> </span><span class="s1">'grant_type=client_credentials'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--data-urlencode<span class="w"> </span><span class="s1">'scope=reports.export'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://identity.example.internal/oauth/token
+</code></pre></div>
+<h3 id="important-safety-points">Important safety points</h3>
+<ul>
+<li>Shell variables may appear in process environments or debugging output.</li>
+<li>The constructed Basic credential may be visible in process arguments depending on invocation.</li>
+<li>Use a short-lived test credential in diagnostics.</li>
+<li>Prefer workload federation or private-key client authentication for production where available.</li>
+<li>Never place the client secret in source code.</li>
+</ul>
+<hr />
+<h1 id="16-30-private-key-client-authentication">16.30 Private-key client authentication</h1>
+<p>Instead of a shared client secret, a client can authenticate using a private key.</p>
+<p>Conceptual flow:</p>
+<div class="highlight"><pre><span></span><code>Client creates signed assertion
+→ token endpoint verifies registered public key
+→ token issued
+</code></pre></div>
+<p>The assertion should be bound to:</p>
+<ul>
+<li>Client ID</li>
+<li>Token endpoint audience</li>
+<li>Issuer</li>
+<li>Short time interval</li>
+<li>Unique identifier</li>
+</ul>
+<p>Replay protection and key rotation remain necessary.</p>
+<hr />
+<h1 id="16-31-service-authorization-policy">16.31 Service authorization policy</h1>
+<p>Example policy:</p>
+<div class="highlight"><pre><span></span><code>ALLOW:
+  actor workload = batch-exporter
+  action = reports.export
+  tenant = tenant-42
+  export format = CSV
+  maximum rows = 10,000
+
+DENY:
+  batch-exporter may not:
+    delete reports
+    change access policy
+    export another tenant
+</code></pre></div>
+<p>A machine identity is not automatically entitled to every action exposed by the API.</p>
+<hr />
+<h1 id="16-32-api-request-example">16.32 API request example</h1>
+<div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/v1/report-exports</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">reports-api.internal</span>
+<span class="na">Authorization</span><span class="o">:</span> <span class="l">Bearer ACCESS_TOKEN</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json</span>
+<span class="na">Idempotency-Key</span><span class="o">:</span> <span class="l">export-job-9182</span>
+
+<span class="p">{</span>
+<span class="w">  </span><span class="nt">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tenant-42"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"report_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report-71"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"csv"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Server validates:</p>
+<ol>
+<li>TLS client identity</li>
+<li>Access-token signature and claims</li>
+<li>Token binding where used</li>
+<li>Idempotency key</li>
+<li>Tenant authority</li>
+<li>Report access</li>
+<li>Export limits</li>
+<li>Current policy</li>
+<li>Existing duplicate job</li>
+</ol>
+<hr />
+<h1 id="16-33-machine-credential-rotation">16.33 Machine credential rotation</h1>
+<p>Rotation sequence:</p>
+<div class="highlight"><pre><span></span><code>Issue new credential
+→ distribute or make discoverable
+→ begin using new credential
+→ confirm success
+→ stop using old credential
+→ revoke old credential
+→ verify no old use remains
+</code></pre></div>
+<p>Telemetry should identify credential generation without logging the credential.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"client_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"batch-exporter"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"credential_generation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"key-2026-07"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"result"</span><span class="p">:</span><span class="w"> </span><span class="s2">"success"</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2 id="questions-machine-to-machine-architecture">Questions: Machine-to-Machine Architecture</h2>
+<ol>
+<li>What different facts do mTLS and an OAuth access token prove?</li>
+<li>Why can combining them reduce the impact of token theft?</li>
+<li>Why is a shared API key across many replicas difficult to audit?</li>
+<li>What should a service-client credential be bound to?</li>
+<li>Why should machine permissions include tenant and transaction constraints?</li>
+<li>What replay problem can an idempotency key solve?</li>
+<li>Why is private-key client authentication often preferable to a shared client secret?</li>
+<li>What must be monitored during credential rotation?</li>
+<li>Why does a valid workload identity not grant every API permission?</li>
+<li>Which events should revoke or replace a workload credential immediately?</li>
+</ol>
+<hr />
+<h1 id="16-34-reference-architecture-e-kubernetes-workload-to-cloud-resource">16.34 Reference Architecture E: Kubernetes Workload to Cloud Resource</h1>
+<p>Use case:</p>
+<div class="highlight"><pre><span></span><code>Kubernetes Pod
+→ cloud token service
+→ object storage
+</code></pre></div>
+<p>Preferred flow:</p>
+<div class="highlight"><pre><span></span><code>Kubernetes ServiceAccount assertion
+→ cloud federation exchange
+→ temporary role credential
+→ cloud API
+</code></pre></div>
+<p>No permanent cloud access key is stored in the cluster.</p>
+<hr />
+<h2 id="architecture_2">Architecture</h2>
+<div class="mermaid">flowchart LR
+    P[Pod]
+    K[Kubernetes Token Issuer]
+    C[Cloud Token Service]
+    O[Object Storage]
+    A[Cloud Audit]
+
+    K --&gt;|Projected ServiceAccount token| P
+    P --&gt;|Federation exchange| C
+    C --&gt;|Temporary role credential| P
+    P --&gt;|Signed object request| O
+    O --&gt; A</div>
+<hr />
+<h1 id="16-35-kubernetes-objects">16.35 Kubernetes objects</h1>
+<p>ServiceAccount:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ServiceAccount</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">report-exporter</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">finance</span>
+<span class="nt">automountServiceAccountToken</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</code></pre></div>
+<p>Pod with an explicitly projected token:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Pod</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">report-exporter</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">finance</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">serviceAccountName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">report-exporter</span>
+<span class="w">  </span><span class="nt">automountServiceAccountToken</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">containers</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exporter</span>
+<span class="w">      </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">registry.example.internal/report-exporter:2.4.1</span>
+<span class="w">      </span><span class="nt">volumeMounts</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">workload-token</span>
+<span class="w">          </span><span class="nt">mountPath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/var/run/workload-identity</span>
+<span class="w">          </span><span class="nt">readOnly</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">workload-token</span>
+<span class="w">      </span><span class="nt">projected</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">sources</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">serviceAccountToken</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">token</span>
+<span class="w">              </span><span class="nt">audience</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cloud-token-service</span>
+<span class="w">              </span><span class="nt">expirationSeconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3600</span>
+</code></pre></div>
+<p>This requests a token intended for:</p>
+<div class="highlight"><pre><span></span><code>cloud-token-service
+</code></pre></div>
+<p>rather than using a generic token intended for every possible verifier.</p>
+<hr />
+<h1 id="16-36-cloud-trust-mapping">16.36 Cloud trust mapping</h1>
+<p>Conceptual trust policy:</p>
+<div class="highlight"><pre><span></span><code>Trusted issuer:
+  production cluster issuer
+
+Required audience:
+  cloud-token-service
+
+Required subject:
+  system:serviceaccount:finance:report-exporter
+
+Mapped role:
+  finance-report-object-writer
+</code></pre></div>
+<p>Cloud role permissions:</p>
+<div class="highlight"><pre><span></span><code>Allow:
+  write objects under:
+    finance-exports/tenant-42/
+
+Deny:
+  delete buckets
+  read other tenants
+  modify access policy
+</code></pre></div>
+<hr />
+<h1 id="16-37-pod-flow">16.37 Pod flow</h1>
+<div class="mermaid">sequenceDiagram
+    participant Pod
+    participant Kubelet
+    participant K8s as Kubernetes API
+    participant CloudSTS as Cloud Token Service
+    participant Storage
+
+    Kubelet-&gt;&gt;K8s: Request bounded ServiceAccount token
+    K8s--&gt;&gt;Kubelet: Signed token
+    Kubelet-&gt;&gt;Pod: Project token file
+
+    Pod-&gt;&gt;CloudSTS: Exchange ServiceAccount token
+    CloudSTS-&gt;&gt;CloudSTS: Validate issuer, audience, subject
+    CloudSTS--&gt;&gt;Pod: Temporary cloud role credential
+
+    Pod-&gt;&gt;Storage: Signed object write
+    Storage-&gt;&gt;Storage: Authenticate cloud role
+    Storage-&gt;&gt;Storage: Authorize object path
+    Storage--&gt;&gt;Pod: Success</div>
+<hr />
+<h1 id="16-38-rotation-and-file-watching">16.38 Rotation and file watching</h1>
+<p>Projected token files may rotate.</p>
+<p>Application code should:</p>
+<ul>
+<li>Reopen or reread token when needed.</li>
+<li>Avoid reading only once at image startup.</li>
+<li>Handle atomic file replacement.</li>
+<li>Refresh cloud credentials before expiry.</li>
+<li>Back off with jitter on token-service failures.</li>
+<li>Retain current valid cloud credential until safe refresh threshold.</li>
+<li>Never log token file contents.</li>
+</ul>
+<hr />
+<h1 id="16-39-debugging-from-inside-the-pod">16.39 Debugging from inside the Pod</h1>
+<p>Inspect ServiceAccount:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>report-exporter<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--namespace<span class="w"> </span>finance<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.serviceAccountName}{"\n"}'</span>
+</code></pre></div>
+<p>Inspect projected files without displaying token:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--namespace<span class="w"> </span>finance<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>report-exporter<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'</span>
+<span class="s1">      ls -l /var/run/workload-identity &amp;&amp;</span>
+<span class="s1">      wc -c /var/run/workload-identity/token</span>
+<span class="s1">    '</span>
+</code></pre></div>
+<h3 id="safety">Safety</h3>
+<p>Do not run:</p>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>/var/run/workload-identity/token
+</code></pre></div>
+<p>during routine troubleshooting.</p>
+<p>The token is a live bearer credential.</p>
+<hr />
+<h1 id="16-40-verify-cloud-exchange-assumptions">16.40 Verify cloud exchange assumptions</h1>
+<p>Capture only metadata:</p>
+<div class="highlight"><pre><span></span><code>Kubernetes issuer
+ServiceAccount subject
+Token audience
+Token expiry
+Cloud role name
+Cloud credential expiry
+Cloud request identity
+Object path
+</code></pre></div>
+<p>Do not record:</p>
+<ul>
+<li>Raw projected token</li>
+<li>Temporary access secret</li>
+<li>Cloud session token</li>
+<li>Signed authorization header</li>
+</ul>
+<hr />
+<h2 id="questions-kubernetes-to-cloud-architecture">Questions: Kubernetes-to-Cloud Architecture</h2>
+<ol>
+<li>Why should the projected token use a cloud-token-service audience?</li>
+<li>What exact Kubernetes subject should the cloud trust policy require?</li>
+<li>Why is namespace part of the ServiceAccount identity?</li>
+<li>Why should automatic token mounting be disabled when explicit projection is used?</li>
+<li>How does temporary cloud federation reduce secret-zero risk?</li>
+<li>What could happen if the trust policy accepts every ServiceAccount in the cluster?</li>
+<li>Why must the application reread the projected token after rotation?</li>
+<li>Which cloud permissions should be restricted by object path or resource?</li>
+<li>How can a compromised Pod use an overly broad cloud role?</li>
+<li>Which logs connect the Kubernetes workload identity to the cloud API action?</li>
+</ol>
+<hr />
+<h1 id="16-41-reference-architecture-f-multi-tenant-saas">16.41 Reference Architecture F: Multi-Tenant SaaS</h1>
+<p>Use case:</p>
+<div class="highlight"><pre><span></span><code>Many organizations use one application
+Each organization must remain isolated
+Users may belong to more than one tenant
+</code></pre></div>
+<p>The critical rule is:</p>
+<div class="highlight"><pre><span></span><code>Identity is global or issuer-scoped
+Authorization is tenant-scoped
+</code></pre></div>
+<hr />
+<h2 id="core-entities">Core entities</h2>
+<div class="highlight"><pre><span></span><code>User:
+  stable human or external identity
+
+Tenant:
+  organization boundary
+
+Membership:
+  relation between user and tenant
+
+Role assignment:
+  authority within one tenant
+
+Resource:
+  owned by one tenant
+</code></pre></div>
+<hr />
+<h1 id="16-42-suggested-data-model">16.42 Suggested data model</h1>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">user_id</span><span class="w">          </span><span class="n">UUID</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">status</span><span class="w">           </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">created_at</span><span class="w">       </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+<span class="p">);</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">external_identities</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">issuer</span><span class="w">           </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">subject</span><span class="w">          </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">user_id</span><span class="w">          </span><span class="n">UUID</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">users</span><span class="p">(</span><span class="n">user_id</span><span class="p">),</span>
+<span class="w">    </span><span class="n">created_at</span><span class="w">       </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">issuer</span><span class="p">,</span><span class="w"> </span><span class="n">subject</span><span class="p">),</span>
+<span class="w">    </span><span class="k">UNIQUE</span><span class="w"> </span><span class="p">(</span><span class="n">issuer</span><span class="p">,</span><span class="w"> </span><span class="n">subject</span><span class="p">,</span><span class="w"> </span><span class="n">user_id</span><span class="p">)</span>
+<span class="p">);</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tenants</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">tenant_id</span><span class="w">        </span><span class="n">UUID</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">name</span><span class="w">             </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">status</span><span class="w">           </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+<span class="p">);</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tenant_memberships</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">tenant_id</span><span class="w">        </span><span class="n">UUID</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">tenants</span><span class="p">(</span><span class="n">tenant_id</span><span class="p">),</span>
+<span class="w">    </span><span class="n">user_id</span><span class="w">          </span><span class="n">UUID</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">users</span><span class="p">(</span><span class="n">user_id</span><span class="p">),</span>
+<span class="w">    </span><span class="n">status</span><span class="w">           </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">membership_version</span><span class="w"> </span><span class="nb">BIGINT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">tenant_id</span><span class="p">,</span><span class="w"> </span><span class="n">user_id</span><span class="p">)</span>
+<span class="p">);</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tenant_role_assignments</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">tenant_id</span><span class="w">        </span><span class="n">UUID</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">user_id</span><span class="w">          </span><span class="n">UUID</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">role_name</span><span class="w">        </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">granted_at</span><span class="w">       </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">expires_at</span><span class="w">       </span><span class="n">TIMESTAMPTZ</span><span class="p">,</span>
+<span class="w">    </span><span class="n">granted_by</span><span class="w">       </span><span class="n">UUID</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">tenant_id</span><span class="p">,</span><span class="w"> </span><span class="n">user_id</span><span class="p">,</span><span class="w"> </span><span class="n">role_name</span><span class="p">),</span>
+<span class="w">    </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">tenant_id</span><span class="p">,</span><span class="w"> </span><span class="n">user_id</span><span class="p">)</span>
+<span class="w">        </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">tenant_memberships</span><span class="p">(</span><span class="n">tenant_id</span><span class="p">,</span><span class="w"> </span><span class="n">user_id</span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div>
+<hr />
+<h1 id="16-43-resource-ownership-schema">16.43 Resource ownership schema</h1>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">reports</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">tenant_id</span><span class="w">        </span><span class="n">UUID</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">report_id</span><span class="w">        </span><span class="n">UUID</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">owner_user_id</span><span class="w">    </span><span class="n">UUID</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">department_id</span><span class="w">    </span><span class="n">UUID</span><span class="p">,</span>
+<span class="w">    </span><span class="n">classification</span><span class="w">   </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">title</span><span class="w">            </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">body</span><span class="w">              </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">revision</span><span class="w">          </span><span class="nb">BIGINT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">tenant_id</span><span class="p">,</span><span class="w"> </span><span class="n">report_id</span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div>
+<p>Putting <code>tenant_id</code> into the primary key or unique key helps prevent ambiguous cross-tenant references.</p>
+<hr />
+<h1 id="16-44-tenant-selection">16.44 Tenant selection</h1>
+<p>A user may belong to:</p>
+<div class="highlight"><pre><span></span><code>tenant-42
+tenant-77
+</code></pre></div>
+<p>The current tenant can come from:</p>
+<ul>
+<li>Hostname</li>
+<li>URL path</li>
+<li>Selected session context</li>
+<li>Explicit token claim</li>
+<li>Organization-specific login route</li>
+</ul>
+<p>Do not trust a client-supplied tenant ID without checking membership.</p>
+<hr />
+<h2 id="tenant-switch-flow">Tenant-switch flow</h2>
+<div class="mermaid">sequenceDiagram
+    actor User
+    participant Browser
+    participant App
+    participant Memberships
+    participant Sessions
+
+    User-&gt;&gt;Browser: Select tenant-77
+    Browser-&gt;&gt;App: POST /switch-tenant tenant-77
+    App-&gt;&gt;Memberships: Is user active member of tenant-77?
+    Memberships--&gt;&gt;App: Yes
+    App-&gt;&gt;Sessions: Update selected tenant and rotate session
+    App--&gt;&gt;Browser: New session cookie or updated session</div>
+<p>Session rotation helps prevent fixation and makes the context transition explicit.</p>
+<hr />
+<h1 id="16-45-tenant-authorization-function">16.45 Tenant authorization function</h1>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">require_tenant_membership</span><span class="p">(</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">subject_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">requested_tenant_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">membership_repository</span><span class="p">,</span>
+<span class="p">):</span>
+    <span class="n">membership</span> <span class="o">=</span> <span class="n">membership_repository</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+        <span class="n">user_id</span><span class="o">=</span><span class="n">subject_id</span><span class="p">,</span>
+        <span class="n">tenant_id</span><span class="o">=</span><span class="n">requested_tenant_id</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">membership</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">membership</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="s2">"active"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">AccessDenied</span><span class="p">(</span><span class="s2">"tenant_membership_required"</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">membership</span>
+</code></pre></div>
+<p>Every tenant resource lookup should use the verified tenant context.</p>
+<hr />
+<h1 id="16-46-unsafe-object-lookup">16.46 Unsafe object lookup</h1>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">reports</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">report_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">report_id</span><span class="p">;</span>
+</code></pre></div>
+<p>If report IDs are globally unique, the query still permits cross-tenant retrieval unless another check occurs.</p>
+<p>Safer:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">reports</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">tenant_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">authorized_tenant_id</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">report_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">report_id</span><span class="p">;</span>
+</code></pre></div>
+<hr />
+<h1 id="16-47-global-administrators">16.47 Global administrators</h1>
+<p>A global administrator should be represented separately from tenant-local roles.</p>
+<p>Avoid:</p>
+<div class="highlight"><pre><span></span><code>role = admin
+</code></pre></div>
+<p>Prefer:</p>
+<div class="highlight"><pre><span></span><code>tenant role:
+  tenant-42:billing-admin
+
+global role:
+  platform-security-admin
+</code></pre></div>
+<p>Global roles should require:</p>
+<ul>
+<li>Dedicated administrator identity</li>
+<li>Strong MFA</li>
+<li>Short session</li>
+<li>Step-up</li>
+<li>Explicit reason</li>
+<li>Restricted administrative interface</li>
+<li>Detailed audit</li>
+</ul>
+<hr />
+<h1 id="16-48-tenant-aware-token">16.48 Tenant-aware token</h1>
+<p>A token may include:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"sub"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"aud"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reports-api"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tenant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tenant-42"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reports.read"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"membership_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">817</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The API must still verify:</p>
+<ul>
+<li>Tenant exists and is active.</li>
+<li>Token tenant matches request tenant.</li>
+<li>Resource belongs to token tenant.</li>
+<li>Membership version is sufficiently current if used.</li>
+<li>Token issuer is authorized to assert tenant context.</li>
+</ul>
+<hr />
+<h1 id="16-49-tenant-isolation-test-property">16.49 Tenant isolation test property</h1>
+<div class="highlight"><pre><span></span><code>For every user U and report R:
+
+if U is not an active member of tenant(R)
+and U lacks explicit global cross-tenant authority
+
+then:
+  read(U, R) = deny
+  modify(U, R) = deny
+  export(U, R) = deny
+  search_result_contains(U, R) = false
+</code></pre></div>
+<p>Test this across:</p>
+<ul>
+<li>Direct object APIs</li>
+<li>Search</li>
+<li>Export</li>
+<li>Batch</li>
+<li>GraphQL</li>
+<li>Background jobs</li>
+<li>Audit queries</li>
+<li>Attachments</li>
+<li>Pre-signed URLs</li>
+<li>Cache keys</li>
+</ul>
+<hr />
+<h1 id="16-50-tenant-cache-isolation">16.50 Tenant cache isolation</h1>
+<p>Unsafe cache key:</p>
+<div class="highlight"><pre><span></span><code>report_id
+</code></pre></div>
+<p>Safer cache key:</p>
+<div class="highlight"><pre><span></span><code>tenant_id | report_id
+</code></pre></div>
+<p>Unsafe authorization cache:</p>
+<div class="highlight"><pre><span></span><code>subject | report.read
+</code></pre></div>
+<p>Safer:</p>
+<div class="highlight"><pre><span></span><code>subject | tenant | report | action | policy version
+</code></pre></div>
+<p>Cross-tenant cache contamination can expose data even when database authorization is correct.</p>
+<hr />
+<h2 id="questions-multi-tenant-saas">Questions: Multi-Tenant SaaS</h2>
+<ol>
+<li>Why should external identity and tenant membership be modeled separately?</li>
+<li>What makes <code>(issuer, subject)</code> a safer external identity key than email?</li>
+<li>Why should tenant ID be included in resource keys and cache keys?</li>
+<li>How can a tenant-switch operation create a new security context?</li>
+<li>Why should tenant-local administrator and global administrator be distinct roles?</li>
+<li>What does a membership version enable?</li>
+<li>Why must search and export paths be included in tenant-isolation testing?</li>
+<li>How can a globally unique report ID still permit cross-tenant access?</li>
+<li>Which identity-provider claims may be unsafe to treat as global roles?</li>
+<li>How should a disabled tenant affect active user sessions?</li>
+</ol>
+<hr />
+<h1 id="16-51-reference-architecture-g-administrative-control-plane">16.51 Reference Architecture G: Administrative Control Plane</h1>
+<p>Administrative operations can alter the entire trust system.</p>
+<p>Examples:</p>
+<ul>
+<li>Create administrator</li>
+<li>Add trusted issuer</li>
+<li>Register redirect URI</li>
+<li>Rotate signing key</li>
+<li>Change authorization policy</li>
+<li>Grant workload identity</li>
+<li>Disable audit</li>
+<li>Create break-glass credential</li>
+</ul>
+<p>Administration should use a separate trust boundary.</p>
+<hr />
+<h2 id="architecture_3">Architecture</h2>
+<div class="mermaid">flowchart LR
+    A[Administrator Workstation]
+    G[Admin Gateway]
+    I[Privileged Identity Provider]
+    C[Control Plane]
+    P[Approval Service]
+    K[Key Management]
+    L[(Immutable Audit)]
+
+    A --&gt;|Strong authentication| G
+    G --&gt; I
+    G --&gt; C
+    C --&gt; P
+    C --&gt; K
+    C --&gt; L</div>
+<hr />
+<h1 id="16-52-administrative-identity">16.52 Administrative identity</h1>
+<p>Prefer:</p>
+<div class="highlight"><pre><span></span><code>Ordinary identity:
+  alice@example.internal
+
+Administrative identity:
+  alice-admin@example.internal
+</code></pre></div>
+<p>Benefits:</p>
+<ul>
+<li>Separate session and device policy</li>
+<li>Reduced accidental privilege use</li>
+<li>Clear audit</li>
+<li>Different phishing and recovery policy</li>
+<li>Easier privilege expiration</li>
+</ul>
+<p>The administrative identity should not be used for routine email or browsing.</p>
+<hr />
+<h1 id="16-53-administrative-session-controls">16.53 Administrative session controls</h1>
+<p>Possible controls:</p>
+<ul>
+<li>Hardware-backed phishing-resistant authentication</li>
+<li>Managed administrator workstation</li>
+<li>Restricted network</li>
+<li>Short absolute lifetime</li>
+<li>No persistent refresh token</li>
+<li>Step-up for high-risk changes</li>
+<li>Command or change approval</li>
+<li>Session recording where lawful and appropriate</li>
+<li>Immediate alerting</li>
+<li>No silent impersonation</li>
+</ul>
+<hr />
+<h1 id="16-54-change-request-state-machine">16.54 Change request state machine</h1>
+<div class="mermaid">stateDiagram-v2
+    [*] --&gt; Draft
+    Draft --&gt; Submitted: Administrator submits
+    Submitted --&gt; Approved: Independent approver
+    Submitted --&gt; Rejected
+    Approved --&gt; Applied: Control plane executes
+    Applied --&gt; Verified: Post-change checks pass
+    Applied --&gt; RolledBack: Verification fails
+    Rejected --&gt; [*]
+    Verified --&gt; [*]
+    RolledBack --&gt; [*]</div>
+<hr />
+<h1 id="16-55-example-trusted-issuer-change">16.55 Example trusted-issuer change</h1>
+<p>Request:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">change_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">add_oidc_issuer</span>
+<span class="nt">issuer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://partner-id.example</span>
+<span class="nt">allowed_audiences</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">partner-portal</span>
+<span class="nt">allowed_tenants</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tenant-77</span>
+<span class="nt">claim_mapping_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">partner-v3</span>
+<span class="nt">requested_by</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admin-17</span>
+<span class="nt">ticket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SEC-9182</span>
+</code></pre></div>
+<p>Validation:</p>
+<ul>
+<li>HTTPS issuer</li>
+<li>Discovery retrieved through approved process</li>
+<li>Signing keys trusted only for this issuer</li>
+<li>Audience allowlist</li>
+<li>Tenant restrictions</li>
+<li>Claim mappings reviewed</li>
+<li>No global administrator mapping</li>
+<li>Test login in isolated environment</li>
+<li>Rollback plan</li>
+</ul>
+<hr />
+<h1 id="16-56-key-rotation-change">16.56 Key-rotation change</h1>
+<p>Key rotation should be a workflow, not one manual command.</p>
+<p>Stages:</p>
+<div class="highlight"><pre><span></span><code>Generate
+→ register metadata
+→ publish public material
+→ verify distribution
+→ activate
+→ monitor
+→ retire old key
+→ destroy according to policy
+</code></pre></div>
+<p>Every stage should have:</p>
+<ul>
+<li>Actor</li>
+<li>Approval</li>
+<li>Timestamp</li>
+<li>Key identifier</li>
+<li>Environment</li>
+<li>Verification result</li>
+</ul>
+<p>Never log raw private-key material.</p>
+<hr />
+<h1 id="16-57-emergency-break-glass-path">16.57 Emergency break-glass path</h1>
+<p>Break-glass design:</p>
+<div class="highlight"><pre><span></span><code>Normal IdP unavailable
+→ two authorized custodians approve
+→ retrieve emergency credential
+→ authenticate through isolated endpoint
+→ short emergency session
+→ full audit and alert
+→ rotate credential after use
+</code></pre></div>
+<p>Break-glass should not depend entirely on the failed identity system.</p>
+<p>It must still depend on protected, testable controls.</p>
+<hr />
+<h2 id="questions-administrative-plane">Questions: Administrative Plane</h2>
+<ol>
+<li>Why should administrative identities be separate from ordinary identities?</li>
+<li>Which configuration changes are equivalent in impact to credential compromise?</li>
+<li>Why should an administrator not directly edit production authorization data without a workflow?</li>
+<li>What role does independent approval provide?</li>
+<li>Why should a break-glass path not rely entirely on the normal IdP?</li>
+<li>Which controls prevent break-glass access from becoming a routine shortcut?</li>
+<li>Why should signing-key activation occur only after public-key distribution is verified?</li>
+<li>What audit information belongs to a trusted-issuer change?</li>
+<li>Why should partner claims be tenant-restricted?</li>
+<li>What must happen immediately after a break-glass credential is used?</li>
+</ol>
+<hr />
+<h1 id="16-58-shared-authentication-middleware-blueprint">16.58 Shared Authentication Middleware Blueprint</h1>
+<p>A resource server commonly needs middleware that performs:</p>
+<div class="highlight"><pre><span></span><code>Transport trust
+→ credential extraction
+→ cryptographic validation
+→ identity mapping
+→ security context creation
+→ route authorization
+</code></pre></div>
+<hr />
+<h2 id="middleware-ordering">Middleware ordering</h2>
+<div class="mermaid">flowchart TD
+    R[Incoming Request]
+    L[Request Size and Syntax Limits]
+    T[Trusted Proxy and Transport Processing]
+    C[Credential Extraction]
+    V[Credential Validation]
+    M[Identity Mapping]
+    A[Account Policy]
+    Z[Authorization]
+    H[Handler]
+    U[Audit and Response]
+
+    R --&gt; L --&gt; T --&gt; C --&gt; V --&gt; M --&gt; A --&gt; Z --&gt; H --&gt; U</div>
+<p>Do not run sensitive business handlers before authorization middleware.</p>
+<hr />
+<h1 id="16-59-security-context-object">16.59 Security-context object</h1>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SecurityContext</span><span class="p">:</span>
+    <span class="n">subject_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">actor_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">tenant_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">issuer</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">credential_type</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">audience</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">scopes</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">roles</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">auth_time</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">authentication_methods</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">assurance_level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">token_id_hash</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">session_id_hash</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+<p>Make security context immutable after validation.</p>
+<p>Do not let route handlers rewrite:</p>
+<div class="highlight"><pre><span></span><code>subject
+tenant
+issuer
+assurance
+</code></pre></div>
+<hr />
+<h1 id="16-60-credential-extraction">16.60 Credential extraction</h1>
+<p>Pseudocode:</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">extract_credential</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="n">authorization</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Authorization"</span><span class="p">)</span>
+    <span class="n">session_cookie</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">cookies</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"__Host-session"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">authorization</span> <span class="ow">and</span> <span class="n">session_cookie</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">AuthenticationError</span><span class="p">(</span><span class="s2">"multiple_primary_credentials"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">authorization</span><span class="p">:</span>
+        <span class="n">scheme</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">value</span> <span class="o">=</span> <span class="n">authorization</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">scheme</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">"bearer"</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">value</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">AuthenticationError</span><span class="p">(</span><span class="s2">"unsupported_authorization_scheme"</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">16_384</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">AuthenticationError</span><span class="p">(</span><span class="s2">"credential_too_large"</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">BearerCredential</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">session_cookie</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">SessionCredential</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">session_cookie</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">AnonymousCredential</span><span class="p">()</span>
+</code></pre></div>
+<p>Policy must define whether multiple credentials are:</p>
+<ul>
+<li>Rejected</li>
+<li>Ordered</li>
+<li>Combined</li>
+<li>Restricted by endpoint</li>
+</ul>
+<p>Silent precedence can create credential-confusion attacks.</p>
+<hr />
+<h1 id="16-61-jwt-validation-outline">16.61 JWT validation outline</h1>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">validate_access_token</span><span class="p">(</span><span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">key_cache</span><span class="p">):</span>
+    <span class="n">header</span> <span class="o">=</span> <span class="n">parse_header_with_limits</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">header</span><span class="o">.</span><span class="n">algorithm</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">allowed_algorithms</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">AuthenticationError</span><span class="p">(</span><span class="s2">"algorithm_not_allowed"</span><span class="p">)</span>
+
+    <span class="n">key</span> <span class="o">=</span> <span class="n">key_cache</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+        <span class="n">issuer</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">expected_issuer</span><span class="p">,</span>
+        <span class="n">key_id</span><span class="o">=</span><span class="n">header</span><span class="o">.</span><span class="n">key_id</span><span class="p">,</span>
+        <span class="n">algorithm</span><span class="o">=</span><span class="n">header</span><span class="o">.</span><span class="n">algorithm</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">claims</span> <span class="o">=</span> <span class="n">verify_signature_and_parse_claims</span><span class="p">(</span>
+        <span class="n">token</span><span class="o">=</span><span class="n">token</span><span class="p">,</span>
+        <span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span>
+        <span class="n">allowed_algorithm</span><span class="o">=</span><span class="n">header</span><span class="o">.</span><span class="n">algorithm</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">require_exact_issuer</span><span class="p">(</span><span class="n">claims</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">expected_issuer</span><span class="p">)</span>
+    <span class="n">require_token_type</span><span class="p">(</span><span class="n">header</span><span class="p">,</span> <span class="n">claims</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">expected_token_type</span><span class="p">)</span>
+    <span class="n">require_audience</span><span class="p">(</span><span class="n">claims</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">expected_audience</span><span class="p">)</span>
+    <span class="n">require_time_validity</span><span class="p">(</span><span class="n">claims</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">allowed_clock_skew</span><span class="p">)</span>
+    <span class="n">require_required_claims</span><span class="p">(</span><span class="n">claims</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">required_claims</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">claims</span>
+</code></pre></div>
+<p>Do not:</p>
+<ul>
+<li>Select issuer from untrusted token data without a trusted mapping.</li>
+<li>Fetch arbitrary key URLs from token headers.</li>
+<li>Accept every algorithm supported by the library.</li>
+<li>Skip audience because signature is valid.</li>
+<li>Treat an ID Token as an API access token.</li>
+</ul>
+<hr />
+<h1 id="16-62-authorization-middleware">16.62 Authorization middleware</h1>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">authorize_request</span><span class="p">(</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">context</span><span class="p">:</span> <span class="n">SecurityContext</span><span class="p">,</span>
+    <span class="n">action</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">resource</span><span class="p">,</span>
+    <span class="n">policy_engine</span><span class="p">,</span>
+<span class="p">):</span>
+    <span class="n">decision</span> <span class="o">=</span> <span class="n">policy_engine</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span>
+        <span class="n">subject</span><span class="o">=</span><span class="n">context</span><span class="o">.</span><span class="n">subject_id</span><span class="p">,</span>
+        <span class="n">actor</span><span class="o">=</span><span class="n">context</span><span class="o">.</span><span class="n">actor_id</span><span class="p">,</span>
+        <span class="n">tenant</span><span class="o">=</span><span class="n">context</span><span class="o">.</span><span class="n">tenant_id</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="n">action</span><span class="p">,</span>
+        <span class="n">resource</span><span class="o">=</span><span class="n">resource</span><span class="o">.</span><span class="n">authorization_attributes</span><span class="p">(),</span>
+        <span class="n">context</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"assurance_level"</span><span class="p">:</span> <span class="n">context</span><span class="o">.</span><span class="n">assurance_level</span><span class="p">,</span>
+            <span class="s2">"auth_time"</span><span class="p">:</span> <span class="n">context</span><span class="o">.</span><span class="n">auth_time</span><span class="p">,</span>
+            <span class="s2">"scopes"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">scopes</span><span class="p">),</span>
+            <span class="s2">"roles"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">roles</span><span class="p">),</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">decision</span><span class="o">.</span><span class="n">result</span> <span class="o">!=</span> <span class="s2">"allow"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">AccessDenied</span><span class="p">(</span>
+            <span class="n">reason</span><span class="o">=</span><span class="n">decision</span><span class="o">.</span><span class="n">reason</span><span class="p">,</span>
+            <span class="n">policy_id</span><span class="o">=</span><span class="n">decision</span><span class="o">.</span><span class="n">policy_id</span><span class="p">,</span>
+            <span class="n">policy_version</span><span class="o">=</span><span class="n">decision</span><span class="o">.</span><span class="n">policy_version</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">decision</span>
+</code></pre></div>
+<p>The handler should receive the authorized resource or a decision tied to the same resource revision.</p>
+<hr />
+<h1 id="16-63-centralized-versus-local-authorization">16.63 Centralized versus local authorization</h1>
+<h2 id="central-policy-decision">Central policy decision</h2>
+<div class="highlight"><pre><span></span><code>API
+→ remote policy service
+→ allow or deny
+</code></pre></div>
+<p>Benefits:</p>
+<ul>
+<li>Central policy</li>
+<li>Shared decision logs</li>
+<li>Rapid updates</li>
+</ul>
+<p>Costs:</p>
+<ul>
+<li>Network dependency</li>
+<li>Latency</li>
+<li>Availability coupling</li>
+<li>Data disclosure to policy service</li>
+</ul>
+<hr />
+<h2 id="local-policy-evaluation">Local policy evaluation</h2>
+<div class="highlight"><pre><span></span><code>Signed policy bundle
+→ local evaluator
+</code></pre></div>
+<p>Benefits:</p>
+<ul>
+<li>Low latency</li>
+<li>Better runtime availability</li>
+<li>No network call per request</li>
+</ul>
+<p>Costs:</p>
+<ul>
+<li>Policy distribution</li>
+<li>Revocation propagation</li>
+<li>Version consistency</li>
+<li>Larger application TCB</li>
+</ul>
+<p>Hybrid designs are common.</p>
+<hr />
+<h1 id="16-64-error-response-mapping">16.64 Error response mapping</h1>
+<p>External responses:</p>
+<div class="highlight"><pre><span></span><code>No acceptable credential:
+  401
+
+Valid identity but forbidden:
+  403
+
+Resource existence should be concealed:
+  404
+
+Step-up required:
+  protocol-specific 401, redirect, or challenge response
+
+Rate limited:
+  429
+</code></pre></div>
+<p>Internal logs should preserve exact reason.</p>
+<p>External errors should not reveal unnecessary account or resource information.</p>
+<hr />
+<h1 id="16-65-audit-event-blueprint">16.65 Audit event blueprint</h1>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"event_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"authorization_decision"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-07-31T12:38:40Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"req_8192"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"trace_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4bf92f..."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"subject_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"actor_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"finance-web"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tenant-42"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"credential_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"access_token"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report.download"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"resource_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"resource_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report-71"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allow"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"department_reader"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"policy_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reports-read"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"policy_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"18"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"authentication_methods"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"password"</span><span class="p">,</span><span class="w"> </span><span class="s2">"totp"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"assurance_level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"corporate-mfa"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Do not include:</p>
+<ul>
+<li>Raw token</li>
+<li>Session cookie</li>
+<li>Password</li>
+<li>Private key</li>
+<li>Complete sensitive report metadata</li>
+</ul>
+<hr />
+<h1 id="16-66-database-enforcement-blueprint">16.66 Database enforcement blueprint</h1>
+<p>Application role:</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">reports_api_runtime</span><span class="w"> </span><span class="n">NOLOGIN</span><span class="p">;</span>
+</code></pre></div>
+<p>Runtime login or dynamic credential receives that role.</p>
+<p>Grant only necessary operations:</p>
+<div class="highlight"><pre><span></span><code><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="p">,</span><span class="w"> </span><span class="k">INSERT</span><span class="p">,</span><span class="w"> </span><span class="k">UPDATE</span>
+<span class="k">ON</span><span class="w"> </span><span class="n">reports</span><span class="p">,</span><span class="w"> </span><span class="n">report_exports</span>
+<span class="k">TO</span><span class="w"> </span><span class="n">reports_api_runtime</span><span class="p">;</span>
+</code></pre></div>
+<p>Avoid granting:</p>
+<div class="highlight"><pre><span></span><code>database owner
+user administration
+schema ownership
+unrestricted function execution
+</code></pre></div>
+<p>Exact commands vary by database system.</p>
+<hr />
+<h1 id="16-67-row-level-security-concept">16.67 Row-level security concept</h1>
+<p>Conceptual policy:</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="n">POLICY</span><span class="w"> </span><span class="n">tenant_isolation</span>
+<span class="k">ON</span><span class="w"> </span><span class="n">reports</span>
+<span class="k">USING</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">tenant_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_setting</span><span class="p">(</span><span class="s1">'app.tenant_id'</span><span class="p">)::</span><span class="n">uuid</span>
+<span class="p">);</span>
+</code></pre></div>
+<p>Before queries, the application sets a transaction-local tenant context through a trusted database mechanism.</p>
+<p>Security requirements:</p>
+<ul>
+<li>Application role cannot bypass policy.</li>
+<li>Tenant context is set transaction-locally.</li>
+<li>Connection pool clears context.</li>
+<li>Client cannot set arbitrary tenant directly.</li>
+<li>Administrative paths are separate.</li>
+</ul>
+<hr />
+<h1 id="16-68-connection-pool-context-safety">16.68 Connection-pool context safety</h1>
+<p>Unsafe:</p>
+<div class="highlight"><pre><span></span><code>Request A:
+  sets tenant-42
+
+Connection returns to pool
+
+Request B:
+  forgets to set tenant
+  inherits tenant-42
+</code></pre></div>
+<p>Safer:</p>
+<ul>
+<li>Start transaction.</li>
+<li>Set tenant context locally.</li>
+<li>Execute authorized queries.</li>
+<li>Commit or rollback.</li>
+<li>Verify reset.</li>
+<li>Do not use session-wide mutable authorization state when avoidable.</li>
+</ul>
+<hr />
+<h1 id="16-69-background-job-authorization-blueprint">16.69 Background-job authorization blueprint</h1>
+<p>Submission:</p>
+<div class="highlight"><pre><span></span><code>API authenticates user
+→ authorizes job creation
+→ creates job record and authorization envelope
+</code></pre></div>
+<p>Execution:</p>
+<div class="highlight"><pre><span></span><code>Worker authenticates as worker
+→ validates job envelope
+→ checks expiry and policy requirements
+→ performs idempotent operation
+</code></pre></div>
+<p>Audit preserves:</p>
+<div class="highlight"><pre><span></span><code>subject = Alice
+actor at submission = finance-web
+actor at execution = export-worker
+</code></pre></div>
+<hr />
+<h1 id="16-70-job-schema">16.70 Job schema</h1>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">export_jobs</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">job_id</span><span class="w">                   </span><span class="n">UUID</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">tenant_id</span><span class="w">                </span><span class="n">UUID</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">report_id</span><span class="w">                </span><span class="n">UUID</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">subject_user_id</span><span class="w">          </span><span class="n">UUID</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">submitted_by_actor</span><span class="w">       </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">execution_service</span><span class="w">        </span><span class="nb">TEXT</span><span class="p">,</span>
+<span class="w">    </span><span class="n">authorization_reference</span><span class="w">  </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">policy_version</span><span class="w">           </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">authorized_at</span><span class="w">            </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">authorization_expires_at</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">status</span><span class="w">                   </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">idempotency_key</span><span class="w">          </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">created_at</span><span class="w">               </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="k">UNIQUE</span><span class="w"> </span><span class="p">(</span><span class="n">tenant_id</span><span class="p">,</span><span class="w"> </span><span class="n">idempotency_key</span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div>
+<hr />
+<h1 id="16-71-test-plan-blueprint">16.71 Test Plan Blueprint</h1>
+<p>A complete security test plan needs positive and negative cases.</p>
+<hr />
+<h2 id="authentication-tests">Authentication tests</h2>
+<ul>
+<li>Correct password</li>
+<li>Incorrect password</li>
+<li>Unknown user</li>
+<li>Empty password</li>
+<li>Oversized input</li>
+<li>Account disabled</li>
+<li>Account expired</li>
+<li>MFA required</li>
+<li>Incorrect MFA</li>
+<li>Replayed MFA response</li>
+<li>Password reset invalidates expected sessions</li>
+<li>Session fixation attempt</li>
+<li>Expired session</li>
+<li>Revoked session</li>
+<li>Stale session generation</li>
+</ul>
+<hr />
+<h2 id="oidc-tests">OIDC tests</h2>
+<ul>
+<li>Correct authorization response</li>
+<li>State mismatch</li>
+<li>Missing state</li>
+<li>Replayed authorization code</li>
+<li>Wrong redirect URI</li>
+<li>PKCE verifier mismatch</li>
+<li>Nonce mismatch</li>
+<li>Wrong issuer</li>
+<li>Wrong audience</li>
+<li>Expired ID Token</li>
+<li>Unknown signing key</li>
+<li>Stale JWKS</li>
+<li>Token from another tenant</li>
+<li>ID Token used as API token</li>
+</ul>
+<hr />
+<h2 id="token-tests">Token tests</h2>
+<ul>
+<li>Missing token</li>
+<li>Malformed token</li>
+<li>Disallowed algorithm</li>
+<li>Invalid signature</li>
+<li>Wrong issuer</li>
+<li>Wrong audience</li>
+<li>Expired</li>
+<li>Not yet valid</li>
+<li>Wrong token type</li>
+<li>Missing required claim</li>
+<li>Oversized claim set</li>
+<li>Duplicate JSON key</li>
+<li>Proof-of-possession mismatch</li>
+<li>Replayed request proof</li>
+</ul>
+<hr />
+<h2 id="authorization-tests">Authorization tests</h2>
+<ul>
+<li>Correct role and resource</li>
+<li>Correct role but wrong tenant</li>
+<li>Correct tenant but wrong object owner</li>
+<li>Missing attribute</li>
+<li>Stale group</li>
+<li>Explicit deny</li>
+<li>Policy dependency timeout</li>
+<li>Direct backend bypass</li>
+<li>Search-path leak</li>
+<li>Export-path leak</li>
+<li>Batch-operation partial authorization</li>
+<li>Background-job reauthorization</li>
+<li>Cache-key tenant isolation</li>
+<li>Connection-pool tenant reset</li>
+</ul>
+<hr />
+<h2 id="infrastructure-tests">Infrastructure tests</h2>
+<ul>
+<li>Expired client certificate</li>
+<li>Wrong SAN</li>
+<li>Unknown CA</li>
+<li>Missing client certificate</li>
+<li>Certificate/key mismatch</li>
+<li>Stale trust bundle</li>
+<li>Workload identity for wrong namespace</li>
+<li>Kubernetes token wrong audience</li>
+<li>Cloud trust policy subject mismatch</li>
+<li>Rotated credential not reloaded</li>
+<li>Long-lived connection after revocation</li>
+</ul>
+<hr />
+<h1 id="16-72-property-based-tenant-test">16.72 Property-based tenant test</h1>
+<p>Pseudocode:</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@given</span><span class="p">(</span>
+    <span class="n">subject</span><span class="o">=</span><span class="n">subjects</span><span class="p">(),</span>
+    <span class="n">resource</span><span class="o">=</span><span class="n">resources</span><span class="p">(),</span>
+<span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_cross_tenant_read_is_denied</span><span class="p">(</span><span class="n">subject</span><span class="p">,</span> <span class="n">resource</span><span class="p">):</span>
+    <span class="n">assume</span><span class="p">(</span><span class="n">subject</span><span class="o">.</span><span class="n">tenant_id</span> <span class="o">!=</span> <span class="n">resource</span><span class="o">.</span><span class="n">tenant_id</span><span class="p">)</span>
+    <span class="n">assume</span><span class="p">(</span><span class="ow">not</span> <span class="n">subject</span><span class="o">.</span><span class="n">has_global_cross_tenant_role</span><span class="p">)</span>
+
+    <span class="n">decision</span> <span class="o">=</span> <span class="n">authorize</span><span class="p">(</span>
+        <span class="n">subject</span><span class="o">=</span><span class="n">subject</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"report.read"</span><span class="p">,</span>
+        <span class="n">resource</span><span class="o">=</span><span class="n">resource</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">assert</span> <span class="n">decision</span> <span class="o">==</span> <span class="s2">"deny"</span>
+</code></pre></div>
+<p>Generate cases covering:</p>
+<ul>
+<li>Different roles</li>
+<li>Different resource states</li>
+<li>Missing tenant</li>
+<li>Suspended membership</li>
+<li>Global exception</li>
+<li>Nested group membership</li>
+</ul>
+<hr />
+<h1 id="16-73-integration-test-environment">16.73 Integration test environment</h1>
+<p>Use:</p>
+<ul>
+<li>Isolated identity tenant or realm</li>
+<li>Synthetic users</li>
+<li>Dedicated test issuer</li>
+<li>Separate signing keys</li>
+<li>Test email/SMS sink</li>
+<li>Short token lifetimes</li>
+<li>Resettable policy data</li>
+<li>No production trust relationship</li>
+</ul>
+<p>Do not reuse production signing keys in development.</p>
+<hr />
+<h1 id="16-74-security-regression-fixtures">16.74 Security regression fixtures</h1>
+<p>Keep test fixtures for previously discovered defects.</p>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>JWT with duplicate audience claim
+SAML response with wrapped assertion
+Cross-tenant report ID
+Old session schema
+Replayed refresh token
+Kerberos alias SPN mismatch
+LDAP filter-injection username
+Proxy-spoofed identity header
+</code></pre></div>
+<p>A fixed vulnerability should become a permanent regression test.</p>
+<hr />
+<h1 id="16-75-rollout-blueprint">16.75 Rollout Blueprint</h1>
+<p>Identity changes require phased rollout.</p>
+<p>Example signing-key rollout:</p>
+<ol>
+<li>Generate key B.</li>
+<li>Publish public key B.</li>
+<li>Verify every region can retrieve B.</li>
+<li>Canary issuer signs a small portion with B.</li>
+<li>Monitor unknown-key and signature failures.</li>
+<li>Increase signing percentage.</li>
+<li>Stop signing with key A.</li>
+<li>Wait past maximum A-token lifetime and skew.</li>
+<li>Remove public key A.</li>
+<li>Destroy or archive private key A.</li>
+</ol>
+<hr />
+<h1 id="16-76-session-schema-rollout">16.76 Session-schema rollout</h1>
+<p>Safe sequence:</p>
+<div class="highlight"><pre><span></span><code>1. Deploy readers that understand versions 1 and 2.
+2. Verify fleet adoption.
+3. Switch writers to version 2.
+4. Monitor parse failures.
+5. Migrate or expire version 1 sessions.
+6. Remove version 1 reader after maximum lifetime.
+</code></pre></div>
+<p>Unsafe:</p>
+<div class="highlight"><pre><span></span><code>New writer deployed first
+→ old readers reject new sessions
+→ intermittent login failures
+</code></pre></div>
+<hr />
+<h1 id="16-77-authorization-policy-rollout">16.77 Authorization-policy rollout</h1>
+<p>Recommended stages:</p>
+<div class="highlight"><pre><span></span><code>Develop
+→ static analysis
+→ unit tests
+→ property tests
+→ replay historical decisions
+→ shadow production
+→ review differences
+→ canary enforcement
+→ full enforcement
+→ propagation verification
+</code></pre></div>
+<p>Rollback must preserve knowledge of:</p>
+<ul>
+<li>Previous policy version</li>
+<li>Schema compatibility</li>
+<li>Data migrations</li>
+<li>Cache invalidation</li>
+</ul>
+<hr />
+<h1 id="16-78-claim-mapping-rollout">16.78 Claim-mapping rollout</h1>
+<p>A claim-mapping change can create or remove privilege.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Old:
+  external group finance-admins
+  → tenant billing-admin
+
+New:
+  external group finance-admins
+  → global platform-admin
+</code></pre></div>
+<p>This should require:</p>
+<ul>
+<li>Explicit review</li>
+<li>Test identities</li>
+<li>Difference report</li>
+<li>Tenant scoping</li>
+<li>Approval</li>
+<li>Audit</li>
+<li>Rollback</li>
+</ul>
+<hr />
+<h1 id="16-79-observability-during-rollout">16.79 Observability during rollout</h1>
+<p>Monitor:</p>
+<div class="highlight"><pre><span></span><code>login success rate
+authentication failure stage
+session creation failures
+unknown key IDs
+issuer mismatches
+audience mismatches
+authorization deny rate
+policy difference rate
+cross-tenant denial rate
+credential renewal failures
+certificate expiry margins
+</code></pre></div>
+<p>Segment by:</p>
+<ul>
+<li>Region</li>
+<li>Replica version</li>
+<li>Tenant</li>
+<li>Client type</li>
+<li>Identity provider</li>
+<li>Credential type</li>
+</ul>
+<p>Avoid exposing individual user IDs in high-cardinality metrics.</p>
+<hr />
+<h1 id="16-80-operational-runbook-authentication-failure-spike">16.80 Operational Runbook: Authentication Failure Spike</h1>
+<ol>
+<li>Confirm scope and start time.</li>
+<li>Separate unknown-user, password, MFA, token, and session failures.</li>
+<li>Check recent deployments and configuration changes.</li>
+<li>Check IdP, directory, KDC, session store, and key service health.</li>
+<li>Compare regions and replicas.</li>
+<li>Check clock synchronization.</li>
+<li>Inspect signing-key and trust-bundle changes.</li>
+<li>Check attack patterns such as spraying or credential stuffing.</li>
+<li>Preserve logs and request identifiers.</li>
+<li>Apply rate limits or rollback without disabling core validation.</li>
+<li>Verify recovery with synthetic accounts.</li>
+<li>Continue monitoring after apparent recovery.</li>
+</ol>
+<hr />
+<h1 id="16-81-operational-runbook-authorization-denial-spike">16.81 Operational Runbook: Authorization Denial Spike</h1>
+<ol>
+<li>Identify policy ID and version.</li>
+<li>Determine affected action, resource type, tenant, and region.</li>
+<li>Compare old and new policy decisions.</li>
+<li>Check missing or stale attributes.</li>
+<li>Inspect directory and membership updates.</li>
+<li>Check policy-service health and fallback mode.</li>
+<li>Verify cache invalidation.</li>
+<li>Confirm database and downstream enforcement.</li>
+<li>Roll back policy only if safe and schema-compatible.</li>
+<li>Verify no unauthorized actions occurred during the change.</li>
+</ol>
+<hr />
+<h1 id="16-82-operational-runbook-credential-compromise">16.82 Operational Runbook: Credential Compromise</h1>
+<ol>
+<li>Identify credential type.</li>
+<li>Identify subject, actor, audience, and authority.</li>
+<li>Determine earliest possible compromise time.</li>
+<li>Stop new issuance where necessary.</li>
+<li>Revoke credential and related family.</li>
+<li>Terminate active sessions or connections as required.</li>
+<li>Rotate underlying keys or secrets.</li>
+<li>Search usage logs.</li>
+<li>Rotate downstream credentials obtained through it.</li>
+<li>Fix the exposure path.</li>
+<li>Notify affected users or operators according to policy.</li>
+<li>Validate that old credentials are rejected everywhere.</li>
+</ol>
+<hr />
+<h1 id="16-83-common-implementation-anti-patterns">16.83 Common Implementation Anti-Patterns</h1>
+<h2 id="role-only-authorization">Role-only authorization</h2>
+<div class="highlight"><pre><span></span><code>if role == admin:
+  allow
+</code></pre></div>
+<p>Missing:</p>
+<ul>
+<li>Tenant</li>
+<li>Resource</li>
+<li>State</li>
+<li>Actor</li>
+<li>Authentication assurance</li>
+<li>Explicit global scope</li>
+</ul>
+<hr />
+<h2 id="client-side-enforcement">Client-side enforcement</h2>
+<div class="highlight"><pre><span></span><code>Hide button
+→ assume operation protected
+</code></pre></div>
+<p>The API remains callable.</p>
+<hr />
+<h2 id="email-as-permanent-identity">Email as permanent identity</h2>
+<p>Email can be renamed, reassigned, or asserted by another issuer.</p>
+<hr />
+<h2 id="static-service-key-in-source-code">Static service key in source code</h2>
+<p>Rotation and incident containment become difficult.</p>
+<hr />
+<h2 id="one-access-token-for-every-api">One access token for every API</h2>
+<p>Audience and least privilege are lost.</p>
+<hr />
+<h2 id="trusting-any-token-from-a-valid-key">Trusting any token from a valid key</h2>
+<p>Issuer, audience, type, time, and context still require validation.</p>
+<hr />
+<h2 id="generic-identity-proxy-headers">Generic identity proxy headers</h2>
+<p>Backend accepts identity headers from direct clients.</p>
+<hr />
+<h2 id="admin-role-in-browser-storage">Admin role in browser storage</h2>
+<p>Client-controlled state becomes authority.</p>
+<hr />
+<h2 id="403-after-side-effect"><code>403</code> after side effect</h2>
+<p>Authorization occurs too late.</p>
+<hr />
+<h2 id="fail-open-on-policy-exception">Fail-open on policy exception</h2>
+<p>Parser or dependency errors become grants.</p>
+<hr />
+<h2 id="shared-tenant-cache-keys">Shared tenant cache keys</h2>
+<p>Data or decisions cross tenant boundaries.</p>
+<hr />
+<h2 id="long-lived-refresh-token-without-family-tracking">Long-lived refresh token without family tracking</h2>
+<p>Theft and replay are difficult to detect.</p>
+<hr />
+<h2 id="certificate-validation-without-identity-matching">Certificate validation without identity matching</h2>
+<p>Any certificate from the CA may impersonate any service.</p>
+<hr />
+<h2 id="password-reset-without-session-revocation-policy">Password reset without session revocation policy</h2>
+<p>Attacker may retain existing stolen session.</p>
+<hr />
+<h2 id="group-removal-without-token-session-invalidation">Group removal without token/session invalidation</h2>
+<p>Access persists until all cached representations expire.</p>
+<hr />
+<h1 id="16-84-implementation-review-checklist">16.84 Implementation Review Checklist</h1>
+<h2 id="identity">Identity</h2>
+<ul>
+<li>Stable subject keys are issuer-scoped.</li>
+<li>Usernames and email are mutable attributes.</li>
+<li>Human and workload identities are distinct.</li>
+<li>Actor and subject are preserved.</li>
+<li>Tenant membership is explicit.</li>
+<li>Account-linking flow is controlled.</li>
+</ul>
+<h2 id="credentials">Credentials</h2>
+<ul>
+<li>Credential type matches client capability.</li>
+<li>Long-lived secrets are minimized.</li>
+<li>Browser tokens are not exposed unnecessarily.</li>
+<li>Credentials have audience and expiry.</li>
+<li>Rotation and revocation exist.</li>
+<li>Credential values are not logged.</li>
+</ul>
+<h2 id="sessions">Sessions</h2>
+<ul>
+<li>Session IDs are random and opaque.</li>
+<li>Stored identifiers are protected.</li>
+<li>Session rotates after authentication changes.</li>
+<li>Idle and absolute expiry exist.</li>
+<li>Logout revokes server state.</li>
+<li>Global and per-session revocation exist.</li>
+</ul>
+<h2 id="authorization">Authorization</h2>
+<ul>
+<li>Default deny.</li>
+<li>Every protected route has enforcement.</li>
+<li>Object and tenant checks exist.</li>
+<li>Policy inputs are trusted and typed.</li>
+<li>Batch and asynchronous paths are included.</li>
+<li>Cache keys include all decision dimensions.</li>
+<li>High-risk decisions preserve provenance.</li>
+</ul>
+<h2 id="infrastructure">Infrastructure</h2>
+<ul>
+<li>TLS verifies expected peer identity.</li>
+<li>Workloads have distinct identities.</li>
+<li>Kubernetes tokens use restricted audience.</li>
+<li>Cloud federation subjects are exact.</li>
+<li>Service credentials rotate.</li>
+<li>Long-lived connections have reauthorization policy.</li>
+</ul>
+<h2 id="operations">Operations</h2>
+<ul>
+<li>Logs contain stage and reason.</li>
+<li>Metrics show latency and denial rate.</li>
+<li>Key and policy rollout is phased.</li>
+<li>Incident runbooks are tested.</li>
+<li>Break-glass access is controlled.</li>
+<li>Production and non-production trust are separate.</li>
+</ul>
+<hr />
+<h1 id="16-85-questions-implementation-and-architecture-review">16.85 Questions: Implementation and Architecture Review</h1>
+<ol>
+<li>Which client types can safely hold a confidential client secret?</li>
+<li>Why does architecture selection begin with the client and trust boundary?</li>
+<li>When is a server-side session preferable to a self-contained token?</li>
+<li>When is an offline-verifiable access token preferable to introspection?</li>
+<li>Why should a downstream API enforce authorization even behind a BFF?</li>
+<li>How can database constraints provide independent tenant isolation?</li>
+<li>Why must connection pools reset authorization context?</li>
+<li>Which claims should be immutable inside a request security context?</li>
+<li>Why should middleware reject ambiguous multiple primary credentials?</li>
+<li>What is the danger of a fully generic authenticated reverse proxy?</li>
+<li>How can a policy service become a confused deputy?</li>
+<li>Why should a background worker authenticate as itself while preserving the original user subject?</li>
+<li>What should an authorization envelope bind to?</li>
+<li>Why should every fixed security defect become a regression test?</li>
+<li>Which rollout order prevents old application versions from rejecting new session formats?</li>
+<li>Why should public verification keys be distributed before new private keys are activated?</li>
+<li>What metrics reveal a partial key-rotation failure?</li>
+<li>Why can a policy rollback be unsafe after an input-schema migration?</li>
+<li>How should a production test identity differ from an administrator account?</li>
+<li>Which artifacts belong in a credential-compromise investigation?</li>
+<li>Why should test and production identity systems use separate trust roots?</li>
+<li>What tenant-isolation property should hold for search and export, not only direct object reads?</li>
+<li>How can a ServiceAccount token with the wrong audience be abused?</li>
+<li>What makes an administrative control plane a separate security system?</li>
+<li>Why should a break-glass exercise include post-use credential rotation?</li>
+<li>Which security properties are lost when one API token is forwarded to every backend?</li>
+<li>How can a session-store outage affect a BFF differently from a token-only API?</li>
+<li>Why should external errors be generic while internal logs remain specific?</li>
+<li>How can an authorization allow be invalidated by a resource revision change?</li>
+<li>What end-to-end evidence should prove that report 71 was downloaded by the intended user through the intended workload?</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch04-15-advanced-authentication-and-authorization-internals.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Advanced Authentication and Authorization Internals</span>
+  <span class="pager-sub">Chapter IV: Authentication &amp; Authorization</span>
+</a>
+          <a class="pager-card next" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Hands-On Laboratories and Capstone Exercises</span>
+  <span class="pager-sub">Chapter IV: Authentication &amp; Authorization</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch04-15-advanced-authentication-and-authorization-internals.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+  <script type="module">
+    try {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          darkMode: true,
+          background: '#0d0d0d',
+          primaryColor: '#1a1a1a',
+          primaryTextColor: '#f4f4f4',
+          primaryBorderColor: '#454545',
+          lineColor: '#a1a1aa',
+          secondaryColor: '#161616',
+          tertiaryColor: '#121212',
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '14px'
+        }
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+      if (window.ekbEnhanceDiagrams) window.ekbEnhanceDiagrams();
+    } catch (_) {}
+  </script>
+</body>
+</html>

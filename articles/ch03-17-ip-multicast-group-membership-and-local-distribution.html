@@ -1,0 +1,2433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Part 17 — IP Multicast, Group Membership, and Local Distribution | Chapter III: Computer Networking">
+  <title>Part 17 — IP Multicast, Group Membership, and Local Distribution | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch03-17-ip-multicast-group-membership-and-local-distribution.html" data-article-title="Part 17 — IP Multicast, Group Membership, and Local Distribution" data-chapter-numeral="Chapter III" data-chapter-title="Computer Networking">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter III</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html" aria-current="page">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-3">Chapter III: Computer Networking</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="part-17-ip-multicast-group-membership-and-local-distribution">Part 17 — IP Multicast, Group Membership, and Local Distribution</h1>
+<h1 id="398-unicast-broadcast-multicast-and-anycast">398. Unicast, Broadcast, Multicast, and Anycast</h1>
+<h2 id="398-1-unicast">398.1 Unicast</h2>
+<p>Unicast delivers traffic from one source to one destination address.</p>
+<div class="highlight"><pre><span></span><code>Source A
+    ↓
+Destination B
+</code></pre></div>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10 → 203.0.113.20
+2001:db8::10 → 2001:db8::20
+</code></pre></div>
+<p>Most ordinary TCP connections use unicast.</p>
+<hr />
+<h2 id="398-2-broadcast">398.2 Broadcast</h2>
+<p>IPv4 broadcast delivers traffic to all hosts in a broadcast domain.</p>
+<p>Example Ethernet destination:</p>
+<div class="highlight"><pre><span></span><code>ff:ff:ff:ff:ff:ff
+</code></pre></div>
+<p>Example IPv4 limited broadcast:</p>
+<div class="highlight"><pre><span></span><code>255.255.255.255
+</code></pre></div>
+<p>Routers do not ordinarily forward Layer 2 or limited IPv4 broadcasts.</p>
+<p>IPv6 does not use broadcast addressing. It uses multicast for equivalent functions.</p>
+<hr />
+<h2 id="398-3-multicast">398.3 Multicast</h2>
+<p>Multicast delivers traffic to hosts that participate in a group.</p>
+<div class="highlight"><pre><span></span><code>              ┌── Receiver A
+Sender ───────┼── Receiver B
+              └── Receiver C
+</code></pre></div>
+<p>The sender targets a multicast group address rather than each receiver individually.</p>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>IPv4 group:
+239.10.20.30
+
+IPv6 group:
+ff02::1
+</code></pre></div>
+<hr />
+<h2 id="398-4-anycast">398.4 Anycast</h2>
+<p>Anycast assigns the same address to multiple systems.</p>
+<p>Routing delivers a packet toward one selected instance, usually according to routing topology.</p>
+<div class="highlight"><pre><span></span><code>                  ┌── Instance A
+Client → routing ─┼── Instance B
+                  └── Instance C
+
+Only one selected instance normally receives the packet.
+</code></pre></div>
+<hr />
+<h2 id="398-5-comparison">398.5 Comparison</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Delivery model</th>
+<th>Typical recipients</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unicast</td>
+<td>One addressed endpoint</td>
+</tr>
+<tr>
+<td>IPv4 broadcast</td>
+<td>All members of a broadcast domain</td>
+</tr>
+<tr>
+<td>Multicast</td>
+<td>Interested group members</td>
+</tr>
+<tr>
+<td>Anycast</td>
+<td>One routing-selected instance</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="questions">Questions</h2>
+<ol>
+<li>How does multicast differ from broadcast?</li>
+<li>Why does IPv6 not need broadcast addresses?</li>
+<li>Does anycast deliver one packet to every instance?</li>
+<li>Which delivery model is normally used by a TCP connection?</li>
+<li>Which model allows receivers to express group interest?</li>
+</ol>
+<hr />
+<h1 id="399-why-multicast-exists">399. Why Multicast Exists</h1>
+<h2 id="399-1-repeated-unicast-problem">399.1 Repeated-unicast problem</h2>
+<p>Suppose a source sends the same 5 Mbps stream to 100 receivers using separate unicast flows.</p>
+<p>Source-side output:</p>
+<div class="highlight"><pre><span></span><code>5 Mbps × 100 receivers = 500 Mbps
+</code></pre></div>
+<p>The sender and shared links may transmit many duplicate copies.</p>
+<hr />
+<h2 id="399-2-multicast-model">399.2 Multicast model</h2>
+<p>With multicast, the source sends one logical stream:</p>
+<div class="highlight"><pre><span></span><code>Source → multicast group
+</code></pre></div>
+<p>Network devices can duplicate packets only where paths toward receivers diverge.</p>
+<div class="mermaid">flowchart LR
+    S[Sender]
+    R1[Router 1]
+    R2[Router 2]
+    A[Receiver A]
+    B[Receiver B]
+    C[Receiver C]
+
+    S --&gt; R1
+    R1 --&gt; A
+    R1 --&gt; R2
+    R2 --&gt; B
+    R2 --&gt; C</div>
+<p>The link from the sender to Router 1 carries one copy rather than one copy per receiver.</p>
+<hr />
+<h2 id="399-3-common-uses">399.3 Common uses</h2>
+<p>Multicast can support:</p>
+<ul>
+<li>Local service discovery</li>
+<li>Routing-protocol communication</li>
+<li>Network control protocols</li>
+<li>Media distribution</li>
+<li>Market-data distribution</li>
+<li>Group messaging</li>
+<li>Device discovery</li>
+<li>IPv6 Neighbor Discovery functions</li>
+</ul>
+<hr />
+<h2 id="399-4-multicast-is-not-automatically-internet-wide">399.4 Multicast is not automatically Internet-wide</h2>
+<p>Ordinary Internet routers do not provide universal multicast forwarding comparable to public unicast routing.</p>
+<p>Multicast is commonly limited to:</p>
+<ul>
+<li>One link</li>
+<li>One organization</li>
+<li>A controlled routed domain</li>
+<li>A specific service-provider environment</li>
+<li>An application overlay</li>
+</ul>
+<hr />
+<h2 id="399-5-sender-does-not-know-every-receiver">399.5 Sender does not know every receiver</h2>
+<p>A multicast sender commonly transmits to a group address without maintaining one transport connection per receiver.</p>
+<p>The sender may not know:</p>
+<ul>
+<li>How many receivers exist</li>
+<li>Which receivers received a packet</li>
+<li>Which receivers joined recently</li>
+<li>Which receiver experienced loss</li>
+</ul>
+<p>Application design must account for this.</p>
+<hr />
+<h2 id="questions_1">Questions</h2>
+<ol>
+<li>How can multicast reduce duplicate traffic?</li>
+<li>Where should packet replication ideally occur?</li>
+<li>Does a multicast sender necessarily know every receiver?</li>
+<li>Is ordinary global Internet multicast universally available?</li>
+<li>Why is multicast useful for local discovery?</li>
+</ol>
+<hr />
+<h1 id="400-ipv4-multicast-addressing">400. IPv4 Multicast Addressing</h1>
+<h2 id="400-1-ipv4-multicast-prefix">400.1 IPv4 multicast prefix</h2>
+<p>IPv4 multicast addresses occupy:</p>
+<div class="highlight"><pre><span></span><code>224.0.0.0/4
+</code></pre></div>
+<p>Range:</p>
+<div class="highlight"><pre><span></span><code>224.0.0.0
+through
+239.255.255.255
+</code></pre></div>
+<p>The first four bits are:</p>
+<div class="highlight"><pre><span></span><code>1110
+</code></pre></div>
+<hr />
+<h2 id="400-2-multicast-addresses-are-destination-addresses">400.2 Multicast addresses are destination addresses</h2>
+<p>A normal host should not assign an IPv4 multicast group address as an ordinary unicast interface source address.</p>
+<p>Multicast addresses identify groups, not individual interfaces.</p>
+<p>Typical packet:</p>
+<div class="highlight"><pre><span></span><code>Source:
+192.0.2.10
+
+Destination:
+239.10.20.30
+</code></pre></div>
+<hr />
+<h2 id="400-3-local-network-control-block">400.3 Local Network Control Block</h2>
+<p>The range:</p>
+<div class="highlight"><pre><span></span><code>224.0.0.0/24
+</code></pre></div>
+<p>is reserved for local network control traffic.</p>
+<p>Packets in this block are not ordinarily forwarded by multicast routers beyond the local link.</p>
+<p>Examples include groups used by routing and host-control protocols.</p>
+<hr />
+<h2 id="400-4-administratively-scoped-multicast">400.4 Administratively scoped multicast</h2>
+<p>The range:</p>
+<div class="highlight"><pre><span></span><code>239.0.0.0/8
+</code></pre></div>
+<p>is designated for administratively scoped multicast.</p>
+<p>It is often used for multicast intended to remain within a controlled administrative domain.</p>
+<p>A useful analogy is:</p>
+<div class="highlight"><pre><span></span><code>Private-use intention for multicast scope
+</code></pre></div>
+<p>but it is not identical to RFC1918 unicast addressing.</p>
+<hr />
+<h2 id="400-5-source-specific-multicast-range">400.5 Source-Specific Multicast range</h2>
+<p>The IPv4 range:</p>
+<div class="highlight"><pre><span></span><code>232.0.0.0/8
+</code></pre></div>
+<p>is associated with Source-Specific Multicast, or SSM.</p>
+<p>A receiver can express interest in traffic from:</p>
+<div class="highlight"><pre><span></span><code>Specific source S
+to multicast group G
+</code></pre></div>
+<p>rather than accepting traffic from any sender to group G.</p>
+<hr />
+<h2 id="400-6-group-address-alone-does-not-identify-an-application">400.6 Group address alone does not identify an application</h2>
+<p>Two applications might both use:</p>
+<div class="highlight"><pre><span></span><code>239.10.20.30
+</code></pre></div>
+<p>but different UDP ports:</p>
+<div class="highlight"><pre><span></span><code>239.10.20.30:5000
+239.10.20.30:6000
+</code></pre></div>
+<p>The complete application endpoint includes the transport protocol and port.</p>
+<hr />
+<h2 id="questions_2">Questions</h2>
+<ol>
+<li>What IPv4 prefix contains multicast addresses?</li>
+<li>Should <code>239.10.20.30</code> be assigned as a normal host interface address?</li>
+<li>What is special about <code>224.0.0.0/24</code>?</li>
+<li>Which range is administratively scoped?</li>
+<li>Why is a UDP port still needed when a multicast group is known?</li>
+</ol>
+<hr />
+<h1 id="401-ipv6-multicast-addressing">401. IPv6 Multicast Addressing</h1>
+<h2 id="401-1-ipv6-multicast-prefix">401.1 IPv6 multicast prefix</h2>
+<p>IPv6 multicast addresses begin with:</p>
+<div class="highlight"><pre><span></span><code>ff00::/8
+</code></pre></div>
+<p>The first byte is:</p>
+<div class="highlight"><pre><span></span><code>0xff
+</code></pre></div>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>ff02::1
+ff02::2
+ff02::1:ff12:3456
+ff05::1234
+</code></pre></div>
+<hr />
+<h2 id="401-2-multicast-replaces-broadcast">401.2 Multicast replaces broadcast</h2>
+<p>IPv6 uses multicast for functions that IPv4 may perform with broadcast.</p>
+<p>Examples include:</p>
+<ul>
+<li>Finding routers</li>
+<li>Finding neighbors</li>
+<li>Reaching all nodes on a link</li>
+<li>Reaching all routers on a link</li>
+</ul>
+<p>This limits delivery to relevant protocol groups rather than requiring a general broadcast mechanism.</p>
+<hr />
+<h2 id="401-3-scope-field">401.3 Scope field</h2>
+<p>The low four bits of the second byte identify multicast scope.</p>
+<p>Common scope values include:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Scope value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><code>1</code></td>
+<td>Interface-local</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>2</code></td>
+<td>Link-local</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>5</code></td>
+<td>Site-local</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>8</code></td>
+<td>Organization-local</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>e</code></td>
+<td>Global</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>ff02::1
+</code></pre></div>
+<p>has scope <code>2</code>, meaning link-local.</p>
+<hr />
+<h2 id="401-4-all-nodes-group">401.4 All-nodes group</h2>
+<div class="highlight"><pre><span></span><code>ff02::1
+</code></pre></div>
+<p>means all IPv6 nodes on the local link.</p>
+<p>Routers do not forward link-local multicast beyond that link.</p>
+<hr />
+<h2 id="401-5-all-routers-group">401.5 All-routers group</h2>
+<div class="highlight"><pre><span></span><code>ff02::2
+</code></pre></div>
+<p>identifies IPv6 routers on the local link.</p>
+<p>Router Solicitation commonly targets this group.</p>
+<hr />
+<h2 id="401-6-solicited-node-multicast">401.6 Solicited-node multicast</h2>
+<p>IPv6 Neighbor Discovery uses solicited-node multicast addresses in:</p>
+<div class="highlight"><pre><span></span><code>ff02::1:ff00:0/104
+</code></pre></div>
+<p>A host derives a solicited-node group from the low 24 bits of one of its IPv6 addresses.</p>
+<p>This reduces the number of hosts that need to process a Neighbor Solicitation compared with an all-host broadcast.</p>
+<hr />
+<h2 id="questions_3">Questions</h2>
+<ol>
+<li>Which prefix identifies IPv6 multicast?</li>
+<li>What does scope value <code>2</code> mean?</li>
+<li>Which group reaches all IPv6 nodes on one link?</li>
+<li>Which group is used for all local IPv6 routers?</li>
+<li>Why does Neighbor Discovery use solicited-node multicast?</li>
+</ol>
+<hr />
+<h1 id="402-multicast-address-to-ethernet-mac-mapping">402. Multicast Address to Ethernet MAC Mapping</h1>
+<h2 id="402-1-why-mapping-is-needed">402.1 Why mapping is needed</h2>
+<p>On Ethernet, an IP multicast packet must be placed inside a frame with an Ethernet destination MAC address.</p>
+<p>The network stack therefore maps:</p>
+<div class="highlight"><pre><span></span><code>IP multicast group
+        ↓
+Ethernet multicast MAC
+</code></pre></div>
+<hr />
+<h2 id="402-2-ipv4-multicast-mac-prefix">402.2 IPv4 multicast MAC prefix</h2>
+<p>IPv4 multicast commonly maps to Ethernet addresses beginning:</p>
+<div class="highlight"><pre><span></span><code>01:00:5e
+</code></pre></div>
+<p>The low 23 bits of the IPv4 multicast address are copied into the remaining MAC-address bits.</p>
+<hr />
+<h2 id="402-3-mapping-collision">402.3 Mapping collision</h2>
+<p>IPv4 has 28 multicast group bits after the fixed <code>1110</code> prefix.</p>
+<p>Ethernet mapping preserves only 23 of those bits.</p>
+<p>Therefore:</p>
+<div class="highlight"><pre><span></span><code>2^(28 - 23) = 32
+</code></pre></div>
+<p>different IPv4 multicast groups can map to the same Ethernet MAC address.</p>
+<p>A host may receive frames for multicast groups it did not join and must filter them at higher layers.</p>
+<hr />
+<h2 id="402-4-mdns-example">402.4 mDNS example</h2>
+<p>IPv4 mDNS group:</p>
+<div class="highlight"><pre><span></span><code>224.0.0.251
+</code></pre></div>
+<p>maps to:</p>
+<div class="highlight"><pre><span></span><code>01:00:5e:00:00:fb
+</code></pre></div>
+<hr />
+<h2 id="402-5-ipv6-multicast-mac-prefix">402.5 IPv6 multicast MAC prefix</h2>
+<p>IPv6 multicast maps to Ethernet addresses beginning:</p>
+<div class="highlight"><pre><span></span><code>33:33
+</code></pre></div>
+<p>The low 32 bits of the IPv6 multicast address form the remaining four MAC octets.</p>
+<hr />
+<h2 id="402-6-solicited-node-example">402.6 Solicited-node example</h2>
+<p>IPv6 group:</p>
+<div class="highlight"><pre><span></span><code>ff02::1:ff12:3456
+</code></pre></div>
+<p>maps to:</p>
+<div class="highlight"><pre><span></span><code>33:33:ff:12:34:56
+</code></pre></div>
+<hr />
+<h2 id="questions_4">Questions</h2>
+<ol>
+<li>Which Ethernet prefix is used for IPv4 multicast?</li>
+<li>Why can several IPv4 groups map to one Ethernet MAC?</li>
+<li>Which Ethernet prefix is used for IPv6 multicast?</li>
+<li>What MAC corresponds to <code>ff02::1:ff12:3456</code>?</li>
+<li>Why must the IP stack still inspect the multicast destination after Ethernet delivery?</li>
+</ol>
+<hr />
+<h1 id="403-joining-a-multicast-group">403. Joining a Multicast Group</h1>
+<h2 id="403-1-receiver-membership">403.1 Receiver membership</h2>
+<p>A receiver normally tells its local operating system:</p>
+<div class="highlight"><pre><span></span><code>Deliver packets sent to multicast group G
+on interface I
+to this application socket.
+</code></pre></div>
+<p>This operation is commonly called joining a multicast group.</p>
+<hr />
+<h2 id="403-2-joining-is-interface-specific">403.2 Joining is interface-specific</h2>
+<p>A multi-homed host can join the same group separately on:</p>
+<div class="highlight"><pre><span></span><code>eth0
+wlan0
+tun0
+</code></pre></div>
+<p>Membership on <code>eth0</code> does not automatically mean packets arriving on <code>wlan0</code> will be delivered to that socket.</p>
+<hr />
+<h2 id="403-3-group-membership-has-several-layers">403.3 Group membership has several layers</h2>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Application socket membership
+        ↓
+Host IP multicast membership
+        ↓
+Link-layer multicast filter
+        ↓
+IGMP or MLD signaling
+        ↓
+Switch/router forwarding state
+</code></pre></div>
+<p>Not every operating system or interface exposes each layer identically.</p>
+<hr />
+<h2 id="403-4-binding-and-joining-are-different">403.4 Binding and joining are different</h2>
+<p>A UDP receiver commonly performs both:</p>
+<div class="highlight"><pre><span></span><code>Bind UDP port 5000
+Join group 239.10.20.30 on eth0
+</code></pre></div>
+<p>Binding identifies the local UDP endpoint.</p>
+<p>Joining identifies multicast traffic the socket wishes to receive.</p>
+<hr />
+<h2 id="403-5-sender-membership">403.5 Sender membership</h2>
+<p>A sender does not generally need to join a multicast group merely to transmit to it.</p>
+<p>A sender joins when it also wants to receive group traffic or local multicast loopback.</p>
+<hr />
+<h2 id="403-6-membership-is-not-guaranteed-delivery">403.6 Membership is not guaranteed delivery</h2>
+<p>Joining means the host and network should attempt to deliver matching traffic.</p>
+<p>It does not guarantee:</p>
+<ul>
+<li>Every packet arrives</li>
+<li>Packets arrive in order</li>
+<li>Sender exists</li>
+<li>Multicast routing is configured</li>
+<li>Application reads fast enough</li>
+<li>UDP receive buffers do not overflow</li>
+</ul>
+<hr />
+<h2 id="questions_5">Questions</h2>
+<ol>
+<li>Is multicast membership global or interface-specific?</li>
+<li>How does binding differ from joining?</li>
+<li>Must a sender join before transmitting?</li>
+<li>Does group membership guarantee packet delivery?</li>
+<li>Which network components may react to a receiver's membership?</li>
+</ol>
+<hr />
+<h1 id="404-internet-group-management-protocol">404. Internet Group Management Protocol</h1>
+<h2 id="404-1-purpose-of-igmp">404.1 Purpose of IGMP</h2>
+<p>IPv4 hosts use the <strong>Internet Group Management Protocol</strong>, or IGMP, to communicate multicast membership information to nearby multicast-aware routers.</p>
+<p>IGMP operates directly over IPv4.</p>
+<p>It does not use TCP or UDP ports.</p>
+<hr />
+<h2 id="404-2-membership-reports">404.2 Membership reports</h2>
+<p>A receiver sends membership reports indicating interest in one or more groups.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Host:
+I want traffic for 239.10.20.30.
+</code></pre></div>
+<p>The report is local network control traffic.</p>
+<hr />
+<h2 id="404-3-queries">404.3 Queries</h2>
+<p>A multicast router can send queries asking which groups still have interested receivers.</p>
+<p>Hosts respond according to protocol timing rules.</p>
+<p>Randomized response delays help prevent every receiver replying simultaneously.</p>
+<hr />
+<h2 id="404-4-leaving-a-group">404.4 Leaving a group</h2>
+<p>When an application leaves a group, the host may send a leave-related message.</p>
+<p>The router can determine whether other receivers remain before stopping delivery onto the link.</p>
+<hr />
+<h2 id="404-5-igmp-versions">404.5 IGMP versions</h2>
+<h3 id="igmpv1">IGMPv1</h3>
+<p>Provides basic query and report behavior.</p>
+<h3 id="igmpv2">IGMPv2</h3>
+<p>Adds improved leave handling and timing behavior.</p>
+<h3 id="igmpv3">IGMPv3</h3>
+<p>Adds source filtering.</p>
+<p>A receiver can express interest in traffic such as:</p>
+<div class="highlight"><pre><span></span><code>Include source 192.0.2.10
+for group 232.10.20.30.
+</code></pre></div>
+<hr />
+<h2 id="404-6-igmp-is-not-an-acknowledgement-of-application-data">404.6 IGMP is not an acknowledgement of application data</h2>
+<p>An IGMP report does not tell the sender:</p>
+<div class="highlight"><pre><span></span><code>Your UDP packet was received.
+</code></pre></div>
+<p>It communicates membership state to local network infrastructure.</p>
+<hr />
+<h2 id="questions_6">Questions</h2>
+<ol>
+<li>Does IGMP use UDP port 5000?</li>
+<li>What does an IGMP membership report communicate?</li>
+<li>Why do routers send membership queries?</li>
+<li>Which IGMP version adds source filtering?</li>
+<li>Does an IGMP report acknowledge multicast application data?</li>
+</ol>
+<hr />
+<h1 id="405-multicast-listener-discovery">405. Multicast Listener Discovery</h1>
+<h2 id="405-1-ipv6-equivalent">405.1 IPv6 equivalent</h2>
+<p>IPv6 uses <strong>Multicast Listener Discovery</strong>, or MLD, for listener membership.</p>
+<p>MLD messages are carried as ICMPv6.</p>
+<hr />
+<h2 id="405-2-mld-functions">405.2 MLD functions</h2>
+<p>MLD supports:</p>
+<ul>
+<li>Listener queries</li>
+<li>Membership reports</li>
+<li>Listener departure behavior</li>
+<li>Source filtering in newer versions</li>
+</ul>
+<hr />
+<h2 id="405-3-mld-versions">405.3 MLD versions</h2>
+<h3 id="mldv1">MLDv1</h3>
+<p>Provides basic group membership behavior broadly analogous to IGMPv2.</p>
+<h3 id="mldv2">MLDv2</h3>
+<p>Provides source-filtering capabilities broadly analogous to IGMPv3.</p>
+<hr />
+<h2 id="405-4-icmpv6-dependency">405.4 ICMPv6 dependency</h2>
+<p>Blocking all ICMPv6 can disrupt:</p>
+<ul>
+<li>Multicast listener management</li>
+<li>Neighbor Discovery</li>
+<li>Router Discovery</li>
+<li>Path MTU Discovery</li>
+<li>Error reporting</li>
+</ul>
+<p>ICMPv6 is a fundamental part of IPv6 operation.</p>
+<hr />
+<h2 id="405-5-local-link-scope">405.5 Local-link scope</h2>
+<p>MLD membership signaling is exchanged with local multicast routers.</p>
+<p>It does not itself create end-to-end multicast routes throughout an organization.</p>
+<hr />
+<h2 id="questions_7">Questions</h2>
+<ol>
+<li>What is the IPv6 counterpart to IGMP?</li>
+<li>Which protocol carries MLD?</li>
+<li>Which MLD version supports source filtering?</li>
+<li>Does MLD automatically configure multicast routing across all routers?</li>
+<li>Why is indiscriminately blocking ICMPv6 harmful?</li>
+</ol>
+<hr />
+<h1 id="406-any-source-and-source-specific-multicast">406. Any-Source and Source-Specific Multicast</h1>
+<h2 id="406-1-any-source-multicast">406.1 Any-Source Multicast</h2>
+<p>In an Any-Source Multicast model, a receiver joins group:</p>
+<div class="highlight"><pre><span></span><code>G
+</code></pre></div>
+<p>and may receive traffic sent to that group by multiple sources.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Source A ─┐
+Source B ─┼── Group G → Receiver
+Source C ─┘
+</code></pre></div>
+<hr />
+<h2 id="406-2-source-specific-multicast">406.2 Source-Specific Multicast</h2>
+<p>In Source-Specific Multicast, a receiver requests:</p>
+<div class="highlight"><pre><span></span><code>Source S
+Group G
+</code></pre></div>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Accept:
+192.0.2.10 → 232.10.20.30
+
+Do not accept:
+192.0.2.20 → 232.10.20.30
+</code></pre></div>
+<hr />
+<h2 id="406-3-why-source-filtering-helps">406.3 Why source filtering helps</h2>
+<p>Source-specific membership can:</p>
+<ul>
+<li>Avoid receiving unwanted senders</li>
+<li>Simplify sender selection</li>
+<li>Reduce ambiguity</li>
+<li>Support one-to-many distribution where the source is known</li>
+</ul>
+<p>It is not equivalent to cryptographic sender authentication.</p>
+<p>A forged source address or compromised network can still require other protections.</p>
+<hr />
+<h2 id="406-4-application-support">406.4 Application support</h2>
+<p>The receiver application and operating system must use the appropriate source-specific socket API.</p>
+<p>A normal group-only join does not necessarily request <code>(S,G)</code> filtering.</p>
+<hr />
+<h2 id="questions_8">Questions</h2>
+<ol>
+<li>What does Any-Source Multicast allow?</li>
+<li>What two values identify an SSM subscription?</li>
+<li>Does source filtering cryptographically authenticate a sender?</li>
+<li>Which IGMP and MLD generations support source filtering?</li>
+<li>Why might an application prefer SSM?</li>
+</ol>
+<hr />
+<h1 id="407-multicast-routing">407. Multicast Routing</h1>
+<h2 id="407-1-local-multicast-versus-routed-multicast">407.1 Local multicast versus routed multicast</h2>
+<p>Local multicast remains on one link.</p>
+<p>Routed multicast crosses IP routers.</p>
+<div class="highlight"><pre><span></span><code>Local multicast:
+Sender and receivers share one link.
+
+Routed multicast:
+Routers build forwarding state between links.
+</code></pre></div>
+<hr />
+<h2 id="407-2-routers-do-not-forward-multicast-automatically">407.2 Routers do not forward multicast automatically</h2>
+<p>A router needs explicit multicast support and forwarding information.</p>
+<p>Ordinary unicast routes alone do not fully determine multicast forwarding.</p>
+<hr />
+<h2 id="407-3-receiver-oriented-forwarding">407.3 Receiver-oriented forwarding</h2>
+<p>A multicast router needs to know which downstream interfaces lead toward interested receivers.</p>
+<p>It should avoid sending multicast traffic onto links with no listeners.</p>
+<hr />
+<h2 id="407-4-source-path-validation-concept">407.4 Source-path validation concept</h2>
+<p>Multicast routers commonly verify that traffic from a source arrived through an expected interface before forwarding it.</p>
+<p>A useful mental model is:</p>
+<div class="highlight"><pre><span></span><code>Did this multicast packet arrive
+on the interface I would use to reach its source?
+</code></pre></div>
+<p>This helps prevent loops and duplicate forwarding.</p>
+<p>Detailed multicast routing protocols are beyond this intermediate scope.</p>
+<hr />
+<h2 id="407-5-ttl-and-hop-limit">407.5 TTL and Hop Limit</h2>
+<p>IPv4 multicast uses TTL.</p>
+<p>IPv6 multicast uses Hop Limit and explicit address scope.</p>
+<p>A low value can prevent packets from reaching remote links.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>TTL 1
+</code></pre></div>
+<p>allows local-link transmission but expires at the first router.</p>
+<hr />
+<h2 id="407-6-multicast-routing-boundary">407.6 Multicast routing boundary</h2>
+<p>A sender can transmit successfully on its local interface while remote receivers receive nothing because:</p>
+<ul>
+<li>No multicast router exists</li>
+<li>Group is not forwarded</li>
+<li>Receiver membership is unknown upstream</li>
+<li>TTL is too low</li>
+<li>Scope is link-local</li>
+<li>Return or source validation fails</li>
+</ul>
+<hr />
+<h2 id="questions_9">Questions</h2>
+<ol>
+<li>Do ordinary unicast routes fully determine multicast forwarding?</li>
+<li>What must a multicast router learn about receivers?</li>
+<li>Why is source-path validation useful?</li>
+<li>What happens to an IPv4 multicast packet with TTL 1 at a router?</li>
+<li>Can a sender transmit successfully even when remote multicast routing is absent?</li>
+</ol>
+<hr />
+<h1 id="408-multicast-scope-and-hop-limits">408. Multicast Scope and Hop Limits</h1>
+<h2 id="408-1-ipv4-ttl">408.1 IPv4 TTL</h2>
+<p>A sender can choose a multicast TTL.</p>
+<p>Common intent:</p>
+<div class="highlight"><pre><span></span><code>TTL 1:
+Local link only
+
+Higher TTL:
+Potentially cross routers if multicast routing exists
+</code></pre></div>
+<p>A high TTL does not force routers to forward multicast.</p>
+<hr />
+<h2 id="408-2-ipv4-local-control-groups">408.2 IPv4 local-control groups</h2>
+<p>Addresses in:</p>
+<div class="highlight"><pre><span></span><code>224.0.0.0/24
+</code></pre></div>
+<p>remain local-link control groups regardless of an application trying to use a larger TTL.</p>
+<hr />
+<h2 id="408-3-ipv6-scope-is-encoded-in-the-address">408.3 IPv6 scope is encoded in the address</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>ff02::1234
+</code></pre></div>
+<p>has link-local scope.</p>
+<p>A router must not forward it beyond the link merely because the packet has a large Hop Limit.</p>
+<hr />
+<h2 id="408-4-ipv6-global-scope-multicast">408.4 IPv6 global-scope multicast</h2>
+<p>An address with scope <code>e</code> is global-scope multicast.</p>
+<p>Example structure:</p>
+<div class="highlight"><pre><span></span><code>ff0e::group-id
+</code></pre></div>
+<p>Actual forwarding still requires multicast routing support.</p>
+<hr />
+<h2 id="408-5-scope-mismatch">408.5 Scope mismatch</h2>
+<p>A receiver on another subnet cannot receive:</p>
+<div class="highlight"><pre><span></span><code>ff02::1234
+</code></pre></div>
+<p>from the sender's link through ordinary routing.</p>
+<p>The address itself limits scope.</p>
+<hr />
+<h2 id="questions_10">Questions</h2>
+<ol>
+<li>Does increasing IPv4 multicast TTL guarantee routed delivery?</li>
+<li>Can <code>224.0.0.251</code> be forwarded globally with a high TTL?</li>
+<li>Where is IPv6 multicast scope encoded?</li>
+<li>Can <code>ff02::1234</code> cross an IP router?</li>
+<li>What else is required for a global-scope multicast packet to be delivered?</li>
+</ol>
+<hr />
+<h1 id="409-igmp-snooping">409. IGMP Snooping</h1>
+<h2 id="409-1-the-layer-2-flooding-problem">409.1 The Layer 2 flooding problem</h2>
+<p>A basic switch may treat multicast similarly to unknown traffic and flood it throughout a VLAN.</p>
+<p>This can deliver a high-rate stream to ports with no interested receivers.</p>
+<hr />
+<h2 id="409-2-snooping-concept">409.2 Snooping concept</h2>
+<p>An IGMP-snooping switch observes IGMP messages passing between hosts and multicast routers.</p>
+<p>It builds a table such as:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Interested switch ports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>239.10.20.30</code></td>
+<td>Ports 3, 7</td>
+</tr>
+<tr>
+<td><code>239.20.30.40</code></td>
+<td>Port 12</td>
+</tr>
+</tbody>
+</table></div>
+<p>It then forwards multicast frames only to relevant ports, plus ports leading toward multicast routing infrastructure where appropriate.</p>
+<hr />
+<h2 id="409-3-snooping-is-not-routing">409.3 Snooping is not routing</h2>
+<p>IGMP snooping operates at Layer 2 within a VLAN.</p>
+<p>It does not route multicast between IP networks.</p>
+<hr />
+<h2 id="409-4-querier-dependency">409.4 Querier dependency</h2>
+<p>Membership state is maintained through periodic queries and reports.</p>
+<p>If no suitable querier exists, behavior depends on the switch:</p>
+<ul>
+<li>Membership entries may age out</li>
+<li>Traffic may be flooded</li>
+<li>Traffic may stop reaching listeners</li>
+<li>Static behavior may apply</li>
+</ul>
+<hr />
+<h2 id="409-5-failure-symptom">409.5 Failure symptom</h2>
+<p>A receiver works immediately after joining but stops later.</p>
+<p>Possible cause:</p>
+<div class="highlight"><pre><span></span><code>Snooping membership aged out
+because expected query/report behavior failed.
+</code></pre></div>
+<p>Other possible causes include application closure or network loss.</p>
+<hr />
+<h2 id="409-6-mld-snooping">409.6 MLD snooping</h2>
+<p>IPv6-capable switches can similarly observe MLD to constrain IPv6 multicast delivery within a VLAN.</p>
+<hr />
+<h2 id="questions_11">Questions</h2>
+<ol>
+<li>What problem does IGMP snooping solve?</li>
+<li>Does snooping route traffic between VLANs?</li>
+<li>What table does a snooping switch maintain?</li>
+<li>Why is a querier important?</li>
+<li>What is the IPv6 equivalent concept?</li>
+</ol>
+<hr />
+<h1 id="410-multicast-over-wi-fi">410. Multicast over Wi-Fi</h1>
+<h2 id="410-1-shared-airtime-cost">410.1 Shared-airtime cost</h2>
+<p>Wireless multicast can consume significant airtime.</p>
+<p>Access points may transmit multicast at a conservative rate usable by many stations.</p>
+<p>A low transmission rate means even small packet streams occupy substantial airtime.</p>
+<hr />
+<h2 id="410-2-acknowledgement-differences">410.2 Acknowledgement differences</h2>
+<p>Ordinary Wi-Fi multicast and broadcast may not receive the same per-station acknowledgement and retry treatment as unicast.</p>
+<p>A lost multicast frame may therefore not be retransmitted individually to a receiver.</p>
+<hr />
+<h2 id="410-3-multicast-to-unicast-conversion">410.3 Multicast-to-unicast conversion</h2>
+<p>Some access points can convert one multicast packet into separate unicast transmissions for associated clients.</p>
+<p>Potential benefits:</p>
+<ul>
+<li>Link-layer acknowledgement</li>
+<li>Higher per-client transmission rates</li>
+<li>Better reliability</li>
+</ul>
+<p>Potential cost:</p>
+<ul>
+<li>One transmission per client</li>
+<li>More AP processing</li>
+<li>Loss of multicast airtime efficiency with many receivers</li>
+</ul>
+<hr />
+<h2 id="410-4-power-saving-interaction">410.4 Power-saving interaction</h2>
+<p>Sleeping wireless clients may rely on AP buffering and delivery scheduling.</p>
+<p>Multicast delivery timing can interact with power-save behavior and create delay or bursty reception.</p>
+<hr />
+<h2 id="410-5-diagnostic-separation">410.5 Diagnostic separation</h2>
+<p>A receiver may work on Ethernet but fail on Wi-Fi because of:</p>
+<ul>
+<li>AP multicast handling</li>
+<li>Low-rate loss</li>
+<li>Client isolation</li>
+<li>Power saving</li>
+<li>Wireless group filtering</li>
+<li>SSID-to-VLAN mapping</li>
+<li>Snooping behavior</li>
+</ul>
+<p>The IP multicast application itself may be correct.</p>
+<hr />
+<h2 id="questions_12">Questions</h2>
+<ol>
+<li>Why can multicast consume disproportionate Wi-Fi airtime?</li>
+<li>Why can Wi-Fi multicast be less reliable than unicast?</li>
+<li>What does multicast-to-unicast conversion do?</li>
+<li>What tradeoff does conversion introduce?</li>
+<li>Why should wired and wireless receivers be compared separately?</li>
+</ol>
+<hr />
+<h1 id="411-multicast-and-udp">411. Multicast and UDP</h1>
+<h2 id="411-1-udp-is-commonly-used">411.1 UDP is commonly used</h2>
+<p>IP multicast is commonly paired with UDP because UDP supports independent datagrams and does not require a one-to-one connection.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:40000
+    →
+239.10.20.30:5000
+</code></pre></div>
+<hr />
+<h2 id="411-2-tcp-is-not-ordinary-multicast-transport">411.2 TCP is not ordinary multicast transport</h2>
+<p>TCP represents one connection between two endpoint tuples.</p>
+<p>Its mechanisms assume:</p>
+<ul>
+<li>One remote peer</li>
+<li>One acknowledgement sequence</li>
+<li>One receive window</li>
+<li>One congestion-control relationship</li>
+</ul>
+<p>These assumptions do not map directly to a group of receivers with different loss and delay.</p>
+<hr />
+<h2 id="411-3-reliability-belongs-above-udp">411.3 Reliability belongs above UDP</h2>
+<p>A multicast application needing reliability may implement:</p>
+<ul>
+<li>Sequence numbers</li>
+<li>Loss detection</li>
+<li>Repair requests</li>
+<li>Periodic snapshots</li>
+<li>Forward error correction</li>
+<li>Application acknowledgements</li>
+<li>Receiver-specific recovery channels</li>
+</ul>
+<p>These mechanisms can become complex.</p>
+<hr />
+<h2 id="411-4-slow-receiver-problem">411.4 Slow-receiver problem</h2>
+<p>One receiver may have:</p>
+<ul>
+<li>High packet loss</li>
+<li>Slow processing</li>
+<li>Small receive buffer</li>
+</ul>
+<p>The multicast sender generally does not slow automatically in response to that one receiver as TCP would for a unicast flow.</p>
+<hr />
+<h2 id="411-5-duplicate-and-out-of-order-handling">411.5 Duplicate and out-of-order handling</h2>
+<p>A UDP multicast application must be prepared for:</p>
+<ul>
+<li>Missing datagrams</li>
+<li>Duplicate datagrams</li>
+<li>Out-of-order datagrams</li>
+<li>Late joiners</li>
+<li>Sender restarts</li>
+<li>Multiple senders</li>
+</ul>
+<p>Application-level sequence numbers are common.</p>
+<hr />
+<h2 id="questions_13">Questions</h2>
+<ol>
+<li>Why is UDP suitable for multicast?</li>
+<li>Why does ordinary TCP not map naturally to a receiver group?</li>
+<li>Which layer must detect lost multicast datagrams?</li>
+<li>Does one slow receiver automatically reduce the sender's rate?</li>
+<li>Why are application sequence numbers useful?</li>
+</ol>
+<hr />
+<h1 id="412-multicast-socket-lifecycle">412. Multicast Socket Lifecycle</h1>
+<h2 id="412-1-receiver-sequence">412.1 Receiver sequence</h2>
+<p>A typical IPv4 UDP multicast receiver performs:</p>
+<div class="highlight"><pre><span></span><code>socket()
+    ↓
+bind(local port)
+    ↓
+join(group, interface)
+    ↓
+recvfrom()
+    ↓
+leave group
+    ↓
+close()
+</code></pre></div>
+<hr />
+<h2 id="412-2-sender-sequence">412.2 Sender sequence</h2>
+<p>A typical sender performs:</p>
+<div class="highlight"><pre><span></span><code>socket()
+    ↓
+select outgoing interface
+    ↓
+set TTL or Hop Limit
+    ↓
+sendto(group, port)
+    ↓
+close()
+</code></pre></div>
+<p>The sender may not call <code>bind()</code> explicitly.</p>
+<p>The kernel can choose a source address and ephemeral source port.</p>
+<hr />
+<h2 id="412-3-so-reuseaddr">412.3 <code>SO_REUSEADDR</code></h2>
+<p>Multicast receivers often need several local processes or hosts to bind the same UDP destination port.</p>
+<p>Socket reuse behavior differs between operating systems.</p>
+<p>Applications must test the intended semantics rather than assuming complete portability.</p>
+<hr />
+<h2 id="412-4-outgoing-interface-selection">412.4 Outgoing interface selection</h2>
+<p>A multicast destination may not uniquely determine the intended interface on a multi-homed host.</p>
+<p>The sender should often specify:</p>
+<div class="highlight"><pre><span></span><code>Send multicast through eth0
+</code></pre></div>
+<p>rather than relying on the default route.</p>
+<hr />
+<h2 id="412-5-multicast-loopback">412.5 Multicast loopback</h2>
+<p>A sender can commonly control whether locally sent multicast is looped back to local receivers.</p>
+<p>This is independent of physical network delivery.</p>
+<p>A local test may succeed through loopback even if no packet leaves the interface.</p>
+<hr />
+<h2 id="questions_14">Questions</h2>
+<ol>
+<li>Which operations are unique to a multicast receiver?</li>
+<li>Why should a multi-homed sender choose an outgoing interface explicitly?</li>
+<li>Why is address reuse common for multicast receivers?</li>
+<li>Does a local multicast receive prove the packet left the host?</li>
+<li>Must a sender explicitly bind a source port?</li>
+</ol>
+<hr />
+<h1 id="413-inspecting-multicast-state-on-linux">413. Inspecting Multicast State on Linux</h1>
+<h2 id="413-1-interface-multicast-addresses">413.1 Interface multicast addresses</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>maddr<span class="w"> </span>show
+</code></pre></div>
+<p>This displays multicast addresses known on interfaces.</p>
+<p>For one interface:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>maddr<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>eth0
+</code></pre></div>
+<p>Possible entries include:</p>
+<ul>
+<li>Ethernet multicast MAC addresses</li>
+<li>IPv4 multicast groups</li>
+<li>IPv6 multicast groups</li>
+<li>Automatically joined groups</li>
+</ul>
+<hr />
+<h2 id="413-2-ipv4-igmp-state">413.2 IPv4 IGMP state</h2>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>/proc/net/igmp
+</code></pre></div>
+<p>This can show IPv4 group memberships by interface.</p>
+<p>Output format is kernel-oriented and may include hexadecimal group representations.</p>
+<hr />
+<h2 id="413-3-ipv6-multicast-state">413.3 IPv6 multicast state</h2>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>/proc/net/igmp6
+</code></pre></div>
+<p>Despite the filename, this reports IPv6 multicast membership information.</p>
+<hr />
+<h2 id="413-4-socket-inspection">413.4 Socket inspection</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-uapn
+</code></pre></div>
+<p>This can show UDP sockets and process ownership where permitted.</p>
+<p>It does not always expose complete group-membership details as clearly as <code>ip maddr</code> or kernel membership files.</p>
+<hr />
+<h2 id="413-5-route-lookup">413.5 Route lookup</h2>
+<p>IPv4:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">239</span>.10.20.30
+</code></pre></div>
+<p>This can reveal:</p>
+<ul>
+<li>Selected interface</li>
+<li>Selected source address</li>
+<li>Route classification</li>
+</ul>
+<p>IPv6 link-local multicast requires interface scope:</p>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-6<span class="w"> </span>-I<span class="w"> </span>eth0<span class="w"> </span>ff02::1
+</code></pre></div>
+<p>Use such probes only in a controlled network because multiple systems may respond.</p>
+<hr />
+<h2 id="413-6-interface-counters">413.6 Interface counters</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-s<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>eth0
+</code></pre></div>
+<p>Multicast receive and transmit counters may be available depending on driver and interface type.</p>
+<p>For lower-level statistics:</p>
+<div class="highlight"><pre><span></span><code>ethtool<span class="w"> </span>-S<span class="w"> </span>eth0
+</code></pre></div>
+<p>where supported and authorized.</p>
+<p>Driver statistics vary substantially.</p>
+<hr />
+<h2 id="questions_15">Questions</h2>
+<ol>
+<li>Which command shows multicast memberships per interface?</li>
+<li>Where can Linux IPv4 IGMP membership state be inspected?</li>
+<li>What does <code>/proc/net/igmp6</code> contain?</li>
+<li>Why may <code>ss</code> not be sufficient to diagnose membership?</li>
+<li>Which command predicts the outgoing interface for an IPv4 group?</li>
+</ol>
+<hr />
+<h1 id="414-capturing-multicast-traffic">414. Capturing Multicast Traffic</h1>
+<h2 id="414-1-capture-ipv4-multicast-and-igmp">414.1 Capture IPv4 multicast and IGMP</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'igmp or ip multicast'</span>
+</code></pre></div>
+<p>This can show:</p>
+<ul>
+<li>IGMP queries</li>
+<li>Membership reports</li>
+<li>IPv4 multicast application packets</li>
+</ul>
+<hr />
+<h2 id="414-2-capture-ipv6-multicast-and-mld-related-traffic">414.2 Capture IPv6 multicast and MLD-related traffic</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'icmp6 or ip6 multicast'</span>
+</code></pre></div>
+<p>This also captures other ICMPv6 traffic, including Neighbor Discovery.</p>
+<p>Narrow the filter further after identifying the relevant addresses.</p>
+<hr />
+<h2 id="414-3-capture-a-specific-group-and-port">414.3 Capture a specific group and port</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'dst host 239.10.20.30 and udp port 5000'</span>
+</code></pre></div>
+<hr />
+<h2 id="414-4-show-ethernet-destination">414.4 Show Ethernet destination</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nevi<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'dst host 239.10.20.30'</span>
+</code></pre></div>
+<p>The <code>-e</code> option displays Ethernet headers.</p>
+<p>This allows comparison between:</p>
+<div class="highlight"><pre><span></span><code>IPv4 group:
+239.10.20.30
+</code></pre></div>
+<p>and its mapped Ethernet multicast destination.</p>
+<hr />
+<h2 id="414-5-capture-membership-and-application-flow-together">414.5 Capture membership and application flow together</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'igmp or (dst host 239.10.20.30 and udp port 5000)'</span>
+</code></pre></div>
+<p>This answers:</p>
+<ul>
+<li>Did the receiver report membership?</li>
+<li>Did application packets reach the interface?</li>
+</ul>
+<hr />
+<h2 id="414-6-capture-privacy">414.6 Capture privacy</h2>
+<p>Multicast discovery packets can expose:</p>
+<ul>
+<li>Device names</li>
+<li>Service names</li>
+<li>Application identifiers</li>
+<li>Internal addresses</li>
+<li>Media or event metadata</li>
+</ul>
+<p>Review captures before sharing.</p>
+<hr />
+<h2 id="questions_16">Questions</h2>
+<ol>
+<li>Which filter captures IGMP?</li>
+<li>How can Ethernet multicast addresses be displayed?</li>
+<li>Why capture membership and application traffic together?</li>
+<li>Does an interface capture prove the application socket received the datagram?</li>
+<li>What sensitive information can multicast discovery expose?</li>
+</ol>
+<hr />
+<h1 id="415-multicast-packet-delivery-walkthrough">415. Multicast Packet-Delivery Walkthrough</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Sender:
+192.0.2.10
+
+Receiver:
+192.0.2.20
+
+Group:
+239.10.20.30
+
+UDP port:
+5000
+</code></pre></div>
+<p>Both systems share one Ethernet VLAN.</p>
+<hr />
+<h2 id="415-1-receiver-joins">415.1 Receiver joins</h2>
+<p>The receiver application:</p>
+<ol>
+<li>Creates a UDP socket.</li>
+<li>Binds port 5000.</li>
+<li>Joins <code>239.10.20.30</code> on <code>eth0</code>.</li>
+</ol>
+<p>The host may send an IGMP membership report.</p>
+<hr />
+<h2 id="415-2-switch-learns-interest">415.2 Switch learns interest</h2>
+<p>An IGMP-snooping switch may record:</p>
+<div class="highlight"><pre><span></span><code>239.10.20.30
+    →
+Receiver switch port
+</code></pre></div>
+<p>Without snooping, it may flood the multicast frame throughout the VLAN.</p>
+<hr />
+<h2 id="415-3-sender-route-lookup">415.3 Sender route lookup</h2>
+<p>The sender determines that the multicast group should leave through <code>eth0</code>.</p>
+<p>Selected source:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10
+</code></pre></div>
+<hr />
+<h2 id="415-4-sender-constructs-udp-datagram">415.4 Sender constructs UDP datagram</h2>
+<div class="highlight"><pre><span></span><code>UDP source port:
+40000
+
+UDP destination port:
+5000
+</code></pre></div>
+<p>IP packet:</p>
+<div class="highlight"><pre><span></span><code>Source:
+192.0.2.10
+
+Destination:
+239.10.20.30
+</code></pre></div>
+<hr />
+<h2 id="415-5-ethernet-mapping">415.5 Ethernet mapping</h2>
+<p>The host maps the IPv4 group to an Ethernet multicast MAC.</p>
+<p>It does not use ARP to resolve <code>239.10.20.30</code>.</p>
+<hr />
+<h2 id="415-6-switch-forwarding">415.6 Switch forwarding</h2>
+<p>The switch sends the frame:</p>
+<ul>
+<li>To interested ports if snooping state exists</li>
+<li>More broadly within the VLAN if it treats the multicast as flood traffic</li>
+</ul>
+<hr />
+<h2 id="415-7-receiver-filtering">415.7 Receiver filtering</h2>
+<p>The receiver's interface and IP stack inspect:</p>
+<ul>
+<li>Ethernet multicast destination</li>
+<li>IPv4 group</li>
+<li>UDP destination port</li>
+<li>Socket membership</li>
+<li>Interface membership</li>
+</ul>
+<p>The datagram is queued to the matching application socket.</p>
+<hr />
+<h2 id="415-8-application-receives">415.8 Application receives</h2>
+<p><code>recvfrom()</code> returns:</p>
+<ul>
+<li>Payload</li>
+<li>Sender source address</li>
+<li>Sender source port</li>
+</ul>
+<p>The application can distinguish different senders even though they target the same group.</p>
+<hr />
+<h2 id="415-9-diagram">415.9 Diagram</h2>
+<div class="mermaid">sequenceDiagram
+    participant R as Receiver
+    participant SW as Switch
+    participant S as Sender
+
+    R-&gt;&gt;SW: IGMP membership report for 239.10.20.30
+    SW-&gt;&gt;SW: Record receiver port
+    S-&gt;&gt;SW: UDP multicast packet to 239.10.20.30:5000
+    SW-&gt;&gt;R: Forward multicast frame
+    R-&gt;&gt;R: Match group, interface, and UDP socket</div>
+<hr />
+<h2 id="questions_17">Questions</h2>
+<ol>
+<li>Does the sender use ARP for the multicast group?</li>
+<li>Which protocol informs local IPv4 infrastructure about receiver interest?</li>
+<li>How does the receiver distinguish multiple senders?</li>
+<li>What does a switch do when no snooping state exists?</li>
+<li>Which operating-system checks occur before socket delivery?</li>
+</ol>
+<hr />
+<h1 id="416-multicast-across-a-router">416. Multicast Across a Router</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Sender LAN:
+192.0.2.0/24
+
+Receiver LAN:
+198.51.100.0/24
+
+Group:
+239.10.20.30
+</code></pre></div>
+<hr />
+<h2 id="416-1-receiver-joins-locally">416.1 Receiver joins locally</h2>
+<p>Receiver sends IGMP membership information on the <code>198.51.100.0/24</code> link.</p>
+<p>The local multicast router learns that the receiver-facing interface has group interest.</p>
+<hr />
+<h2 id="416-2-upstream-multicast-state">416.2 Upstream multicast state</h2>
+<p>Multicast routing infrastructure must establish forwarding state toward the sender side.</p>
+<p>Ordinary default routes are not sufficient by themselves.</p>
+<hr />
+<h2 id="416-3-sender-transmits">416.3 Sender transmits</h2>
+<p>Sender sends one multicast packet with suitable TTL.</p>
+<p>Its local router receives the Ethernet multicast frame.</p>
+<hr />
+<h2 id="416-4-router-validation">416.4 Router validation</h2>
+<p>The router checks:</p>
+<ul>
+<li>Source</li>
+<li>Group</li>
+<li>Incoming interface</li>
+<li>Multicast forwarding state</li>
+<li>TTL</li>
+<li>Outgoing interfaces with receivers</li>
+</ul>
+<hr />
+<h2 id="416-5-router-forwards">416.5 Router forwards</h2>
+<p>The router:</p>
+<ol>
+<li>Decrements TTL.</li>
+<li>Creates a new link-layer frame.</li>
+<li>Maps the multicast group to the outgoing link's multicast MAC.</li>
+<li>Sends the packet onto the receiver LAN.</li>
+</ol>
+<hr />
+<h2 id="416-6-receiver-gets-datagram">416.6 Receiver gets datagram</h2>
+<p>The receiving host matches the destination group and port to its socket.</p>
+<hr />
+<h2 id="416-7-failure-boundaries">416.7 Failure boundaries</h2>
+<p>The receiver gets nothing when:</p>
+<ul>
+<li>Local join fails</li>
+<li>Membership is not learned</li>
+<li>Multicast routing is absent</li>
+<li>Source arrives on unexpected interface</li>
+<li>TTL expires</li>
+<li>Group scope forbids forwarding</li>
+<li>Switch suppresses delivery</li>
+<li>Application port differs</li>
+</ul>
+<hr />
+<h2 id="questions_18">Questions</h2>
+<ol>
+<li>Does the receiver send its IGMP report directly to the application sender?</li>
+<li>What additional state is required beyond unicast routing?</li>
+<li>Which IP field changes at the multicast router?</li>
+<li>Does the Ethernet destination remain identical across routed links?</li>
+<li>Why can correct group membership still fail across a router?</li>
+</ol>
+<hr />
+<h1 id="417-multicast-and-neighbor-resolution">417. Multicast and Neighbor Resolution</h1>
+<h2 id="417-1-no-arp-for-ipv4-multicast-group">417.1 No ARP for IPv4 multicast group</h2>
+<p>For destination:</p>
+<div class="highlight"><pre><span></span><code>239.10.20.30
+</code></pre></div>
+<p>the host derives an Ethernet multicast MAC.</p>
+<p>It does not broadcast:</p>
+<div class="highlight"><pre><span></span><code>Who has 239.10.20.30?
+</code></pre></div>
+<hr />
+<h2 id="417-2-no-ndp-resolution-for-an-ipv6-multicast-group">417.2 No NDP resolution for an IPv6 multicast group</h2>
+<p>For destination:</p>
+<div class="highlight"><pre><span></span><code>ff02::1234
+</code></pre></div>
+<p>the host maps the low 32 bits to a <code>33:33</code> Ethernet multicast address.</p>
+<p>It does not perform Neighbor Solicitation to identify one owner.</p>
+<p>A multicast group has multiple potential receivers rather than one neighbor.</p>
+<hr />
+<h2 id="417-3-source-next-hop-handling">417.3 Source next-hop handling</h2>
+<p>For routed multicast, the sender still transmits the multicast Ethernet frame onto its local link.</p>
+<p>A multicast router receives it because it participates in the relevant forwarding/control behavior.</p>
+<p>The sender does not unicast the packet to the router's MAC in the same manner as ordinary remote unicast traffic.</p>
+<hr />
+<h2 id="417-4-point-to-point-links">417.4 Point-to-point links</h2>
+<p>On a point-to-point or tunnel interface, Ethernet MAC mapping may not apply.</p>
+<p>The tunnel or interface type defines how multicast packets are carried.</p>
+<hr />
+<h2 id="questions_19">Questions</h2>
+<ol>
+<li>Why is ARP unsuitable for resolving a multicast group?</li>
+<li>Which MAC prefix carries IPv6 multicast on Ethernet?</li>
+<li>Does an IPv4 multicast sender normally address the first router's unicast MAC?</li>
+<li>Why does a point-to-point tunnel not necessarily need an Ethernet multicast mapping?</li>
+<li>How does multicast group ownership differ from unicast neighbor ownership?</li>
+</ol>
+<hr />
+<h1 id="418-multicast-in-bridges-vlans-and-containers">418. Multicast in Bridges, VLANs, and Containers</h1>
+<h2 id="418-1-vlan-scope">418.1 VLAN scope</h2>
+<p>A multicast frame is confined to its VLAN unless routed multicast forwards it elsewhere.</p>
+<p>Receivers in another VLAN cannot join the sender's Layer 2 delivery domain merely by using the same group address.</p>
+<hr />
+<h2 id="418-2-linux-bridges">418.2 Linux bridges</h2>
+<p>A Linux bridge may:</p>
+<ul>
+<li>Flood multicast</li>
+<li>Use multicast-snooping state</li>
+<li>Maintain multicast database entries</li>
+<li>Forward according to bridge configuration</li>
+</ul>
+<p>Inspect bridge multicast database where supported:</p>
+<div class="highlight"><pre><span></span><code>bridge<span class="w"> </span>mdb<span class="w"> </span>show
+</code></pre></div>
+<p>MDB means multicast database.</p>
+<hr />
+<h2 id="418-3-bridge-multicast-snooping">418.3 Bridge multicast snooping</h2>
+<p>Linux bridges can support multicast snooping.</p>
+<p>Incorrect bridge snooping or querier behavior can cause:</p>
+<ul>
+<li>Unexpected flooding</li>
+<li>Missing delivery</li>
+<li>Membership expiry</li>
+<li>Container discovery failure</li>
+</ul>
+<hr />
+<h2 id="418-4-container-namespaces">418.4 Container namespaces</h2>
+<p>A container has its own:</p>
+<ul>
+<li>Multicast socket memberships</li>
+<li>Interfaces</li>
+<li>IP addresses</li>
+<li>Routing table</li>
+</ul>
+<p>Joining a group in the host namespace does not automatically join it inside a container namespace.</p>
+<hr />
+<h2 id="418-5-container-bridge-path">418.5 Container bridge path</h2>
+<p>Conceptual delivery:</p>
+<div class="highlight"><pre><span></span><code>Physical interface
+    ↓
+Host bridge
+    ↓
+Host-side veth
+    ↓
+Container interface
+    ↓
+Container multicast socket
+</code></pre></div>
+<p>Every stage must permit delivery.</p>
+<hr />
+<h2 id="418-6-overlay-limitation">418.6 Overlay limitation</h2>
+<p>Some virtual or cloud networks do not transport arbitrary Layer 2 or IP multicast.</p>
+<p>An application that works on a physical LAN may require:</p>
+<ul>
+<li>Unicast replication</li>
+<li>Application-level group service</li>
+<li>Supported overlay multicast</li>
+<li>A different discovery mechanism</li>
+</ul>
+<hr />
+<h2 id="questions_20">Questions</h2>
+<ol>
+<li>Does multicast automatically cross VLAN boundaries?</li>
+<li>Which Linux command shows bridge multicast-database state?</li>
+<li>Does a host group join apply inside every container?</li>
+<li>Which virtual interfaces can carry multicast toward a container?</li>
+<li>Why can a multicast application fail in a cloud network despite working on Ethernet?</li>
+</ol>
+<hr />
+<h1 id="419-multicast-receive-buffers-and-loss">419. Multicast Receive Buffers and Loss</h1>
+<h2 id="419-1-udp-receive-queue">419.1 UDP receive queue</h2>
+<p>Multicast UDP datagrams enter a socket receive queue.</p>
+<p>If the application reads too slowly:</p>
+<div class="highlight"><pre><span></span><code>Incoming rate
+    &gt;
+Application processing rate
+</code></pre></div>
+<p>the receive queue fills.</p>
+<p>New datagrams may be dropped.</p>
+<hr />
+<h2 id="419-2-no-sender-backpressure">419.2 No sender backpressure</h2>
+<p>Unlike TCP, ordinary UDP multicast does not advertise a per-receiver window to the sender.</p>
+<p>A slow receiver does not stop the multicast source.</p>
+<hr />
+<h2 id="419-3-burst-loss">419.3 Burst loss</h2>
+<p>Even when average traffic rate is modest, short bursts can overflow:</p>
+<ul>
+<li>Interface queues</li>
+<li>Kernel packet queues</li>
+<li>Socket receive buffer</li>
+<li>Application queue</li>
+</ul>
+<hr />
+<h2 id="419-4-inspect-udp-statistics">419.4 Inspect UDP statistics</h2>
+<div class="highlight"><pre><span></span><code>netstat<span class="w"> </span>-su
+</code></pre></div>
+<p>where available, or:</p>
+<div class="highlight"><pre><span></span><code>nstat
+</code></pre></div>
+<p>Potential counters include UDP receive errors and buffer-related drops.</p>
+<p>Exact names vary by system.</p>
+<hr />
+<h2 id="419-5-socket-memory">419.5 Socket memory</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-uam
+</code></pre></div>
+<p>This can show UDP socket-memory information where supported.</p>
+<p>Process ownership may require:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-uapm
+</code></pre></div>
+<hr />
+<h2 id="419-6-application-sequence-gaps">419.6 Application sequence gaps</h2>
+<p>If datagrams carry sequence numbers:</p>
+<div class="highlight"><pre><span></span><code>1001
+1002
+1005
+1006
+</code></pre></div>
+<p>the receiver can detect missing:</p>
+<div class="highlight"><pre><span></span><code>1003
+1004
+</code></pre></div>
+<p>Packet capture and application counters can determine whether loss occurred before or after socket delivery.</p>
+<hr />
+<h2 id="questions_21">Questions</h2>
+<ol>
+<li>What happens when a multicast receiver's socket buffer fills?</li>
+<li>Does UDP multicast provide receiver flow control?</li>
+<li>Why can bursts cause loss even below the average link capacity?</li>
+<li>How can application sequence numbers reveal loss?</li>
+<li>Why compare capture counts with application receive counts?</li>
+</ol>
+<hr />
+<h1 id="420-multicast-failure-scenarios">420. Multicast Failure Scenarios</h1>
+<h2 id="420-1-receiver-did-not-join">420.1 Receiver did not join</h2>
+<p>Packets reach the interface, but the application receives nothing.</p>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>maddr<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>eth0
+</code></pre></div>
+<p>and application socket behavior.</p>
+<hr />
+<h2 id="420-2-joined-on-wrong-interface">420.2 Joined on wrong interface</h2>
+<p>Application joins <code>239.10.20.30</code> on <code>eth0</code>.</p>
+<p>Packets arrive on <code>wlan0</code>.</p>
+<p>The group appears joined, but not on the receiving interface.</p>
+<hr />
+<h2 id="420-3-sender-uses-wrong-interface">420.3 Sender uses wrong interface</h2>
+<p>A multi-homed sender transmits through a tunnel or Wi-Fi interface instead of the intended Ethernet LAN.</p>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">239</span>.10.20.30
+</code></pre></div>
+<p>and physical captures.</p>
+<hr />
+<h2 id="420-4-udp-port-mismatch">420.4 UDP port mismatch</h2>
+<p>Sender:</p>
+<div class="highlight"><pre><span></span><code>239.10.20.30:5000
+</code></pre></div>
+<p>Receiver binds:</p>
+<div class="highlight"><pre><span></span><code>239.10.20.30:5001
+</code></pre></div>
+<p>Group membership succeeds, but no socket matches the destination port.</p>
+<hr />
+<h2 id="420-5-ttl-too-low">420.5 TTL too low</h2>
+<p>Local receivers work.</p>
+<p>Remote-subnet receivers fail.</p>
+<p>Packet TTL is 1.</p>
+<p>The first multicast router discards it after decrementing the TTL.</p>
+<hr />
+<h2 id="420-6-link-local-scope-used-across-routers">420.6 Link-local scope used across routers</h2>
+<p>IPv6 sender uses:</p>
+<div class="highlight"><pre><span></span><code>ff02::1234
+</code></pre></div>
+<p>Remote receiver resides on another link.</p>
+<p>The address scope forbids routed delivery.</p>
+<hr />
+<h2 id="420-7-multicast-routing-absent">420.7 Multicast routing absent</h2>
+<p>Sender and local receivers work.</p>
+<p>Remote receiver sends membership reports, but no multicast forwarding path exists between routers.</p>
+<hr />
+<h2 id="420-8-igmp-or-mld-suppressed">420.8 IGMP or MLD suppressed</h2>
+<p>Membership reports do not reach the router or snooping switch.</p>
+<p>Traffic may:</p>
+<ul>
+<li>Never be forwarded</li>
+<li>Be flooded unexpectedly</li>
+<li>Stop after membership state expires</li>
+</ul>
+<hr />
+<h2 id="420-9-snooping-without-working-querier">420.9 Snooping without working querier</h2>
+<p>Delivery works briefly after a join and later stops.</p>
+<p>Membership state may age out because periodic query/report behavior is absent.</p>
+<hr />
+<h2 id="420-10-wi-fi-multicast-loss">420.10 Wi-Fi multicast loss</h2>
+<p>Ethernet receivers work.</p>
+<p>Wireless receivers show:</p>
+<ul>
+<li>Intermittent datagrams</li>
+<li>High radio contention</li>
+<li>Power-saving delay</li>
+<li>Discovery failures</li>
+</ul>
+<hr />
+<h2 id="420-11-source-specific-mismatch">420.11 Source-specific mismatch</h2>
+<p>Receiver requests:</p>
+<div class="highlight"><pre><span></span><code>Source:
+192.0.2.10
+
+Group:
+232.10.20.30
+</code></pre></div>
+<p>Actual sender source:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.11
+</code></pre></div>
+<p>Traffic is correctly rejected by the receiver's source filter.</p>
+<hr />
+<h2 id="420-12-socket-buffer-overflow">420.12 Socket buffer overflow</h2>
+<p>Interface capture shows all datagrams.</p>
+<p>Application sequence numbers show gaps.</p>
+<p>Kernel UDP-drop counters increase.</p>
+<p>The receiver cannot process traffic quickly enough.</p>
+<hr />
+<h2 id="420-13-local-loopback-creates-false-success">420.13 Local loopback creates false success</h2>
+<p>Sender and receiver run on the same host.</p>
+<p>Multicast loopback is enabled.</p>
+<p>Application works locally even though:</p>
+<ul>
+<li>Physical packet is not transmitted</li>
+<li>Switch forwarding is broken</li>
+<li>Other hosts receive nothing</li>
+</ul>
+<hr />
+<h2 id="420-14-multicast-unsupported-by-virtual-network">420.14 Multicast unsupported by virtual network</h2>
+<p>Application works on a local Ethernet lab.</p>
+<p>It fails across a virtual/cloud overlay that supports only unicast.</p>
+<p>No amount of IGMP joining creates unsupported network forwarding.</p>
+<hr />
+<h2 id="420-15-wrong-vlan">420.15 Wrong VLAN</h2>
+<p>Sender and receiver have addresses in the same intended subnet but reside in different VLANs.</p>
+<p>Multicast frames remain confined to the sender's VLAN.</p>
+<hr />
+<h2 id="questions_22">Questions</h2>
+<ol>
+<li>What pattern suggests membership on the wrong interface?</li>
+<li>Why can group membership succeed while a port mismatch prevents delivery?</li>
+<li>What distinguishes TTL failure from IPv6 scope failure?</li>
+<li>Why can local loopback testing hide a network problem?</li>
+<li>What evidence suggests socket-buffer overflow?</li>
+<li>Why can snooping cause delivery to stop after several minutes?</li>
+<li>Why does joining a group not enable unsupported cloud multicast?</li>
+</ol>
+<hr />
+<h1 id="421-multicast-troubleshooting-workflow">421. Multicast Troubleshooting Workflow</h1>
+<p>Assume a receiver should get:</p>
+<div class="highlight"><pre><span></span><code>Group:
+239.10.20.30
+
+UDP port:
+5000
+
+Interface:
+eth0
+</code></pre></div>
+<hr />
+<h2 id="step-1-confirm-receiver-socket">Step 1: Confirm receiver socket</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-uapn
+</code></pre></div>
+<p>Confirm:</p>
+<ul>
+<li>Process exists</li>
+<li>UDP port 5000 is bound</li>
+<li>Expected address and namespace are used</li>
+</ul>
+<hr />
+<h2 id="step-2-confirm-membership">Step 2: Confirm membership</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>maddr<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>eth0
+</code></pre></div>
+<p>Also inspect:</p>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>/proc/net/igmp
+</code></pre></div>
+<p>Confirm <code>239.10.20.30</code> is joined on <code>eth0</code>.</p>
+<hr />
+<h2 id="step-3-capture-membership-signaling">Step 3: Capture membership signaling</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span>igmp
+</code></pre></div>
+<p>Restart or rejoin the receiver where safe.</p>
+<p>Look for membership reports.</p>
+<hr />
+<h2 id="step-4-capture-application-traffic">Step 4: Capture application traffic</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvei<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'dst host 239.10.20.30 and udp port 5000'</span>
+</code></pre></div>
+<p>Classify:</p>
+<h3 id="no-application-packets-on-sender">No application packets on sender</h3>
+<p>Sender application or outgoing-interface issue.</p>
+<h3 id="packets-leave-sender-but-do-not-reach-receiver-interface">Packets leave sender but do not reach receiver interface</h3>
+<p>Network forwarding, VLAN, snooping, or multicast-routing issue.</p>
+<h3 id="packets-reach-receiver-interface-but-not-application">Packets reach receiver interface but not application</h3>
+<p>Socket membership, port, source filter, buffer, or namespace issue.</p>
+<hr />
+<h2 id="step-5-verify-sender-route">Step 5: Verify sender route</h2>
+<p>On sender:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">239</span>.10.20.30
+</code></pre></div>
+<p>Confirm:</p>
+<ul>
+<li>Correct interface</li>
+<li>Correct source address</li>
+</ul>
+<p>The application may override this with a socket option, so capture remains authoritative.</p>
+<hr />
+<h2 id="step-6-verify-ttl">Step 6: Verify TTL</h2>
+<p>Inspect the packet capture for IPv4 TTL.</p>
+<p>Local-only value:</p>
+<div class="highlight"><pre><span></span><code>ttl 1
+</code></pre></div>
+<p>will not support routed multicast.</p>
+<hr />
+<h2 id="step-7-verify-vlan-and-bridge-path">Step 7: Verify VLAN and bridge path</h2>
+<p>Check:</p>
+<ul>
+<li>Sender VLAN</li>
+<li>Receiver VLAN</li>
+<li>Trunk membership</li>
+<li>Bridge multicast database</li>
+<li>Snooping state</li>
+</ul>
+<p>On Linux bridge:</p>
+<div class="highlight"><pre><span></span><code>bridge<span class="w"> </span>mdb<span class="w"> </span>show
+</code></pre></div>
+<hr />
+<h2 id="step-8-verify-routed-multicast-boundary">Step 8: Verify routed multicast boundary</h2>
+<p>For receivers on another subnet, establish whether the intervening network supports multicast routing.</p>
+<p>Do not assume unicast reachability implies multicast forwarding.</p>
+<hr />
+<h2 id="step-9-compare-wired-and-wireless-receivers">Step 9: Compare wired and wireless receivers</h2>
+<p>If wired works but wireless fails, inspect:</p>
+<ul>
+<li>AP multicast handling</li>
+<li>Client isolation</li>
+<li>SSID VLAN</li>
+<li>Power saving</li>
+<li>Radio loss</li>
+<li>Multicast-to-unicast behavior</li>
+</ul>
+<hr />
+<h2 id="step-10-check-receiver-drops">Step 10: Check receiver drops</h2>
+<p>Inspect:</p>
+<div class="highlight"><pre><span></span><code>nstat
+</code></pre></div>
+<p>and:</p>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-uam
+</code></pre></div>
+<p>Compare packet-capture sequence numbers with application sequence numbers.</p>
+<hr />
+<h2 id="step-11-test-source-filtering">Step 11: Test source filtering</h2>
+<p>For SSM, confirm the receiver requested the actual source address.</p>
+<hr />
+<h2 id="step-12-test-packet-size">Step 12: Test packet size</h2>
+<p>If small multicast datagrams work but large ones fail, inspect:</p>
+<ul>
+<li>Fragmentation</li>
+<li>Tunnel overhead</li>
+<li>Receiver reassembly</li>
+<li>Path MTU</li>
+<li>Buffer size</li>
+</ul>
+<hr />
+<h1 id="422-two-host-multicast-namespace-lab">422. Two-Host Multicast Namespace Lab</h1>
+<h2 id="objective">Objective</h2>
+<p>Create two Linux network namespaces on one Ethernet-like virtual link.</p>
+<p>One namespace sends IPv4 UDP multicast.</p>
+<p>The other joins and receives it.</p>
+<hr />
+<h2 id="422-1-topology">422.1 Topology</h2>
+<div class="mermaid">flowchart LR
+    A[ns-a&lt;br/&gt;192.0.2.10/24&lt;br/&gt;Sender]
+    V[veth pair]
+    B[ns-b&lt;br/&gt;192.0.2.20/24&lt;br/&gt;Receiver]
+
+    A &lt;--&gt; V &lt;--&gt; B</div>
+<p>Group:</p>
+<div class="highlight"><pre><span></span><code>239.255.10.20
+</code></pre></div>
+<p>Port:</p>
+<div class="highlight"><pre><span></span><code>5000
+</code></pre></div>
+<p>TTL:</p>
+<div class="highlight"><pre><span></span><code>1
+</code></pre></div>
+<hr />
+<h2 id="422-2-create-namespaces">422.2 Create namespaces</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>ns-a
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>ns-b
+</code></pre></div>
+<hr />
+<h2 id="422-3-create-veth-pair">422.3 Create veth pair</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>a0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>peer<span class="w"> </span>name<span class="w"> </span>b0
+</code></pre></div>
+<p>Move interfaces:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>a0<span class="w"> </span>netns<span class="w"> </span>ns-a
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>b0<span class="w"> </span>netns<span class="w"> </span>ns-b
+</code></pre></div>
+<hr />
+<h2 id="422-4-configure-addresses">422.4 Configure addresses</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.10/24<span class="w"> </span>dev<span class="w"> </span>a0
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.20/24<span class="w"> </span>dev<span class="w"> </span>b0
+</code></pre></div>
+<hr />
+<h2 id="422-5-enable-interfaces">422.5 Enable interfaces</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>lo<span class="w"> </span>up
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>a0<span class="w"> </span>up
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>lo<span class="w"> </span>up
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>b0<span class="w"> </span>up
+</code></pre></div>
+<hr />
+<h2 id="422-6-verify-unicast-underlay">422.6 Verify unicast underlay</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">192</span>.0.2.20
+</code></pre></div>
+<p>Do not continue until the virtual link works.</p>
+<hr />
+<h2 id="422-7-create-receiver-script">422.7 Create receiver script</h2>
+<p>Save as <code>/tmp/mcast_receiver.py</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">struct</span>
+
+<span class="n">GROUP</span> <span class="o">=</span> <span class="s2">"239.255.10.20"</span>
+<span class="n">PORT</span> <span class="o">=</span> <span class="mi">5000</span>
+<span class="n">INTERFACE</span> <span class="o">=</span> <span class="s2">"192.0.2.20"</span>
+
+<span class="k">with</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SOCK_DGRAM</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">IPPROTO_UDP</span><span class="p">)</span> <span class="k">as</span> <span class="n">sock</span><span class="p">:</span>
+    <span class="n">sock</span><span class="o">.</span><span class="n">setsockopt</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">SOL_SOCKET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SO_REUSEADDR</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">sock</span><span class="o">.</span><span class="n">bind</span><span class="p">((</span><span class="s2">""</span><span class="p">,</span> <span class="n">PORT</span><span class="p">))</span>
+
+    <span class="n">membership</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">inet_aton</span><span class="p">(</span><span class="n">GROUP</span><span class="p">)</span> <span class="o">+</span> <span class="n">socket</span><span class="o">.</span><span class="n">inet_aton</span><span class="p">(</span><span class="n">INTERFACE</span><span class="p">)</span>
+    <span class="n">sock</span><span class="o">.</span><span class="n">setsockopt</span><span class="p">(</span>
+        <span class="n">socket</span><span class="o">.</span><span class="n">IPPROTO_IP</span><span class="p">,</span>
+        <span class="n">socket</span><span class="o">.</span><span class="n">IP_ADD_MEMBERSHIP</span><span class="p">,</span>
+        <span class="n">membership</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">sock</span><span class="o">.</span><span class="n">settimeout</span><span class="p">(</span><span class="mf">10.0</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Waiting for </span><span class="si">{</span><span class="n">GROUP</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">PORT</span><span class="si">}</span><span class="s2"> on </span><span class="si">{</span><span class="n">INTERFACE</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">data</span><span class="p">,</span> <span class="n">sender</span> <span class="o">=</span> <span class="n">sock</span><span class="o">.</span><span class="n">recvfrom</span><span class="p">(</span><span class="mi">65535</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">TimeoutError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="s2">"No multicast datagram received before timeout"</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Received </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="si">}</span><span class="s2"> bytes from </span><span class="si">{</span><span class="n">sender</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">data</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="422-8-create-sender-script">422.8 Create sender script</h2>
+<p>Save as <code>/tmp/mcast_sender.py</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+
+<span class="n">GROUP</span> <span class="o">=</span> <span class="s2">"239.255.10.20"</span>
+<span class="n">PORT</span> <span class="o">=</span> <span class="mi">5000</span>
+<span class="n">INTERFACE</span> <span class="o">=</span> <span class="s2">"192.0.2.10"</span>
+
+<span class="k">with</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SOCK_DGRAM</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">IPPROTO_UDP</span><span class="p">)</span> <span class="k">as</span> <span class="n">sock</span><span class="p">:</span>
+    <span class="n">sock</span><span class="o">.</span><span class="n">setsockopt</span><span class="p">(</span>
+        <span class="n">socket</span><span class="o">.</span><span class="n">IPPROTO_IP</span><span class="p">,</span>
+        <span class="n">socket</span><span class="o">.</span><span class="n">IP_MULTICAST_IF</span><span class="p">,</span>
+        <span class="n">socket</span><span class="o">.</span><span class="n">inet_aton</span><span class="p">(</span><span class="n">INTERFACE</span><span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="n">sock</span><span class="o">.</span><span class="n">setsockopt</span><span class="p">(</span>
+        <span class="n">socket</span><span class="o">.</span><span class="n">IPPROTO_IP</span><span class="p">,</span>
+        <span class="n">socket</span><span class="o">.</span><span class="n">IP_MULTICAST_TTL</span><span class="p">,</span>
+        <span class="mi">1</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">payload</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">"multicast namespace lab"</span>
+    <span class="n">sent</span> <span class="o">=</span> <span class="n">sock</span><span class="o">.</span><span class="n">sendto</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="p">(</span><span class="n">GROUP</span><span class="p">,</span> <span class="n">PORT</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sent </span><span class="si">{</span><span class="n">sent</span><span class="si">}</span><span class="s2"> bytes to </span><span class="si">{</span><span class="n">GROUP</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">PORT</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="422-9-start-receiver">422.9 Start receiver</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3<span class="w"> </span>/tmp/mcast_receiver.py
+</code></pre></div>
+<p>Leave it waiting.</p>
+<hr />
+<h2 id="422-10-inspect-membership">422.10 Inspect membership</h2>
+<p>In another terminal:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ip<span class="w"> </span>maddr<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>b0
+</code></pre></div>
+<p>Also:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cat<span class="w"> </span>/proc/net/igmp
+</code></pre></div>
+<p>Look for the joined group.</p>
+<hr />
+<h2 id="422-11-capture-on-receiver-link">422.11 Capture on receiver link</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>tcpdump<span class="w"> </span>-nvei<span class="w"> </span>b0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'igmp or (dst host 239.255.10.20 and udp port 5000)'</span>
+</code></pre></div>
+<hr />
+<h2 id="422-12-send-one-datagram">422.12 Send one datagram</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>ns-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3<span class="w"> </span>/tmp/mcast_sender.py
+</code></pre></div>
+<p>Expected receiver output:</p>
+<div class="highlight"><pre><span></span><code>Received 23 bytes from ('192.0.2.10', ephemeral-port):
+b'multicast namespace lab'
+</code></pre></div>
+<p>The precise byte count should match the script payload.</p>
+<hr />
+<h2 id="422-13-observe-packet-headers">422.13 Observe packet headers</h2>
+<p>Expected IP packet:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:ephemeral-port
+    →
+239.255.10.20:5000
+</code></pre></div>
+<p>The Ethernet destination should be multicast.</p>
+<p>No ARP request for <code>239.255.10.20</code> is required.</p>
+<hr />
+<h2 id="422-14-port-mismatch-experiment">422.14 Port-mismatch experiment</h2>
+<p>Change the receiver port temporarily to:</p>
+<div class="highlight"><pre><span></span><code>5001
+</code></pre></div>
+<p>Keep sender on:</p>
+<div class="highlight"><pre><span></span><code>5000
+</code></pre></div>
+<p>Membership still exists, and the frame can still reach the namespace interface, but the receiver socket does not match the UDP destination port.</p>
+<hr />
+<h2 id="422-15-wrong-interface-experiment">422.15 Wrong-interface experiment</h2>
+<p>Change the receiver's <code>INTERFACE</code> value to an address not assigned in <code>ns-b</code>.</p>
+<p>The membership call should fail or join incorrectly, depending on the value and API behavior.</p>
+<p>This demonstrates that membership is interface-specific.</p>
+<hr />
+<h2 id="422-16-cleanup">422.16 Cleanup</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>delete<span class="w"> </span>ns-a
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>delete<span class="w"> </span>ns-b
+</code></pre></div>
+<p>Remove temporary scripts if no longer needed:</p>
+<div class="highlight"><pre><span></span><code>rm<span class="w"> </span>-f<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>/tmp/mcast_receiver.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>/tmp/mcast_sender.py
+</code></pre></div>
+<p>Use only the temporary namespaces created for this lab.</p>
+<hr />
+<h2 id="review-questions">Review questions</h2>
+<ol>
+<li>Which namespace joins the group?</li>
+<li>Which source address does the sender select explicitly?</li>
+<li>Why is TTL 1 sufficient?</li>
+<li>Why is there no ARP entry for the multicast group?</li>
+<li>Which two conditions must match besides group membership?</li>
+<li>What does the receiver's <code>recvfrom()</code> return about the sender?</li>
+<li>Why does changing the receiver port prevent delivery to the application?</li>
+<li>Which capture proves that the frame reached <code>ns-b</code>?</li>
+<li>Does the lab require multicast routing?</li>
+<li>Why does deleting the namespaces remove the veth interfaces?</li>
+</ol>
+<hr />
+<h1 id="423-ipv6-multicast-observation-lab">423. IPv6 Multicast Observation Lab</h1>
+<h2 id="423-1-inspect-automatic-memberships">423.1 Inspect automatic memberships</h2>
+<p>On a Linux interface with IPv6 enabled:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>maddr<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>eth0
+</code></pre></div>
+<p>Likely IPv6 memberships include:</p>
+<ul>
+<li>All-nodes group</li>
+<li>Solicited-node groups</li>
+<li>Other protocol-specific groups</li>
+</ul>
+<p>Exact output depends on configured addresses and services.</p>
+<hr />
+<h2 id="423-2-capture-icmpv6-multicast">423.2 Capture ICMPv6 multicast</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvei<span class="w"> </span>eth0<span class="w"> </span>icmp6
+</code></pre></div>
+<p>You may observe:</p>
+<ul>
+<li>Router Solicitation</li>
+<li>Router Advertisement</li>
+<li>Neighbor Solicitation</li>
+<li>Neighbor Advertisement</li>
+<li>MLD messages</li>
+</ul>
+<hr />
+<h2 id="423-3-controlled-all-nodes-probe">423.3 Controlled all-nodes probe</h2>
+<p>On an isolated authorized link:</p>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-6<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-I<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ff02::1
+</code></pre></div>
+<p>Potential outcomes:</p>
+<ul>
+<li>Several nodes respond</li>
+<li>Only the local host responds</li>
+<li>Responses are rate-limited</li>
+<li>Some systems intentionally do not answer</li>
+</ul>
+<p>Do not use this as a comprehensive host-inventory mechanism.</p>
+<hr />
+<h2 id="423-4-scope-requirement">423.4 Scope requirement</h2>
+<p>Without specifying an interface, the system may not know which link-local scope is intended.</p>
+<p>The same group:</p>
+<div class="highlight"><pre><span></span><code>ff02::1
+</code></pre></div>
+<p>exists independently on every IPv6-enabled link.</p>
+<hr />
+<h2 id="423-5-observe-destination-mac">423.5 Observe destination MAC</h2>
+<p>With <code>-e</code>, the capture should show an Ethernet destination beginning:</p>
+<div class="highlight"><pre><span></span><code>33:33
+</code></pre></div>
+<hr />
+<h2 id="questions_23">Questions</h2>
+<ol>
+<li>Why does an IPv6 interface join multicast groups automatically?</li>
+<li>Why must <code>ff02::1</code> be associated with an interface?</li>
+<li>Which Ethernet prefix should be visible?</li>
+<li>Does every IPv6 node have to answer an Echo Request sent to all nodes?</li>
+<li>Which Neighbor Discovery messages appear as multicast traffic?</li>
+</ol>
+<hr />
+<h1 id="424-multicast-performance-considerations">424. Multicast Performance Considerations</h1>
+<h2 id="424-1-sender-efficiency">424.1 Sender efficiency</h2>
+<p>One multicast stream can reduce sender and shared-link duplication compared with many unicast streams.</p>
+<p>This advantage is greatest when:</p>
+<ul>
+<li>Many receivers consume identical data</li>
+<li>Network replication occurs near receiver branches</li>
+<li>Multicast routing and snooping are efficient</li>
+</ul>
+<hr />
+<h2 id="424-2-receiver-processing">424.2 Receiver processing</h2>
+<p>A receiver may process unwanted traffic because of:</p>
+<ul>
+<li>Ethernet mapping collisions</li>
+<li>Switch flooding</li>
+<li>Shared UDP port behavior</li>
+<li>Group reuse</li>
+<li>Broad Any-Source membership</li>
+</ul>
+<p>Higher-layer filtering consumes CPU.</p>
+<hr />
+<h2 id="424-3-packet-loss">424.3 Packet loss</h2>
+<p>Multicast UDP commonly lacks automatic retransmission.</p>
+<p>Loss can occur at:</p>
+<ul>
+<li>Sender queue</li>
+<li>Switch queue</li>
+<li>Wireless link</li>
+<li>Router replication queue</li>
+<li>Receiver interface</li>
+<li>Kernel receive buffer</li>
+<li>Application queue</li>
+</ul>
+<hr />
+<h2 id="424-4-slow-receiver-isolation">424.4 Slow receiver isolation</h2>
+<p>A slow receiver does not generally slow the group.</p>
+<p>This protects other receivers' delivery rate but means the slow receiver can lose data independently.</p>
+<hr />
+<h2 id="424-5-replication-load">424.5 Replication load</h2>
+<p>A multicast router or switch may need to create many output copies.</p>
+<p>A high-rate group with many outgoing interfaces can stress:</p>
+<ul>
+<li>Packet buffers</li>
+<li>Forwarding resources</li>
+<li>Link capacity</li>
+<li>Control state</li>
+</ul>
+<hr />
+<h2 id="424-6-small-packets-and-packet-rate">424.6 Small packets and packet rate</h2>
+<p>A stream of many small multicast packets can create high packets-per-second load even when total bit rate is moderate.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>100,000 packets/s × 100-byte payload
+</code></pre></div>
+<p>can be more processing-intensive than fewer large packets carrying similar throughput.</p>
+<hr />
+<h2 id="424-7-fragmentation-risk">424.7 Fragmentation risk</h2>
+<p>Large UDP multicast datagrams may fragment.</p>
+<p>If one fragment is lost, the receiver discards the complete datagram.</p>
+<p>Keeping datagrams below a safe path size improves reliability.</p>
+<hr />
+<h2 id="questions_24">Questions</h2>
+<ol>
+<li>When is multicast most bandwidth-efficient?</li>
+<li>Why can a receiver process traffic for groups it did not join?</li>
+<li>Does one slow receiver reduce the multicast source's rate automatically?</li>
+<li>Why can small packets cause high processing load?</li>
+<li>Why is UDP fragmentation particularly risky for multicast?</li>
+</ol>
+<hr />
+<h1 id="425-multicast-security-boundaries-at-this-level">425. Multicast Security Boundaries at This Level</h1>
+<p>Detailed multicast security design is outside the requested scope, but several foundational points are necessary.</p>
+<h2 id="425-1-group-membership-is-not-strong-authorization">425.1 Group membership is not strong authorization</h2>
+<p>Joining a group normally expresses network interest.</p>
+<p>It does not necessarily prove:</p>
+<ul>
+<li>User identity</li>
+<li>Device authorization</li>
+<li>Payment entitlement</li>
+<li>Application permission</li>
+<li>Trustworthiness</li>
+</ul>
+<hr />
+<h2 id="425-2-group-address-is-not-secret">425.2 Group address is not secret</h2>
+<p>A multicast group address can be learned from:</p>
+<ul>
+<li>Configuration</li>
+<li>Packet capture</li>
+<li>Service discovery</li>
+<li>Documentation</li>
+<li>Application behavior</li>
+</ul>
+<p>Security should not depend on hiding the group address.</p>
+<hr />
+<h2 id="425-3-source-address-is-not-cryptographic-identity">425.3 Source address is not cryptographic identity</h2>
+<p>Source-Specific Multicast filters by source IP.</p>
+<p>It does not cryptographically prove that the sender owns that address.</p>
+<p>Applications requiring authenticity need appropriate higher-layer protection.</p>
+<hr />
+<h2 id="425-4-denial-of-service-considerations">425.4 Denial-of-service considerations</h2>
+<p>A receiver can be overwhelmed by:</p>
+<ul>
+<li>High packet rate</li>
+<li>Large datagrams</li>
+<li>Many groups</li>
+<li>Unexpected senders</li>
+<li>Burst traffic</li>
+</ul>
+<p>Applications should validate lengths, message formats, and processing limits.</p>
+<hr />
+<h2 id="425-5-discovery-privacy">425.5 Discovery privacy</h2>
+<p>Local multicast protocols can reveal:</p>
+<ul>
+<li>Hostnames</li>
+<li>Service types</li>
+<li>Device models</li>
+<li>User-selected names</li>
+<li>Available applications</li>
+</ul>
+<p>Capture and diagnostic output should be handled carefully.</p>
+<hr />
+<h1 id="426-multicast-review-questions">426. Multicast Review Questions</h1>
+<ol>
+<li>
+<p>Distinguish unicast, broadcast, multicast, and anycast.</p>
+</li>
+<li>
+<p>Why does IPv6 use multicast instead of broadcast?</p>
+</li>
+<li>
+<p>Which IPv4 prefix identifies multicast?</p>
+</li>
+<li>
+<p>Which IPv6 prefix identifies multicast?</p>
+</li>
+<li>
+<p>What is special about <code>224.0.0.0/24</code>?</p>
+</li>
+<li>
+<p>What is the intended role of <code>239.0.0.0/8</code>?</p>
+</li>
+<li>
+<p>Which IPv4 range is associated with Source-Specific Multicast?</p>
+</li>
+<li>
+<p>What does the scope field in an IPv6 multicast address control?</p>
+</li>
+<li>
+<p>What is the scope of <code>ff02::1</code>?</p>
+</li>
+<li>
+<p>What does <code>ff02::2</code> identify?</p>
+</li>
+<li>
+<p>Why does IPv6 Neighbor Discovery use solicited-node multicast?</p>
+</li>
+<li>
+<p>How is an IPv4 multicast address mapped to Ethernet?</p>
+</li>
+<li>
+<p>Why can 32 IPv4 multicast groups map to one Ethernet MAC?</p>
+</li>
+<li>
+<p>Which Ethernet prefix represents IPv6 multicast?</p>
+</li>
+<li>
+<p>What does joining a multicast group mean?</p>
+</li>
+<li>
+<p>Why is group membership interface-specific?</p>
+</li>
+<li>
+<p>How does binding a UDP port differ from joining a group?</p>
+</li>
+<li>
+<p>Must a multicast sender join the destination group?</p>
+</li>
+<li>
+<p>What does IGMP communicate?</p>
+</li>
+<li>
+<p>Does IGMP acknowledge application data?</p>
+</li>
+<li>
+<p>What is MLD?</p>
+</li>
+<li>
+<p>Why is MLD part of ICMPv6?</p>
+</li>
+<li>
+<p>Compare Any-Source Multicast and Source-Specific Multicast.</p>
+</li>
+<li>
+<p>Does SSM cryptographically authenticate the source?</p>
+</li>
+<li>
+<p>Why do multicast routers need receiver-oriented forwarding state?</p>
+</li>
+<li>
+<p>What does multicast source-path validation conceptually verify?</p>
+</li>
+<li>
+<p>Why does TTL 1 limit IPv4 multicast to one link?</p>
+</li>
+<li>
+<p>Why can <code>ff02::1234</code> not cross a router?</p>
+</li>
+<li>
+<p>What problem does IGMP snooping solve?</p>
+</li>
+<li>
+<p>How does IGMP snooping differ from multicast routing?</p>
+</li>
+<li>
+<p>Why can missing querier behavior cause intermittent multicast delivery?</p>
+</li>
+<li>
+<p>Why can multicast be expensive over Wi-Fi?</p>
+</li>
+<li>
+<p>What does multicast-to-unicast conversion do?</p>
+</li>
+<li>
+<p>Why is UDP commonly used for multicast?</p>
+</li>
+<li>
+<p>Why is ordinary TCP unsuitable as a multicast transport?</p>
+</li>
+<li>
+<p>Which application mechanisms can compensate for multicast packet loss?</p>
+</li>
+<li>
+<p>What does successful UDP <code>sendto()</code> prove?</p>
+</li>
+<li>
+<p>Why should a multi-homed sender specify its multicast interface?</p>
+</li>
+<li>
+<p>What is multicast loopback?</p>
+</li>
+<li>
+<p>Why can multicast loopback create false confidence?</p>
+</li>
+<li>
+<p>Which Linux command shows interface multicast memberships?</p>
+</li>
+<li>
+<p>Which file exposes IPv4 IGMP state?</p>
+</li>
+<li>
+<p>Which file exposes IPv6 multicast membership state?</p>
+</li>
+<li>
+<p>Which command displays Linux bridge multicast-database entries?</p>
+</li>
+<li>
+<p>How can <code>tcpdump</code> capture IGMP and IPv4 multicast together?</p>
+</li>
+<li>
+<p>Why does an IPv4 multicast sender not ARP for the group?</p>
+</li>
+<li>
+<p>What conditions must match for a receiver socket to get a datagram?</p>
+</li>
+<li>
+<p>Why can one multicast group support several applications through different ports?</p>
+</li>
+<li>
+<p>Why can traffic reach an interface but not an application?</p>
+</li>
+<li>
+<p>Diagnose:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Receiver joined group on eth0.
+Packets arrive on wlan0.
+</code></pre></div>
+<ol start="51">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Receiver joined correct group.
+Sender uses UDP port 5000.
+Receiver bound UDP port 5001.
+</code></pre></div>
+<ol start="52">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Local receiver works.
+Receiver on another subnet does not.
+Packet TTL is 1.
+</code></pre></div>
+<ol start="53">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>IPv6 sender uses ff02::1234.
+Receiver is behind a router.
+</code></pre></div>
+<ol start="54">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Ethernet receivers work.
+Wireless receivers lose many packets.
+</code></pre></div>
+<ol start="55">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Interface capture shows every datagram.
+Application sequence numbers contain gaps.
+UDP receive-error counters increase.
+</code></pre></div>
+<ol start="56">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Delivery begins after joining.
+Delivery stops after membership state ages.
+No multicast querier is active.
+</code></pre></div>
+<ol start="57">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Sender and receiver can unicast one another.
+They use the same multicast group.
+They are assigned to different VLANs.
+</code></pre></div>
+<ol start="58">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Multicast works on a physical Ethernet lab.
+It fails across a cloud virtual network.
+</code></pre></div>
+<ol start="59">
+<li>Construct a capture plan for:</li>
+</ol>
+<ul>
+<li>Sender interface</li>
+<li>Inter-switch trunk</li>
+<li>Receiver interface</li>
+<li>Receiver socket</li>
+</ul>
+<ol start="60">
+<li>Explain the complete path from:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Receiver group join
+IGMP or MLD report
+Switch membership learning
+Sender UDP datagram
+IP-to-MAC multicast mapping
+Layer 2 forwarding
+Receiver IP filtering
+UDP socket delivery
+Application processing
+</code></pre></div>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Part 16 — Tunnels, Overlay Networks, and VPN Routing</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+          <a class="pager-card next" href="ch03-18-http-tls-and-https-fundamentals.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Part 18 — HTTP, TLS, and HTTPS Fundamentals</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch03-18-http-tls-and-https-fundamentals.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+  <script type="module">
+    try {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          darkMode: true,
+          background: '#0d0d0d',
+          primaryColor: '#1a1a1a',
+          primaryTextColor: '#f4f4f4',
+          primaryBorderColor: '#454545',
+          lineColor: '#a1a1aa',
+          secondaryColor: '#161616',
+          tertiaryColor: '#121212',
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '14px'
+        }
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+      if (window.ekbEnhanceDiagrams) window.ekbEnhanceDiagrams();
+    } catch (_) {}
+  </script>
+</body>
+</html>

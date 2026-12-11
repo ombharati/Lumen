@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Consensus | Chapter V: Database Internals">
+  <title>Consensus | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch05-15-consensus.html" data-article-title="Consensus" data-chapter-numeral="Chapter V" data-chapter-title="Database Internals">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter V</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch05-15-consensus.html" aria-current="page">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-5">Chapter V: Database Internals</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="chapter-14-consensus">Chapter 14: Consensus</h1>
+<h2 id="1-consensus-problem">1. Consensus Problem</h2>
+<h3 id="core-idea">Core idea</h3>
+<p>Consensus allows several processes to agree on one value despite:</p>
+<ul>
+<li>Process crashes</li>
+<li>Message delays</li>
+<li>Message loss</li>
+<li>Temporary false failure suspicions</li>
+<li>Competing proposals</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Several proposed values
+        ↓
+Distributed protocol
+        ↓
+One agreed decision
+</code></pre></div>
+<p>Consensus is commonly used to:</p>
+<ul>
+<li>Order operations</li>
+<li>Replicate logs</li>
+<li>Elect authoritative leaders</li>
+<li>Maintain consistent state machines</li>
+<li>Publish configuration changes</li>
+<li>Preserve decisions after the original proposer fails</li>
+</ul>
+<p>Consensus protocols preserve safety under asynchronous conditions, while failure detection and eventual timing stability help provide liveness. </p>
+<h3 id="mental-model">Mental model</h3>
+<p>Consensus separates:</p>
+<div class="highlight"><pre><span></span><code>Who initiated the decision
+from
+Whether the decision survives
+</code></pre></div>
+<p>A value can become decided even when the original client or proposer never learns the result.</p>
+<h3 id="common-mistakes">Common mistakes</h3>
+<ul>
+<li>Treating the proposer as the permanent owner of the decision.</li>
+<li>Assuming consensus guarantees bounded completion under complete asynchrony.</li>
+<li>Confusing agreement with atomic commitment.</li>
+<li>Assuming a failed client means its proposed value was not chosen.</li>
+</ul>
+<h3 id="recall-questions">Recall questions</h3>
+<ol>
+<li>How can a proposal become decided after its proposer crashes?</li>
+<li>Which part of consensus is threatened by indefinite message delay?</li>
+<li>Why is consensus useful for replicated logs?</li>
+</ol>
+<hr />
+<h2 id="2-consensus-properties">2. Consensus Properties</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Agreement</strong></td>
+<td>Correct processes do not decide different values</td>
+</tr>
+<tr>
+<td><strong>Validity</strong></td>
+<td>The chosen value was proposed by a participant</td>
+</tr>
+<tr>
+<td><strong>Termination</strong></td>
+<td>Every correct process eventually decides</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="safety-vs-liveness">Safety vs liveness</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Properties</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Safety</strong></td>
+<td>Agreement and validity</td>
+</tr>
+<tr>
+<td><strong>Liveness</strong></td>
+<td>Termination</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="mental-model_1">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Safety:
+Nothing incorrect happens.
+
+Liveness:
+Something useful eventually happens.
+</code></pre></div>
+<p>A protocol may preserve agreement indefinitely while making no progress.</p>
+<h3 id="common-mistakes_1">Common mistakes</h3>
+<ul>
+<li>Accepting a hard-coded default as valid consensus.</li>
+<li>Sacrificing agreement to make a quick decision.</li>
+<li>Declaring a protocol practical when it can wait forever.</li>
+<li>Treating termination as a fixed latency guarantee.</li>
+</ul>
+<h3 id="recall-questions_1">Recall questions</h3>
+<ol>
+<li>Can a protocol preserve safety but fail termination?</li>
+<li>Why does a predetermined output violate validity?</li>
+<li>Which property is most affected by inaccurate failure detection?</li>
+</ol>
+<hr />
+<h1 id="broadcast-primitives">Broadcast Primitives</h1>
+<h2 id="3-best-effort-broadcast">3. Best-Effort Broadcast</h2>
+<h3 id="core-idea_1">Core idea</h3>
+<p>One sender independently transmits a message to every participant.</p>
+<div class="highlight"><pre><span></span><code>Sender
+ ├──▶ P1
+ ├──▶ P2
+ └──▶ P3
+</code></pre></div>
+<p>If the sender crashes midway:</p>
+<div class="highlight"><pre><span></span><code>P1 receives M
+P2 receives M
+P3 does not receive M
+</code></pre></div>
+<p>No other participant repairs the incomplete broadcast. </p>
+<h3 id="benefit">Benefit</h3>
+<ul>
+<li>Simple</li>
+<li>Low normal-case logic</li>
+<li>Appropriate when occasional loss is acceptable</li>
+</ul>
+<h3 id="limitation">Limitation</h3>
+<p>Delivery depends entirely on the original sender remaining able to contact every recipient.</p>
+<h3 id="common-mistakes_2">Common mistakes</h3>
+<ul>
+<li>Treating attempted transmission as cluster-wide delivery.</li>
+<li>Assuming all recipients observe the same message set.</li>
+<li>Using best-effort broadcast for replicated decisions without repair.</li>
+</ul>
+<h3 id="recall-questions_2">Recall questions</h3>
+<ol>
+<li>What happens when the sender crashes after reaching only some recipients?</li>
+<li>Which additional property must database replication normally provide?</li>
+</ol>
+<hr />
+<h2 id="4-reliable-broadcast">4. Reliable Broadcast</h2>
+<h3 id="core-idea_2">Core idea</h3>
+<p>Reliable broadcast ensures that if a correct process delivers a message, all correct processes eventually deliver it, even if the sender fails.</p>
+<h3 id="naive-fallback">Naive fallback</h3>
+<p>Every recipient rebroadcasts the message:</p>
+<div class="highlight"><pre><span></span><code>Sender → P1, P2
+
+P1 → all peers
+P2 → all peers
+</code></pre></div>
+<p>This improves reliability but can generate approximately quadratic message traffic. </p>
+<h3 id="mental-model_2">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Best effort:
+sender owns dissemination
+
+Reliable broadcast:
+all informed nodes help complete dissemination
+</code></pre></div>
+<h3 id="trade-off">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>More forwarding</th>
+<th>Less forwarding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>More alternate delivery paths</td>
+<td>Lower message cost</td>
+</tr>
+<tr>
+<td>Better sender-failure tolerance</td>
+<td>Greater dependency on sender</td>
+</tr>
+<tr>
+<td>More duplicate messages</td>
+<td>Less redundancy</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="important-limitation">Important limitation</h3>
+<p>Reliable broadcast agrees on the <strong>set</strong> of delivered messages, not necessarily their order.</p>
+<h3 id="common-mistakes_3">Common mistakes</h3>
+<ul>
+<li>Assuming reliable delivery implies total ordering.</li>
+<li>Applying duplicate messages without deduplication.</li>
+<li>Flooding indefinitely without message identifiers or expiry.</li>
+<li>Ignoring the cost of all-to-all rebroadcast.</li>
+</ul>
+<h3 id="recall-questions_3">Recall questions</h3>
+<ol>
+<li>Why can recipient rebroadcast survive sender failure?</li>
+<li>Which guarantee is still missing after reliable delivery?</li>
+<li>Why are stable message IDs required?</li>
+</ol>
+<hr />
+<h2 id="5-atomic-broadcast">5. Atomic Broadcast</h2>
+<h3 id="core-idea_3">Core idea</h3>
+<p>Atomic broadcast, or total-order multicast, provides:</p>
+<ol>
+<li>Reliable delivery</li>
+<li>The same delivery order at every correct process</li>
+</ol>
+<div class="highlight"><pre><span></span><code>P1 delivers: A, B, C
+P2 delivers: A, B, C
+P3 delivers: A, B, C
+</code></pre></div>
+<h3 id="required-properties">Required properties</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Atomic delivery</strong></td>
+<td>Either all correct processes deliver a message or none do</td>
+</tr>
+<tr>
+<td><strong>Total order</strong></td>
+<td>Every correct process delivers messages in the same sequence</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="why-it-matters">Why it matters</h3>
+<p>If replicas start from identical state and apply identical deterministic commands in identical order:</p>
+<div class="highlight"><pre><span></span><code>same initial state
++
+same ordered commands
+=
+same resulting state
+</code></pre></div>
+<h3 id="relationship-to-consensus">Relationship to consensus</h3>
+<p>Atomic broadcast and consensus are closely related:</p>
+<ul>
+<li>Consensus decides one log position.</li>
+<li>Atomic broadcast repeatedly decides an ordered sequence of positions.</li>
+</ul>
+<h3 id="common-mistakes_4">Common mistakes</h3>
+<ul>
+<li>Calling FIFO delivery atomic broadcast.</li>
+<li>Allowing two replicas to deliver the same messages in different orders.</li>
+<li>Applying a message before its position is committed.</li>
+<li>Assuming deterministic order compensates for nondeterministic command execution.</li>
+</ul>
+<h3 id="recall-questions_4">Recall questions</h3>
+<ol>
+<li>How does atomic broadcast differ from reliable broadcast?</li>
+<li>Why does total order support state-machine replication?</li>
+<li>How can repeated consensus implement atomic broadcast?</li>
+</ol>
+<hr />
+<h1 id="virtual-synchrony">Virtual Synchrony</h1>
+<h2 id="6-group-views">6. Group Views</h2>
+<h3 id="core-idea_4">Core idea</h3>
+<p>Virtual synchrony extends ordered broadcast to changing process groups.</p>
+<p>A <strong>view</strong> identifies one specific membership configuration.</p>
+<div class="highlight"><pre><span></span><code>View 10: {A, B, C}
+View 11: {A, B, D}
+</code></pre></div>
+<p>Messages belong to the view in which they were sent. </p>
+<h3 id="receipt-vs-delivery">Receipt vs delivery</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Receipt</strong></td>
+<td>One process has obtained the message</td>
+</tr>
+<tr>
+<td><strong>Delivery</strong></td>
+<td>The message satisfies the group-wide delivery guarantee</td>
+</tr>
+</tbody>
+</table></div>
+<p>A received message may remain pending until its delivery is known to be safe.</p>
+<h3 id="view-change-barrier">View-change barrier</h3>
+<div class="highlight"><pre><span></span><code>Messages in view V
+    ↓
+must be resolved
+    ↓
+View changes to V + 1
+</code></pre></div>
+<p>A message sent in one view cannot be delivered as though it belonged to another view.</p>
+<h3 id="why-it-matters_1">Why it matters</h3>
+<p>Members of one view agree on:</p>
+<ul>
+<li>Membership</li>
+<li>Delivered messages</li>
+<li>Message order</li>
+</ul>
+<p>This prevents one member from treating a message as committed while another member from the same view permanently omits it.</p>
+<h3 id="common-mistakes_5">Common mistakes</h3>
+<ul>
+<li>Treating message receipt as atomic delivery.</li>
+<li>Moving an unresolved message into a new view.</li>
+<li>Allowing members to use different group identities.</li>
+<li>Updating membership without ordering the view change.</li>
+</ul>
+<h3 id="recall-questions_5">Recall questions</h3>
+<ol>
+<li>Why are messages associated with a specific view?</li>
+<li>How does a view change act as a delivery barrier?</li>
+<li>Can a process receive a message that is never delivered?</li>
+</ol>
+<hr />
+<h1 id="zookeeper-atomic-broadcast">ZooKeeper Atomic Broadcast</h1>
+<h2 id="7-zab-mental-model">7. ZAB Mental Model</h2>
+<h3 id="core-idea_5">Core idea</h3>
+<p>ZAB is a leader-based atomic-broadcast protocol used to maintain one ordered replica history.</p>
+<div class="highlight"><pre><span></span><code>Clients
+   ↓
+Leader
+   ↓ ordered proposals
+Followers
+</code></pre></div>
+<p>The leader:</p>
+<ul>
+<li>Receives or is forwarded writes</li>
+<li>Establishes proposal order</li>
+<li>Broadcasts proposals</li>
+<li>Waits for a quorum</li>
+<li>Commits proposals</li>
+</ul>
+<h3 id="epochs">Epochs</h3>
+<p>Time is divided into monotonically numbered epochs.</p>
+<div class="highlight"><pre><span></span><code>Epoch 7 → Leader A
+Epoch 8 → Leader C
+</code></pre></div>
+<p>Only proposals from the established leader of the current epoch are accepted.</p>
+<h3 id="mental-model_3">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Election picks a candidate.
+
+Epoch establishment
+    +
+history synchronisation
+    =
+safe leadership
+</code></pre></div>
+<p>An election result alone is not enough to make a process authoritative.</p>
+<h3 id="common-mistakes_6">Common mistakes</h3>
+<ul>
+<li>Accepting proposals from an older epoch.</li>
+<li>Treating prospective election victory as completed leadership.</li>
+<li>Allowing a new leader to broadcast before synchronisation.</li>
+<li>Assuming follower-local order can override leader order.</li>
+</ul>
+<h3 id="recall-questions_6">Recall questions</h3>
+<ol>
+<li>Why are epoch numbers required?</li>
+<li>What makes an elected candidate a safe established leader?</li>
+<li>How are stale-leader proposals rejected?</li>
+</ol>
+<hr />
+<h2 id="8-zab-phases">8. ZAB Phases</h2>
+<h3 id="phase-1-discovery">Phase 1: Discovery</h3>
+<p>The prospective leader:</p>
+<ol>
+<li>Collects the latest epochs known by followers.</li>
+<li>Proposes a greater epoch.</li>
+<li>Learns the latest transaction observed by each follower.</li>
+</ol>
+<p>After accepting the new epoch, followers reject proposals from older epochs. </p>
+<h3 id="phase-2-synchronisation">Phase 2: Synchronisation</h3>
+<p>The leader:</p>
+<ul>
+<li>Establishes itself for the new epoch</li>
+<li>Reconciles follower histories</li>
+<li>Restores committed proposals from prior epochs</li>
+<li>Brings followers to one consistent prefix</li>
+</ul>
+<p>Older committed proposals are delivered before new-epoch proposals. </p>
+<h3 id="phase-3-broadcast">Phase 3: Broadcast</h3>
+<div class="highlight"><pre><span></span><code>Leader receives client change
+    ↓
+Assigns ordered proposal
+    ↓
+Broadcasts to followers
+    ↓
+Waits for quorum acknowledgments
+    ↓
+Commits proposal
+</code></pre></div>
+<h3 id="why-the-phases-are-ordered">Why the phases are ordered</h3>
+<div class="highlight"><pre><span></span><code>Establish authority
+    ↓
+repair history
+    ↓
+accept new work
+</code></pre></div>
+<p>Skipping synchronisation could place new proposals after inconsistent follower histories.</p>
+<h3 id="common-mistakes_7">Common mistakes</h3>
+<ul>
+<li>Broadcasting client updates during discovery.</li>
+<li>Repairing followers after new commands are accepted.</li>
+<li>Treating follower acknowledgment as a vote against a valid proposal.</li>
+<li>Counting responses from the wrong epoch.</li>
+</ul>
+<h3 id="recall-questions_7">Recall questions</h3>
+<ol>
+<li>What information is learned during discovery?</li>
+<li>Why must synchronisation finish before broadcast?</li>
+<li>Which event makes a broadcast proposal committed?</li>
+</ol>
+<hr />
+<h2 id="9-zab-failure-and-recovery">9. ZAB Failure and Recovery</h2>
+<h3 id="leader-liveness">Leader liveness</h3>
+<p>The leader sends heartbeats.</p>
+<p>If it cannot contact a follower quorum, it steps down and a new election begins.</p>
+<p>Followers also start elections when they suspect the leader has failed. </p>
+<h3 id="ordered-recovery">Ordered recovery</h3>
+<p>Followers report their highest committed proposal.</p>
+<p>A new leader can recover by selecting an up-to-date history and streaming missing proposals.</p>
+<h3 id="efficiency-relationship">Efficiency relationship</h3>
+<div class="highlight"><pre><span></span><code>Long-lived leader
+    → no new election per command
+    → local sequencing
+    → fewer coordination rounds
+</code></pre></div>
+<p>ZAB’s normal broadcast requires two message rounds, while recovery can copy missing history from one sufficiently up-to-date process. </p>
+<h3 id="common-mistakes_8">Common mistakes</h3>
+<ul>
+<li>Continuing leadership without a quorum.</li>
+<li>Selecting recovery state using an uncommitted highest entry.</li>
+<li>Reapplying duplicate proposals without ordered IDs.</li>
+<li>Allowing recovery to omit committed prior-epoch proposals.</li>
+</ul>
+<h3 id="recall-questions_8">Recall questions</h3>
+<ol>
+<li>Why must a leader step down after losing follower quorum?</li>
+<li>Which follower is most useful for recovery?</li>
+<li>Why does total ordering simplify catch-up?</li>
+</ol>
+<hr />
+<h1 id="paxos">Paxos</h1>
+<h2 id="10-paxos-roles">10. Paxos Roles</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Proposer</strong></td>
+<td>Submits a value and seeks sufficient votes</td>
+</tr>
+<tr>
+<td><strong>Acceptor</strong></td>
+<td>Promises and accepts proposals</td>
+</tr>
+<tr>
+<td><strong>Learner</strong></td>
+<td>Learns and stores the chosen result</td>
+</tr>
+</tbody>
+</table></div>
+<p>One process may perform several roles. </p>
+<h3 id="proposal">Proposal</h3>
+<p>A proposal contains:</p>
+<div class="highlight"><pre><span></span><code>(proposal number, value)
+</code></pre></div>
+<p>Proposal numbers are:</p>
+<ul>
+<li>Unique</li>
+<li>Totally ordered</li>
+<li>Monotonically increasing from each proposer’s perspective</li>
+</ul>
+<p>A common design combines:</p>
+<div class="highlight"><pre><span></span><code>(local counter or timestamp, proposer ID)
+</code></pre></div>
+<h3 id="mental-model_4">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Proposal number
+    → authority generation
+
+Value
+    → candidate decision
+</code></pre></div>
+<p>A higher proposal number supersedes lower proposal authority, but it cannot arbitrarily replace a value already constrained by earlier accepted proposals.</p>
+<h3 id="common-mistakes_9">Common mistakes</h3>
+<ul>
+<li>Reusing proposal numbers.</li>
+<li>Assuming the highest proposal number automatically chooses its proposer’s value.</li>
+<li>Treating learners as voters.</li>
+<li>Assuming each role requires a separate machine.</li>
+</ul>
+<h3 id="recall-questions_9">Recall questions</h3>
+<ol>
+<li>What does a proposal number order?</li>
+<li>Why must proposal IDs be unique?</li>
+<li>Which role persists votes, and which role learns the result?</li>
+</ol>
+<hr />
+<h2 id="11-paxos-phase-1-prepare-and-promise">11. Paxos Phase 1: Prepare and Promise</h2>
+<h3 id="prepare-request">Prepare request</h3>
+<div class="highlight"><pre><span></span><code>Proposer → acceptors:
+PREPARE(n)
+</code></pre></div>
+<p>The proposer contacts enough acceptors to form a phase-1 quorum. </p>
+<h3 id="acceptor-promise">Acceptor promise</h3>
+<p>An acceptor receiving <code>PREPARE(n)</code>:</p>
+<ol>
+<li>Rejects it if it already promised a proposal greater than <code>n</code>.</li>
+<li>Otherwise promises not to accept proposals lower than <code>n</code>.</li>
+<li>Returns its highest previously accepted proposal, when one exists.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>PROMISE(n, previously_accepted?)
+</code></pre></div>
+<h3 id="purpose">Purpose</h3>
+<p>Phase 1 does two things:</p>
+<ul>
+<li>Establishes the proposer’s authority for the round.</li>
+<li>Discovers values that may already constrain the decision.</li>
+</ul>
+<h3 id="mental-model_5">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Promise:
+“I will ignore older authorities.”
+
+Accepted-value response:
+“Here is the history you must preserve.”
+</code></pre></div>
+<h3 id="common-mistakes_10">Common mistakes</h3>
+<ul>
+<li>Treating a promise as acceptance of a value.</li>
+<li>Forgetting to return the highest accepted proposal.</li>
+<li>Accepting a lower-numbered proposal after making a promise.</li>
+<li>Assuming an acceptor can promise only once.</li>
+</ul>
+<h3 id="recall-questions_10">Recall questions</h3>
+<ol>
+<li>What does an acceptor promise after <code>PREPARE(n)</code>?</li>
+<li>Why must it report a previously accepted value?</li>
+<li>Can an acceptor later promise a greater proposal?</li>
+</ol>
+<hr />
+<h2 id="12-paxos-phase-2-accept">12. Paxos Phase 2: Accept</h2>
+<h3 id="value-selection-rule">Value-selection rule</h3>
+<p>After receiving a phase-1 quorum:</p>
+<ul>
+<li>No prior accepted value reported → proposer may use its own value.</li>
+<li>Prior accepted values reported → proposer must use the value attached to the highest-numbered accepted proposal.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>responses contain no value
+    → choose new V
+
+responses contain accepted proposals
+    → choose value from highest accepted number
+</code></pre></div>
+<h3 id="accept-request">Accept request</h3>
+<div class="highlight"><pre><span></span><code>Proposer → acceptors:
+ACCEPT(n, V)
+</code></pre></div>
+<p>An acceptor accepts unless it has already promised a proposal number greater than <code>n</code>.</p>
+<h3 id="chosen-value">Chosen value</h3>
+<p>A value becomes <strong>chosen</strong> when an acceptor quorum accepts it.</p>
+<div class="highlight"><pre><span></span><code>Accepted by one acceptor
+    → not necessarily chosen
+
+Accepted by quorum
+    → chosen
+</code></pre></div>
+<h3 id="critical-distinction">Critical distinction</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Promised</strong></td>
+<td>Acceptor rejected lower future proposal numbers</td>
+</tr>
+<tr>
+<td><strong>Accepted</strong></td>
+<td>One acceptor stored a proposal</td>
+</tr>
+<tr>
+<td><strong>Chosen</strong></td>
+<td>A quorum accepted the value</td>
+</tr>
+<tr>
+<td><strong>Learned</strong></td>
+<td>A participant discovered the chosen value</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_11">Common mistakes</h3>
+<ul>
+<li>Calling one acceptor’s acceptance a committed decision.</li>
+<li>Selecting the proposer’s new value despite a reported prior acceptance.</li>
+<li>Counting promises as phase-2 acceptances.</li>
+<li>Assuming every acceptor must respond.</li>
+</ul>
+<h3 id="recall-questions_11">Recall questions</h3>
+<ol>
+<li>When may the proposer choose its own value?</li>
+<li>When is a value actually chosen?</li>
+<li>Why can one accepted value influence a later proposer without already being chosen?</li>
+</ol>
+<hr />
+<h2 id="13-learners">13. Learners</h2>
+<h3 id="core-idea_6">Core idea</h3>
+<p>Learners determine which value was chosen.</p>
+<p>Possible notification strategies:</p>
+<ul>
+<li>Every acceptor informs every learner.</li>
+<li>Acceptors inform one distinguished learner.</li>
+<li>One learner informs the others.</li>
+</ul>
+<h3 id="trade-off_1">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Direct notification</th>
+<th>Distinguished learner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Faster independent learning</td>
+<td>Fewer messages</td>
+</tr>
+<tr>
+<td>Higher message volume</td>
+<td>Additional dependency</td>
+</tr>
+<tr>
+<td>No learner relay</td>
+<td>Learner must redistribute result</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_12">Common mistakes</h3>
+<ul>
+<li>Learning from only one acceptance.</li>
+<li>Assuming the proposer must remain alive for learners to decide.</li>
+<li>Applying an unchosen value to replicated state.</li>
+</ul>
+<h3 id="recall-questions_12">Recall questions</h3>
+<ol>
+<li>What evidence does a learner need?</li>
+<li>Can a chosen value be learned after the proposer fails?</li>
+<li>How does a distinguished learner reduce messages?</li>
+</ol>
+<hr />
+<h2 id="14-paxos-quorums">14. Paxos Quorums</h2>
+<h3 id="core-idea_7">Core idea</h3>
+<p>Quorums allow progress despite failures while ensuring decision histories intersect.</p>
+<p>For crash tolerance of <code>f</code> processes, classic majority configurations use:</p>
+<div class="highlight"><pre><span></span><code>N = 2f + 1
+Quorum = f + 1
+</code></pre></div>
+<h3 id="intersection">Intersection</h3>
+<p>Any two majorities share at least one acceptor:</p>
+<div class="highlight"><pre><span></span><code>Q1 ∩ Q2 ≠ ∅
+</code></pre></div>
+<p>That shared acceptor can carry information about earlier accepted proposals into later rounds.</p>
+<h3 id="quorum-means-waiting-threshold">Quorum means waiting threshold</h3>
+<p>The proposer may send requests to every acceptor but only needs enough responses to satisfy the quorum.</p>
+<div class="highlight"><pre><span></span><code>Send to N
+Wait for Q
+</code></pre></div>
+<h3 id="failure-tolerance">Failure tolerance</h3>
+<p>With <code>2f + 1</code> acceptors:</p>
+<ul>
+<li>Up to <code>f</code> may be unavailable.</li>
+<li>The remaining <code>f + 1</code> can still form a majority.</li>
+</ul>
+<h3 id="common-mistakes_13">Common mistakes</h3>
+<ul>
+<li>Sending to only the minimum quorum and never updating other replicas.</li>
+<li>Assuming a quorum is always exactly a majority in every Paxos variant.</li>
+<li>Continuing without the required quorum.</li>
+<li>Treating quorum intersection as proof that every node knows the decision.</li>
+</ul>
+<h3 id="recall-questions_13">Recall questions</h3>
+<ol>
+<li>Why does quorum intersection preserve prior proposal information?</li>
+<li>How many failures can five acceptors tolerate?</li>
+<li>Why may requests be sent to more nodes than the protocol waits for?</li>
+</ol>
+<hr />
+<h2 id="15-proposer-failure">15. Proposer Failure</h2>
+<h3 id="case-earlier-acceptance-is-discovered">Case: earlier acceptance is discovered</h3>
+<div class="highlight"><pre><span></span><code>P1 sends V1 to A1
+P1 fails
+
+P2 collects phase-1 responses including A1
+    ↓
+P2 learns V1
+    ↓
+P2 must propose V1
+</code></pre></div>
+<h3 id="case-earlier-acceptance-is-not-in-the-new-quorum">Case: earlier acceptance is not in the new quorum</h3>
+<div class="highlight"><pre><span></span><code>P1 sends V1 only to A1
+P1 fails
+
+P2 hears from A2 and A3
+    ↓
+No accepted value reported
+    ↓
+P2 may propose V2
+</code></pre></div>
+<p>One isolated acceptance was not yet a chosen value.</p>
+<h3 id="case-old-acceptor-later-returns">Case: old acceptor later returns</h3>
+<p>A later proposer compares accepted proposal numbers and preserves the highest-numbered relevant value, not simply the oldest value ever encountered. </p>
+<h3 id="client-uncertainty">Client uncertainty</h3>
+<p>The original client may time out while another proposer completes the value.</p>
+<div class="highlight"><pre><span></span><code>Client sees failure
+    ≠
+proposal was not chosen
+</code></pre></div>
+<h3 id="common-mistakes_14">Common mistakes</h3>
+<ul>
+<li>Treating one old acceptor’s state as an already chosen value.</li>
+<li>Treating client timeout as abort.</li>
+<li>Selecting an older accepted proposal over a higher-numbered accepted proposal.</li>
+<li>Assuming proposer failure loses replicated acceptor state.</li>
+</ul>
+<h3 id="recall-questions_14">Recall questions</h3>
+<ol>
+<li>When must a replacement proposer preserve an old value?</li>
+<li>Why can it sometimes choose a new value despite one previous acceptance?</li>
+<li>What should a client do when the proposer fails before replying?</li>
+</ol>
+<hr />
+<h2 id="16-competing-proposers">16. Competing Proposers</h2>
+<h3 id="problem">Problem</h3>
+<p>Two proposers can repeatedly pre-empt each other:</p>
+<div class="highlight"><pre><span></span><code>P1 prepares n = 10
+P2 prepares n = 11
+P1 attempts accept 10 → rejected
+
+P1 retries n = 12
+P2 attempts accept 11 → rejected
+</code></pre></div>
+<p>Safety remains intact, but liveness suffers.</p>
+<h3 id="mitigation">Mitigation</h3>
+<p>Randomised backoff allows one proposer to pause while another completes. </p>
+<h3 id="mental-model_6">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Proposal numbers prevent incorrect decisions.
+
+Leader stability or backoff
+    prevents endless interference.
+</code></pre></div>
+<h3 id="common-mistakes_15">Common mistakes</h3>
+<ul>
+<li>Interpreting repeated rejection as a safety failure.</li>
+<li>Retrying immediately with synchronised timing.</li>
+<li>Using nonincreasing proposal numbers.</li>
+<li>Assuming quorum availability alone guarantees progress.</li>
+</ul>
+<h3 id="recall-questions_15">Recall questions</h3>
+<ol>
+<li>Why can competing proposers preserve safety but prevent liveness?</li>
+<li>How does random backoff help?</li>
+<li>Which optimisation largely avoids repeated proposer competition?</li>
+</ol>
+<hr />
+<h1 id="multi-paxos">Multi-Paxos</h1>
+<h2 id="17-stable-distinguished-proposer">17. Stable Distinguished Proposer</h2>
+<h3 id="core-idea_8">Core idea</h3>
+<p>Classic Paxos performs phase 1 for every decided value.</p>
+<p>Multi-Paxos establishes a long-lived distinguished proposer, usually called the leader.</p>
+<p>After stable leadership is established:</p>
+<div class="highlight"><pre><span></span><code>Phase 1 once
+    ↓
+Phase 2 repeatedly
+    ↓
+append many ordered values
+</code></pre></div>
+<h3 id="benefit_1">Benefit</h3>
+<ul>
+<li>Fewer message rounds per log entry</li>
+<li>Higher throughput</li>
+<li>Stable ordering</li>
+<li>Less proposer competition</li>
+</ul>
+<h3 id="cost">Cost</h3>
+<ul>
+<li>Leader bottleneck</li>
+<li>Leader-election pause</li>
+<li>Stale-leader protection</li>
+<li>Recovery and log synchronisation</li>
+</ul>
+<h3 id="mental-model_7">Mental model</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Single-decree Paxos</th>
+<th>Multi-Paxos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One write-once register</td>
+<td>Sequence of write-once registers</td>
+</tr>
+<tr>
+<td>One chosen value</td>
+<td>Ordered append-only log</td>
+</tr>
+<tr>
+<td>Election for each decision</td>
+<td>Reuse elected leader</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_16">Common mistakes</h3>
+<ul>
+<li>Allowing the leader to alter previously chosen log entries.</li>
+<li>Skipping phase 1 before leadership is safely established.</li>
+<li>Assuming the known leader is still current.</li>
+<li>Treating every log slot as mutable state.</li>
+</ul>
+<h3 id="recall-questions_16">Recall questions</h3>
+<ol>
+<li>Which phase can Multi-Paxos avoid for ordinary entries?</li>
+<li>Why is the log append-only?</li>
+<li>What happens when the leader fails?</li>
+</ol>
+<hr />
+<h2 id="18-multi-paxos-reads-and-leases">18. Multi-Paxos Reads and Leases</h2>
+<h3 id="read-problem">Read problem</h3>
+<p>A process believed to be the leader may already have been replaced.</p>
+<p>Serving a local read from it could return stale state.</p>
+<h3 id="quorum-read">Quorum read</h3>
+<p>A safe approach is to confirm current authority or read through quorum coordination.</p>
+<h3 id="lease-optimisation">Lease optimisation</h3>
+<p>Participants promise not to accept another leader during a bounded interval.</p>
+<div class="highlight"><pre><span></span><code>Leader lease valid
+    ↓
+leader may serve local read
+</code></pre></div>
+<h3 id="important-rule">Important rule</h3>
+<p>A lease is a performance optimisation, not the fundamental safety mechanism.</p>
+<p>It relies on bounded clock behaviour:</p>
+<div class="highlight"><pre><span></span><code>Leader thinks lease active
++
+followers think lease expired
+    → stale leadership risk
+</code></pre></div>
+<h3 id="trade-off_2">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Leader-local read</th>
+<th>Quorum-confirmed read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low latency</td>
+<td>Stronger direct confirmation</td>
+</tr>
+<tr>
+<td>Requires valid lease</td>
+<td>Additional messages</td>
+</tr>
+<tr>
+<td>Sensitive to clock bounds</td>
+<td>Higher fault exposure per read</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_17">Common mistakes</h3>
+<ul>
+<li>Using wall-clock leases without bounded drift assumptions.</li>
+<li>Extending a lease without follower agreement.</li>
+<li>Treating lease ownership as permanent authority.</li>
+<li>Serving reads after quorum connectivity is lost.</li>
+</ul>
+<h3 id="recall-questions_17">Recall questions</h3>
+<ol>
+<li>Why can reading from the last known leader be unsafe?</li>
+<li>Which assumption makes leases usable?</li>
+<li>Why are leases not the source of Paxos safety?</li>
+</ol>
+<hr />
+<h2 id="19-log-snapshots">19. Log Snapshots</h2>
+<h3 id="core-idea_9">Core idea</h3>
+<p>A replicated log cannot grow forever.</p>
+<p>Periodically:</p>
+<ol>
+<li>Apply committed entries to the state machine.</li>
+<li>Create a state snapshot.</li>
+<li>Persist consistent snapshot metadata.</li>
+<li>Truncate the covered log prefix.</li>
+</ol>
+<h3 id="safety-rule">Safety rule</h3>
+<div class="highlight"><pre><span></span><code>Snapshot includes entries ≤ K
+    ↓
+Snapshot becomes durable
+    ↓
+Log entries ≤ K may be discarded
+</code></pre></div>
+<p>Snapshot publication and log truncation must be coordinated.</p>
+<h3 id="common-mistakes_18">Common mistakes</h3>
+<ul>
+<li>Truncating before the snapshot is durable.</li>
+<li>Creating a snapshot from uncommitted entries.</li>
+<li>Restoring a snapshot without its corresponding log position.</li>
+<li>Allowing replicas to compact incompatible prefixes.</li>
+</ul>
+<h3 id="recall-questions_18">Recall questions</h3>
+<ol>
+<li>What state must a snapshot represent?</li>
+<li>When may the corresponding log prefix be removed?</li>
+<li>What recovery bug results from mismatched snapshot and log positions?</li>
+</ol>
+<hr />
+<h1 id="fast-paxos">Fast Paxos</h1>
+<h2 id="20-fast-path">20. Fast Path</h2>
+<h3 id="core-idea_10">Core idea</h3>
+<p>Fast Paxos allows clients or proposers to contact acceptors directly during a fast round, removing one normal message hop.</p>
+<p>The optimisation requires larger replica sets and quorums:</p>
+<div class="highlight"><pre><span></span><code>To tolerate f failures:
+acceptors = 3f + 1
+fast quorum = 2f + 1
+</code></pre></div>
+<h3 id="mental-model_8">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Classic:
+client → coordinator → acceptors
+
+Fast:
+client/proposer → acceptors
+</code></pre></div>
+<h3 id="benefit_2">Benefit</h3>
+<p>One fewer round trip when proposals do not collide.</p>
+<h3 id="collision">Collision</h3>
+<p>Different proposers may send different values:</p>
+<div class="highlight"><pre><span></span><code>Some acceptors accept V1
+Others accept V2
+</code></pre></div>
+<p>A coordinator must run a recovery/classic round to select one value. </p>
+<h3 id="trade-off_3">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Low conflict</th>
+<th>High conflict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fast path saves latency</td>
+<td>Frequent recovery rounds</td>
+</tr>
+<tr>
+<td>Direct acceptance works</td>
+<td>More total messages</td>
+</tr>
+<tr>
+<td>Larger quorum may be worthwhile</td>
+<td>Can be slower than classic Paxos</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_19">Common mistakes</h3>
+<ul>
+<li>Using classic quorum sizes for fast rounds.</li>
+<li>Assuming direct submission cannot collide.</li>
+<li>Measuring only successful fast-path latency.</li>
+<li>Ignoring additional replica cost.</li>
+</ul>
+<h3 id="recall-questions_19">Recall questions</h3>
+<ol>
+<li>Which network hop does Fast Paxos remove?</li>
+<li>Why are larger quorums needed?</li>
+<li>What happens after a value collision?</li>
+<li>Under which workload may Fast Paxos perform poorly?</li>
+</ol>
+<hr />
+<h1 id="egalitarian-paxos">Egalitarian Paxos</h1>
+<h2 id="21-epaxos-core-idea">21. EPaxos Core Idea</h2>
+<h3 id="core-idea_11">Core idea</h3>
+<p>EPaxos removes one permanent global leader.</p>
+<p>Each command has a temporary leader that records:</p>
+<ul>
+<li>Commands it conflicts with</li>
+<li>A sequence number</li>
+</ul>
+<h3 id="interfering-commands">Interfering commands</h3>
+<p>Two commands interfere when their execution order changes the outcome.</p>
+<div class="highlight"><pre><span></span><code>A then B ≠ B then A
+    → A and B conflict
+</code></pre></div>
+<p>Nonconflicting commands can be committed independently.</p>
+<h3 id="mental-model_9">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Global total order only where needed.
+
+Independent commands
+    → no dependency
+
+Conflicting commands
+    → explicit dependency
+</code></pre></div>
+<h3 id="benefits">Benefits</h3>
+<ul>
+<li>Avoids one global leader bottleneck</li>
+<li>Supports geographically distributed command initiation</li>
+<li>Allows independent commands to progress concurrently</li>
+<li>Reduces unnecessary global ordering</li>
+</ul>
+<h3 id="costs">Costs</h3>
+<ul>
+<li>Dependency metadata</li>
+<li>Conflict detection</li>
+<li>Dependency-graph execution</li>
+<li>Slow path on disagreement</li>
+<li>More complicated recovery</li>
+</ul>
+<h3 id="common-mistakes_20">Common mistakes</h3>
+<ul>
+<li>Treating every command as conflicting.</li>
+<li>Omitting a dependency whose order affects output.</li>
+<li>Using sequence numbers as replacements for dependencies.</li>
+<li>Assuming leaderless means coordination-free.</li>
+</ul>
+<h3 id="recall-questions_20">Recall questions</h3>
+<ol>
+<li>When do two commands interfere?</li>
+<li>Why can independent commands commit without one common leader?</li>
+<li>What additional metadata replaces global leader sequencing?</li>
+</ol>
+<hr />
+<h2 id="22-epaxos-fast-and-slow-paths">22. EPaxos Fast and Slow Paths</h2>
+<h3 id="pre-accept">Pre-Accept</h3>
+<p>The temporary leader sends:</p>
+<div class="highlight"><pre><span></span><code>PRE-ACCEPT(command, dependencies, sequence)
+</code></pre></div>
+<p>Replicas compare the proposed dependencies with their local command logs.</p>
+<h3 id="fast-path">Fast path</h3>
+<div class="highlight"><pre><span></span><code>Fast quorum agrees on dependencies
+    ↓
+Command commits
+</code></pre></div>
+<h3 id="slow-path">Slow path</h3>
+<div class="highlight"><pre><span></span><code>Replica dependency views differ
+    ↓
+Leader merges dependencies
+    ↓
+Chooses higher sequence number
+    ↓
+Sends ACCEPT
+    ↓
+Collects required acknowledgments
+    ↓
+Commits
+</code></pre></div>
+<h3 id="execution">Execution</h3>
+<p>Committed commands form a dependency graph.</p>
+<p>A command executes only after all of its dependencies have executed. </p>
+<h3 id="sequence-number-role">Sequence-number role</h3>
+<p>Sequence numbers:</p>
+<ul>
+<li>Break dependency cycles</li>
+<li>Reject stale messages</li>
+<li>Include configuration epoch, node-local counter and replica identity</li>
+</ul>
+<h3 id="common-mistakes_21">Common mistakes</h3>
+<ul>
+<li>Executing a command before its dependencies.</li>
+<li>Treating fast-quorum disagreement as failure instead of entering the slow path.</li>
+<li>Reusing sequence identifiers across configurations.</li>
+<li>Committing with inconsistent dependency sets.</li>
+</ul>
+<h3 id="recall-questions_21">Recall questions</h3>
+<ol>
+<li>What allows the fast path?</li>
+<li>How does the slow path reconcile dependency disagreement?</li>
+<li>Why are sequence numbers needed in addition to dependencies?</li>
+<li>In what order is the dependency graph executed?</li>
+</ol>
+<hr />
+<h1 id="flexible-paxos">Flexible Paxos</h1>
+<h2 id="23-cross-phase-intersection">23. Cross-Phase Intersection</h2>
+<h3 id="core-idea_12">Core idea</h3>
+<p>Paxos does not require every quorum from every phase to intersect every other quorum.</p>
+<p>The critical condition is:</p>
+<div class="highlight"><pre><span></span><code>Phase-1 quorum intersects every phase-2 quorum
+</code></pre></div>
+<p>For <code>N</code> acceptors:</p>
+<div class="highlight"><pre><span></span><code>Q₁ + Q₂ &gt; N
+</code></pre></div>
+<p>where:</p>
+<ul>
+<li><code>Q₁</code> = prepare/election quorum</li>
+<li><code>Q₂</code> = accept/replication quorum</li>
+</ul>
+<h3 id="example">Example</h3>
+<p>For <code>N = 5</code>:</p>
+<div class="highlight"><pre><span></span><code>Q₁ = 4
+Q₂ = 2
+
+4 + 2 &gt; 5
+</code></pre></div>
+<p>Any two-node phase-2 set intersects the four-node phase-1 set.</p>
+<h3 id="trade-off_4">Trade-off</h3>
+<div class="highlight"><pre><span></span><code>Larger Q₁
+    → harder leader election
+
+Smaller Q₂
+    → cheaper normal replication
+</code></pre></div>
+<h3 id="why-it-is-useful">Why it is useful</h3>
+<p>Leader election is relatively rare.</p>
+<p>Normal replication is frequent.</p>
+<p>Flexible Paxos moves cost toward the rare phase to reduce frequent-path latency.</p>
+<h3 id="common-mistakes_22">Common mistakes</h3>
+<ul>
+<li>Requiring only phase-2 quorums to intersect each other.</li>
+<li>Choosing <code>Q₁ + Q₂ ≤ N</code>.</li>
+<li>Forgetting that leader replacement becomes less available with larger <code>Q₁</code>.</li>
+<li>Assuming a stable leader can survive forever without re-election.</li>
+</ul>
+<h3 id="recall-questions_22">Recall questions</h3>
+<ol>
+<li>Which quorum sets must intersect?</li>
+<li>Why can phase-2 quorums be mutually disjoint?</li>
+<li>What availability cost follows a large phase-1 quorum?</li>
+<li>For <code>N = 7</code> and <code>Q₂ = 3</code>, what minimum <code>Q₁</code> is required?</li>
+</ol>
+<hr />
+<h1 id="generalised-register-view-of-consensus">Generalised Register View of Consensus</h1>
+<h2 id="24-write-once-registers">24. Write-Once Registers</h2>
+<h3 id="core-idea_13">Core idea</h3>
+<p>Single-decree consensus can be modelled using replicated write-once registers.</p>
+<p>Each register is:</p>
+<ul>
+<li>Unwritten</li>
+<li>Written with a value</li>
+<li>Written with <code>nil</code></li>
+</ul>
+<p>Registers with the same index across servers form a register set. </p>
+<h3 id="quorum-states">Quorum states</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Any</strong></td>
+<td>Any value may still be decided</td>
+</tr>
+<tr>
+<td><strong>Maybe V</strong></td>
+<td>Only <code>V</code> could eventually be decided</td>
+</tr>
+<tr>
+<td><strong>None</strong></td>
+<td>No value can be decided here</td>
+</tr>
+<tr>
+<td><strong>Decided V</strong></td>
+<td><code>V</code> has been decided</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="core-rules">Core rules</h3>
+<p>A client:</p>
+<ul>
+<li>May write only a supplied or previously read value.</li>
+<li>Must not allow two quorums to decide different values.</li>
+<li>Must not override a prior register-set decision.</li>
+<li>Outputs a value only after reading quorum evidence.</li>
+</ul>
+<h3 id="two-phases">Two phases</h3>
+<h4 id="phase-1">Phase 1</h4>
+<ul>
+<li>Check the target register.</li>
+<li>Seal prior unwritten registers with <code>nil</code>.</li>
+<li>Read prior register state from a quorum.</li>
+<li>Choose the highest relevant nonempty value or a new input when safe.</li>
+</ul>
+<h4 id="phase-2">Phase 2</h4>
+<ul>
+<li>Write the selected value to the register set.</li>
+<li>Output it after quorum success.</li>
+</ul>
+<h3 id="why-it-matters_2">Why it matters</h3>
+<p>This model reframes consensus as immutable state transitions rather than interactions among named proposer and acceptor roles.</p>
+<h3 id="common-mistakes_23">Common mistakes</h3>
+<ul>
+<li>Overwriting a write-once register.</li>
+<li>Inventing a value not supplied or previously read.</li>
+<li>Deciding from one server’s register.</li>
+<li>Ignoring lower register sets.</li>
+</ul>
+<h3 id="recall-questions_23">Recall questions</h3>
+<ol>
+<li>Why are earlier unwritten registers set to <code>nil</code>?</li>
+<li>Which quorum state constrains every future decision to one value?</li>
+<li>How does this model correspond to proposal numbers in Paxos?</li>
+</ol>
+<hr />
+<h1 id="raft">Raft</h1>
+<h2 id="25-raft-mental-model">25. Raft Mental Model</h2>
+<h3 id="core-idea_14">Core idea</h3>
+<p>Raft implements consensus as a leader-managed replicated log.</p>
+<div class="highlight"><pre><span></span><code>Client commands
+    ↓
+Leader log
+    ↓
+Follower logs
+    ↓
+Deterministic state machines
+</code></pre></div>
+<p>All replicas apply the same committed commands in the same order. </p>
+<h3 id="roles">Roles</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Follower</strong></td>
+<td>Responds to leaders and candidates</td>
+</tr>
+<tr>
+<td><strong>Candidate</strong></td>
+<td>Attempts to win an election</td>
+</tr>
+<tr>
+<td><strong>Leader</strong></td>
+<td>Accepts commands and replicates the log</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="terms">Terms</h3>
+<p>A <strong>term</strong> is a monotonically increasing leadership epoch.</p>
+<div class="highlight"><pre><span></span><code>Term 4 → Leader A
+Term 5 → Leader C
+</code></pre></div>
+<p>Messages carry their term.</p>
+<p>A node seeing a higher term updates its own term and rejects stale authority. </p>
+<h3 id="mental-model_10">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Term:
+Which leadership generation is current?
+
+Log index:
+Where does this command occur?
+</code></pre></div>
+<h3 id="common-mistakes_24">Common mistakes</h3>
+<ul>
+<li>Continuing as leader after observing a higher term.</li>
+<li>Comparing log indices without terms.</li>
+<li>Assuming one physical leader exists across every term.</li>
+<li>Applying uncommitted entries to externally visible state.</li>
+</ul>
+<h3 id="recall-questions_24">Recall questions</h3>
+<ol>
+<li>What event causes a follower to become a candidate?</li>
+<li>How are stale leaders identified?</li>
+<li>What two identifiers locate a Raft entry?</li>
+</ol>
+<hr />
+<h2 id="26-raft-leader-election">26. Raft Leader Election</h2>
+<h3 id="election-trigger">Election trigger</h3>
+<p>A follower starts an election when it does not receive a leader heartbeat before its election timeout.</p>
+<h3 id="candidate-steps">Candidate steps</h3>
+<ol>
+<li>Increment term.</li>
+<li>Vote for itself.</li>
+<li>Send <code>RequestVote</code> to peers.</li>
+<li>Collect a majority.</li>
+<li>Become leader if successful.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>REQUEST-VOTE(
+    candidate term,
+    last log term,
+    last log index
+)
+</code></pre></div>
+<p>Each process votes at most once per term. </p>
+<h3 id="log-freshness-rule">Log freshness rule</h3>
+<p>A follower denies its vote when its own log is more up to date than the candidate’s.</p>
+<p>Comparison:</p>
+<ol>
+<li>Higher last-log term wins.</li>
+<li>If terms match, longer log wins.</li>
+</ol>
+<h3 id="why-it-matters_3">Why it matters</h3>
+<p>Only a candidate containing every committed entry can win a majority.</p>
+<p>This helps ensure committed history survives leadership change.</p>
+<h3 id="split-vote">Split vote</h3>
+<p>Several candidates may divide the votes so no majority forms.</p>
+<p>Raft uses randomised election timeouts to reduce repeated ties. </p>
+<h3 id="common-mistakes_25">Common mistakes</h3>
+<ul>
+<li>Granting several votes in one term.</li>
+<li>Electing a candidate with an outdated log.</li>
+<li>Using identical election timeout values on every node.</li>
+<li>Treating timeout expiry as proof of old-leader failure.</li>
+</ul>
+<h3 id="recall-questions_25">Recall questions</h3>
+<ol>
+<li>Why does <code>RequestVote</code> include last-log information?</li>
+<li>How do randomised timers resolve split votes?</li>
+<li>Can two candidates each win a majority in one fixed membership and term?</li>
+</ol>
+<hr />
+<h2 id="27-raft-log-replication">27. Raft Log Replication</h2>
+<h3 id="append-process">Append process</h3>
+<ol>
+<li>Leader appends client command locally.</li>
+<li>Leader sends <code>AppendEntries</code> to followers.</li>
+<li>Followers persist matching entries.</li>
+<li>Leader receives majority acknowledgments.</li>
+<li>Entry becomes committed.</li>
+<li>Commit position is propagated to followers.</li>
+</ol>
+<h3 id="appendentries-includes"><code>AppendEntries</code> includes</h3>
+<ul>
+<li>Leader term</li>
+<li>Previous log index</li>
+<li>Previous log term</li>
+<li>New entries</li>
+<li>Leader commit index</li>
+</ul>
+<h3 id="commit-rule">Commit rule</h3>
+<div class="highlight"><pre><span></span><code>Entry replicated to majority
+    +
+leader’s commitment rule satisfied
+    ↓
+Entry committed
+</code></pre></div>
+<p>Committing entry <code>K</code> also commits its valid preceding log prefix.</p>
+<h3 id="ordering-invariant">Ordering invariant</h3>
+<p>If two logs contain the same term and index, they contain:</p>
+<ul>
+<li>The same command at that position</li>
+<li>The same preceding history</li>
+</ul>
+<h3 id="common-mistakes_26">Common mistakes</h3>
+<ul>
+<li>Accepting an entry despite a mismatched predecessor.</li>
+<li>Committing after only local append.</li>
+<li>Applying commands outside log order.</li>
+<li>Reusing one term/index pair for different commands.</li>
+<li>Assuming follower persistence means global commitment.</li>
+</ul>
+<h3 id="recall-questions_26">Recall questions</h3>
+<ol>
+<li>Why is the predecessor term and index included?</li>
+<li>Which acknowledgment count permits commitment?</li>
+<li>What does the log-matching property guarantee?</li>
+</ol>
+<hr />
+<h2 id="28-raft-retry-and-deduplication">28. Raft Retry and Deduplication</h2>
+<h3 id="core-idea_15">Core idea</h3>
+<p>Leaders retry messages to slow or unavailable followers.</p>
+<p>Because entries have stable identities, followers can detect duplicates and preserve log order. </p>
+<h3 id="mental-model_11">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Repeated transmission
+    ≠
+repeated logical append
+</code></pre></div>
+<h3 id="client-uncertainty_1">Client uncertainty</h3>
+<p>Raft never reports an uncommitted entry as committed.</p>
+<p>However, a committed command may temporarily appear unresolved to a client because the response was lost or delayed.</p>
+<p>The client must retry using application-level request deduplication when duplicate side effects matter.</p>
+<h3 id="common-mistakes_27">Common mistakes</h3>
+<ul>
+<li>Assuming log deduplication automatically deduplicates client business operations.</li>
+<li>Returning failure for a command that may already be committed.</li>
+<li>Assigning a new logical operation ID to every retry.</li>
+<li>Applying an entry twice to a non-idempotent state machine.</li>
+</ul>
+<h3 id="recall-questions_27">Recall questions</h3>
+<ol>
+<li>Why are repeated <code>AppendEntries</code> safe?</li>
+<li>Why can a client still be uncertain after a timeout?</li>
+<li>Which deduplication state belongs above the Raft log?</li>
+</ol>
+<hr />
+<h2 id="29-raft-log-repair">29. Raft Log Repair</h2>
+<h3 id="core-idea_16">Core idea</h3>
+<p>A new leader finds the highest prefix it shares with each follower.</p>
+<p>It then:</p>
+<ol>
+<li>Removes conflicting uncommitted follower suffixes.</li>
+<li>Sends the leader’s entries from the common point.</li>
+<li>Restores one consistent log prefix.</li>
+</ol>
+<h3 id="mental-model_12">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Follower:
+[A, B, X, Y]
+
+Leader:
+[A, B, C, D]
+
+Common prefix:
+[A, B]
+
+Repair:
+remove X, Y
+append C, D
+</code></pre></div>
+<h3 id="important-rule_1">Important rule</h3>
+<p>Committed entries cannot be removed.</p>
+<p>Only uncommitted conflicting suffixes may be overwritten.</p>
+<h3 id="raft-guarantees">Raft guarantees</h3>
+<ul>
+<li>At most one valid leader per term</li>
+<li>Leader appends rather than reorders its log</li>
+<li>Committed entries survive into future leaders</li>
+<li>Term/index identifiers are never reused for different entries</li>
+</ul>
+<h3 id="common-mistakes_28">Common mistakes</h3>
+<ul>
+<li>Preserving an uncommitted follower suffix over the leader’s authoritative history.</li>
+<li>Deleting committed entries.</li>
+<li>Repairing from the first difference without verifying the common prefix.</li>
+<li>Treating every local persisted entry as committed.</li>
+</ul>
+<h3 id="recall-questions_28">Recall questions</h3>
+<ol>
+<li>Which follower entries may be discarded?</li>
+<li>Why must a new leader contain all committed entries?</li>
+<li>How is the common log prefix found?</li>
+</ol>
+<hr />
+<h1 id="byzantine-consensus">Byzantine Consensus</h1>
+<h2 id="30-byzantine-fault-model">30. Byzantine Fault Model</h2>
+<h3 id="core-idea_17">Core idea</h3>
+<p>Crash-fault consensus assumes participants follow the protocol until they stop.</p>
+<p>Byzantine participants may:</p>
+<ul>
+<li>Lie</li>
+<li>Send contradictory messages</li>
+<li>Forge or alter state</li>
+<li>Collude</li>
+<li>Return incorrect results</li>
+<li>Continue operating maliciously</li>
+</ul>
+<p>Byzantine behaviour may also result from bugs, corruption or incompatible software. </p>
+<h3 id="why-it-is-harder">Why it is harder</h3>
+<div class="highlight"><pre><span></span><code>Crash fault:
+missing evidence
+
+Byzantine fault:
+potentially false evidence
+</code></pre></div>
+<p>Participants must cross-validate messages instead of trusting one leader or one response.</p>
+<h3 id="communication-cost">Communication cost</h3>
+<p>Many Byzantine protocols require all-to-all communication during key phases, producing approximately quadratic message growth.</p>
+<h3 id="common-mistakes_29">Common mistakes</h3>
+<ul>
+<li>Treating authenticated identity as proof of truthful content.</li>
+<li>Applying crash-fault quorum sizes to Byzantine systems.</li>
+<li>Assuming Byzantine behaviour must be intentional.</li>
+<li>Trusting one replica’s recovery state.</li>
+</ul>
+<h3 id="recall-questions_29">Recall questions</h3>
+<ol>
+<li>Why is a malicious response harder to tolerate than silence?</li>
+<li>Can cryptographic authentication prove that a value is correct?</li>
+<li>Why is cross-validation required?</li>
+</ol>
+<hr />
+<h1 id="practical-byzantine-fault-tolerance">Practical Byzantine Fault Tolerance</h1>
+<h2 id="31-pbft-fault-threshold">31. PBFT Fault Threshold</h2>
+<h3 id="core-idea_18">Core idea</h3>
+<p>To tolerate <code>f</code> Byzantine replicas:</p>
+<div class="highlight"><pre><span></span><code>N ≥ 3f + 1
+</code></pre></div>
+<p>No more than approximately one-third of replicas may be faulty. </p>
+<h3 id="example_1">Example</h3>
+<div class="highlight"><pre><span></span><code>f = 1
+N = 4
+
+f = 2
+N = 7
+</code></pre></div>
+<h3 id="why-3f-1">Why <code>3f + 1</code>?</h3>
+<p>The system must distinguish:</p>
+<ul>
+<li>Up to <code>f</code> malicious responses</li>
+<li>Up to <code>f</code> missing or unavailable responses</li>
+<li>At least <code>f + 1</code> matching correct responses</li>
+</ul>
+<p>Correct responses must outnumber plausible faulty agreement.</p>
+<h3 id="views">Views</h3>
+<p>Each PBFT view has:</p>
+<ul>
+<li>One primary</li>
+<li>Remaining replicas as backups</li>
+</ul>
+<p>Primary selection can be derived from:</p>
+<div class="highlight"><pre><span></span><code>primary = view_number mod N
+</code></pre></div>
+<h3 id="client-completion">Client completion</h3>
+<p>The client waits for <code>f + 1</code> matching final responses.</p>
+<p>At least one of those responses must come from a correct replica. </p>
+<h3 id="common-mistakes_30">Common mistakes</h3>
+<ul>
+<li>Using <code>2f + 1</code> total nodes for Byzantine tolerance.</li>
+<li>Trusting one primary response.</li>
+<li>Counting mismatching replies toward completion.</li>
+<li>Assuming every nonresponse is malicious.</li>
+</ul>
+<h3 id="recall-questions_30">Recall questions</h3>
+<ol>
+<li>How many replicas are needed to tolerate two Byzantine faults?</li>
+<li>Why are <code>f + 1</code> matching client responses meaningful?</li>
+<li>How does PBFT rotate primaries?</li>
+</ol>
+<hr />
+<h2 id="32-pbft-phase-1-pre-prepare">32. PBFT Phase 1: Pre-Prepare</h2>
+<h3 id="core-idea_19">Core idea</h3>
+<p>The primary assigns an ordered request identifier and broadcasts:</p>
+<ul>
+<li>View ID</li>
+<li>Sequence/message ID</li>
+<li>Client payload</li>
+<li>Payload digest</li>
+<li>Signature or authentication evidence</li>
+</ul>
+<h3 id="backup-validation">Backup validation</h3>
+<p>A backup accepts only if:</p>
+<ul>
+<li>The view is current.</li>
+<li>The message comes from the current primary.</li>
+<li>The request identifier is valid.</li>
+<li>The calculated digest matches.</li>
+<li>The request has not been tampered with.</li>
+</ul>
+<h3 id="digest-role">Digest role</h3>
+<div class="highlight"><pre><span></span><code>Payload
+    ↓ cryptographic hash
+Digest
+</code></pre></div>
+<p>The digest provides a compact identity for later cross-validation.</p>
+<h3 id="common-mistakes_31">Common mistakes</h3>
+<ul>
+<li>Accepting a pre-prepare from a stale view.</li>
+<li>Comparing only message IDs and not digests.</li>
+<li>Using a noncollision-resistant checksum for adversarial validation.</li>
+<li>Assuming a valid signature proves the operation is semantically valid.</li>
+</ul>
+<h3 id="recall-questions_31">Recall questions</h3>
+<ol>
+<li>Which fields identify an ordered PBFT request?</li>
+<li>Why is the digest later sufficient for cross-validation?</li>
+<li>What must a backup verify before entering prepare?</li>
+</ol>
+<hr />
+<h2 id="33-pbft-phase-2-prepare">33. PBFT Phase 2: Prepare</h2>
+<h3 id="core-idea_20">Core idea</h3>
+<p>Each accepting backup broadcasts a <code>PREPARE</code> containing:</p>
+<ul>
+<li>View</li>
+<li>Sequence ID</li>
+<li>Payload digest</li>
+</ul>
+<p>The full payload need not be resent.</p>
+<p>A replica advances after receiving enough matching prepares. The text describes collecting <code>2f</code> matching prepare messages from distinct backups in addition to the corresponding pre-prepare evidence. </p>
+<h3 id="mental-model_13">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Primary says:
+“Request X occupies sequence K.”
+
+Backups cross-check:
+“We observed the same X at K.”
+</code></pre></div>
+<h3 id="purpose_1">Purpose</h3>
+<p>Prepare establishes that a sufficiently large set agrees on the request identity and position.</p>
+<h3 id="common-mistakes_32">Common mistakes</h3>
+<ul>
+<li>Counting prepare messages with different digests.</li>
+<li>Counting duplicate messages from one replica.</li>
+<li>Rebroadcasting the full payload unnecessarily.</li>
+<li>Advancing before the required matching evidence exists.</li>
+</ul>
+<h3 id="recall-questions_32">Recall questions</h3>
+<ol>
+<li>What agreement is established during prepare?</li>
+<li>Why are prepare messages broadcast to every replica?</li>
+<li>Why must messages come from distinct replicas?</li>
+</ol>
+<hr />
+<h2 id="34-pbft-phase-3-commit">34. PBFT Phase 3: Commit</h2>
+<h3 id="core-idea_21">Core idea</h3>
+<p>Prepared replicas broadcast <code>COMMIT</code>.</p>
+<p>A replica commits after collecting:</p>
+<div class="highlight"><pre><span></span><code>2f + 1 matching commit messages
+</code></pre></div>
+<p>possibly including its own. </p>
+<h3 id="why-two-replica-rounds">Why two replica rounds?</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Prepare</th>
+<th>Commit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Establishes common ordering evidence</td>
+<td>Establishes that enough replicas know the ordering is stable</td>
+</tr>
+<tr>
+<td>Cross-validates primary assignment</td>
+<td>Makes the decision survive view changes</td>
+</tr>
+<tr>
+<td>Detects equivocation</td>
+<td>Creates durable shared commitment knowledge</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="client-response">Client response</h3>
+<p>After execution, replicas respond directly to the client.</p>
+<p>The client requires <code>f + 1</code> matching results.</p>
+<h3 id="mental-model_14">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Pre-prepare:
+primary proposes position
+
+Prepare:
+replicas agree on proposal identity
+
+Commit:
+replicas agree that the agreement is durable enough to execute
+</code></pre></div>
+<h3 id="common-mistakes_33">Common mistakes</h3>
+<ul>
+<li>Executing after only pre-prepare.</li>
+<li>Treating <code>2f + 1</code> arbitrary responses as sufficient when they disagree.</li>
+<li>Returning to the client from only the primary.</li>
+<li>Applying commits in different sequence orders.</li>
+</ul>
+<h3 id="recall-questions_33">Recall questions</h3>
+<ol>
+<li>What evidence permits a replica to commit?</li>
+<li>Why is prepare alone insufficient?</li>
+<li>How does the client detect a lying replica?</li>
+</ol>
+<hr />
+<h2 id="35-pbft-view-changes">35. PBFT View Changes</h2>
+<h3 id="core-idea_22">Core idea</h3>
+<p>Replicas suspecting an inactive or faulty primary initiate a view change.</p>
+<div class="highlight"><pre><span></span><code>Suspect primary
+    ↓
+Broadcast VIEW-CHANGE
+    ↓
+New primary receives sufficient evidence
+    ↓
+Establish new view
+</code></pre></div>
+<p>The source describes the new primary acting after receiving <code>2f</code> view-change events. </p>
+<h3 id="why-view-change-evidence-matters">Why view-change evidence matters</h3>
+<p>The new primary must preserve operations already prepared or committed in the old view.</p>
+<p>A new primary cannot simply begin with an empty history.</p>
+<h3 id="read-only-optimisation">Read-only optimisation</h3>
+<p>A client may send a read to all replicas and complete after receiving <code>2f + 1</code> matching responses, once relevant prior changes are committed. </p>
+<h3 id="common-mistakes_34">Common mistakes</h3>
+<ul>
+<li>Switching primary based on one suspicion.</li>
+<li>Starting a new view without preserving prior prepared requests.</li>
+<li>Serving reads from one potentially Byzantine replica.</li>
+<li>Allowing old-primary messages after view change.</li>
+</ul>
+<h3 id="recall-questions_34">Recall questions</h3>
+<ol>
+<li>What triggers a PBFT view change?</li>
+<li>Which history must the new primary preserve?</li>
+<li>Why do read-only requests need several matching replies?</li>
+</ol>
+<hr />
+<h2 id="36-pbft-checkpointing">36. PBFT Checkpointing</h2>
+<h3 id="core-idea_23">Core idea</h3>
+<p>PBFT replicas retain protocol messages for recovery, but the log cannot grow indefinitely.</p>
+<p>Every configurable number of requests:</p>
+<ol>
+<li>Compute a state digest.</li>
+<li>Associate it with the latest executed sequence number.</li>
+<li>Broadcast checkpoint evidence.</li>
+<li>Collect <code>2f + 1</code> matching responses.</li>
+<li>Mark the checkpoint stable.</li>
+<li>Discard covered protocol messages.</li>
+</ol>
+<h3 id="why-a-digest-is-required">Why a digest is required</h3>
+<p>A recovering node cannot trust one replica’s state.</p>
+<p>Matching digests provide evidence that a sufficiently large set agrees on the checkpoint state.</p>
+<h3 id="mental-model_15">Mental model</h3>
+<div class="highlight"><pre><span></span><code>State at sequence K
+    +
+2f + 1 matching digest evidence
+    =
+stable checkpoint
+</code></pre></div>
+<h3 id="common-mistakes_35">Common mistakes</h3>
+<ul>
+<li>Trusting one checkpoint provider.</li>
+<li>Deleting logs before checkpoint stability.</li>
+<li>Comparing state digests from different sequence numbers.</li>
+<li>Restoring bytes without validating the digest.</li>
+</ul>
+<h3 id="recall-questions_35">Recall questions</h3>
+<ol>
+<li>Why are checkpoints more important in Byzantine recovery?</li>
+<li>Which messages can be discarded after a stable checkpoint?</li>
+<li>What does the state digest prove?</li>
+</ol>
+<hr />
+<h1 id="consensus-comparison">Consensus Comparison</h1>
+<h2 id="37-protocol-mental-models">37. Protocol Mental Models</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Core mental model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ZAB</strong></td>
+<td>Epoch leader broadcasts a totally ordered history</td>
+</tr>
+<tr>
+<td><strong>Single-decree Paxos</strong></td>
+<td>Choose one value for one immutable slot</td>
+</tr>
+<tr>
+<td><strong>Multi-Paxos</strong></td>
+<td>Stable proposer appends values to ordered slots</td>
+</tr>
+<tr>
+<td><strong>Fast Paxos</strong></td>
+<td>Direct proposer-to-acceptor fast path with larger quorums</td>
+</tr>
+<tr>
+<td><strong>EPaxos</strong></td>
+<td>Order only interfering commands through dependencies</td>
+</tr>
+<tr>
+<td><strong>Flexible Paxos</strong></td>
+<td>Require intersection across phases, not every quorum pair</td>
+</tr>
+<tr>
+<td><strong>Raft</strong></td>
+<td>Elected leader replicates an ordered log by terms</td>
+</tr>
+<tr>
+<td><strong>PBFT</strong></td>
+<td>Replicas cross-validate ordering despite malicious behaviour</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="main-trade-offs">Main trade-offs</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Design choice</th>
+<th>Benefit</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stable leader</td>
+<td>Low normal latency</td>
+<td>Bottleneck and election pause</td>
+</tr>
+<tr>
+<td>Leaderless initiation</td>
+<td>Better load distribution</td>
+<td>Dependency/conflict complexity</td>
+</tr>
+<tr>
+<td>Larger quorum</td>
+<td>Stronger alternate path</td>
+<td>Lower availability and more messages</td>
+</tr>
+<tr>
+<td>Flexible quorum</td>
+<td>Cheap frequent phase</td>
+<td>Expensive rare phase</td>
+</tr>
+<tr>
+<td>Byzantine validation</td>
+<td>Arbitrary-fault tolerance</td>
+<td>More replicas and quadratic messages</td>
+</tr>
+<tr>
+<td>Direct fast path</td>
+<td>Fewer normal hops</td>
+<td>Collision recovery</td>
+</tr>
+<tr>
+<td>Total ordering</td>
+<td>Simple state-machine replication</td>
+<td>Orders independent operations unnecessarily</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="38-paxos-vs-raft">38. Paxos vs Raft</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Paxos / Multi-Paxos</th>
+<th>Raft</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Described through proposers, acceptors and learners</td>
+<td>Described through leaders, candidates and followers</td>
+</tr>
+<tr>
+<td>Per-slot proposal numbers</td>
+<td>Terms and log indices</td>
+</tr>
+<tr>
+<td>Stable proposer is an optimisation in Multi-Paxos</td>
+<td>Leadership is central to the design</td>
+</tr>
+<tr>
+<td>Safety follows accepted-proposal preservation</td>
+<td>Safety follows election and log-matching rules</td>
+</tr>
+<tr>
+<td>Many possible protocol variants</td>
+<td>More prescriptive decomposition</td>
+</tr>
+<tr>
+<td>Often difficult to explain consistently</td>
+<td>Designed for understandability</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="shared-core">Shared core</h3>
+<p>Both rely on:</p>
+<ul>
+<li>Intersecting quorums</li>
+<li>Monotonic leadership generations</li>
+<li>Stable replicated logs</li>
+<li>Rejection of stale authority</li>
+<li>Majority-based progress</li>
+<li>Deterministic state-machine application</li>
+</ul>
+<h3 id="common-mistake">Common mistake</h3>
+<p>Treating differences in terminology as fundamental differences in the agreement problem.</p>
+<hr />
+<h2 id="39-atomic-broadcast-vs-consensus">39. Atomic Broadcast vs Consensus</h2>
+<h3 id="relationship">Relationship</h3>
+<div class="highlight"><pre><span></span><code>Consensus:
+agree on one value
+
+Repeated consensus:
+agree on value for slot 1
+agree on value for slot 2
+agree on value for slot 3
+    ↓
+totally ordered replicated log
+    ↓
+atomic broadcast
+</code></pre></div>
+<p>Atomic broadcast and consensus are equivalent under standard asynchronous crash-failure assumptions. </p>
+<h3 id="difference-in-presentation">Difference in presentation</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Consensus</th>
+<th>Atomic broadcast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decision-oriented</td>
+<td>Message-delivery-oriented</td>
+</tr>
+<tr>
+<td>Chooses values</td>
+<td>Delivers ordered events</td>
+</tr>
+<tr>
+<td>One or repeated slots</td>
+<td>Continuous stream</td>
+</tr>
+<tr>
+<td>Agreement on outcome</td>
+<td>Agreement on set and order</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="recall-questions_36">Recall questions</h3>
+<ol>
+<li>How can repeated consensus create atomic broadcast?</li>
+<li>How can atomic broadcast be used to solve consensus?</li>
+<li>Which additional concern appears when operating many log slots continuously?</li>
+</ol>
+<hr />
+<h2 id="40-consensus-rules-to-retain">40. Consensus Rules to Retain</h2>
+<ul>
+<li>Consensus requires agreement, validity and termination.</li>
+<li>Safety can hold while liveness temporarily fails.</li>
+<li>Reliable broadcast agrees on delivered messages; atomic broadcast also agrees on order.</li>
+<li>Leadership election is not sufficient without history synchronisation.</li>
+<li>Paxos phase 1 discovers constraints from earlier accepted proposals.</li>
+<li>Paxos phase 2 chooses a value through an acceptor quorum.</li>
+<li>One acceptor’s acceptance is not necessarily a chosen value.</li>
+<li>Quorum intersection carries prior decision evidence into later rounds.</li>
+<li>Multi-Paxos amortises leader establishment across many log entries.</li>
+<li>Leases optimise reads but depend on bounded timing assumptions.</li>
+<li>Fast paths improve uncontended latency but add collision-recovery cost.</li>
+<li>EPaxos orders conflicting commands through dependencies.</li>
+<li>Flexible Paxos shifts quorum cost between protocol phases.</li>
+<li>Raft candidates must have sufficiently up-to-date logs.</li>
+<li>Raft followers may discard only conflicting uncommitted suffixes.</li>
+<li>Byzantine tolerance requires more replicas and cross-validation.</li>
+<li>PBFT requires at least <code>3f + 1</code> replicas to tolerate <code>f</code> Byzantine faults.</li>
+<li>Stable checkpoints must be proven before protocol logs are truncated.</li>
+</ul>
+<hr />
+<h2 id="41-common-conceptual-mistakes">41. Common Conceptual Mistakes</h2>
+<ul>
+<li>Saying “consensus is impossible” instead of recognising FLP’s termination limitation.</li>
+<li>Confusing an accepted proposal with a chosen proposal.</li>
+<li>Treating leader election as the complete consensus protocol.</li>
+<li>Assuming a majority means every replica has the latest state.</li>
+<li>Using local reads from a leader without confirming current authority.</li>
+<li>Claiming a fast path improves performance without measuring collisions.</li>
+<li>Applying commands before they are committed.</li>
+<li>Truncating consensus logs before a matching snapshot is durable.</li>
+<li>Allowing deterministic replicas to use uncontrolled randomness or time.</li>
+<li>Using crash-fault consensus in a Byzantine environment.</li>
+<li>Counting authenticated malicious responses as correct.</li>
+<li>Treating every timeout as evidence that a new leader is safe.</li>
+</ul>
+<hr />
+<h2 id="42-applied-recall-questions">42. Applied Recall Questions</h2>
+<ol>
+<li>A proposer receives promises reporting accepted proposals <code>(4, A)</code> and <code>(7, B)</code>. Which value must it propose, and why?</li>
+<li>One acceptor stored value <code>A</code>, but no quorum accepted it. May a later proposer choose <code>B</code>?</li>
+<li>Two proposers continuously pre-empt each other with higher proposal numbers. Which property remains safe, and which property suffers?</li>
+<li>Why can Multi-Paxos skip phase 1 for ordinary log entries?</li>
+<li>A lease-holding leader’s clock runs slowly while follower clocks expire the lease. Which guarantee is threatened?</li>
+<li><code>N = 5</code>, <code>Q₁ = 3</code>, <code>Q₂ = 2</code>. Is this Flexible Paxos configuration safe?</li>
+<li>Two EPaxos replicas report different dependencies. Which execution path is required?</li>
+<li>A Raft candidate has a longer log but a lower last-log term than a follower. Should the follower vote for it?</li>
+<li>A follower contains an uncommitted suffix conflicting with a new leader. Which entries may be removed?</li>
+<li>Why can a client timeout even though its command became committed?</li>
+<li>In PBFT with seven replicas, how many Byzantine replicas can be tolerated?</li>
+<li>Why does the PBFT client wait for more than one matching result?</li>
+<li>How does a stable PBFT checkpoint permit safe log deletion?</li>
+<li>Why does atomic broadcast require more than reliable message delivery?</li>
+<li>Which workload favours EPaxos over one global leader?</li>
+</ol>
+<hr />
+<h1 id="chapter-14-design-summary">Chapter 14 Design Summary</h1>
+<h2 id="43-core-mental-model">43. Core Mental Model</h2>
+<div class="highlight"><pre><span></span><code>Failure detector
+    → suggests when leadership may have failed
+
+Leader election
+    → proposes an authority
+
+Consensus
+    → makes authority and decisions safe
+
+Replicated log
+    → records ordered decisions
+
+State machine
+    → turns decisions into database state
+</code></pre></div>
+<h3 id="cause-and-effect-chain">Cause-and-effect chain</h3>
+<div class="highlight"><pre><span></span><code>Intersecting quorums
+    → prior decisions cannot be forgotten
+
+Monotonic epochs/terms
+    → stale leaders can be rejected
+
+Durable logs
+    → decisions survive crashes
+
+Deterministic execution
+    → identical logs produce identical state
+</code></pre></div>
+<h3 id="key-design-tension">Key design tension</h3>
+<div class="highlight"><pre><span></span><code>Central leader
+    → efficient common path
+    → bottleneck and failover pause
+
+Decentralised proposal
+    → better distribution
+    → more conflict and dependency work
+</code></pre></div>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch05-14-distributed-transactions.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Distributed Transactions</span>
+  <span class="pager-sub">Chapter V: Database Internals</span>
+</a>
+          <a class="pager-card next" href="ch05-16-part-ii-conclusion.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Part II Conclusion</span>
+  <span class="pager-sub">Chapter V: Database Internals</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch05-14-distributed-transactions.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch05-16-part-ii-conclusion.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

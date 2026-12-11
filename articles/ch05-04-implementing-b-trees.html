@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Implementing B-Trees | Chapter V: Database Internals">
+  <title>Implementing B-Trees | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch05-04-implementing-b-trees.html" data-article-title="Implementing B-Trees" data-chapter-numeral="Chapter V" data-chapter-title="Database Internals">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter V</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch05-04-implementing-b-trees.html" aria-current="page">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-5">Chapter V: Database Internals</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="chapter-4-implementing-b-trees">Chapter 4: Implementing B-Trees</h1>
+<h2 id="1-implementation-view">1. Implementation View</h2>
+<h3 id="core-idea">Core idea</h3>
+<p>A real B-Tree implementation must manage more than lookup, split and merge algorithms.</p>
+<p>It must also define:</p>
+<ul>
+<li>Page headers</li>
+<li>Page-to-page links</li>
+<li>Separator and pointer layouts</li>
+<li>Oversized values</li>
+<li>Parent tracking</li>
+<li>Space reclamation</li>
+<li>Compression</li>
+<li>Special-case insertion paths</li>
+</ul>
+<h3 id="mental-model">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Abstract B-Tree
+    +
+Binary page format
+    +
+Navigation metadata
+    +
+Maintenance logic
+    =
+Usable storage engine
+</code></pre></div>
+<hr />
+<h2 id="2-page-headers">2. Page Headers</h2>
+<h3 id="core-idea_1">Core idea</h3>
+<p>A page header contains metadata needed to interpret, navigate and maintain the page.</p>
+<p>Common fields include:</p>
+<ul>
+<li>Page type or flags</li>
+<li>Number of cells</li>
+<li>Tree level</li>
+<li>Lower free-space boundary</li>
+<li>Upper free-space boundary</li>
+<li>Layout version</li>
+<li>Sibling links</li>
+<li>Rightmost child pointer</li>
+<li>Checksum</li>
+<li>Overflow-page pointer</li>
+</ul>
+<p>Different systems store different implementation-specific values. </p>
+<h3 id="mental-model_1">Mental model</h3>
+<p>The header is the page’s control panel:</p>
+<div class="highlight"><pre><span></span><code>Page header
+├── What kind of page is this?
+├── How many records exist?
+├── Where is free space?
+├── Which pages are related?
+└── How should the bytes be decoded?
+</code></pre></div>
+<h3 id="why-it-matters">Why it matters</h3>
+<p>Without a trustworthy header, the reader cannot safely determine:</p>
+<ul>
+<li>Where cells begin</li>
+<li>Which layout version applies</li>
+<li>Whether the page is a leaf</li>
+<li>How to continue navigation</li>
+<li>Whether the page is valid</li>
+</ul>
+<h3 id="common-mistakes">Common mistakes</h3>
+<ul>
+<li>Storing essential metadata only in memory.</li>
+<li>Failing to validate free-space boundaries.</li>
+<li>Updating page contents but not corresponding header fields.</li>
+<li>Adding header fields without handling version compatibility.</li>
+<li>Allowing cell regions and slot regions to overlap.</li>
+</ul>
+<h3 id="recall-questions">Recall questions</h3>
+<ol>
+<li>Which header fields are required to locate free space in a slotted page?</li>
+<li>Why might a leaf and an internal page require different header metadata?</li>
+<li>What corruption could result from an incorrect cell count?</li>
+<li>Which header fields must be updated after page compaction?</li>
+</ol>
+<hr />
+<h2 id="3-magic-numbers">3. Magic Numbers</h2>
+<h3 id="core-idea_2">Core idea</h3>
+<p>A <strong>magic number</strong> is a constant byte sequence used to identify or validate a file, page or format.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>50 41 47 45
+</code></pre></div>
+<p>This hexadecimal sequence represents the ASCII text <code>PAGE</code>.</p>
+<h3 id="how-it-works">How it works</h3>
+<p>Write:</p>
+<div class="highlight"><pre><span></span><code>header.magic = expected_constant
+</code></pre></div>
+<p>Read:</p>
+<div class="highlight"><pre><span></span><code>if header.magic != expected_constant:
+    reject page
+</code></pre></div>
+<p>A matching magic number makes it likely that:</p>
+<ul>
+<li>The reader is at the correct offset.</li>
+<li>The page is aligned correctly.</li>
+<li>The bytes represent the expected page type or format.</li>
+</ul>
+<h3 id="important-limitation">Important limitation</h3>
+<p>A magic number is a <strong>sanity check</strong>, not a complete integrity guarantee.</p>
+<p>It does not prove that:</p>
+<ul>
+<li>The rest of the page is uncorrupted.</li>
+<li>The page belongs at this location.</li>
+<li>The page was written completely.</li>
+<li>The data is authentic.</li>
+</ul>
+<h3 id="common-mistakes_1">Common mistakes</h3>
+<ul>
+<li>Treating a matching magic number as full validation.</li>
+<li>Reusing the same magic number for incompatible formats.</li>
+<li>Reading variable fields before validating the magic number.</li>
+<li>Choosing a very short or common byte sequence.</li>
+</ul>
+<h3 id="recall-questions_1">Recall questions</h3>
+<ol>
+<li>How can a magic number detect an incorrect page offset?</li>
+<li>Why should checksum validation still be performed?</li>
+<li>What should the reader do when a magic number is unknown?</li>
+<li>How can magic numbers assist format version detection?</li>
+</ol>
+<hr />
+<h2 id="4-sibling-links">4. Sibling Links</h2>
+<h3 id="core-idea_3">Core idea</h3>
+<p>Pages on the same B-Tree level may store direct links to their left and right siblings.</p>
+<div class="highlight"><pre><span></span><code>Page A ↔ Page B ↔ Page C
+</code></pre></div>
+<p>Without sibling links, finding a neighbouring page can require:</p>
+<ol>
+<li>Ascending to a parent.</li>
+<li>Finding the next child pointer.</li>
+<li>Descending back to the same level.</li>
+</ol>
+<p>In some cases, the traversal may rise several levels before finding the next subtree. </p>
+<h3 id="why-sibling-links-matter">Why sibling links matter</h3>
+<p>They improve:</p>
+<ul>
+<li>Leaf-level range scans</li>
+<li>Forward iteration</li>
+<li>Reverse iteration</li>
+<li>Some concurrent B-Tree algorithms</li>
+<li>Same-level navigation</li>
+</ul>
+<h3 id="trade-off">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Benefit</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct neighbouring-page access</td>
+<td>Additional header fields</td>
+</tr>
+<tr>
+<td>Faster range traversal</td>
+<td>More pointer updates</td>
+</tr>
+<tr>
+<td>Avoids parent traversal</td>
+<td>More complex split and merge logic</td>
+</tr>
+<tr>
+<td>Supports concurrent navigation</td>
+<td>Additional locking may be required</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="split-example">Split example</h3>
+<p>Before:</p>
+<div class="highlight"><pre><span></span><code>A ↔ B ↔ C
+</code></pre></div>
+<p>Split <code>B</code> into <code>B</code> and <code>B2</code>:</p>
+<div class="highlight"><pre><span></span><code>A ↔ B ↔ B2 ↔ C
+</code></pre></div>
+<p>Required updates may include:</p>
+<ul>
+<li><code>B.right = B2</code></li>
+<li><code>B2.left = B</code></li>
+<li><code>B2.right = C</code></li>
+<li><code>C.left = B2</code></li>
+</ul>
+<p>The last update modifies a page other than the one being split, potentially requiring extra locking. </p>
+<h3 id="common-mistakes_2">Common mistakes</h3>
+<ul>
+<li>Updating only one direction of a doubly linked sibling chain.</li>
+<li>Forgetting to update the old right sibling after a split.</li>
+<li>Assuming sibling links never become temporarily inconsistent during concurrency.</li>
+<li>Following stale sibling links without validation.</li>
+<li>Using sibling links without defining their crash-recovery behaviour.</li>
+</ul>
+<h3 id="recall-questions_2">Recall questions</h3>
+<ol>
+<li>Why can updating sibling links require locking an additional page?</li>
+<li>What references change when a middle page splits?</li>
+<li>When might parent-based traversal be preferred to sibling links?</li>
+<li>How would a missing backward link affect reverse scans?</li>
+</ol>
+<hr />
+<h2 id="5-rightmost-child-pointers">5. Rightmost Child Pointers</h2>
+<h3 id="core-idea_4">Core idea</h3>
+<p>An internal B-Tree node with <code>N</code> separator keys requires <code>N + 1</code> child pointers.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Pointers: P0   P1   P2   P3
+Keys:          K1   K2   K3
+</code></pre></div>
+<p>Ranges:</p>
+<div class="highlight"><pre><span></span><code>P0 → key &lt; K1
+P1 → K1 ≤ key &lt; K2
+P2 → K2 ≤ key &lt; K3
+P3 → key ≥ K3
+</code></pre></div>
+<p>The last pointer has no separator key to its right, so many implementations store it separately in the page header. </p>
+<h3 id="mental-model_2">Mental model</h3>
+<p>Separator cells represent:</p>
+<div class="highlight"><pre><span></span><code>[key boundary, child pointer]
+</code></pre></div>
+<p>but one final range extends beyond the last boundary:</p>
+<div class="highlight"><pre><span></span><code>[last key, +∞)
+</code></pre></div>
+<p>That range needs the extra rightmost pointer.</p>
+<h3 id="rightmost-child-split">Rightmost-child split</h3>
+<p>When the rightmost child splits:</p>
+<ol>
+<li>A promoted separator is inserted into the parent.</li>
+<li>The promoted separator points to one resulting child.</li>
+<li>The parent’s separate rightmost pointer is redirected to the new far-right child.</li>
+</ol>
+<h3 id="common-mistakes_3">Common mistakes</h3>
+<ul>
+<li>Allocating the same number of pointers as separator keys.</li>
+<li>Losing the rightmost range during serialization.</li>
+<li>Leaving the old rightmost pointer after a child split.</li>
+<li>Pairing the promoted key with the wrong resulting child.</li>
+<li>Forgetting that exact separator conventions vary by implementation.</li>
+</ul>
+<h3 id="quick-example">Quick example</h3>
+<p>Before:</p>
+<div class="highlight"><pre><span></span><code>Parent: [20, 50]
+Children: P0, P1, P2
+</code></pre></div>
+<p>Split rightmost child <code>P2</code>, promoting <code>80</code>:</p>
+<div class="highlight"><pre><span></span><code>Parent: [20, 50, 80]
+Children: P0, P1, old-P2, new-P3
+</code></pre></div>
+<p>The new rightmost pointer must identify <code>new-P3</code>.</p>
+<h3 id="recall-questions_3">Recall questions</h3>
+<ol>
+<li>Why are there more child pointers than separator keys?</li>
+<li>Where can the unpaired pointer be stored?</li>
+<li>Which pointer changes when the far-right child splits?</li>
+<li>What key range does the rightmost pointer represent?</li>
+</ol>
+<hr />
+<h2 id="6-node-high-keys">6. Node High Keys</h2>
+<h3 id="core-idea_5">Core idea</h3>
+<p>Instead of treating the final child range as extending implicitly to <code>+∞</code>, a node may store a <strong>high key</strong> representing its upper key boundary.</p>
+<div class="highlight"><pre><span></span><code>Node range: [low boundary, high key)
+</code></pre></div>
+<p>A high key is the highest key allowed within the node or subtree, depending on the exact design.</p>
+<p>This technique is used in B-link Trees and simplifies some navigation and concurrency cases. </p>
+<h3 id="without-a-high-key">Without a high key</h3>
+<div class="highlight"><pre><span></span><code>Last pointer → keys greater than or equal to final separator
+              with no explicit local upper bound
+</code></pre></div>
+<h3 id="with-a-high-key">With a high key</h3>
+<div class="highlight"><pre><span></span><code>Last pointer → keys below explicit high key
+</code></pre></div>
+<p>Each pointer can therefore be associated with a key boundary.</p>
+<h3 id="mental-model_3">Mental model</h3>
+<p>A normal separator says:</p>
+<blockquote>
+<p>“This child begins here.”</p>
+</blockquote>
+<p>A high key additionally says:</p>
+<blockquote>
+<p>“This node’s responsibility ends here.”</p>
+</blockquote>
+<h3 id="why-it-matters_1">Why it matters</h3>
+<p>During concurrent splits, a search may reach an older page whose parent has not yet been fully updated.</p>
+<p>The high key lets the reader recognise:</p>
+<div class="highlight"><pre><span></span><code>searched key ≥ page high key
+</code></pre></div>
+<p>and move to the right sibling.</p>
+<h3 id="benefits">Benefits</h3>
+<ul>
+<li>Explicit node-range boundaries</li>
+<li>More uniform key-pointer pairing</li>
+<li>Fewer special cases around the rightmost pointer</li>
+<li>Useful for concurrent navigation</li>
+<li>Helps detect that a search landed on an outdated page</li>
+</ul>
+<h3 id="costs">Costs</h3>
+<ul>
+<li>Additional stored key</li>
+<li>High-key updates during structural changes</li>
+<li>More invariants to maintain</li>
+<li>Coordination with sibling links</li>
+</ul>
+<h3 id="common-mistakes_4">Common mistakes</h3>
+<ul>
+<li>Treating a high key as a stored user record.</li>
+<li>Failing to update high keys after split or merge.</li>
+<li>Confusing the node high key with its largest present key.</li>
+<li>Using inclusive and exclusive bounds inconsistently.</li>
+<li>Assuming every B-Tree implementation stores high keys.</li>
+</ul>
+<h3 id="recall-questions_4">Recall questions</h3>
+<ol>
+<li>How does a high key differ from the largest actual key in a node?</li>
+<li>Why is a high key useful during concurrent splits?</li>
+<li>How can high keys simplify rightmost-pointer handling?</li>
+<li>What should a search do when its key exceeds the page’s high key?</li>
+</ol>
+<hr />
+<h2 id="7-overflow-pages">7. Overflow Pages</h2>
+<h3 id="core-idea_6">Core idea</h3>
+<p>A fixed-size B-Tree page may be logically under capacity but physically unable to fit another large variable-sized value.</p>
+<div class="highlight"><pre><span></span><code>Entry-count limit not reached
+    but
+Byte capacity exhausted
+</code></pre></div>
+<p>Instead of enlarging or relocating the page, the engine can store excess payload in linked <strong>overflow pages</strong>. </p>
+<h3 id="structure">Structure</h3>
+<div class="highlight"><pre><span></span><code>Primary page
+├── key
+├── inline value prefix
+└── overflow page ID
+        ↓
+Overflow page
+├── remaining value bytes
+└── next overflow page ID
+        ↓
+Additional overflow page
+</code></pre></div>
+<h3 id="why-fixed-size-pages-remain-useful">Why fixed-size pages remain useful</h3>
+<p>Without overflow pages, supporting arbitrary-size values could require:</p>
+<ul>
+<li>Variable-size nodes</li>
+<li>Relocating pages</li>
+<li>Changing page-address calculations</li>
+<li>Reducing predictable caching</li>
+<li>Complicating free-space allocation</li>
+</ul>
+<p>Overflow pages preserve fixed-size page management while permitting large logical records.</p>
+<h3 id="inline-payload-limit">Inline payload limit</h3>
+<p>Many systems define a maximum amount stored directly in the primary page:</p>
+<div class="highlight"><pre><span></span><code>inline payload ≤ max_payload_size
+</code></pre></div>
+<p>The remainder spills into overflow pages.</p>
+<p>This prevents one large value from consuming the whole page and destroying node fanout.</p>
+<h3 id="allocation-process">Allocation process</h3>
+<ol>
+<li>Determine whether payload exceeds the inline limit.</li>
+<li>Store an inline prefix in the primary page.</li>
+<li>Reuse an existing overflow page if it has suitable free space.</li>
+<li>Otherwise allocate a new overflow page.</li>
+<li>Link additional pages when one is insufficient.</li>
+</ol>
+<h3 id="trade-offs">Trade-offs</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Inline storage</th>
+<th>Overflow storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fewer page reads</td>
+<td>Preserves primary-page density</td>
+</tr>
+<tr>
+<td>Better value locality</td>
+<td>Supports very large values</td>
+</tr>
+<tr>
+<td>Large values reduce fanout</td>
+<td>Adds pointer traversal</td>
+</tr>
+<tr>
+<td>Simpler lifecycle</td>
+<td>Needs allocation and reclamation</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="key-prefix-optimisation">Key-prefix optimisation</h3>
+<p>For oversized keys, keeping a key prefix in the primary page may allow most comparisons without reading overflow pages.</p>
+<div class="highlight"><pre><span></span><code>Compare prefix
+    ├── mismatch → decision without overflow read
+    └── equal → fetch remaining key if needed
+</code></pre></div>
+<h3 id="exception">Exception</h3>
+<p>If most records are very large, a B-Tree with overflow chains may be the wrong abstraction. Dedicated blob storage may be more suitable. </p>
+<h3 id="common-mistakes_5">Common mistakes</h3>
+<ul>
+<li>Storing a large value fully inline and severely reducing fanout.</li>
+<li>Failing to reclaim overflow pages after delete or shrink.</li>
+<li>Losing the overflow chain during crash recovery.</li>
+<li>Creating long chains without considering read amplification.</li>
+<li>Assuming overflow pages cannot fragment.</li>
+<li>Reading every overflow page merely to compare a key prefix.</li>
+</ul>
+<h3 id="recall-questions_5">Recall questions</h3>
+<ol>
+<li>How can a node be logically nonfull but physically out of space?</li>
+<li>Why does limiting inline payload protect fanout?</li>
+<li>What metadata is needed to traverse an overflow chain?</li>
+<li>When should specialised blob storage replace overflow pages?</li>
+<li>How can storing a key prefix avoid overflow reads?</li>
+</ol>
+<hr />
+<h2 id="8-binary-search-inside-pages">8. Binary Search Inside Pages</h2>
+<h3 id="core-idea_7">Core idea</h3>
+<p>B-Tree navigation depends on keeping separator keys logically sorted.</p>
+<p>Binary search returns either:</p>
+<ul>
+<li>An exact key position</li>
+<li>An insertion point</li>
+<li>The first key greater than the target</li>
+</ul>
+<h3 id="internal-node-goal">Internal-node goal</h3>
+<p>At internal levels, exact matches are less important than choosing the correct child range.</p>
+<div class="highlight"><pre><span></span><code>Find first separator &gt; target
+    ↓
+Follow corresponding child pointer
+</code></pre></div>
+<h3 id="leaf-goal">Leaf goal</h3>
+<p>At a leaf:</p>
+<ul>
+<li>Exact match → retrieve or update record.</li>
+<li>No exact match → identify insertion position or range starting point.</li>
+</ul>
+<h3 id="negative-result-convention">Negative-result convention</h3>
+<p>Some APIs encode absence and insertion position together:</p>
+<div class="highlight"><pre><span></span><code>result ≥ 0 → exact index
+result &lt; 0 → key absent; decode insertion point
+</code></pre></div>
+<p>The exact encoding differs by implementation.</p>
+<h3 id="common-mistakes_6">Common mistakes</h3>
+<ul>
+<li>Returning only “not found” and discarding the insertion position.</li>
+<li>Using binary search when keys are not logically sorted.</li>
+<li>Following the separator rather than its associated child range.</li>
+<li>Applying internal-node equality semantics directly to leaf records.</li>
+<li>Mishandling duplicate keys or custom comparators.</li>
+</ul>
+<h3 id="recall-questions_6">Recall questions</h3>
+<ol>
+<li>Why is the insertion point useful even when a key is absent?</li>
+<li>What boundary does an internal-node search usually seek?</li>
+<li>How can comparator inconsistency corrupt B-Tree navigation?</li>
+<li>Why may most internal searches not produce an exact match?</li>
+</ol>
+<hr />
+<h2 id="9-binary-search-through-indirection">9. Binary Search Through Indirection</h2>
+<h3 id="core-idea_8">Core idea</h3>
+<p>In a slotted page, cells may remain in insertion order while slot offsets remain in key order.</p>
+<p>Binary search therefore operates over slot entries:</p>
+<div class="highlight"><pre><span></span><code>Sorted slot array
+    ↓
+Read middle slot
+    ↓
+Follow offset to physical cell
+    ↓
+Compare cell key
+</code></pre></div>
+<h3 id="mental-model_4">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Binary search indexes the directory,
+not the physical occupants.
+</code></pre></div>
+<h3 id="algorithm">Algorithm</h3>
+<ol>
+<li>Select the middle logical slot.</li>
+<li>Read its cell offset.</li>
+<li>Locate the physical cell.</li>
+<li>Decode the key.</li>
+<li>Compare it with the target.</li>
+<li>Continue in the left or right portion of the slot array.</li>
+</ol>
+<h3 id="trade-off_1">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Benefit</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cells need not be physically reordered</td>
+<td>One extra indirection</td>
+</tr>
+<tr>
+<td>Cheap insertion of large records</td>
+<td>Less contiguous key access</td>
+</tr>
+<tr>
+<td>Stable slot-based references</td>
+<td>More pointer chasing</td>
+</tr>
+<tr>
+<td>Physical append remains simple</td>
+<td>Potential cache inefficiency</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_7">Common mistakes</h3>
+<ul>
+<li>Binary-searching physical cell order.</li>
+<li>Comparing slot offsets instead of cell keys.</li>
+<li>Moving cells merely to maintain logical order.</li>
+<li>Updating a cell key without repositioning its slot.</li>
+<li>Leaving slots sorted according to an outdated comparator.</li>
+</ul>
+<h3 id="recall-questions_7">Recall questions</h3>
+<ol>
+<li>Which structure must remain sorted for binary search?</li>
+<li>What extra memory access does slot indirection introduce?</li>
+<li>What must happen if an update changes a record’s key?</li>
+<li>Why can physical insertion order remain unchanged?</li>
+</ol>
+<hr />
+<h2 id="10-propagating-structural-changes">10. Propagating Structural Changes</h2>
+<h3 id="core-idea_9">Core idea</h3>
+<p>A leaf split or merge may require changes in its parent, which can propagate toward the root.</p>
+<p>The implementation therefore needs a way to navigate upward.</p>
+<p>Two main strategies:</p>
+<ol>
+<li>Persistent or cached parent pointers</li>
+<li>Breadcrumbs collected during descent</li>
+</ol>
+<hr />
+<h2 id="11-parent-pointers">11. Parent Pointers</h2>
+<h3 id="core-idea_10">Core idea</h3>
+<p>Each child may record which page is its parent.</p>
+<div class="highlight"><pre><span></span><code>child.parent_page_id = parent
+</code></pre></div>
+<h3 id="benefits_1">Benefits</h3>
+<ul>
+<li>Direct upward navigation</li>
+<li>Useful when propagating splits or merges</li>
+<li>May support same-level traversal through ancestors</li>
+<li>Avoids storing the complete path for long operations</li>
+</ul>
+<h3 id="costs_1">Costs</h3>
+<p>Parent pointers must change whenever a child moves between parents during:</p>
+<ul>
+<li>Parent split</li>
+<li>Parent merge</li>
+<li>Redistribution</li>
+<li>Rebalancing</li>
+</ul>
+<h3 id="persistent-vs-transient">Persistent vs transient</h3>
+<p>A parent pointer may not need to be persisted if:</p>
+<ul>
+<li>The child was reached through a cached parent.</li>
+<li>The buffer manager tracks the relationship.</li>
+<li>The operation retains the relevant parent page in memory.</li>
+</ul>
+<h3 id="concurrency-trade-off">Concurrency trade-off</h3>
+<p>Some implementations use parent-based traversal instead of sibling links to avoid certain deadlock patterns.</p>
+<p>However, locating the next leaf through parents may require:</p>
+<div class="highlight"><pre><span></span><code>ascend
+    until a next child exists
+descend
+    to leaf level
+</code></pre></div>
+<h3 id="common-mistakes_8">Common mistakes</h3>
+<ul>
+<li>Failing to update child parent pointers after redistribution.</li>
+<li>Persisting unnecessary duplicate metadata.</li>
+<li>Trusting a stale parent pointer during concurrent structural changes.</li>
+<li>Assuming a direct parent always identifies the next leaf.</li>
+<li>Creating inconsistent parent-child relationships after crash recovery.</li>
+</ul>
+<h3 id="recall-questions_8">Recall questions</h3>
+<ol>
+<li>Which operations can make a parent pointer stale?</li>
+<li>Why might parent pointers remain only in memory?</li>
+<li>How can parent-based leaf traversal avoid sibling-link locking?</li>
+<li>Why may traversal need to ascend multiple levels?</li>
+</ol>
+<hr />
+<h2 id="12-breadcrumbs">12. Breadcrumbs</h2>
+<h3 id="core-idea_11">Core idea</h3>
+<p>Instead of storing parent pointers, a root-to-leaf operation can record every visited page and child position.</p>
+<div class="highlight"><pre><span></span><code>Breadcrumb stack:
+[(root, child 2),
+ (internal A, child 1),
+ (internal B, child 4)]
+</code></pre></div>
+<p>If a split occurs, the stack is popped to find the immediate parent and propagate changes upward. </p>
+<h3 id="why-a-stack-fits">Why a stack fits</h3>
+<p>Traversal order:</p>
+<div class="highlight"><pre><span></span><code>root → internal → internal → leaf
+</code></pre></div>
+<p>Propagation order:</p>
+<div class="highlight"><pre><span></span><code>leaf → internal → internal → root
+</code></pre></div>
+<p>This is last-in, first-out.</p>
+<h3 id="breadcrumb-contents">Breadcrumb contents</h3>
+<p>A breadcrumb may store:</p>
+<ul>
+<li>Parent page ID or reference</li>
+<li>Child-pointer index</li>
+<li>Separator position</li>
+<li>Latch or version information</li>
+<li>Other validation metadata</li>
+</ul>
+<h3 id="insert-process">Insert process</h3>
+<ol>
+<li>Traverse from root.</li>
+<li>Push each visited internal page.</li>
+<li>Modify the target leaf.</li>
+<li>If it splits, pop its parent breadcrumb.</li>
+<li>Insert the promoted separator.</li>
+<li>Continue popping if the parent also splits.</li>
+</ol>
+<h3 id="important-assumption">Important assumption</h3>
+<p>A stored cell index may become invalid if concurrent operations modify the parent.</p>
+<p>The implementation may need to:</p>
+<ul>
+<li>Hold locks</li>
+<li>Validate page versions</li>
+<li>Repeat the search</li>
+<li>Recalculate the insertion position</li>
+</ul>
+<h3 id="parent-pointers-vs-breadcrumbs">Parent pointers vs breadcrumbs</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parent pointers</th>
+<th>Breadcrumbs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stored relationship</td>
+<td>Per-operation path</td>
+</tr>
+<tr>
+<td>Direct upward access</td>
+<td>No persistent parent metadata</td>
+</tr>
+<tr>
+<td>Must be maintained after movement</td>
+<td>Stack discarded after operation</td>
+</tr>
+<tr>
+<td>Useful across operations</td>
+<td>Valid only for current traversal</td>
+</tr>
+<tr>
+<td>Can become stale</td>
+<td>Can become invalid under concurrency</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_9">Common mistakes</h3>
+<ul>
+<li>Collecting breadcrumbs only after discovering a split.</li>
+<li>Assuming recorded indices remain valid indefinitely.</li>
+<li>Popping breadcrumbs in root-to-leaf order.</li>
+<li>Storing raw in-memory pointers that may be evicted.</li>
+<li>Forgetting to include enough information to relocate the parent position.</li>
+</ul>
+<h3 id="recall-questions_9">Recall questions</h3>
+<ol>
+<li>Why must breadcrumbs be collected before knowing whether a split occurs?</li>
+<li>Why is a stack the natural structure?</li>
+<li>How can concurrent parent modification invalidate a breadcrumb?</li>
+<li>When are persistent parent pointers preferable?</li>
+</ol>
+<hr />
+<h2 id="13-rebalancing-before-splitting-or-merging">13. Rebalancing Before Splitting or Merging</h2>
+<h3 id="core-idea_12">Core idea</h3>
+<p>A node does not always need to split immediately on overflow or merge immediately on underflow.</p>
+<p>Entries can first be redistributed between siblings.</p>
+<div class="highlight"><pre><span></span><code>Overfull node + underfull sibling
+    ↓
+Move entries between them
+    ↓
+Delay split
+</code></pre></div>
+<p>Similarly:</p>
+<div class="highlight"><pre><span></span><code>Underfull node + fuller sibling
+    ↓
+Borrow entries
+    ↓
+Delay merge
+</code></pre></div>
+<h3 id="why-it-matters_2">Why it matters</h3>
+<p>Rebalancing can improve:</p>
+<ul>
+<li>Average occupancy</li>
+<li>Effective fanout</li>
+<li>Storage utilisation</li>
+<li>Tree height</li>
+<li>Number of structural operations</li>
+</ul>
+<h3 id="cost">Cost</h3>
+<p>Rebalancing modifies more pages:</p>
+<ul>
+<li>Source sibling</li>
+<li>Destination sibling</li>
+<li>Parent separators</li>
+<li>Possibly sibling metadata</li>
+</ul>
+<p>This increases:</p>
+<ul>
+<li>Write work</li>
+<li>Locking scope</li>
+<li>Implementation complexity</li>
+<li>Recovery-log volume</li>
+</ul>
+<h3 id="parent-separator-update">Parent separator update</h3>
+<p>Moving entries changes sibling boundaries.</p>
+<p>Therefore, the parent’s separator key must also change.</p>
+<div class="highlight"><pre><span></span><code>Before:
+Left max &lt; separator ≤ Right min
+
+Move key between siblings
+    ↓
+Boundary changes
+    ↓
+Update separator
+</code></pre></div>
+<h3 id="b-tree-strategy">B*-Tree strategy</h3>
+<p>B*-Trees attempt to keep nodes more densely occupied.</p>
+<p>When two sibling nodes are full, they may be split into three nodes instead of splitting one node into two:</p>
+<div class="highlight"><pre><span></span><code>2 full nodes
+    ↓ redistribute
+3 approximately ⅔-full nodes
+</code></pre></div>
+<p>This provides higher minimum occupancy than ordinary half-full splits. </p>
+<h3 id="trade-off_2">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Immediate split</th>
+<th>Rebalance first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simpler</td>
+<td>Better occupancy</td>
+</tr>
+<tr>
+<td>Touches fewer existing siblings</td>
+<td>May avoid new page</td>
+</tr>
+<tr>
+<td>Produces half-full nodes</td>
+<td>More pages modified</td>
+</tr>
+<tr>
+<td>Predictable path</td>
+<td>More complex locking</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_10">Common mistakes</h3>
+<ul>
+<li>Moving entries without changing the parent separator.</li>
+<li>Redistributing between unrelated nodes.</li>
+<li>Rebalancing when the sibling cannot accept enough entries.</li>
+<li>Assuming higher occupancy always means lower total cost.</li>
+<li>Ignoring concurrent readers of both sibling pages.</li>
+</ul>
+<h3 id="recall-questions_10">Recall questions</h3>
+<ol>
+<li>How can redistribution prevent a split?</li>
+<li>Why must parent separators change after rebalancing?</li>
+<li>How does a B*-Tree improve minimum occupancy?</li>
+<li>When might an immediate split be cheaper than redistribution?</li>
+<li>Why can better occupancy reduce tree height?</li>
+</ol>
+<hr />
+<h2 id="14-right-only-appends">14. Right-Only Appends</h2>
+<h3 id="core-idea_13">Core idea</h3>
+<p>Monotonically increasing keys create a predictable insertion pattern:</p>
+<div class="highlight"><pre><span></span><code>1, 2, 3, 4, 5, ...
+</code></pre></div>
+<p>Every new largest key targets the rightmost leaf.</p>
+<p>This enables specialised fast paths. </p>
+<h3 id="fast-path-insertion">Fast-path insertion</h3>
+<p>If the rightmost leaf is cached and has space:</p>
+<div class="highlight"><pre><span></span><code>new key &gt; current maximum
+    ↓
+insert directly into cached rightmost leaf
+    ↓
+skip full root-to-leaf traversal
+</code></pre></div>
+<h3 id="rightmost-page-allocation">Rightmost-page allocation</h3>
+<p>If the rightmost page is full, an implementation may:</p>
+<ol>
+<li>Allocate a new page to its right.</li>
+<li>Insert the new maximum there.</li>
+<li>Add a pointer to the parent.</li>
+<li>Avoid redistributing old entries.</li>
+</ol>
+<p>The new page begins sparsely occupied, but continued appends are expected to fill it quickly. </p>
+<h3 id="benefits_2">Benefits</h3>
+<ul>
+<li>Fewer tree traversals</li>
+<li>Less data movement</li>
+<li>Predictable split location</li>
+<li>Reduced fragmentation in internal pages</li>
+<li>Efficient append-heavy workloads</li>
+</ul>
+<h3 id="costs-and-assumptions">Costs and assumptions</h3>
+<p>The optimisation relies on:</p>
+<ul>
+<li>Keys continuing to increase</li>
+<li>Few out-of-order inserts</li>
+<li>Few updates and deletes</li>
+<li>Rightmost-page metadata remaining valid</li>
+</ul>
+<h3 id="common-mistake-hot-spot">Common mistake: hot spot</h3>
+<p>Monotonic keys concentrate writes on one page or one partition.</p>
+<p>This can cause:</p>
+<ul>
+<li>Latch contention</li>
+<li>Cache-line contention</li>
+<li>One-node write concentration in distributed systems</li>
+<li>Uneven load</li>
+</ul>
+<h3 id="common-mistakes_11">Common mistakes</h3>
+<ul>
+<li>Applying the fast path without confirming the key is a new maximum.</li>
+<li>Assuming auto-increment keys always distribute writes well.</li>
+<li>Leaving a new rightmost page sparse when future keys are not monotonic.</li>
+<li>Caching the rightmost page without detecting root or page replacement.</li>
+<li>Ignoring contention on the right edge.</li>
+</ul>
+<h3 id="recall-questions_11">Recall questions</h3>
+<ol>
+<li>Which traversal can a cached rightmost leaf eliminate?</li>
+<li>Why is a nearly empty new rightmost page acceptable?</li>
+<li>What workload breaks the right-only-append assumption?</li>
+<li>How can monotonic keys create a concurrency hot spot?</li>
+<li>Why may internal pages be less fragmented under this workload?</li>
+</ol>
+<hr />
+<h2 id="15-bulk-loading">15. Bulk Loading</h2>
+<h3 id="core-idea_14">Core idea</h3>
+<p>When input is already sorted, building a B-Tree record by record wastes work.</p>
+<p>A bulk loader can construct the tree page-wise from the bottom upward.</p>
+<div class="highlight"><pre><span></span><code>Sorted records
+    ↓
+Fill leaf pages sequentially
+    ↓
+Collect first/high keys and page IDs
+    ↓
+Build parent pages
+    ↓
+Repeat until root
+</code></pre></div>
+<h3 id="how-it-works_1">How it works</h3>
+<ol>
+<li>Sort input, if not already sorted.</li>
+<li>Pack records into leaf pages.</li>
+<li>Write leaves sequentially.</li>
+<li>Generate separator entries for parents.</li>
+<li>Pack parent entries into internal pages.</li>
+<li>Continue level by level.</li>
+<li>Create the root last.</li>
+</ol>
+<h3 id="why-it-is-faster">Why it is faster</h3>
+<p>Bulk loading avoids or reduces:</p>
+<ul>
+<li>Repeated root-to-leaf searches</li>
+<li>Ordinary node splits</li>
+<li>Rebalancing</li>
+<li>Random writes</li>
+<li>Partially occupied intermediate states</li>
+</ul>
+<h3 id="memory-use">Memory use</h3>
+<p>Only a small active frontier may need to remain in memory:</p>
+<ul>
+<li>Current leaf</li>
+<li>Current parent pages</li>
+<li>Ancestors of the active right edge</li>
+</ul>
+<h3 id="immutable-tree-advantage">Immutable-tree advantage</h3>
+<p>If the built tree will never be modified, pages can be filled almost completely.</p>
+<p>A mutable tree needs free space for later inserts; an immutable tree does not.</p>
+<div class="highlight"><pre><span></span><code>Mutable tree
+    → reserve update space
+
+Immutable tree
+    → maximise initial occupancy
+</code></pre></div>
+<h3 id="trade-off_3">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Incremental insertion</th>
+<th>Bulk loading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accepts arbitrary arrival order</td>
+<td>Best with sorted input</td>
+</tr>
+<tr>
+<td>Immediately available</td>
+<td>Requires build phase</td>
+</tr>
+<tr>
+<td>Supports continuous writes</td>
+<td>Optimises initial construction</td>
+</tr>
+<tr>
+<td>Causes splits over time</td>
+<td>Constructs pages directly</td>
+</tr>
+<tr>
+<td>Lower preprocessing</td>
+<td>May require sorting</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_12">Common mistakes</h3>
+<ul>
+<li>Bulk-loading unsorted input without sorting.</li>
+<li>Filling mutable-tree pages to 100%, leaving no update space.</li>
+<li>Using normal insertion for a complete sorted rebuild.</li>
+<li>Generating parent separators before leaf boundaries are known.</li>
+<li>Assuming bulk loading produces an optimal layout for future random writes.</li>
+</ul>
+<h3 id="recall-questions_12">Recall questions</h3>
+<ol>
+<li>Why does sorted input eliminate most ordinary splits?</li>
+<li>Why is the tree built from leaves upward?</li>
+<li>How does immutable-tree bulk loading differ from mutable-tree loading?</li>
+<li>Which part of the tree must remain in memory during construction?</li>
+<li>When might sorting cost outweigh bulk-loading benefits?</li>
+</ol>
+<hr />
+<h2 id="16-compression">16. Compression</h2>
+<h3 id="core-idea_15">Core idea</h3>
+<p>Compression trades CPU and memory work for reduced storage and I/O.</p>
+<div class="highlight"><pre><span></span><code>Higher compression
+    → fewer stored bytes
+    → more data per read
+
+But:
+    → more compression/decompression work
+</code></pre></div>
+<h3 id="main-evaluation-metrics">Main evaluation metrics</h3>
+<ul>
+<li>Compression ratio</li>
+<li>Compression speed</li>
+<li>Decompression speed</li>
+<li>Memory overhead</li>
+</ul>
+<p>The best algorithm depends on:</p>
+<ul>
+<li>Data characteristics</li>
+<li>Page size</li>
+<li>Read/write ratio</li>
+<li>Latency requirements</li>
+<li>CPU availability</li>
+</ul>
+<h3 id="compression-granularity">Compression granularity</h3>
+<h2 id="whole-file-compression">Whole-file compression</h2>
+<p><strong>Benefit</strong></p>
+<ul>
+<li>Potentially high compression ratio</li>
+</ul>
+<p><strong>Problems</strong></p>
+<ul>
+<li>Random page access becomes difficult.</li>
+<li>Updates may require recompressing large sections.</li>
+<li>Locating one page may require reading compression metadata or earlier data.</li>
+<li>Poor fit for mutable indexes.</li>
+</ul>
+<h2 id="page-level-compression">Page-level compression</h2>
+<p>Each page is compressed independently.</p>
+<p><strong>Benefits</strong></p>
+<ul>
+<li>Random page access remains possible.</li>
+<li>Compression integrates with page load and flush.</li>
+<li>Updating one page does not require recompressing the file.</li>
+</ul>
+<p><strong>Costs</strong></p>
+<ul>
+<li>Lower ratio than whole-file compression</li>
+<li>Compressed size may not align with storage blocks</li>
+<li>Page may cross block boundaries</li>
+<li>Metadata required to locate variable compressed extents</li>
+</ul>
+<h2 id="record-or-column-level-compression">Record- or column-level compression</h2>
+<p>Only stored data is compressed.</p>
+<p><strong>Benefits</strong></p>
+<ul>
+<li>Page addressing remains independent.</li>
+<li>Selective fields can use different algorithms.</li>
+<li>Suitable when records or columns have distinct patterns.</li>
+</ul>
+<p><strong>Costs</strong></p>
+<ul>
+<li>More per-record metadata or decoding</li>
+<li>May reduce effectiveness compared with larger compression units</li>
+</ul>
+<h3 id="block-alignment-issue">Block-alignment issue</h3>
+<p>A compressed page may:</p>
+<ul>
+<li>Occupy only part of a disk block, causing unrelated bytes to be read.</li>
+<li>Span an extra block, increasing I/O.</li>
+</ul>
+<p>Compression ratio alone therefore does not directly predict read cost.</p>
+<h3 id="common-mistakes_13">Common mistakes</h3>
+<ul>
+<li>Choosing the algorithm with the highest ratio without measuring decompression cost.</li>
+<li>Compressing an entire mutable index as one unit.</li>
+<li>Assuming compressed pages always require fewer physical blocks.</li>
+<li>Ignoring memory needed during decompression.</li>
+<li>Comparing algorithms on data unlike the production dataset.</li>
+<li>Forgetting that compressed size is variable.</li>
+</ul>
+<h3 id="recall-questions_13">Recall questions</h3>
+<ol>
+<li>Why is whole-file compression poor for mutable random-access indexes?</li>
+<li>How can a smaller compressed page still require an extra block read?</li>
+<li>Which metric matters most for a read-heavy latency-sensitive workload?</li>
+<li>When is record-level compression preferable to page-level compression?</li>
+<li>Why must compression be benchmarked on representative data?</li>
+</ol>
+<hr />
+<h2 id="17-vacuum-and-maintenance">17. Vacuum and Maintenance</h2>
+<h3 id="core-idea_16">Core idea</h3>
+<p>Foreground operations often leave cleanup work behind to reduce their immediate latency.</p>
+<p>Background maintenance later:</p>
+<ul>
+<li>Reclaims dead space</li>
+<li>Defragments pages</li>
+<li>Rewrites cells</li>
+<li>Releases unused pages</li>
+<li>Restores physical organisation</li>
+<li>Updates free-page metadata</li>
+</ul>
+<h3 id="mental-model_5">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Fast foreground update
+    → leaves garbage or fragmentation
+
+Background vacuum
+    → pays deferred cleanup cost
+</code></pre></div>
+<h3 id="addressable-vs-garbage-data">Addressable vs garbage data</h3>
+<p>A record is <strong>live</strong> when it can be reached from the B-Tree root through valid pointers.</p>
+<p>A record is <strong>garbage</strong> when no valid pointer reaches it.</p>
+<div class="highlight"><pre><span></span><code>Reachable from root → live
+Unreachable          → garbage
+</code></pre></div>
+<p>Garbage bytes may still physically contain old values, but they are no longer part of the logical database. </p>
+<h3 id="important-distinction">Important distinction</h3>
+<div class="highlight"><pre><span></span><code>Physically present ≠ logically visible
+</code></pre></div>
+<p>Deleting a slot or pointer can make a cell unreachable without erasing its bytes.</p>
+<h3 id="why-zero-filling-is-often-skipped">Why zero-filling is often skipped</h3>
+<p>Clearing every deleted byte would add writes.</p>
+<p>Instead, the space is commonly:</p>
+<ul>
+<li>Marked reusable</li>
+<li>Overwritten by future records</li>
+<li>Reclaimed during compaction</li>
+</ul>
+<h3 id="security-exception">Security exception</h3>
+<p>Systems with strong data-remanence requirements may need explicit secure erasure, encryption-key destruction or storage-layer guarantees.</p>
+<h3 id="recall-questions_14">Recall questions</h3>
+<ol>
+<li>What determines whether a cell is live?</li>
+<li>Why can deleted data remain physically visible?</li>
+<li>Why is zero-filling normally avoided?</li>
+<li>How does logical reachability simplify garbage identification?</li>
+</ol>
+<hr />
+<h2 id="18-fragmentation-from-deletes-and-splits">18. Fragmentation from Deletes and Splits</h2>
+<h3 id="delete-behaviour">Delete behaviour</h3>
+<p>In a slotted page, deletion may remove only the cell’s offset from the slot directory.</p>
+<div class="highlight"><pre><span></span><code>Remove slot
+    ↓
+Cell bytes remain
+    ↓
+Cell becomes unreachable
+    ↓
+Hole remains
+</code></pre></div>
+<h3 id="split-behaviour">Split behaviour</h3>
+<p>When cells are logically transferred to another page, an implementation may initially remove or truncate their slot entries while leaving old bytes behind.</p>
+<p>Those bytes become garbage and can later be overwritten or reclaimed.</p>
+<h3 id="cause-and-effect">Cause and effect</h3>
+<div class="highlight"><pre><span></span><code>Cheap logical deletion
+    ↓
+No immediate cell movement
+    ↓
+Scattered unused regions
+    ↓
+Fragmentation
+    ↓
+Later compaction required
+</code></pre></div>
+<h3 id="why-fragmentation-matters">Why fragmentation matters</h3>
+<p>A page may have:</p>
+<div class="highlight"><pre><span></span><code>total free bytes ≥ required bytes
+</code></pre></div>
+<p>but still lack:</p>
+<div class="highlight"><pre><span></span><code>one contiguous segment ≥ required bytes
+</code></pre></div>
+<p>This may trigger:</p>
+<ul>
+<li>Page compaction</li>
+<li>Overflow allocation</li>
+<li>Page split</li>
+<li>Write failure or retry</li>
+</ul>
+<h3 id="common-mistakes_14">Common mistakes</h3>
+<ul>
+<li>Treating unreachable data as available contiguous space immediately.</li>
+<li>Assuming page split physically removes all transferred cells.</li>
+<li>Counting garbage bytes without tracking their locations.</li>
+<li>Creating overflow pages before considering compaction.</li>
+<li>Ignoring the additional writes caused by deferred cleanup.</li>
+</ul>
+<h3 id="recall-questions_15">Recall questions</h3>
+<ol>
+<li>Why does deleting a slot not immediately reclaim contiguous space?</li>
+<li>How can page splitting create unreachable bytes?</li>
+<li>Which measurement determines whether a new cell fits immediately?</li>
+<li>When should compaction occur before allocating overflow storage?</li>
+</ol>
+<hr />
+<h2 id="19-updates-and-multiple-cell-versions">19. Updates and Multiple Cell Versions</h2>
+<h3 id="core-idea_17">Core idea</h3>
+<p>Updating a value in place may be impossible when its size changes.</p>
+<p>A common approach is:</p>
+<ol>
+<li>Write a new cell version.</li>
+<li>Redirect the slot to the new cell.</li>
+<li>Leave the old cell temporarily unreachable.</li>
+<li>Reclaim the old version later.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Slot → old cell
+
+Update:
+write new cell
+Slot → new cell
+old cell → garbage
+</code></pre></div>
+<p>Updates generally do not change leaf ordering when the key remains unchanged. </p>
+<h3 id="mvcc-exception">MVCC exception</h3>
+<p>An old version may remain logically reachable for older concurrent transactions.</p>
+<div class="highlight"><pre><span></span><code>New transaction → newest version
+Old transaction → earlier version
+</code></pre></div>
+<p>Such a record is not garbage until no transaction can still observe it.</p>
+<h3 id="ghost-records">Ghost records</h3>
+<p>Some systems explicitly track deleted or obsolete records that remain needed by current transactions.</p>
+<p>They can be reclaimed when all relevant transactions complete.</p>
+<h3 id="common-mistakes_15">Common mistakes</h3>
+<ul>
+<li>Reclaiming an old version while an active transaction can still read it.</li>
+<li>Assuming an overwritten cell is immediately garbage.</li>
+<li>Changing a key without repositioning its slot.</li>
+<li>Updating a variable-sized value in place when the region is too small.</li>
+<li>Losing the relationship between record versions.</li>
+</ul>
+<h3 id="recall-questions_16">Recall questions</h3>
+<ol>
+<li>Why may an update create a new cell instead of rewriting the old one?</li>
+<li>When does an old version become reclaimable under MVCC?</li>
+<li>Why does a same-key update usually avoid B-Tree structural changes?</li>
+<li>What happens when the new value exceeds the available inline space?</li>
+</ol>
+<hr />
+<h2 id="20-page-defragmentation">20. Page Defragmentation</h2>
+<h3 id="core-idea_18">Core idea</h3>
+<p>Defragmentation rewrites live cells into a compact physical layout.</p>
+<div class="highlight"><pre><span></span><code>Before:
+[live][hole][live][hole][live]
+
+After:
+[live][live][live][large free area]
+</code></pre></div>
+<h3 id="process">Process</h3>
+<ol>
+<li>Identify live cells.</li>
+<li>Read or copy them.</li>
+<li>Rewrite them contiguously.</li>
+<li>Restore logical key order if desired.</li>
+<li>Update slot offsets.</li>
+<li>Recalculate free-space boundaries.</li>
+<li>Update checksum and page metadata.</li>
+<li>Release unused pages where possible.</li>
+</ol>
+<h3 id="synchronous-vs-asynchronous-compaction">Synchronous vs asynchronous compaction</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Synchronous</th>
+<th>Asynchronous</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs when a write cannot fit</td>
+<td>Runs in background</td>
+</tr>
+<tr>
+<td>Avoids unnecessary overflow/split</td>
+<td>Reduces foreground latency</td>
+</tr>
+<tr>
+<td>Adds write latency</td>
+<td>Requires maintenance scheduling</td>
+</tr>
+<tr>
+<td>Guarantees immediate usable space</td>
+<td>Garbage may persist longer</td>
+</tr>
+</tbody>
+</table></div>
+<p>The broader maintenance process may be called:</p>
+<ul>
+<li>Compaction</li>
+<li>Vacuum</li>
+<li>Garbage collection</li>
+<li>Page maintenance</li>
+</ul>
+<h3 id="page-relocation">Page relocation</h3>
+<p>Maintenance may move a page to a different physical position.</p>
+<p>Stable page IDs or updated parent pointers are required so logical references remain valid.</p>
+<h3 id="free-page-list">Free-page list</h3>
+<p>Pages no longer in use are recorded in a persistent <strong>freelist</strong>.</p>
+<p>The freelist must survive crashes to prevent:</p>
+<ul>
+<li>Lost free space</li>
+<li>Reuse of live pages</li>
+<li>Storage leaks</li>
+<li>Double allocation</li>
+</ul>
+<h3 id="crash-safety-concern">Crash-safety concern</h3>
+<p>A page must not appear free until no live reference can reach it.</p>
+<p>A safe update order or recovery log is required:</p>
+<div class="highlight"><pre><span></span><code>Remove references durably
+    ↓
+Mark page free durably
+    ↓
+Allow page reuse
+</code></pre></div>
+<h3 id="common-mistakes_16">Common mistakes</h3>
+<ul>
+<li>Marking a page free before removing all references.</li>
+<li>Updating slot offsets but not the header boundaries.</li>
+<li>Failing to persist freelist changes.</li>
+<li>Running compaction without accounting for concurrent readers.</li>
+<li>Reusing a page whose deletion was not committed.</li>
+<li>Assuming physical relocation is invisible without updating references.</li>
+</ul>
+<h3 id="recall-questions_17">Recall questions</h3>
+<ol>
+<li>What metadata changes when cells are compacted?</li>
+<li>Why must freelist updates be crash-safe?</li>
+<li>When is synchronous compaction justified?</li>
+<li>What could happen if a page is reused before references are removed?</li>
+<li>How can a storage engine keep page identity stable after relocation?</li>
+</ol>
+<hr />
+<h2 id="21-chapter-4-design-summary">21. Chapter 4 Design Summary</h2>
+<h3 id="core-mental-model">Core mental model</h3>
+<p>A practical B-Tree is a network of fixed-size pages whose metadata must remain consistent through navigation, mutation and cleanup.</p>
+<div class="highlight"><pre><span></span><code>Page structure
+    +
+Tree invariants
+    +
+Cross-page links
+    +
+Structural propagation
+    +
+Deferred maintenance
+    =
+Operational B-Tree
+</code></pre></div>
+<h3 id="key-relationships">Key relationships</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Main benefit</th>
+<th>Main cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page header</td>
+<td>Self-contained interpretation</td>
+<td>Metadata maintenance</td>
+</tr>
+<tr>
+<td>Magic number</td>
+<td>Early sanity check</td>
+<td>Limited validation</td>
+</tr>
+<tr>
+<td>Sibling links</td>
+<td>Fast same-level traversal</td>
+<td>Extra updates and locks</td>
+</tr>
+<tr>
+<td>Rightmost pointer</td>
+<td>Represents final key range</td>
+<td>Special-case handling</td>
+</tr>
+<tr>
+<td>High key</td>
+<td>Explicit node upper bound</td>
+<td>Extra invariant</td>
+</tr>
+<tr>
+<td>Overflow page</td>
+<td>Supports large values</td>
+<td>Read amplification</td>
+</tr>
+<tr>
+<td>Breadcrumb stack</td>
+<td>Upward propagation without parent pointers</td>
+<td>Per-operation state</td>
+</tr>
+<tr>
+<td>Rebalancing</td>
+<td>Higher occupancy</td>
+<td>More pages modified</td>
+</tr>
+<tr>
+<td>Right-only append</td>
+<td>Fast monotonic insertion</td>
+<td>Right-edge hot spot</td>
+</tr>
+<tr>
+<td>Bulk loading</td>
+<td>Efficient initial construction</td>
+<td>Requires sorted input</td>
+</tr>
+<tr>
+<td>Compression</td>
+<td>Lower storage and I/O</td>
+<td>CPU and alignment cost</td>
+</tr>
+<tr>
+<td>Vacuum</td>
+<td>Reclaims deferred garbage</td>
+<td>Background write work</td>
+</tr>
+<tr>
+<td>Freelist</td>
+<td>Reuses abandoned pages</td>
+<td>Crash-safe persistence required</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="rules-to-retain">Rules to retain</h3>
+<ul>
+<li>An internal node has one more child pointer than separator keys.</li>
+<li>A high key represents a page boundary, not necessarily a stored record.</li>
+<li>Large values should not destroy internal page fanout.</li>
+<li>Logical order may be maintained through slots while cells remain physically unordered.</li>
+<li>Splits and merges require an upward path through parent pointers or breadcrumbs.</li>
+<li>Redistribution can delay splits and merges but touches more pages.</li>
+<li>Sorted input should normally be bulk-loaded rather than inserted individually.</li>
+<li>A physically present cell may be logically unreachable.</li>
+<li>Total free space does not imply contiguous free space.</li>
+<li>Old record versions cannot be reclaimed while active transactions may still observe them.</li>
+<li>Freelist and page-reclamation changes must survive crashes safely.</li>
+</ul>
+<h3 id="applied-recall-questions">Applied recall questions</h3>
+<ol>
+<li>A search reaches a page whose high key is below the target key. What structural event may have occurred, and where should the search continue?</li>
+<li>A 20 KiB value is inserted into a tree with 4 KiB pages. Design an inline-and-overflow representation that preserves useful fanout.</li>
+<li>A leaf splits, but the implementation stores neither parent pointers nor breadcrumbs. What problem occurs next?</li>
+<li>Redistribution raises occupancy but slows writes. Under which workload would that trade-off be worthwhile?</li>
+<li>Why can monotonically increasing primary keys improve insertion efficiency yet worsen concurrency?</li>
+<li>During vacuum, a page is added to the freelist before its parent pointer is removed. What failure can result after a crash?</li>
+<li>A compressed page is 3 KiB on a system with 4 KiB blocks. Why might reading it still consume 4 KiB or more?</li>
+<li>An old cell is unreachable from the latest slot directory but remains visible to one transaction. Is it garbage? Explain the deciding rule.</li>
+<li>Which invariants and metadata must be updated when moving entries between two sibling pages?</li>
+<li>How do high keys, sibling links and page versions together support safer concurrent navigation?</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch05-03-file-formats.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">File Formats</span>
+  <span class="pager-sub">Chapter V: Database Internals</span>
+</a>
+          <a class="pager-card next" href="ch05-05-transaction-processing-and-recovery.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Transaction Processing and Recovery</span>
+  <span class="pager-sub">Chapter V: Database Internals</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch05-03-file-formats.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch05-05-transaction-processing-and-recovery.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Authorization Models | Chapter IV: Authentication &amp; Authorization">
+  <title>Authorization Models | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch04-08-authorization-models.html" data-article-title="Authorization Models" data-chapter-numeral="Chapter IV" data-chapter-title="Authentication &amp; Authorization">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter IV</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch04-08-authorization-models.html" aria-current="page">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-4">Chapter IV: Authentication &amp; Authorization</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="8-authorization-models">8. Authorization Models</h1>
+<p>Authentication establishes a subject.</p>
+<p>Authorization determines whether that subject may perform an action on a resource.</p>
+<p>The basic decision tuple is:</p>
+<div class="highlight"><pre><span></span><code>Subject
+Action
+Resource
+Context
+→ Decision
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Subject:
+  Alice
+
+Action:
+  download
+
+Resource:
+  report-2026-Q2-finance
+
+Context:
+  current time
+  device trust
+  tenant
+  authentication method
+  resource classification
+
+Decision:
+  allow
+</code></pre></div>
+<hr />
+<h2 id="8-1-why-authorization-exists">8.1 Why authorization exists</h2>
+<p>Without authorization, every authenticated identity would have equivalent access.</p>
+<p>Authentication alone can distinguish:</p>
+<div class="highlight"><pre><span></span><code>Alice
+Bob
+reporting-service
+backup-service
+</code></pre></div>
+<p>It does not define what each may do.</p>
+<p>Authorization enforces:</p>
+<ul>
+<li>Least privilege</li>
+<li>Separation of duties</li>
+<li>Tenant isolation</li>
+<li>Ownership</li>
+<li>Administrative boundaries</li>
+<li>Data classification</li>
+<li>Business rules</li>
+<li>Compliance controls</li>
+<li>Safety constraints</li>
+</ul>
+<hr />
+<h2 id="8-2-authorization-data-flow">8.2 Authorization data flow</h2>
+<div class="mermaid">flowchart LR
+    R[Request]
+    I[Authenticated Identity]
+    A[Action]
+    O[Resource Attributes]
+    C[Context]
+    P[Policy Engine]
+    D{Decision}
+    E[Enforcement]
+
+    R --&gt; A
+    R --&gt; O
+    I --&gt; P
+    A --&gt; P
+    O --&gt; P
+    C --&gt; P
+    P --&gt; D
+    D --&gt; E</div>
+<p>The decision is only as correct as its inputs.</p>
+<p>A policy can be logically perfect but still fail if:</p>
+<ul>
+<li>Identity mapping is wrong</li>
+<li>Resource attributes are stale</li>
+<li>Tenant is derived from user input</li>
+<li>Action is misclassified</li>
+<li>Device state is forged</li>
+<li>Enforcement is bypassed</li>
+</ul>
+<hr />
+<h2 id="8-3-authentication-middleware-versus-authorization-logic">8.3 Authentication middleware versus authorization logic</h2>
+<p>Authentication middleware might produce:</p>
+<div class="highlight"><pre><span></span><code><span class="n">request</span><span class="o">.</span><span class="n">identity</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"subject_id"</span><span class="p">:</span> <span class="s2">"u_1048"</span><span class="p">,</span>
+    <span class="s2">"roles"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"financial_analyst"</span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Authorization then asks:</p>
+<div class="highlight"><pre><span></span><code><span class="n">can_download</span><span class="p">(</span>
+    <span class="n">subject</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">identity</span><span class="p">,</span>
+    <span class="n">report</span><span class="o">=</span><span class="n">report</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>A dangerous pattern:</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">identity</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">download_report</span><span class="p">(</span><span class="n">report_id</span><span class="p">)</span>
+</code></pre></div>
+<p>This checks only whether the user is authenticated.</p>
+<p>It does not verify access to the selected report.</p>
+<hr />
+<h2 id="8-4-coarse-grained-and-fine-grained-authorization">8.4 Coarse-grained and fine-grained authorization</h2>
+<h3 id="coarse-grained">Coarse-grained</h3>
+<p>Controls access to broad areas.</p>
+<p>Examples:</p>
+<ul>
+<li>May access <code>/admin</code></li>
+<li>May call reports API</li>
+<li>May enter production environment</li>
+</ul>
+<h3 id="fine-grained">Fine-grained</h3>
+<p>Controls specific actions and objects.</p>
+<p>Examples:</p>
+<ul>
+<li>May edit report 172</li>
+<li>May view invoices for tenant 42</li>
+<li>May approve payments below ₹500,000</li>
+<li>May restart only services owned by the platform team</li>
+</ul>
+<p>Both are useful.</p>
+<p>A gateway may perform coarse checks while the application performs object-level checks.</p>
+<hr />
+<h2 id="8-5-default-deny">8.5 Default deny</h2>
+<p>A default-deny system rejects operations unless a policy explicitly permits them.</p>
+<div class="highlight"><pre><span></span><code>No matching allow rule
+→ deny
+</code></pre></div>
+<p>This is safer than:</p>
+<div class="highlight"><pre><span></span><code>No matching deny rule
+→ allow
+</code></pre></div>
+<p>Default deny helps contain:</p>
+<ul>
+<li>New endpoints</li>
+<li>New actions</li>
+<li>Missing roles</li>
+<li>Unexpected resources</li>
+<li>Policy gaps</li>
+</ul>
+<p>It does not guarantee correct authorization. An overly broad allow rule can still expose data.</p>
+<hr />
+<h2 id="8-6-explicit-deny">8.6 Explicit deny</h2>
+<p>Some policy systems support explicit deny rules.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>ALLOW finance_manager to download finance reports
+
+DENY any subject from downloading legal_hold reports
+</code></pre></div>
+<p>When allow and deny rules conflict, the system needs a defined combination strategy.</p>
+<p>Common strategies:</p>
+<ul>
+<li>Deny overrides</li>
+<li>Allow overrides</li>
+<li>First applicable</li>
+<li>Most specific rule</li>
+<li>Ordered evaluation</li>
+<li>Consensus or threshold</li>
+</ul>
+<p>Unclear rule precedence creates dangerous surprises.</p>
+<hr />
+<h2 id="8-7-discretionary-access-control">8.7 Discretionary Access Control</h2>
+<p><strong>Discretionary Access Control</strong>, or DAC, allows an owner or authorized controller to assign access.</p>
+<p>Classic Unix file permissions are partly discretionary.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Alice owns file
+→ Alice can grant group read access
+</code></pre></div>
+<p>Typical characteristics:</p>
+<ul>
+<li>Resource ownership</li>
+<li>Owner-controlled permissions</li>
+<li>User and group identity</li>
+<li>Access-control lists</li>
+</ul>
+<p>Advantages:</p>
+<ul>
+<li>Flexible</li>
+<li>Familiar</li>
+<li>Decentralized management</li>
+</ul>
+<p>Risks:</p>
+<ul>
+<li>Owners may overshare</li>
+<li>Permissions accumulate</li>
+<li>Group relationships become complex</li>
+<li>Data may move to less protected resources</li>
+</ul>
+<hr />
+<h2 id="8-8-mandatory-access-control">8.8 Mandatory Access Control</h2>
+<p><strong>Mandatory Access Control</strong>, or MAC, applies centrally defined labels and rules that ordinary users cannot freely override.</p>
+<p>Examples include systems based on:</p>
+<ul>
+<li>Security classifications</li>
+<li>Integrity levels</li>
+<li>SELinux labels</li>
+<li>Mandatory information-flow rules</li>
+</ul>
+<p>Conceptual policy:</p>
+<div class="highlight"><pre><span></span><code>Subject clearance = Secret
+Resource classification = Top Secret
+→ deny read
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>Process type = web_server_t
+File type = shadow_t
+→ deny open
+</code></pre></div>
+<p>MAC complements ordinary ownership and mode permissions.</p>
+<hr />
+<h2 id="8-9-role-based-access-control">8.9 Role-Based Access Control</h2>
+<p><strong>Role-Based Access Control</strong>, or RBAC, assigns permissions to roles and roles to subjects.</p>
+<div class="mermaid">flowchart LR
+    U[Users]
+    R[Roles]
+    P[Permissions]
+    O[Resources]
+
+    U --&gt; R
+    R --&gt; P
+    P --&gt; O</div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Alice
+→ financial_analyst role
+→ reports:read permission
+</code></pre></div>
+<hr />
+<h2 id="8-10-why-rbac-exists">8.10 Why RBAC exists</h2>
+<p>Assigning permissions directly to every user scales poorly.</p>
+<p>Without roles:</p>
+<div class="highlight"><pre><span></span><code>Alice → permission A
+Alice → permission B
+Bob → permission A
+Bob → permission B
+Carol → permission A
+Carol → permission B
+</code></pre></div>
+<p>With roles:</p>
+<div class="highlight"><pre><span></span><code>financial_analyst → permission A, permission B
+
+Alice → financial_analyst
+Bob → financial_analyst
+Carol → financial_analyst
+</code></pre></div>
+<p>RBAC groups permissions around job functions.</p>
+<hr />
+<h2 id="8-11-rbac-components">8.11 RBAC components</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User or subject</td>
+<td>Entity receiving roles</td>
+</tr>
+<tr>
+<td>Role</td>
+<td>Named job function or permission grouping</td>
+</tr>
+<tr>
+<td>Permission</td>
+<td>Allowed operation</td>
+</tr>
+<tr>
+<td>Resource</td>
+<td>Target object or class</td>
+</tr>
+<tr>
+<td>Role assignment</td>
+<td>Subject-to-role mapping</td>
+</tr>
+<tr>
+<td>Role hierarchy</td>
+<td>Inheritance between roles</td>
+</tr>
+<tr>
+<td>Constraint</td>
+<td>Rule restricting combinations</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Role:
+  financial_analyst
+
+Permissions:
+  report:list
+  report:read
+  report:download
+</code></pre></div>
+<hr />
+<h2 id="8-12-role-hierarchy">8.12 Role hierarchy</h2>
+<p>A role may inherit another role.</p>
+<div class="highlight"><pre><span></span><code>finance_manager
+→ inherits financial_analyst
+→ adds report:approve
+</code></pre></div>
+<div class="mermaid">flowchart TD
+    FM[Finance Manager]
+    FA[Financial Analyst]
+    READ[Read Reports]
+    DOWNLOAD[Download Reports]
+    APPROVE[Approve Reports]
+
+    FM --&gt; FA
+    FA --&gt; READ
+    FA --&gt; DOWNLOAD
+    FM --&gt; APPROVE</div>
+<p>Role hierarchies simplify assignment but can make effective permissions hard to understand.</p>
+<p>Deep inheritance increases debugging complexity.</p>
+<hr />
+<h2 id="8-13-role-explosion">8.13 Role explosion</h2>
+<p>RBAC struggles when access depends on many dimensions.</p>
+<p>Example requirements:</p>
+<div class="highlight"><pre><span></span><code>Finance analyst for tenant A
+Finance analyst for tenant B
+Finance manager for tenant A
+Finance manager for tenant B
+Finance analyst with export permission
+Finance analyst without export permission
+</code></pre></div>
+<p>This may produce many roles:</p>
+<div class="highlight"><pre><span></span><code>tenant-a-finance-analyst-export
+tenant-a-finance-analyst-no-export
+tenant-b-finance-manager-export
+...
+</code></pre></div>
+<p>This is role explosion.</p>
+<p>It often indicates that some conditions should be represented as attributes or resource relationships instead.</p>
+<hr />
+<h2 id="8-14-separation-of-duties">8.14 Separation of duties</h2>
+<p>Some permissions should not be held or exercised by the same subject.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Person who creates payment
+must not
+approve the same payment
+</code></pre></div>
+<p>This can be enforced statically:</p>
+<div class="highlight"><pre><span></span><code>User cannot hold both requester and approver roles
+</code></pre></div>
+<p>or dynamically:</p>
+<div class="highlight"><pre><span></span><code>User may hold both roles
+but cannot approve a payment they created
+</code></pre></div>
+<p>Dynamic separation requires transaction context and resource history.</p>
+<hr />
+<h2 id="8-15-attribute-based-access-control">8.15 Attribute-Based Access Control</h2>
+<p><strong>Attribute-Based Access Control</strong>, or ABAC, evaluates attributes of:</p>
+<ul>
+<li>Subject</li>
+<li>Resource</li>
+<li>Action</li>
+<li>Environment</li>
+</ul>
+<p>Example policy:</p>
+<div class="highlight"><pre><span></span><code>ALLOW download
+IF:
+  subject.department == resource.department
+  AND subject.employment_status == "active"
+  AND resource.classification &lt;= subject.clearance
+  AND current_time within business_hours
+</code></pre></div>
+<hr />
+<h2 id="8-16-abac-data-model">8.16 ABAC data model</h2>
+<h3 id="subject-attributes">Subject attributes</h3>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"subject_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"department"</span><span class="p">:</span><span class="w"> </span><span class="s2">"finance"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"clearance"</span><span class="p">:</span><span class="w"> </span><span class="s2">"confidential"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"employment_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"active"</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="resource-attributes">Resource attributes</h3>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"resource_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report-2026-Q2"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"department"</span><span class="p">:</span><span class="w"> </span><span class="s2">"finance"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"classification"</span><span class="p">:</span><span class="w"> </span><span class="s2">"confidential"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tenant-42"</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="environment-attributes">Environment attributes</h3>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"current_time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-07-31T11:14:00Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"network_zone"</span><span class="p">:</span><span class="w"> </span><span class="s2">"corporate"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"device_managed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"risk_level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"low"</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2 id="8-17-why-abac-exists">8.17 Why ABAC exists</h2>
+<p>ABAC handles decisions that are awkward to encode as roles.</p>
+<p>Examples:</p>
+<ul>
+<li>Same department</li>
+<li>Same tenant</li>
+<li>Resource classification</li>
+<li>Device compliance</li>
+<li>Time-based restrictions</li>
+<li>Geographic restrictions</li>
+<li>Transaction amount</li>
+<li>Employment state</li>
+</ul>
+<p>It offers flexibility but increases dependency on accurate attribute data.</p>
+<hr />
+<h2 id="8-18-abac-failure-modes">8.18 ABAC failure modes</h2>
+<h3 id="stale-attributes">Stale attributes</h3>
+<div class="highlight"><pre><span></span><code>Alice transferred out of finance
+but
+cached department attribute remains finance
+</code></pre></div>
+<h3 id="untrusted-attributes">Untrusted attributes</h3>
+<div class="highlight"><pre><span></span><code>department taken from request body
+instead of
+identity directory
+</code></pre></div>
+<h3 id="type-confusion">Type confusion</h3>
+<div class="highlight"><pre><span></span><code>clearance = "10"
+classification = 2
+</code></pre></div>
+<p>String and numeric comparison may produce unexpected results.</p>
+<h3 id="missing-attributes">Missing attributes</h3>
+<p>What does policy do when:</p>
+<div class="highlight"><pre><span></span><code>device_managed = unknown
+</code></pre></div>
+<p>Possible choices:</p>
+<ul>
+<li>Deny</li>
+<li>Treat as false</li>
+<li>Use fallback</li>
+<li>Request more information</li>
+</ul>
+<p>Missing-data behavior must be explicit.</p>
+<hr />
+<h2 id="8-19-relationship-based-access-control">8.19 Relationship-Based Access Control</h2>
+<p><strong>Relationship-Based Access Control</strong>, or ReBAC, bases decisions on relationships between entities.</p>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>Alice is owner of Project 17
+Bob is member of Team A
+Team A has editor access to Project 17
+Carol manages Bob
+</code></pre></div>
+<p>A decision may traverse relationships:</p>
+<div class="highlight"><pre><span></span><code>Alice
+→ member of Team A
+→ Team A editor of Folder X
+→ Folder X contains Document Y
+→ Alice may edit Document Y
+</code></pre></div>
+<div class="mermaid">flowchart LR
+    A[Alice]
+    T[Team A]
+    F[Folder X]
+    D[Document Y]
+
+    A --&gt;|member of| T
+    T --&gt;|editor of| F
+    F --&gt;|contains| D</div>
+<hr />
+<h2 id="8-20-why-rebac-exists">8.20 Why ReBAC exists</h2>
+<p>Many application permissions are naturally relational.</p>
+<p>Examples:</p>
+<ul>
+<li>Document sharing</li>
+<li>Social-network visibility</li>
+<li>Organization hierarchy</li>
+<li>Project membership</li>
+<li>Parent-child resource inheritance</li>
+<li>Repository collaboration</li>
+<li>Group-based sharing</li>
+</ul>
+<p>Encoding every relationship as a role can become unmanageable.</p>
+<hr />
+<h2 id="8-21-rebac-challenges">8.21 ReBAC challenges</h2>
+<ul>
+<li>Graph traversal cost</li>
+<li>Cycles</li>
+<li>Inheritance ambiguity</li>
+<li>Relationship freshness</li>
+<li>Bulk listing</li>
+<li>Revocation propagation</li>
+<li>Tenant isolation</li>
+<li>Debugging effective access</li>
+<li>Very large group membership</li>
+<li>Nested groups</li>
+</ul>
+<p>A point lookup such as:</p>
+<div class="highlight"><pre><span></span><code>Can Alice read document Y?
+</code></pre></div>
+<p>may be fast.</p>
+<p>A list query such as:</p>
+<div class="highlight"><pre><span></span><code>Return every document Alice can read
+</code></pre></div>
+<p>can be substantially harder.</p>
+<hr />
+<h2 id="8-22-access-control-lists">8.22 Access-Control Lists</h2>
+<p>An <strong>Access-Control List</strong>, or ACL, is attached to a resource and lists who may do what.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"resource"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report-172"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"entries"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"principal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"permissions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"read"</span><span class="p">,</span><span class="w"> </span><span class="s2">"download"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"principal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"group:finance-managers"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"permissions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"read"</span><span class="p">,</span><span class="w"> </span><span class="s2">"download"</span><span class="p">,</span><span class="w"> </span><span class="s2">"approve"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Mental model:</p>
+<div class="highlight"><pre><span></span><code>Resource
+→ list of principals and permissions
+</code></pre></div>
+<hr />
+<h2 id="8-23-acl-advantages-and-limitations">8.23 ACL advantages and limitations</h2>
+<h3 id="advantages">Advantages</h3>
+<ul>
+<li>Easy to answer “who can access this resource?”</li>
+<li>Natural for sharing</li>
+<li>Supports user- and group-specific exceptions</li>
+<li>Familiar from filesystems and cloud storage</li>
+</ul>
+<h3 id="limitations">Limitations</h3>
+<ul>
+<li>Difficult to answer “what can this user access?” at scale</li>
+<li>ACLs may become large</li>
+<li>Inheritance can become confusing</li>
+<li>Orphaned entries may remain after identity deletion</li>
+<li>Bulk revocation may require many updates</li>
+</ul>
+<hr />
+<h2 id="8-24-capability-based-authorization">8.24 Capability-based authorization</h2>
+<p>A capability is an unforgeable reference or token that grants authority to perform an operation.</p>
+<p>Mental model:</p>
+<div class="highlight"><pre><span></span><code>Possession of capability
+→ authority to access specific resource
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Capability grants:
+  read object 71
+  until 12:00
+</code></pre></div>
+<p>A signed download URL is a capability-like mechanism.</p>
+<p>Example conceptual URL:</p>
+<div class="highlight"><pre><span></span><code>https://storage.example/object/71
+?expires=...
+&amp;signature=...
+</code></pre></div>
+<p>Anyone possessing the URL during its validity may be able to use it.</p>
+<hr />
+<h2 id="8-25-capability-properties">8.25 Capability properties</h2>
+<p>Capabilities can be restricted by:</p>
+<ul>
+<li>Resource</li>
+<li>Action</li>
+<li>Expiry</li>
+<li>Audience</li>
+<li>Network</li>
+<li>Number of uses</li>
+<li>Cryptographic key</li>
+<li>Delegation depth</li>
+</ul>
+<p>Benefits:</p>
+<ul>
+<li>Fine-grained delegation</li>
+<li>No broad identity lookup required</li>
+<li>Useful for temporary sharing</li>
+<li>Natural least-privilege token</li>
+</ul>
+<p>Risks:</p>
+<ul>
+<li>Leakage grants access</li>
+<li>Revocation can be difficult</li>
+<li>URLs may appear in logs or referrers</li>
+<li>Forwarding may be hard to control</li>
+<li>Possession may not identify the user</li>
+</ul>
+<hr />
+<h2 id="8-26-acl-versus-capability">8.26 ACL versus capability</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>ACL</th>
+<th>Capability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where is authority represented?</td>
+<td>On or near resource</td>
+<td>In possessed reference/token</td>
+</tr>
+<tr>
+<td>Typical check</td>
+<td>Is subject listed?</td>
+<td>Is capability valid?</td>
+</tr>
+<tr>
+<td>Easy revocation</td>
+<td>Usually central update</td>
+<td>Depends on design</td>
+</tr>
+<tr>
+<td>Easy delegation</td>
+<td>Requires ACL update</td>
+<td>Can pass capability</td>
+</tr>
+<tr>
+<td>Leakage risk</td>
+<td>Identity still checked</td>
+<td>Possession may be enough</td>
+</tr>
+<tr>
+<td>Audit identity</td>
+<td>Usually explicit</td>
+<td>May be anonymous or delegated</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="8-27-policy-based-authorization">8.27 Policy-based authorization</h2>
+<p>A policy engine evaluates declarative rules.</p>
+<p>Example policy:</p>
+<div class="highlight"><pre><span></span><code>allow if:
+  input.subject.tenant_id == input.resource.tenant_id
+  and "report:read" in input.subject.permissions
+  and input.resource.status != "deleted"
+</code></pre></div>
+<p>Benefits:</p>
+<ul>
+<li>Centralized logic</li>
+<li>Reusable policies</li>
+<li>Testing</li>
+<li>Version control</li>
+<li>Auditability</li>
+<li>Separation from business code</li>
+</ul>
+<p>Risks:</p>
+<ul>
+<li>Network dependency</li>
+<li>Policy-language complexity</li>
+<li>Input-contract drift</li>
+<li>Difficult data fetching</li>
+<li>Performance overhead</li>
+<li>Partial enforcement if some paths bypass the engine</li>
+</ul>
+<hr />
+<h2 id="8-28-policy-decision-point-and-policy-enforcement-point">8.28 Policy Decision Point and Policy Enforcement Point</h2>
+<h3 id="policy-decision-point">Policy Decision Point</h3>
+<p>Returns a decision.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allow"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"policy_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reports-v17"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"same_department_and_scope"</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="policy-enforcement-point">Policy Enforcement Point</h3>
+<p>Blocks or permits the real operation.</p>
+<div class="highlight"><pre><span></span><code>Policy says deny
+→ application does not query or return protected data
+</code></pre></div>
+<p>A correct decision is useless if enforcement is missing.</p>
+<hr />
+<h2 id="8-29-enforcement-locations">8.29 Enforcement locations</h2>
+<p>Authorization may be enforced at:</p>
+<ul>
+<li>Browser UI</li>
+<li>API gateway</li>
+<li>Reverse proxy</li>
+<li>Application route</li>
+<li>Service method</li>
+<li>Database query</li>
+<li>Database row-level security</li>
+<li>Filesystem</li>
+<li>Kernel</li>
+<li>Storage service</li>
+<li>Message broker</li>
+<li>Cloud API</li>
+</ul>
+<p>Client-side UI restrictions are not sufficient.</p>
+<p>Hiding a button does not prevent a crafted API request.</p>
+<hr />
+<h2 id="8-30-defense-in-depth">8.30 Defense in depth</h2>
+<p>Suppose Alice may access only tenant 42.</p>
+<p>Controls may exist at several layers:</p>
+<div class="highlight"><pre><span></span><code>Gateway:
+  token tenant must equal URL tenant
+
+Application:
+  policy verifies subject tenant
+
+Database query:
+  WHERE tenant_id = 42
+
+Database RLS:
+  connection context restricted to tenant 42
+</code></pre></div>
+<p>A failure in one layer may still be contained by another.</p>
+<p>Defense in depth should not produce contradictory policies that are impossible to debug.</p>
+<hr />
+<h2 id="8-31-object-level-authorization">8.31 Object-level authorization</h2>
+<p>An endpoint may be protected while individual objects remain exposed.</p>
+<p>Example vulnerable route:</p>
+<div class="highlight"><pre><span></span><code><span class="err">GET /api/invoices/172</span>
+</code></pre></div>
+<p>Application:</p>
+<div class="highlight"><pre><span></span><code><span class="n">require_authenticated_user</span><span class="p">()</span>
+<span class="k">return</span> <span class="n">load_invoice</span><span class="p">(</span><span class="mi">172</span><span class="p">)</span>
+</code></pre></div>
+<p>An attacker changes:</p>
+<div class="highlight"><pre><span></span><code>172 → 173
+</code></pre></div>
+<p>If invoice 173 belongs to another user and no object check occurs, access succeeds.</p>
+<p>This class of failure is often called an insecure direct object reference or broken object-level authorization.</p>
+<hr />
+<h2 id="8-32-safe-object-lookup">8.32 Safe object lookup</h2>
+<p>Instead of:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">invoices</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">invoice_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+<p>use an authorized lookup:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">invoices</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">invoice_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="mi">1</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">tenant_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="mi">2</span><span class="p">;</span>
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="o">*</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">invoices</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">i</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">account_memberships</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">m</span>
+<span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">account_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">account_id</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">invoice_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="mi">1</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">user_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="mi">2</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">can_read</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">TRUE</span><span class="p">;</span>
+</code></pre></div>
+<p>The correct structure depends on the data model.</p>
+<p>The important principle is:</p>
+<blockquote>
+<p>The resource lookup and authorization constraint should be difficult to separate accidentally.</p>
+</blockquote>
+<hr />
+<h2 id="8-33-tenant-isolation">8.33 Tenant isolation</h2>
+<p>Multi-tenant systems serve multiple organizations or customers.</p>
+<p>Every relevant object may need a tenant identifier:</p>
+<div class="highlight"><pre><span></span><code>tenant_id = tenant-42
+</code></pre></div>
+<p>Authorization must ensure:</p>
+<div class="highlight"><pre><span></span><code>subject tenant
+matches
+resource tenant
+</code></pre></div>
+<p>Common failure:</p>
+<div class="highlight"><pre><span></span><code>Tenant ID accepted from request header
+without binding it to authenticated identity
+</code></pre></div>
+<p>An attacker changes:</p>
+<div class="highlight"><pre><span></span><code><span class="err">X-Tenant-ID: tenant-42</span>
+</code></pre></div>
+<p>to:</p>
+<div class="highlight"><pre><span></span><code><span class="err">X-Tenant-ID: tenant-43</span>
+</code></pre></div>
+<p>Tenant selection must be derived from trusted membership and routing rules.</p>
+<hr />
+<h2 id="8-34-tenant-context-propagation">8.34 Tenant context propagation</h2>
+<p>A request may move through:</p>
+<div class="highlight"><pre><span></span><code>Gateway
+→ application
+→ queue
+→ worker
+→ database
+</code></pre></div>
+<p>Tenant context must remain bound to the operation.</p>
+<p>Example queued message:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"job_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"job-718"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tenant-42"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"requested_by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"operation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"generate_report"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The worker must not trust an arbitrary tenant identifier merely because it appears in a queue message.</p>
+<p>It should trust:</p>
+<ul>
+<li>The queue producer identity</li>
+<li>Message integrity</li>
+<li>Schema validation</li>
+<li>Authorized relationship between user and tenant</li>
+<li>Restricted queue permissions</li>
+</ul>
+<hr />
+<h2 id="8-35-authorization-in-asynchronous-systems">8.35 Authorization in asynchronous systems</h2>
+<p>A user starts a long-running job.</p>
+<p>At submission:</p>
+<div class="highlight"><pre><span></span><code>Alice is authorized
+</code></pre></div>
+<p>At execution ten minutes later:</p>
+<div class="highlight"><pre><span></span><code>Alice's access has been revoked
+</code></pre></div>
+<p>Possible models:</p>
+<h3 id="check-at-submission-only">Check at submission only</h3>
+<p>The accepted job retains authority to complete.</p>
+<p>Useful when the job represents a committed action.</p>
+<h3 id="check-at-execution">Check at execution</h3>
+<p>Worker reevaluates current permissions.</p>
+<p>Useful when access must reflect current state.</p>
+<h3 id="delegated-capability">Delegated capability</h3>
+<p>Submission creates a narrowly scoped capability:</p>
+<div class="highlight"><pre><span></span><code>Generate report 71 once
+before 12:00
+</code></pre></div>
+<p>The design must define when authorization is evaluated.</p>
+<hr />
+<h2 id="8-36-time-of-check-to-time-of-use">8.36 Time-of-check to time-of-use</h2>
+<p>A <strong>TOCTOU</strong> problem occurs when authorization is checked and the relevant state changes before use.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>1. Check Alice owns file.
+2. File ownership changes.
+3. Delete file.
+</code></pre></div>
+<p>Or:</p>
+<div class="highlight"><pre><span></span><code>1. Check account balance.
+2. Concurrent transaction changes balance.
+3. Approve withdrawal using stale state.
+</code></pre></div>
+<p>Defenses include:</p>
+<ul>
+<li>Database transactions</li>
+<li>Row locks</li>
+<li>Atomic conditional updates</li>
+<li>Version checks</li>
+<li>Performing check and use in one trusted component</li>
+<li>Capability generation tied to immutable resource state</li>
+</ul>
+<hr />
+<h2 id="8-37-atomic-authorization-with-sql">8.37 Atomic authorization with SQL</h2>
+<p>Suppose Alice may update a document only if she is the owner.</p>
+<p>Instead of:</p>
+<div class="highlight"><pre><span></span><code>SELECT owner
+→ compare in application
+→ UPDATE document
+</code></pre></div>
+<p>use:</p>
+<div class="highlight"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">documents</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="mi">1</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">document_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="mi">2</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">owner_user_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="mi">3</span><span class="p">;</span>
+</code></pre></div>
+<p>Then inspect affected-row count.</p>
+<div class="highlight"><pre><span></span><code>1 row changed → authorized resource updated
+0 rows changed → missing resource or unauthorized
+</code></pre></div>
+<p>This reduces the gap between check and use.</p>
+<p>It may intentionally avoid revealing whether the object exists.</p>
+<hr />
+<h2 id="8-38-database-row-level-security">8.38 Database Row-Level Security</h2>
+<p>Some databases support row-level security policies.</p>
+<p>Conceptual PostgreSQL example:</p>
+<div class="highlight"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">reports</span><span class="w"> </span><span class="n">ENABLE</span><span class="w"> </span><span class="k">ROW</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">SECURITY</span><span class="p">;</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="n">POLICY</span><span class="w"> </span><span class="n">tenant_isolation</span>
+<span class="k">ON</span><span class="w"> </span><span class="n">reports</span>
+<span class="k">USING</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">tenant_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_setting</span><span class="p">(</span><span class="s1">'app.tenant_id'</span><span class="p">)::</span><span class="n">uuid</span>
+<span class="p">);</span>
+</code></pre></div>
+<h3 id="what-it-does">What it does</h3>
+<p>Restricts visible rows according to a session or transaction setting.</p>
+<h3 id="why-it-is-useful">Why it is useful</h3>
+<p>It adds a database-level tenant boundary.</p>
+<h3 id="critical-requirements">Critical requirements</h3>
+<p>The application must securely set <code>app.tenant_id</code>.</p>
+<p>It must prevent untrusted users from changing that setting.</p>
+<p>Connection pooling must reset context correctly between requests.</p>
+<h3 id="safety">Safety</h3>
+<p>Incorrect RLS policy or connection-context leakage can expose or hide large amounts of data.</p>
+<p>Test with separate database roles and realistic pooling behavior.</p>
+<hr />
+<h2 id="8-39-connection-pool-identity-leakage">8.39 Connection-pool identity leakage</h2>
+<p>Suppose one database connection processes:</p>
+<div class="highlight"><pre><span></span><code>Request A:
+  tenant_id = tenant-42
+</code></pre></div>
+<p>The connection returns to the pool without resetting state.</p>
+<p>Next:</p>
+<div class="highlight"><pre><span></span><code>Request B:
+  tenant_id should be tenant-43
+</code></pre></div>
+<p>If the old value persists, Request B may operate under tenant 42.</p>
+<p>Mitigations include:</p>
+<ul>
+<li>Transaction-local settings</li>
+<li>Mandatory reset hooks</li>
+<li>Separate pools</li>
+<li>Database roles</li>
+<li>Automated cross-tenant tests</li>
+<li>Failing closed when context is absent</li>
+</ul>
+<hr />
+<h2 id="8-40-authorization-caching">8.40 Authorization caching</h2>
+<p>A service may cache:</p>
+<div class="highlight"><pre><span></span><code>Can Alice read report 71? → allow
+</code></pre></div>
+<p>Benefits:</p>
+<ul>
+<li>Lower policy latency</li>
+<li>Lower directory load</li>
+<li>Better availability</li>
+</ul>
+<p>Risks:</p>
+<ul>
+<li>Stale role assignment</li>
+<li>Delayed revocation</li>
+<li>Incorrect cache key</li>
+<li>Missing tenant dimension</li>
+<li>Missing action dimension</li>
+<li>Policy-version mismatch</li>
+</ul>
+<p>A safe cache key may need:</p>
+<div class="highlight"><pre><span></span><code>subject ID
+tenant ID
+action
+resource ID or resource version
+policy version
+relevant attribute version
+</code></pre></div>
+<p>Incorrectly caching only by subject can authorize unrelated actions.</p>
+<hr />
+<h2 id="8-41-filtering-versus-post-filtering">8.41 Filtering versus post-filtering</h2>
+<h3 id="post-filtering">Post-filtering</h3>
+<div class="highlight"><pre><span></span><code>Load 10,000 records
+→ authorization-check each one
+→ return 17
+</code></pre></div>
+<p>Problems:</p>
+<ul>
+<li>High data exposure inside application</li>
+<li>Poor performance</li>
+<li>Pagination errors</li>
+<li>Count leakage</li>
+<li>Accidental unfiltered response</li>
+<li>Expensive policy calls</li>
+</ul>
+<h3 id="authorization-aware-query">Authorization-aware query</h3>
+<div class="highlight"><pre><span></span><code>Build query constrained to authorized records
+→ database returns 17
+</code></pre></div>
+<p>Usually better for listing and search.</p>
+<p>The difficulty is translating policy into query constraints without changing semantics.</p>
+<hr />
+<h2 id="8-42-pagination-failure">8.42 Pagination failure</h2>
+<p>Suppose the database returns 20 records, then the application removes unauthorized rows.</p>
+<p>Page 1 may contain only 3 visible rows.</p>
+<p>The user may infer hidden records from:</p>
+<ul>
+<li>Missing rows</li>
+<li>Page counts</li>
+<li>Total counts</li>
+<li>Gaps in identifiers</li>
+<li>Timing</li>
+</ul>
+<p>Correct pagination should operate over the authorized dataset where practical.</p>
+<hr />
+<h2 id="8-43-field-level-authorization">8.43 Field-level authorization</h2>
+<p>A user may access a resource but not every field.</p>
+<p>Example employee record:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Alice"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"department"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Finance"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"salary"</span><span class="p">:</span><span class="w"> </span><span class="mi">1800000</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"medical_notes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Possible policy:</p>
+<div class="highlight"><pre><span></span><code>Manager:
+  name, department
+
+HR:
+  name, department, salary
+
+Occupational health:
+  medical_notes
+</code></pre></div>
+<p>Returning the entire object and hiding fields in the UI is insufficient.</p>
+<p>The server must filter or separately authorize sensitive fields.</p>
+<hr />
+<h2 id="8-44-action-semantics">8.44 Action semantics</h2>
+<p>Authorization depends on correctly identifying the action.</p>
+<p>Actions may include:</p>
+<ul>
+<li>Create</li>
+<li>Read</li>
+<li>List</li>
+<li>Update</li>
+<li>Delete</li>
+<li>Approve</li>
+<li>Export</li>
+<li>Share</li>
+<li>Impersonate</li>
+<li>Execute</li>
+<li>Delegate</li>
+<li>Restore</li>
+<li>View metadata</li>
+<li>View secret value</li>
+</ul>
+<p><code>read</code> and <code>list</code> are not always equivalent.</p>
+<p>A user may know a resource exists without being allowed to read its contents.</p>
+<p>Similarly:</p>
+<div class="highlight"><pre><span></span><code>May update profile
+</code></pre></div>
+<p>does not necessarily imply:</p>
+<div class="highlight"><pre><span></span><code>May change role
+May change tenant
+May disable MFA
+</code></pre></div>
+<p>Sensitive sub-actions should be modeled explicitly.</p>
+<hr />
+<h2 id="8-45-authorization-and-business-logic">8.45 Authorization and business logic</h2>
+<p>Some authorization rules are inseparable from business state.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Payment may be approved only if:
+  subject is an approver
+  amount is within approval limit
+  subject did not create payment
+  payment is pending
+  tenant matches
+</code></pre></div>
+<p>This is more than a simple role check.</p>
+<p>Authorization and business invariants must be coordinated.</p>
+<p>A policy engine may decide identity-related conditions, while the application transaction enforces current business state.</p>
+<hr />
+<h2 id="8-46-denial-responses">8.46 Denial responses</h2>
+<p>Possible responses:</p>
+<h3 id="401-unauthorized"><code>401 Unauthorized</code></h3>
+<p>Authentication missing or invalid.</p>
+<h3 id="403-forbidden"><code>403 Forbidden</code></h3>
+<p>Authenticated identity lacks permission.</p>
+<h3 id="404-not-found"><code>404 Not Found</code></h3>
+<p>Resource absence or intentionally hidden existence.</p>
+<h3 id="409-conflict"><code>409 Conflict</code></h3>
+<p>Operation conflicts with current resource state.</p>
+<h3 id="429-too-many-requests"><code>429 Too Many Requests</code></h3>
+<p>Rate or quota policy denies operation temporarily.</p>
+<p>Status choice should reflect:</p>
+<ul>
+<li>Protocol semantics</li>
+<li>Information-disclosure policy</li>
+<li>Client behavior</li>
+<li>Consistency across APIs</li>
+</ul>
+<hr />
+<h2 id="8-47-authorization-error-detail">8.47 Authorization error detail</h2>
+<p>External response:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"error"</span><span class="p">:</span><span class="w"> </span><span class="s2">"forbidden"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Internal decision log:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"subject_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"download"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"resource_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report-71"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deny"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resource_department_mismatch"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"policy_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reports-v17"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Detailed internal reasons help debugging.</p>
+<p>Detailed external reasons may leak:</p>
+<ul>
+<li>Resource existence</li>
+<li>Group names</li>
+<li>Policy structure</li>
+<li>Sensitive classifications</li>
+<li>Account status</li>
+</ul>
+<hr />
+<h2 id="8-48-explainability">8.48 Explainability</h2>
+<p>Operators need to answer:</p>
+<div class="highlight"><pre><span></span><code>Why was this allowed?
+Why was this denied?
+</code></pre></div>
+<p>A decision system should be able to identify:</p>
+<ul>
+<li>Subject</li>
+<li>Resource</li>
+<li>Action</li>
+<li>Relevant attributes</li>
+<li>Applied policy</li>
+<li>Policy version</li>
+<li>Decision</li>
+<li>Reason</li>
+<li>Missing data</li>
+<li>Source of attributes</li>
+</ul>
+<p>Avoid logging sensitive values unnecessarily.</p>
+<hr />
+<h2 id="8-49-authorization-audit-log">8.49 Authorization audit log</h2>
+<p>Illustrative event:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-07-31T12:18:44Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"req_8ae1"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"subject_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"actor_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tenant-42"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report.download"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"resource_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"financial_report"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"resource_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report-2026-Q2"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allow"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"policy_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report-access"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"policy_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"17"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"authentication_methods"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"password"</span><span class="p">,</span><span class="w"> </span><span class="s2">"totp"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"same_tenant_same_department"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>For impersonation:</p>
+<div class="highlight"><pre><span></span><code>actor_id != subject_id
+</code></pre></div>
+<hr />
+<h2 id="8-50-testing-authorization">8.50 Testing authorization</h2>
+<p>Authorization tests should include more than allowed cases.</p>
+<p>A useful matrix:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Subject</th>
+<th>Resource</th>
+<th>Action</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Finance analyst</td>
+<td>Own department report</td>
+<td>Read</td>
+<td>Allow</td>
+</tr>
+<tr>
+<td>Finance analyst</td>
+<td>Other department report</td>
+<td>Read</td>
+<td>Deny</td>
+</tr>
+<tr>
+<td>Finance analyst</td>
+<td>Own department report</td>
+<td>Delete</td>
+<td>Deny</td>
+</tr>
+<tr>
+<td>Finance manager</td>
+<td>Own department report</td>
+<td>Approve</td>
+<td>Allow</td>
+</tr>
+<tr>
+<td>Suspended manager</td>
+<td>Own department report</td>
+<td>Approve</td>
+<td>Deny</td>
+</tr>
+<tr>
+<td>Tenant 42 user</td>
+<td>Tenant 43 report</td>
+<td>Read</td>
+<td>Deny</td>
+</tr>
+<tr>
+<td>Unauthenticated</td>
+<td>Any report</td>
+<td>Read</td>
+<td>Authentication required</td>
+</tr>
+</tbody>
+</table></div>
+<p>Test edge cases:</p>
+<ul>
+<li>Missing role</li>
+<li>Duplicate role</li>
+<li>Stale cache</li>
+<li>Deleted resource</li>
+<li>Null tenant</li>
+<li>Unknown action</li>
+<li>Malformed identifier</li>
+<li>Concurrent ownership change</li>
+<li>Revocation during request</li>
+<li>Nested group cycle</li>
+</ul>
+<hr />
+<h2 id="8-51-negative-authorization-testing">8.51 Negative authorization testing</h2>
+<p>A strong test strategy asks:</p>
+<div class="highlight"><pre><span></span><code>How could this request become unauthorized?
+</code></pre></div>
+<p>Examples:</p>
+<ul>
+<li>Change resource ID</li>
+<li>Change tenant ID</li>
+<li>Remove role</li>
+<li>Use expired session</li>
+<li>Reuse another user’s URL</li>
+<li>Call hidden endpoint directly</li>
+<li>Modify JSON fields not shown in UI</li>
+<li>Change HTTP method</li>
+<li>Add administrator-only field</li>
+<li>Bypass gateway</li>
+<li>Replay queued job</li>
+<li>Use stale token after role removal</li>
+</ul>
+<p>Authorization testing should deliberately cross trust boundaries.</p>
+<hr />
+<h2 id="8-52-practical-http-authorization-testing">8.52 Practical HTTP authorization testing</h2>
+<p>Assume two test accounts with separate cookie jars:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sS<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-b<span class="w"> </span>alice-cookies.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-D<span class="w"> </span>-<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://app.example.internal/reports/report-71<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>alice-response.json
+</code></pre></div>
+<p>Then test the same resource as Bob:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sS<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-b<span class="w"> </span>bob-cookies.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-D<span class="w"> </span>-<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://app.example.internal/reports/report-71<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>bob-response.json
+</code></pre></div>
+<h3 id="what-it-does_1">What it does</h3>
+<p>Sends the same object request under different authenticated sessions.</p>
+<h3 id="why-it-is-useful_1">Why it is useful</h3>
+<p>It tests object-level authorization rather than only route authentication.</p>
+<h3 id="what-to-inspect">What to inspect</h3>
+<ul>
+<li>Status code</li>
+<li>Response body</li>
+<li>Response size</li>
+<li>Timing</li>
+<li>Headers</li>
+<li>Audit log</li>
+<li>Whether the resource exists for both users</li>
+<li>Whether the server leaks metadata</li>
+</ul>
+<h3 id="safety_1">Safety</h3>
+<p>Use dedicated test accounts and non-production data.</p>
+<p>Do not attempt cross-user authorization tests on systems without explicit permission.</p>
+<hr />
+<h2 id="8-53-testing-http-methods">8.53 Testing HTTP methods</h2>
+<p>An application may protect:</p>
+<div class="highlight"><pre><span></span><code><span class="err">GET /reports/71</span>
+</code></pre></div>
+<p>but forget:</p>
+<div class="highlight"><pre><span></span><code><span class="err">DELETE /reports/71</span>
+</code></pre></div>
+<p>Test each supported method deliberately:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-i<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-X<span class="w"> </span>DELETE<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-b<span class="w"> </span>alice-cookies.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://app.example.internal/reports/report-71
+</code></pre></div>
+<h3 id="important-flag">Important flag</h3>
+<ul>
+<li><code>-X DELETE</code>: explicitly chooses the HTTP method</li>
+</ul>
+<h3 id="safety_2">Safety</h3>
+<p>This can alter or destroy data.</p>
+<p>Use a disposable test environment and test resource.</p>
+<p>For read-only observation, use application logs, mocks, or a staging system.</p>
+<hr />
+<h2 id="8-54-inspecting-unix-authorization">8.54 Inspecting Unix authorization</h2>
+<p>Display identity and group membership:</p>
+<div class="highlight"><pre><span></span><code>id
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>uid=1001(alice) gid=1001(alice) groups=1001(alice),27(sudo),2001(finance)
+</code></pre></div>
+<h3 id="what-it-does_2">What it does</h3>
+<p>Shows the current process user and group identity.</p>
+<h3 id="why-it-is-useful_2">Why it is useful</h3>
+<p>Linux file authorization often depends on:</p>
+<ul>
+<li>Effective UID</li>
+<li>Primary GID</li>
+<li>Supplementary groups</li>
+</ul>
+<h3 id="output-meaning">Output meaning</h3>
+<ul>
+<li><code>uid</code>: current user ID</li>
+<li><code>gid</code>: primary group ID</li>
+<li><code>groups</code>: supplementary groups</li>
+</ul>
+<p>Group changes may not affect already-running login sessions until group membership is refreshed.</p>
+<hr />
+<h2 id="8-55-inspecting-file-permissions">8.55 Inspecting file permissions</h2>
+<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>-l<span class="w"> </span>/srv/reports/finance/2026-q2.pdf
+</code></pre></div>
+<p>Illustrative output:</p>
+<div class="highlight"><pre><span></span><code>-rw-r----- 1 finance-app finance 482137 Jul 31 10:20 2026-q2.pdf
+</code></pre></div>
+<p>Interpretation:</p>
+<div class="highlight"><pre><span></span><code>-          regular file
+rw-        owner may read and write
+r--        group may read
+---        others have no access
+finance-app owner
+finance     group
+</code></pre></div>
+<p>This does not show all possible controls.</p>
+<p>Access may also depend on:</p>
+<ul>
+<li>ACLs</li>
+<li>SELinux</li>
+<li>AppArmor</li>
+<li>Mount options</li>
+<li>Capabilities</li>
+<li>Container mappings</li>
+<li>Network filesystem policy</li>
+</ul>
+<hr />
+<h2 id="8-56-inspecting-file-acls">8.56 Inspecting file ACLs</h2>
+<div class="highlight"><pre><span></span><code>getfacl<span class="w"> </span>/srv/reports/finance/2026-q2.pdf
+</code></pre></div>
+<h3 id="what-it-does_3">What it does</h3>
+<p>Displays extended POSIX ACL entries where supported.</p>
+<p>Illustrative output:</p>
+<div class="highlight"><pre><span></span><code># file: srv/reports/finance/2026-q2.pdf
+# owner: finance-app
+# group: finance
+user::rw-
+user:auditor:r--
+group::r--
+mask::r--
+other::---
+</code></pre></div>
+<h3 id="why-it-is-useful_3">Why it is useful</h3>
+<p>It reveals permissions not visible in basic mode bits.</p>
+<h3 id="important-concept-mask">Important concept: mask</h3>
+<p>The ACL mask can limit effective permissions of named users and groups.</p>
+<p>An entry may appear to grant access but be reduced by the mask.</p>
+<h3 id="safety_3">Safety</h3>
+<p>Reading ACLs is generally non-destructive.</p>
+<p>Changing them can expose or block sensitive files.</p>
+<hr />
+<h2 id="8-57-testing-file-access-as-another-user">8.57 Testing file access as another user</h2>
+<p>A controlled test may use:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>-u<span class="w"> </span>alice<span class="w"> </span>--<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-r<span class="w"> </span>/srv/reports/finance/2026-q2.pdf
+<span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+</code></pre></div>
+<h3 id="what-it-does_4">What it does</h3>
+<p>Runs <code>test -r</code> under user <code>alice</code>.</p>
+<h3 id="output-meaning_1">Output meaning</h3>
+<ul>
+<li>Exit status <code>0</code>: test reports readable</li>
+<li>Nonzero: test reports not readable</li>
+</ul>
+<h3 id="important-parts">Important parts</h3>
+<ul>
+<li><code>sudo -u alice</code>: execute as Alice</li>
+<li><code>--</code>: end option parsing</li>
+<li><code>test -r</code>: test read access</li>
+<li><code>echo $?</code>: print previous command’s exit status</li>
+</ul>
+<h3 id="limitations_1">Limitations</h3>
+<p>Effective access can still differ for the real application because of:</p>
+<ul>
+<li>Different groups</li>
+<li>SELinux domain</li>
+<li>Container namespace</li>
+<li>Capabilities</li>
+<li>Network filesystem mapping</li>
+<li>Application sandboxing</li>
+</ul>
+<h3 id="safety_4">Safety</h3>
+<p>Use only with administrative authorization.</p>
+<p>Do not substitute arbitrary usernames or paths on systems you do not control.</p>
+<hr />
+<h2 id="8-58-linux-permission-walkthrough">8.58 Linux permission walkthrough</h2>
+<p>Suppose:</p>
+<div class="highlight"><pre><span></span><code>Process:
+  UID = finance-app
+  groups = finance
+
+File:
+  owner = root
+  group = finance
+  mode = 0640
+</code></pre></div>
+<p>Kernel evaluation, simplified:</p>
+<ol>
+<li>Is process UID the owner?</li>
+</ol>
+<ul>
+<li>
+<p>No.
+2. Is process in file group?</p>
+</li>
+<li>
+<p>Yes.
+3. Apply group bits:</p>
+</li>
+<li>
+<p><code>r--</code>
+4. Requested operation:</p>
+</li>
+<li>
+<p>Read.
+5. Decision:</p>
+</li>
+<li>
+<p>Allow.</p>
+</li>
+</ul>
+<p>If process requests write:</p>
+<div class="highlight"><pre><span></span><code>group bits lack w
+→ deny with EACCES
+</code></pre></div>
+<p>Exact access may still be modified by ACLs or mandatory controls.</p>
+<hr />
+<h2 id="8-59-authorization-failure-troubleshooting">8.59 Authorization failure troubleshooting</h2>
+<h3 id="step-1-confirm-authentication">Step 1: Confirm authentication</h3>
+<p>Determine:</p>
+<ul>
+<li>Was a credential presented?</li>
+<li>Was it valid?</li>
+<li>Which subject was resolved?</li>
+<li>Which authentication method was used?</li>
+</ul>
+<h3 id="step-2-identify-exact-action">Step 2: Identify exact action</h3>
+<p>Do not use vague labels such as “access.”</p>
+<p>Determine:</p>
+<div class="highlight"><pre><span></span><code>list
+read
+download
+edit
+approve
+delete
+share
+</code></pre></div>
+<h3 id="step-3-identify-exact-resource">Step 3: Identify exact resource</h3>
+<p>Capture:</p>
+<ul>
+<li>Resource type</li>
+<li>Resource ID</li>
+<li>Tenant</li>
+<li>Owner</li>
+<li>Classification</li>
+<li>Current state</li>
+</ul>
+<h3 id="step-4-inspect-policy-inputs">Step 4: Inspect policy inputs</h3>
+<p>Check:</p>
+<ul>
+<li>Roles</li>
+<li>Groups</li>
+<li>Attributes</li>
+<li>Relationships</li>
+<li>Device state</li>
+<li>Time</li>
+<li>Token scope</li>
+<li>Authentication strength</li>
+</ul>
+<h3 id="step-5-inspect-decision">Step 5: Inspect decision</h3>
+<p>Check:</p>
+<ul>
+<li>Allow or deny</li>
+<li>Applied policy</li>
+<li>Policy version</li>
+<li>Missing attributes</li>
+<li>Cache result</li>
+<li>Reason</li>
+</ul>
+<h3 id="step-6-inspect-enforcement">Step 6: Inspect enforcement</h3>
+<p>Confirm the denied path did not continue.</p>
+<p>For an allowed decision, verify downstream systems also permitted the operation.</p>
+<hr />
+<h2 id="8-60-common-authorization-failures">8.60 Common authorization failures</h2>
+<h3 id="missing-object-check">Missing object check</h3>
+<p>Route requires login but any object ID is accepted.</p>
+<h3 id="client-controlled-role">Client-controlled role</h3>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>is trusted from request input.</p>
+<h3 id="tenant-identifier-trust">Tenant identifier trust</h3>
+<p>Client chooses another tenant without membership validation.</p>
+<h3 id="hidden-ui-mistaken-for-enforcement">Hidden UI mistaken for enforcement</h3>
+<p>Button is hidden, but endpoint remains callable.</p>
+<h3 id="stale-token-claims">Stale token claims</h3>
+<p>Removed role remains in long-lived token.</p>
+<h3 id="cache-key-omission">Cache-key omission</h3>
+<p>Decision cached by subject but not resource or action.</p>
+<h3 id="inconsistent-service-checks">Inconsistent service checks</h3>
+<p>Gateway enforces policy, but backend is directly reachable.</p>
+<h3 id="batch-endpoint-bypass">Batch endpoint bypass</h3>
+<p>Single-object endpoint checks each object, batch endpoint does not.</p>
+<h3 id="export-path-bypass">Export path bypass</h3>
+<p>UI view filters sensitive fields, CSV export returns all fields.</p>
+<h3 id="background-worker-bypass">Background-worker bypass</h3>
+<p>API checks user permissions, queued worker trusts arbitrary job data.</p>
+<hr />
+<h2 id="8-61-authorization-performance">8.61 Authorization performance</h2>
+<p>Authorization latency may include:</p>
+<div class="highlight"><pre><span></span><code>Identity parsing
++ group lookup
++ resource lookup
++ relationship traversal
++ policy evaluation
++ cache access
++ audit write
+</code></pre></div>
+<p>Performance strategies include:</p>
+<ul>
+<li>Local policy evaluation</li>
+<li>Cached attributes</li>
+<li>Precomputed group expansion</li>
+<li>Indexed relationship tuples</li>
+<li>Authorization-aware database queries</li>
+<li>Batch policy checks</li>
+<li>Short-lived decision caches</li>
+<li>Asynchronous audit transport</li>
+</ul>
+<p>Each optimization affects freshness and revocation.</p>
+<hr />
+<h2 id="8-62-batch-authorization">8.62 Batch authorization</h2>
+<p>Listing 100 resources should not always make 100 network policy calls.</p>
+<p>Possible batch request:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"subject"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report.read"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"report-1"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"report-2"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"report-3"</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Response:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"report-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allow"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"report-2"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deny"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"report-3"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allow"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Batching reduces overhead but must preserve:</p>
+<ul>
+<li>Individual resource attributes</li>
+<li>Tenant boundaries</li>
+<li>Decision reasons</li>
+<li>Correct partial failure handling</li>
+</ul>
+<hr />
+<h2 id="8-63-policy-versioning">8.63 Policy versioning</h2>
+<p>Policies change over time.</p>
+<p>A decision log should record:</p>
+<div class="highlight"><pre><span></span><code>policy_id = report-access
+policy_version = 17
+</code></pre></div>
+<p>Without versioning, an operator may be unable to reproduce why a request was allowed yesterday but denied today.</p>
+<p>Policy deployment should support:</p>
+<ul>
+<li>Review</li>
+<li>Tests</li>
+<li>Staging</li>
+<li>Rollback</li>
+<li>Change history</li>
+<li>Impact analysis</li>
+<li>Auditability</li>
+</ul>
+<hr />
+<h2 id="8-64-policy-shadow-evaluation">8.64 Policy shadow evaluation</h2>
+<p>A new policy may run in observation mode.</p>
+<div class="highlight"><pre><span></span><code>Current policy decision:
+  allow
+
+Candidate policy decision:
+  deny
+</code></pre></div>
+<p>The system enforces the current policy but records differences.</p>
+<p>This helps detect:</p>
+<ul>
+<li>Unexpected access loss</li>
+<li>New privilege expansion</li>
+<li>Missing attributes</li>
+<li>Performance regressions</li>
+<li>Tenant-specific anomalies</li>
+</ul>
+<p>Shadow evaluation must not expose sensitive policy data to clients.</p>
+<hr />
+<h2 id="8-65-authorization-model-comparison">8.65 Authorization model comparison</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Main organizing idea</th>
+<th>Strong fit</th>
+<th>Common weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DAC</td>
+<td>Owner controls access</td>
+<td>Files and user-managed sharing</td>
+<td>Oversharing and permission drift</td>
+</tr>
+<tr>
+<td>MAC</td>
+<td>Central labels and mandatory rules</td>
+<td>High-assurance isolation</td>
+<td>Complexity and rigidity</td>
+</tr>
+<tr>
+<td>RBAC</td>
+<td>Roles contain permissions</td>
+<td>Job-function access</td>
+<td>Role explosion</td>
+</tr>
+<tr>
+<td>ABAC</td>
+<td>Attributes drive rules</td>
+<td>Context-rich decisions</td>
+<td>Attribute trust and complexity</td>
+</tr>
+<tr>
+<td>ReBAC</td>
+<td>Relationships drive access</td>
+<td>Sharing and graph-based products</td>
+<td>Traversal and listing cost</td>
+</tr>
+<tr>
+<td>ACL</td>
+<td>Resource lists allowed principals</td>
+<td>Per-object sharing</td>
+<td>Hard user-centric queries</td>
+</tr>
+<tr>
+<td>Capabilities</td>
+<td>Possession grants authority</td>
+<td>Delegation and temporary access</td>
+<td>Leakage and revocation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Real systems commonly combine several models.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>RBAC:
+  user is financial_analyst
+
+ABAC:
+  user's department matches report department
+
+ReBAC:
+  user is member of project owning the report
+
+Capability:
+  temporary signed download link
+
+MAC:
+  process label may access storage label
+</code></pre></div>
+<hr />
+<h2 id="8-66-choosing-an-authorization-model">8.66 Choosing an authorization model</h2>
+<p>Ask:</p>
+<ol>
+<li>Are permissions primarily based on job function?</li>
+<li>Are resources owned or shared individually?</li>
+<li>Are tenant and resource attributes central?</li>
+<li>Are relationships deeply nested?</li>
+<li>Is temporary delegation important?</li>
+<li>Must access be centrally mandatory?</li>
+<li>How quickly must revocation propagate?</li>
+<li>Must users understand and manage sharing?</li>
+<li>Are list queries as important as point checks?</li>
+<li>Where will enforcement occur?</li>
+<li>What is the expected policy scale?</li>
+<li>How will decisions be explained and audited?</li>
+</ol>
+<p>Choose the simplest model that accurately represents the real access relationships.</p>
+<p>Do not force complex business relationships into a single role name.</p>
+<hr />
+<h2 id="questions-authorization-models">Questions: Authorization Models</h2>
+<ol>
+<li>Why does protecting an API route not guarantee object-level authorization?</li>
+<li>How can an authorization-aware SQL query reduce both TOCTOU risk and accidental data exposure?</li>
+<li>What problem does RBAC solve, and what conditions commonly cause role explosion?</li>
+<li>Why is ABAC only as trustworthy as the sources of its attributes?</li>
+<li>How does ReBAC naturally represent shared folders better than flat roles?</li>
+<li>In what sense is a signed download URL a capability?</li>
+<li>Why can a valid capability provide access without proving the current user’s identity?</li>
+<li>What must a database connection pool do when tenant context is stored in connection-local state?</li>
+<li>How can authorization post-filtering break pagination semantics?</li>
+<li>Why should <code>report:list</code> and <code>report:read</code> sometimes be separate permissions?</li>
+<li>How would you enforce “a payment creator cannot approve the same payment”?</li>
+<li>What decision should a policy engine return when a required attribute is missing?</li>
+<li>Why can caching authorization only by subject ID expose unrelated resources?</li>
+<li>How should a system authorize a queued operation when the user’s permissions may change before execution?</li>
+<li>Which layers could enforce tenant isolation, and what failure does each layer contain?</li>
+<li>How can explicit deny interact unexpectedly with role inheritance?</li>
+<li>Why must the actor and effective subject remain distinct during support impersonation?</li>
+<li>What information is needed to reproduce an authorization decision after a policy update?</li>
+<li>Why might a gateway-level authorization check be bypassed even though every normal client uses the gateway?</li>
+<li>How would you test for authorization failures in batch, export, background-job, and alternate HTTP-method paths?</li>
+<li>What is the difference between a resource ACL and a role assignment?</li>
+<li>Why can nested group membership make both authorization latency and revocation difficult?</li>
+<li>When is a mandatory access-control layer useful even if the application already has RBAC?</li>
+<li>How can a policy be logically correct while enforcement remains insecure?</li>
+<li>Why should tenant identity never be trusted solely because it appears in a client-supplied header?</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch04-07-sessions-cookies-and-tokens.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Sessions, Cookies, and Tokens</span>
+  <span class="pager-sub">Chapter IV: Authentication &amp; Authorization</span>
+</a>
+          <a class="pager-card next" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">OAuth 2.0, OpenID Connect, and SAML</span>
+  <span class="pager-sub">Chapter IV: Authentication &amp; Authorization</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch04-07-sessions-cookies-and-tokens.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch04-09-oauth-2-0-openid-connect-and-saml.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+  <script type="module">
+    try {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          darkMode: true,
+          background: '#0d0d0d',
+          primaryColor: '#1a1a1a',
+          primaryTextColor: '#f4f4f4',
+          primaryBorderColor: '#454545',
+          lineColor: '#a1a1aa',
+          secondaryColor: '#161616',
+          tertiaryColor: '#121212',
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '14px'
+        }
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+      if (window.ekbEnhanceDiagrams) window.ekbEnhanceDiagrams();
+    } catch (_) {}
+  </script>
+</body>
+</html>

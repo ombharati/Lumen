@@ -1,0 +1,2699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Log-Structured Storage | Chapter V: Database Internals">
+  <title>Log-Structured Storage | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch05-07-log-structured-storage.html" data-article-title="Log-Structured Storage" data-chapter-numeral="Chapter V" data-chapter-title="Database Internals">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter V</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch05-07-log-structured-storage.html" aria-current="page">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-5">Chapter V: Database Internals</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="chapter-7-log-structured-storage">Chapter 7: Log-Structured Storage</h1>
+<h2 id="1-mutable-vs-immutable-storage">1. Mutable vs Immutable Storage</h2>
+<h3 id="core-idea">Core idea</h3>
+<p>A mutable structure updates existing disk locations.</p>
+<p>An immutable structure never changes an existing file. Newer records are written elsewhere and reconciled with older records during reads or maintenance.</p>
+<div class="highlight"><pre><span></span><code>Mutable:
+find old record → overwrite/update page
+
+Immutable:
+append new version → retain old version → reconcile later
+</code></pre></div>
+<p>LSM Trees are the standard example of immutable, append-oriented storage. B-Trees are the standard example of mutable, in-place storage. </p>
+<h3 id="mental-model-accounting-ledger">Mental model: accounting ledger</h3>
+<p>Corrections are added as new entries instead of erasing earlier entries.</p>
+<p>To determine the current state:</p>
+<div class="highlight"><pre><span></span><code>collect relevant entries
+    ↓
+order by recency
+    ↓
+apply updates and deletions
+    ↓
+return latest state
+</code></pre></div>
+<h3 id="trade-off">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mutable storage</th>
+<th>Immutable storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Faster direct reads</td>
+<td>Faster sequential writes</td>
+</tr>
+<tr>
+<td>One main current record</td>
+<td>Several versions may coexist</td>
+</tr>
+<tr>
+<td>Requires locating record before write</td>
+<td>Write can be appended immediately</td>
+</tr>
+<tr>
+<td>Page fragmentation possible</td>
+<td>Immutable files remain densely packed</td>
+</tr>
+<tr>
+<td>In-place concurrency is complex</td>
+<td>Reads and file creation interfere less</td>
+</tr>
+<tr>
+<td>Maintenance reclaims page holes</td>
+<td>Maintenance merges files and versions</td>
+</tr>
+</tbody>
+</table></div>
+<p>In-place structures optimise lookup by storing the current record at a known location, but updates require locating and rewriting that location. Append-only storage avoids the lookup on the write path but pushes reconciliation work to reads and compaction. </p>
+<h3 id="common-mistakes">Common mistakes</h3>
+<ul>
+<li>Assuming immutable storage contains only one record per key.</li>
+<li>Treating append-only as maintenance-free.</li>
+<li>Comparing only foreground write speed while ignoring compaction.</li>
+<li>Assuming immutable files mean the entire database is immutable.</li>
+<li>Treating an old physical record as logically visible.</li>
+</ul>
+<h3 id="quick-example">Quick example</h3>
+<div class="highlight"><pre><span></span><code>File A: customer42 → address X
+File B: customer42 → address Y
+</code></pre></div>
+<p>The current value is <code>Y</code> if File B contains the newer record.</p>
+<h3 id="recall-questions">Recall questions</h3>
+<ol>
+<li>Why does immutable storage improve the foreground write path?</li>
+<li>Which work moves from writes to reads?</li>
+<li>Why are immutable files generally more densely packed?</li>
+<li>How do mutable and immutable systems reclaim obsolete space differently?</li>
+</ol>
+<hr />
+<h2 id="2-lsm-tree-mental-model">2. LSM Tree Mental Model</h2>
+<h3 id="core-idea_1">Core idea</h3>
+<p>An LSM Tree buffers writes in memory and periodically converts them into immutable, sorted disk files.</p>
+<div class="highlight"><pre><span></span><code>Client write
+    ↓
+Write-ahead log
+    ↓
+Mutable in-memory table
+    ↓ flush
+Immutable sorted file
+    ↓ compaction
+Larger immutable sorted file
+</code></pre></div>
+<p>LSM files usually contain their own indexes. Those internal indexes may themselves use B-Trees or other lookup structures. </p>
+<h3 id="why-merge">Why “merge”?</h3>
+<p>New files do not replace old files immediately.</p>
+<p>Several sorted sources are merged to:</p>
+<ul>
+<li>Resolve duplicate keys</li>
+<li>Apply updates</li>
+<li>Apply tombstones</li>
+<li>Remove shadowed records</li>
+<li>Reduce the number of files</li>
+<li>Produce larger sorted files</li>
+</ul>
+<h3 id="key-relationship">Key relationship</h3>
+<div class="highlight"><pre><span></span><code>Buffering
+    → groups many writes
+
+Sorting
+    → permits sequential flush and merge
+
+Immutability
+    → avoids in-place modification
+
+Compaction
+    → controls duplicate and file growth
+</code></pre></div>
+<h3 id="why-it-matters">Why it matters</h3>
+<p>Immutable files allow:</p>
+<ul>
+<li>Sequential writes</li>
+<li>High storage density</li>
+<li>No reserved update space</li>
+<li>Simpler file-level concurrency</li>
+<li>Reduced random write I/O</li>
+</ul>
+<p>They are especially useful when ingest volume is high relative to read volume. </p>
+<h3 id="important-exception">Important exception</h3>
+<p>LSM Trees do not eliminate random reads. Lookups may still access:</p>
+<ul>
+<li>The memtable</li>
+<li>A flushing memtable</li>
+<li>Several immutable files</li>
+<li>Index blocks</li>
+<li>Data blocks</li>
+</ul>
+<h3 id="common-mistakes_1">Common mistakes</h3>
+<ul>
+<li>Thinking an LSM Tree is one physical tree.</li>
+<li>Assuming every LSM file has the same internal format.</li>
+<li>Ignoring the WAL because the memtable is in memory.</li>
+<li>Assuming a write is fully persisted once it reaches the memtable.</li>
+<li>Treating compaction as an optional optimisation.</li>
+</ul>
+<h3 id="recall-questions_1">Recall questions</h3>
+<ol>
+<li>Which LSM property makes disk writes sequential?</li>
+<li>Why can a B-Tree still appear inside an LSM implementation?</li>
+<li>What would happen if immutable files were never merged?</li>
+<li>Why are LSM writes fast even when the previous key value exists on disk?</li>
+</ol>
+<hr />
+<h2 id="3-core-lsm-components">3. Core LSM Components</h2>
+<h3 id="memtable">Memtable</h3>
+<p>A <strong>memtable</strong> is the mutable, memory-resident component.</p>
+<p>It:</p>
+<ul>
+<li>Accepts writes</li>
+<li>Participates in reads</li>
+<li>Maintains sorted key order</li>
+<li>Flushes when it reaches a threshold</li>
+</ul>
+<h3 id="write-ahead-log">Write-ahead log</h3>
+<p>The WAL protects memtable changes against crashes.</p>
+<p>Correct write path:</p>
+<div class="highlight"><pre><span></span><code>append operation to WAL
+    ↓
+make WAL durable as required
+    ↓
+apply operation to memtable
+    ↓
+acknowledge write
+</code></pre></div>
+<h3 id="disk-resident-table">Disk-resident table</h3>
+<p>A flushed table is:</p>
+<ul>
+<li>Sorted</li>
+<li>Immutable</li>
+<li>Used for reads</li>
+<li>Created through sequential output</li>
+<li>Eventually merged by compaction</li>
+</ul>
+<h3 id="mental-model">Mental model</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WAL</td>
+<td>Durable history</td>
+</tr>
+<tr>
+<td>Current memtable</td>
+<td>Mutable working set</td>
+</tr>
+<tr>
+<td>Flushing memtable</td>
+<td>Frozen snapshot being persisted</td>
+</tr>
+<tr>
+<td>Immutable table</td>
+<td>Durable sorted state</td>
+</tr>
+<tr>
+<td>Compaction</td>
+<td>Reconciliation and cleanup</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="why-the-memtable-is-sorted">Why the memtable is sorted</h3>
+<p>Sorted memory contents allow flush to write records sequentially in final key order.</p>
+<p>Without in-memory ordering, the engine would need to:</p>
+<ul>
+<li>Sort before flush</li>
+<li>Write unordered files</li>
+<li>Build additional structures later</li>
+</ul>
+<h3 id="common-mistakes_2">Common mistakes</h3>
+<ul>
+<li>Removing a record from the WAL before its table is durable.</li>
+<li>Modifying a memtable after it has entered the flushing state.</li>
+<li>Returning results from disk without checking memory components.</li>
+<li>Assuming memtable writes have no durability cost.</li>
+<li>Choosing a memtable threshold without considering flush bandwidth.</li>
+</ul>
+<h3 id="recall-questions_2">Recall questions</h3>
+<ol>
+<li>Why does an LSM Tree need both a WAL and a memtable?</li>
+<li>What makes a memtable eligible for sequential flushing?</li>
+<li>When can the WAL records for one memtable be removed?</li>
+<li>Which components must a lookup inspect before a flush completes?</li>
+</ol>
+<hr />
+<h2 id="4-two-component-lsm-tree">4. Two-Component LSM Tree</h2>
+<h3 id="core-idea_2">Core idea</h3>
+<p>A two-component LSM Tree contains:</p>
+<ol>
+<li>One mutable memory component</li>
+<li>One immutable disk-resident tree</li>
+</ol>
+<p>The disk component may be a fully occupied, read-only B-Tree. </p>
+<h3 id="flush-process">Flush process</h3>
+<div class="highlight"><pre><span></span><code>Select memory subtree
+    +
+Find matching disk subtree
+    ↓
+Merge both sorted streams
+    ↓
+Write replacement disk subtree
+    ↓
+Atomically publish replacement
+</code></pre></div>
+<h3 id="merge-mechanics">Merge mechanics</h3>
+<p>Because both sources are sorted:</p>
+<ol>
+<li>Hold one iterator position in each source.</li>
+<li>Compare current keys.</li>
+<li>Emit the smaller key.</li>
+<li>Resolve equal keys.</li>
+<li>Advance corresponding iterator.</li>
+</ol>
+<h3 id="required-invariants">Required invariants</h3>
+<p>During a flush:</p>
+<ol>
+<li>New writes must go to a new memory component.</li>
+<li>The old memory subtree must remain readable.</li>
+<li>The old disk subtree must remain readable.</li>
+<li>The replacement must not become visible while incomplete.</li>
+<li>Publication and retirement must behave atomically.</li>
+</ol>
+<h3 id="trade-off_1">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Benefit</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read path has one main disk structure</td>
+<td>Every flush may rewrite an existing disk region</td>
+</tr>
+<tr>
+<td>Few disk components</td>
+<td>Frequent merge work</td>
+</tr>
+<tr>
+<td>Dense read-only disk pages</td>
+<td>Higher write amplification</td>
+</tr>
+<tr>
+<td>Simple component model</td>
+<td>Complex atomic subtree replacement</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_3">Common mistakes</h3>
+<ul>
+<li>Sending new writes into the memtable currently being flushed.</li>
+<li>Removing the old disk subtree before publishing the replacement.</li>
+<li>Making partially written merged output readable.</li>
+<li>Forgetting that readers may still use the old components.</li>
+<li>Assuming full node occupancy leaves room for later in-place updates.</li>
+</ul>
+<h3 id="recall-questions_3">Recall questions</h3>
+<ol>
+<li>Why must a new memtable be installed when flushing starts?</li>
+<li>Which components remain visible while the merge runs?</li>
+<li>Why does this design have potentially high write amplification?</li>
+<li>How is the merge similar to copy-on-write?</li>
+</ol>
+<hr />
+<h2 id="5-multicomponent-lsm-tree">5. Multicomponent LSM Tree</h2>
+<h3 id="core-idea_3">Core idea</h3>
+<p>A multicomponent LSM Tree flushes each memtable into a new immutable file instead of immediately merging it with one disk tree.</p>
+<div class="highlight"><pre><span></span><code>Memtable 1 → Table A
+Memtable 2 → Table B
+Memtable 3 → Table C
+</code></pre></div>
+<p>This makes flushing simple and sequential, but increases the number of components that reads may need to inspect.</p>
+<h3 id="compaction">Compaction</h3>
+<p>Compaction periodically:</p>
+<ol>
+<li>Selects several immutable tables.</li>
+<li>Reads them sequentially.</li>
+<li>Merge-sorts their records.</li>
+<li>Reconciles duplicate keys.</li>
+<li>Writes one or more replacement tables.</li>
+<li>Atomically replaces the old tables.</li>
+</ol>
+<h3 id="mental-model_1">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Flush:
+small and frequent immutable file creation
+
+Compaction:
+larger and less frequent immutable file replacement
+</code></pre></div>
+<h3 id="key-trade-off">Key trade-off</h3>
+<div class="highlight"><pre><span></span><code>Less work per flush
+    → more files
+    → more potential read work
+    → compaction required
+</code></pre></div>
+<h3 id="common-mistakes_4">Common mistakes</h3>
+<ul>
+<li>Treating each flush file as independent permanent storage.</li>
+<li>Running compaction without enough temporary disk capacity.</li>
+<li>Publishing compacted files before they are complete.</li>
+<li>Deleting source tables while active readers still reference them.</li>
+<li>Assuming compaction must always produce exactly one output file.</li>
+</ul>
+<h3 id="recall-questions_4">Recall questions</h3>
+<ol>
+<li>Why does multicomponent flushing cost less than immediate subtree merging?</li>
+<li>What problem results from repeated flushes?</li>
+<li>Which operations must be atomic at compaction completion?</li>
+<li>Why might compaction split one input table into several outputs?</li>
+</ol>
+<hr />
+<h2 id="6-memtable-state-transitions">6. Memtable State Transitions</h2>
+<h3 id="core-idea_4">Core idea</h3>
+<p>A memtable must be frozen before it can be flushed.</p>
+<div class="highlight"><pre><span></span><code>Current memtable
+    ↓ threshold reached
+Atomic switch
+    ├── new current memtable
+    └── old flushing memtable
+</code></pre></div>
+<h3 id="component-states">Component states</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th style="text-align: right;">Writes</th>
+<th style="text-align: right;">Reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current memtable</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Yes</td>
+</tr>
+<tr>
+<td>Flushing memtable</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">Yes</td>
+</tr>
+<tr>
+<td>Incomplete flush target</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">No</td>
+</tr>
+<tr>
+<td>Completed immutable table</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">Yes</td>
+</tr>
+<tr>
+<td>Compaction input</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">Yes</td>
+</tr>
+<tr>
+<td>Incomplete compaction output</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">No</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="flush-publication-sequence">Flush publication sequence</h3>
+<div class="highlight"><pre><span></span><code>Freeze old memtable
+    ↓
+Install new current memtable
+    ↓
+Write old memtable sequentially
+    ↓
+Finish and validate table
+    ↓
+Publish table
+    ↓
+Retire flushing memtable
+    ↓
+Trim corresponding WAL
+</code></pre></div>
+<p>The current and flushing memtables both participate in reads until flush publication completes. </p>
+<h3 id="why-incomplete-output-is-hidden">Why incomplete output is hidden</h3>
+<p>An incomplete file may:</p>
+<ul>
+<li>Lack its final index</li>
+<li>Lack checksums</li>
+<li>Contain only a prefix of keys</li>
+<li>Have incomplete metadata</li>
+<li>Fail to include all memtable updates</li>
+</ul>
+<h3 id="common-mistakes_5">Common mistakes</h3>
+<ul>
+<li>Exposing the flush target before finalisation.</li>
+<li>Discarding the flushing memtable when file writing begins.</li>
+<li>Trimming the WAL before the completed table is durable.</li>
+<li>Allowing post-freeze writes into the old memtable.</li>
+<li>Failing to include both memtables in reads.</li>
+</ul>
+<h3 id="recall-questions_5">Recall questions</h3>
+<ol>
+<li>Why must memtable switching be atomic?</li>
+<li>Why is the flush target excluded from reads?</li>
+<li>Which event permits WAL trimming?</li>
+<li>Which memory structures are read while flushing is in progress?</li>
+</ol>
+<hr />
+<h1 id="updates-and-deletes">Updates and Deletes</h1>
+<h2 id="7-updates-as-new-records">7. Updates as New Records</h2>
+<h3 id="core-idea_5">Core idea</h3>
+<p>LSM Trees do not distinguish structurally between insert and update.</p>
+<p>Both create a newer record for the key:</p>
+<div class="highlight"><pre><span></span><code>Older table: K → V1
+Memtable:    K → V2
+</code></pre></div>
+<p>During reconciliation, <code>V2</code> shadows <code>V1</code>.</p>
+<p>This behaviour is commonly described as an <strong>upsert</strong>. </p>
+<h3 id="why-it-matters_1">Why it matters</h3>
+<p>The write path does not need to determine whether:</p>
+<ul>
+<li>The key already exists</li>
+<li>The record is in memory</li>
+<li>The record is in one of several files</li>
+<li>The key has several historical versions</li>
+</ul>
+<h3 id="trade-off_2">Trade-off</h3>
+<div class="highlight"><pre><span></span><code>No read-before-write
+    → faster writes
+
+But:
+    → duplicate versions
+    → read reconciliation
+    → compaction work
+</code></pre></div>
+<h3 id="common-mistakes_6">Common mistakes</h3>
+<ul>
+<li>Performing a disk lookup before every update.</li>
+<li>Returning the first value found without considering recency.</li>
+<li>Assuming duplicate keys indicate corruption.</li>
+<li>Treating file creation order as sufficient when record timestamps differ.</li>
+</ul>
+<h3 id="recall-questions_6">Recall questions</h3>
+<ol>
+<li>Why are inserts and updates structurally identical in an LSM Tree?</li>
+<li>Which cost is avoided by not checking for an old value?</li>
+<li>Where is the duplicate-version cost eventually paid?</li>
+</ol>
+<hr />
+<h2 id="8-point-tombstones">8. Point Tombstones</h2>
+<h3 id="core-idea_6">Core idea</h3>
+<p>Deleting only the newest in-memory value can reveal an older disk value.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Disk:      K → V1
+Memtable:  K → V2
+</code></pre></div>
+<p>Removing <code>V2</code> from memory would expose <code>V1</code> again.</p>
+<p>Therefore deletion is recorded as a tombstone:</p>
+<div class="highlight"><pre><span></span><code>Disk:      K → V1
+Memtable:  K → TOMBSTONE
+</code></pre></div>
+<p>The tombstone shadows every older version of <code>K</code>.  </p>
+<h3 id="mental-model_2">Mental model</h3>
+<p>A tombstone means:</p>
+<blockquote>
+<p>Ignore older values for this key.</p>
+</blockquote>
+<p>It does not initially mean:</p>
+<blockquote>
+<p>No bytes for this key remain anywhere.</p>
+</blockquote>
+<h3 id="tombstone-lifecycle">Tombstone lifecycle</h3>
+<div class="highlight"><pre><span></span><code>Insert tombstone
+    ↓
+Flush tombstone
+    ↓
+Propagate through compaction
+    ↓
+Remove older versions
+    ↓
+Drop tombstone when no shadowed value can remain
+</code></pre></div>
+<h3 id="common-mistakes_7">Common mistakes</h3>
+<ul>
+<li>Physically removing only the newest record.</li>
+<li>Returning an older value after encountering a newer tombstone.</li>
+<li>Dropping tombstones during the first compaction.</li>
+<li>Counting tombstones as ordinary user values.</li>
+<li>Ignoring transaction or replication visibility before reclamation.</li>
+</ul>
+<h3 id="recall-questions_7">Recall questions</h3>
+<ol>
+<li>Why can physical removal from the memtable resurrect a deleted value?</li>
+<li>What does a tombstone logically shadow?</li>
+<li>When is a tombstone no longer needed?</li>
+<li>Why do deletes initially increase storage usage?</li>
+</ol>
+<hr />
+<h2 id="9-range-tombstones">9. Range Tombstones</h2>
+<h3 id="core-idea_7">Core idea</h3>
+<p>A range tombstone deletes every key matching an ordered predicate.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>delete keys in [K2, K4)
+</code></pre></div>
+<p>Possible representation:</p>
+<div class="highlight"><pre><span></span><code>K2 → start tombstone, inclusive
+K4 → end tombstone, exclusive
+</code></pre></div>
+<p>Records <code>K2</code> and <code>K3</code> are hidden; <code>K4</code> remains visible. </p>
+<h3 id="why-it-matters_2">Why it matters</h3>
+<p>Deleting one million consecutive keys individually would require one million point tombstones.</p>
+<p>A range marker can represent the deletion more compactly.</p>
+<h3 id="complexity">Complexity</h3>
+<p>The reconciliation engine must account for:</p>
+<ul>
+<li>Overlapping ranges</li>
+<li>Inclusive and exclusive boundaries</li>
+<li>Different timestamps</li>
+<li>Range markers split across files</li>
+<li>Point updates inside deleted ranges</li>
+<li>Table boundaries</li>
+</ul>
+<h3 id="rule">Rule</h3>
+<p>A newer point update inside an older deleted range may become visible, depending on timestamp ordering.</p>
+<div class="highlight"><pre><span></span><code>Range delete at time 10: [A, Z)
+Insert M at time 20
+    → M may be visible
+</code></pre></div>
+<h3 id="common-mistakes_8">Common mistakes</h3>
+<ul>
+<li>Treating range markers as ordinary point keys.</li>
+<li>Losing a range tombstone when output files are partitioned.</li>
+<li>Applying a newer range deletion to an even newer point update.</li>
+<li>Using inconsistent endpoint rules.</li>
+<li>Dropping one boundary without preserving the range’s meaning.</li>
+</ul>
+<h3 id="recall-questions_8">Recall questions</h3>
+<ol>
+<li>Why are range tombstones useful?</li>
+<li>How do inclusive and exclusive endpoints affect visibility?</li>
+<li>What happens to range metadata when compaction splits output files?</li>
+<li>Which wins: an older range tombstone or a newer point update?</li>
+</ol>
+<hr />
+<h1 id="lookups-and-reconciliation">Lookups and Reconciliation</h1>
+<h2 id="10-lsm-lookup-model">10. LSM Lookup Model</h2>
+<h3 id="core-idea_8">Core idea</h3>
+<p>A lookup may have to inspect several ordered sources:</p>
+<ul>
+<li>Current memtable</li>
+<li>Flushing memtable</li>
+<li>Level-0 tables</li>
+<li>Tables in later levels</li>
+<li>Compaction inputs still visible to readers</li>
+</ul>
+<p>The engine must combine and reconcile matching records before returning a result. </p>
+<h3 id="recency-rule">Recency rule</h3>
+<p>The latest visible record generally determines the result:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Latest record</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>Return value</td>
+</tr>
+<tr>
+<td>Tombstone</td>
+<td>Return not found</td>
+</tr>
+<tr>
+<td>Update</td>
+<td>Return updated value</td>
+</tr>
+<tr>
+<td>Expired value</td>
+<td>Treat according to expiration rules</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="point-lookup-strategies">Point lookup strategies</h3>
+<p>Possible approaches:</p>
+<ol>
+<li>Search components newest to oldest and stop when the result is final.</li>
+<li>Collect matching versions and reconcile them.</li>
+<li>Use indexes and filters to skip impossible components.</li>
+</ol>
+<h3 id="range-lookup">Range lookup</h3>
+<p>A range query must merge ordered iterators from every relevant source.</p>
+<p>It cannot simply concatenate files because their key ranges and versions may overlap.</p>
+<h3 id="common-mistakes_9">Common mistakes</h3>
+<ul>
+<li>Searching only immutable tables.</li>
+<li>Returning the first physical match without knowing component recency.</li>
+<li>Ignoring tombstones during range scans.</li>
+<li>Treating a Bloom-filter positive result as proof of presence.</li>
+<li>Reading compacted output before publication.</li>
+</ul>
+<h3 id="recall-questions_9">Recall questions</h3>
+<ol>
+<li>Why might a point lookup inspect several components?</li>
+<li>When can a newest-to-oldest lookup stop early?</li>
+<li>Why must range scans use merge iteration?</li>
+<li>Which structures help skip irrelevant files?</li>
+</ol>
+<hr />
+<h2 id="11-multiway-merge-iteration">11. Multiway Merge Iteration</h2>
+<h3 id="core-idea_9">Core idea</h3>
+<p>Sorted iterators can be combined using a priority queue or min-heap.</p>
+<p>The queue holds the current head record from each source. </p>
+<h3 id="algorithm">Algorithm</h3>
+<ol>
+<li>Open an iterator for every source.</li>
+<li>Insert each iterator’s first record into the heap.</li>
+<li>Remove the smallest key.</li>
+<li>Add the next record from that record’s source.</li>
+<li>Reconcile all records with the same key.</li>
+<li>Continue until the query ends or all sources are exhausted.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Iterator A head ─┐
+Iterator B head ─┼→ min-heap → smallest next key
+Iterator C head ─┘
+</code></pre></div>
+<h3 id="heap-invariant">Heap invariant</h3>
+<p>The heap contains the smallest unconsumed record from each active iterator.</p>
+<p>Therefore, its minimum is the smallest remaining record across all sources.</p>
+<h3 id="complexity_1">Complexity</h3>
+<p>For <code>S</code> sources and <code>R</code> output/consumed records:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Approximate cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heap memory</td>
+<td><code>O(S)</code></td>
+</tr>
+<tr>
+<td>Each queue update</td>
+<td><code>O(log S)</code></td>
+</tr>
+<tr>
+<td>Total merge work</td>
+<td><code>O(R log S)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The text describes <code>O(N)</code> memory for the number of iterators and logarithmic maintenance of ordered iterator heads. </p>
+<h3 id="common-mistakes_10">Common mistakes</h3>
+<ul>
+<li>Loading every source completely into memory.</li>
+<li>Forgetting to refill the source whose head was removed.</li>
+<li>Emitting duplicate same-key records independently.</li>
+<li>Comparing values rather than keys in the merge heap.</li>
+<li>Losing source-recency metadata during heap insertion.</li>
+</ul>
+<h3 id="quick-example_1">Quick example</h3>
+<div class="highlight"><pre><span></span><code>A: K2, K4
+B: K1, K2, K3
+</code></pre></div>
+<p>Output key order:</p>
+<div class="highlight"><pre><span></span><code>K1, K2, K3, K4
+</code></pre></div>
+<p>The two <code>K2</code> entries must be reconciled before output. </p>
+<h3 id="recall-questions_10">Recall questions</h3>
+<ol>
+<li>Why does the heap contain only one item per iterator initially?</li>
+<li>How do sorted inputs guarantee globally sorted output?</li>
+<li>What happens when one iterator is exhausted?</li>
+<li>Why must same-key records be grouped before emission?</li>
+</ol>
+<hr />
+<h2 id="12-reconciliation">12. Reconciliation</h2>
+<h3 id="core-idea_10">Core idea</h3>
+<p>Merge sorting determines key order.</p>
+<p><strong>Reconciliation</strong> determines which same-key record is logically valid.</p>
+<div class="highlight"><pre><span></span><code>Same key from several sources
+    ↓
+Compare timestamps and metadata
+    ↓
+Select newest visible state
+    ↓
+Discard or retain older versions as required
+</code></pre></div>
+<h3 id="required-metadata">Required metadata</h3>
+<p>Records may contain:</p>
+<ul>
+<li>Timestamp</li>
+<li>Sequence number</li>
+<li>Transaction identifier</li>
+<li>Tombstone flag</li>
+<li>Expiration time</li>
+<li>Version</li>
+<li>Source priority</li>
+</ul>
+<h3 id="basic-rule">Basic rule</h3>
+<p>A record with a greater logical timestamp shadows records with lower timestamps.</p>
+<p>Shadowed records:</p>
+<ul>
+<li>Are not returned to the client</li>
+<li>Usually are not copied to compacted output</li>
+<li>May need retention for snapshot or replication semantics</li>
+</ul>
+<h3 id="important-exception_1">Important exception</h3>
+<p>Wall-clock timestamps are not automatically a safe total order.</p>
+<p>Systems may instead use:</p>
+<ul>
+<li>Monotonic sequence numbers</li>
+<li>Hybrid timestamps</li>
+<li>Transaction commit order</li>
+<li>Per-partition ordering</li>
+</ul>
+<h3 id="common-mistakes_11">Common mistakes</h3>
+<ul>
+<li>Resolving conflicts from file age alone.</li>
+<li>Comparing timestamps generated by unsynchronised clocks without a defined policy.</li>
+<li>Removing a version still visible to an older snapshot.</li>
+<li>Ignoring tombstones during reconciliation.</li>
+<li>Assuming the physically newest file always contains the logically newest record.</li>
+</ul>
+<h3 id="recall-questions_11">Recall questions</h3>
+<ol>
+<li>What is the difference between merge iteration and reconciliation?</li>
+<li>Which metadata establishes record precedence?</li>
+<li>Why might a shadowed version still need temporary retention?</li>
+<li>Why is file creation time not always sufficient for conflict resolution?</li>
+</ol>
+<hr />
+<h1 id="maintenance-and-compaction">Maintenance and Compaction</h1>
+<h2 id="13-compaction">13. Compaction</h2>
+<h3 id="core-idea_11">Core idea</h3>
+<p>Compaction transforms several immutable files into a smaller or better-organised set of immutable files.</p>
+<div class="highlight"><pre><span></span><code>Table A
+Table B
+Table C
+    ↓ sequential merge + reconciliation
+New Table D
+    ↓ atomic publication
+Remove A, B and C
+</code></pre></div>
+<h3 id="main-purposes">Main purposes</h3>
+<ul>
+<li>Reduce number of files</li>
+<li>Remove shadowed versions</li>
+<li>Remove safe tombstones</li>
+<li>Improve key-range organisation</li>
+<li>Reduce read amplification</li>
+<li>Reclaim disk space</li>
+</ul>
+<h3 id="resource-behaviour">Resource behaviour</h3>
+<p>Because inputs are sorted:</p>
+<ul>
+<li>Reads are sequential.</li>
+<li>Output writes are sequential.</li>
+<li>Memory can remain bounded to iterator and buffering state.</li>
+<li>Temporary disk space is required for old and new tables simultaneously.</li>
+</ul>
+<h3 id="concurrent-compactions">Concurrent compactions</h3>
+<p>Several compactions may run concurrently when they operate on non-overlapping table sets or key ranges.</p>
+<h3 id="compaction-output">Compaction output</h3>
+<p>Compaction may:</p>
+<ul>
+<li>Merge several files into one</li>
+<li>Merge several files into multiple partitioned outputs</li>
+<li>Split a large file</li>
+<li>Move data between levels</li>
+</ul>
+<h3 id="common-mistakes_12">Common mistakes</h3>
+<ul>
+<li>Starting more compactions than storage bandwidth can support.</li>
+<li>Compacting overlapping source sets concurrently.</li>
+<li>Removing source files before old readers finish.</li>
+<li>Ignoring temporary disk-space requirements.</li>
+<li>Assuming compaction always reduces total byte count.</li>
+</ul>
+<h3 id="recall-questions_12">Recall questions</h3>
+<ol>
+<li>Why is compaction memory-bounded despite processing large files?</li>
+<li>Why must input files remain available until publication completes?</li>
+<li>When can compactions safely run in parallel?</li>
+<li>Why might one compaction produce several output tables?</li>
+</ol>
+<hr />
+<h2 id="14-tombstones-during-compaction">14. Tombstones During Compaction</h2>
+<h3 id="core-idea_12">Core idea</h3>
+<p>A tombstone can be discarded only when no older matching value can survive outside the compaction input set.</p>
+<div class="highlight"><pre><span></span><code>Compaction sees:
+Tombstone K
+Older value K
+
+But another unprocessed table may still contain K
+    → tombstone must remain
+</code></pre></div>
+<h3 id="safe-drop-condition">Safe-drop condition</h3>
+<p>A tombstone is safe to remove when the engine can prove:</p>
+<div class="highlight"><pre><span></span><code>No lower/older table contains a value it must shadow
+</code></pre></div>
+<p>Additional distributed-system constraints may include:</p>
+<ul>
+<li>All replicas have observed the deletion.</li>
+<li>Repair windows have passed.</li>
+<li>No snapshot requires the older version.</li>
+<li>Backup or change-stream semantics permit removal.</li>
+</ul>
+<h3 id="data-resurrection">Data resurrection</h3>
+<p>Dropping a tombstone too early can cause:</p>
+<div class="highlight"><pre><span></span><code>Delete marker disappears
+    ↓
+older value remains elsewhere
+    ↓
+lookup returns deleted value
+</code></pre></div>
+<h3 id="common-mistakes_13">Common mistakes</h3>
+<ul>
+<li>Dropping tombstones based only on age.</li>
+<li>Assuming compaction includes every table containing the key.</li>
+<li>Ignoring replicas that missed the delete.</li>
+<li>Treating tombstone retention as purely a space issue.</li>
+<li>Removing range tombstones without proving complete coverage.</li>
+</ul>
+<h3 id="recall-questions_13">Recall questions</h3>
+<ol>
+<li>What proof is required before dropping a tombstone?</li>
+<li>How does early removal cause resurrection?</li>
+<li>Why may distributed stores retain tombstones for a grace period?</li>
+<li>How do snapshots affect tombstone reclamation?</li>
+</ol>
+<hr />
+<h2 id="15-leveled-compaction">15. Leveled Compaction</h2>
+<h3 id="core-idea_13">Core idea</h3>
+<p>Leveled compaction organises files into levels with increasing target capacities.</p>
+<div class="highlight"><pre><span></span><code>L0 → L1 → L2 → L3
+fresh             old
+small capacity    large capacity
+</code></pre></div>
+<h3 id="level-0">Level 0</h3>
+<ul>
+<li>Created directly from memtable flushes</li>
+<li>Files may have overlapping key ranges</li>
+<li>Point lookups may need to inspect several L0 files</li>
+</ul>
+<h3 id="level-1-and-later">Level 1 and later</h3>
+<ul>
+<li>Files within one level normally have non-overlapping key ranges</li>
+<li>Metadata can identify the one file whose range may contain a key</li>
+<li>Each later level has greater total capacity</li>
+</ul>
+<h3 id="compaction-process">Compaction process</h3>
+<p>For level <code>Li</code>:</p>
+<ol>
+<li>Select one or more source files.</li>
+<li>Find overlapping files in <code>Li+1</code>.</li>
+<li>Merge and reconcile them.</li>
+<li>Partition output into non-overlapping files.</li>
+<li>Publish output at <code>Li+1</code>.</li>
+<li>Remove old inputs safely.</li>
+</ol>
+<h3 id="capacity-growth">Capacity growth</h3>
+<p>Level capacities generally grow geometrically:</p>
+<div class="highlight"><pre><span></span><code>L1 = X
+L2 = X × ratio
+L3 = X × ratio²
+</code></pre></div>
+<p>Fresh data begins at low-index levels and migrates toward higher-index levels. </p>
+<h3 id="benefits">Benefits</h3>
+<ul>
+<li>Limited file overlap at later levels</li>
+<li>Predictable point-read cost</li>
+<li>Good space reclamation</li>
+<li>Efficient range selection</li>
+<li>Clear table-range metadata</li>
+</ul>
+<h3 id="costs">Costs</h3>
+<ul>
+<li>Data may be rewritten at every level.</li>
+<li>One source file may overlap many next-level files.</li>
+<li>Compaction can create substantial write amplification.</li>
+<li>Level 0 can become a write stall bottleneck.</li>
+</ul>
+<h3 id="common-mistakes_14">Common mistakes</h3>
+<ul>
+<li>Assuming L0 files have disjoint ranges.</li>
+<li>Compacting into a later level without merging overlapping files.</li>
+<li>Allowing level size to grow unbounded.</li>
+<li>Confusing level index with physical storage speed.</li>
+<li>Ignoring compaction debt at level 0.</li>
+</ul>
+<h3 id="recall-questions_14">Recall questions</h3>
+<ol>
+<li>Why are level-0 reads more expensive?</li>
+<li>Why do later-level files avoid overlapping ranges?</li>
+<li>What determines which next-level files enter a compaction?</li>
+<li>How does geometric growth limit the number of levels?</li>
+<li>Why can leveled compaction cause high write amplification?</li>
+</ol>
+<hr />
+<h2 id="16-size-tiered-compaction">16. Size-Tiered Compaction</h2>
+<h3 id="core-idea_14">Core idea</h3>
+<p>Size-tiered compaction groups files of similar size.</p>
+<div class="highlight"><pre><span></span><code>four small tables
+    ↓ merge
+one medium table
+
+several medium tables
+    ↓ merge
+one large table
+</code></pre></div>
+<h3 id="mental-model_3">Mental model</h3>
+<p>Leveled compaction groups primarily by destination level and key overlap.</p>
+<p>Size-tiered compaction groups primarily by similar file size.</p>
+<h3 id="benefits_1">Benefits</h3>
+<ul>
+<li>Large sequential merges</li>
+<li>Lower rewrite frequency than aggressive leveled compaction</li>
+<li>Good write throughput</li>
+<li>Simple grouping policy</li>
+</ul>
+<h3 id="costs_1">Costs</h3>
+<ul>
+<li>Key ranges may overlap extensively.</li>
+<li>Reads may inspect several files.</li>
+<li>Duplicate versions remain longer.</li>
+<li>Space amplification may be higher.</li>
+<li>Temporary disk usage during large merges can be substantial.</li>
+</ul>
+<h3 id="table-starvation">Table starvation</h3>
+<p>A compaction output may remain too small to qualify for the next tier, especially when:</p>
+<ul>
+<li>Tombstones remove many records.</li>
+<li>Duplicate records collapse.</li>
+<li>Expired records are discarded.</li>
+</ul>
+<p>Then later levels may not compact, causing:</p>
+<ul>
+<li>Old tombstones to remain</li>
+<li>More files to be searched</li>
+<li>Increased read cost</li>
+</ul>
+<p>Forced compaction may be required. </p>
+<h3 id="common-mistakes_15">Common mistakes</h3>
+<ul>
+<li>Assuming files of equal age are also similar in size.</li>
+<li>Waiting forever for a tier to reach its normal trigger.</li>
+<li>Ignoring overlapping ranges during reads.</li>
+<li>Underestimating temporary disk space.</li>
+<li>Treating fewer rewrites as universally better.</li>
+</ul>
+<h3 id="recall-questions_15">Recall questions</h3>
+<ol>
+<li>What characteristic groups tables in size-tiered compaction?</li>
+<li>Why can size-tiered compaction improve write throughput?</li>
+<li>How does table starvation occur?</li>
+<li>Why may a forced compaction be necessary?</li>
+<li>Which amplification commonly increases compared with leveled compaction?</li>
+</ol>
+<hr />
+<h2 id="17-time-window-compaction">17. Time-Window Compaction</h2>
+<h3 id="core-idea_15">Core idea</h3>
+<p>Time-window compaction groups records and files by time interval.</p>
+<p>It is useful when records:</p>
+<ul>
+<li>Arrive roughly in timestamp order</li>
+<li>Have time-to-live values</li>
+<li>Expire in groups</li>
+<li>Are queried primarily by recent time ranges</li>
+</ul>
+<h3 id="mental-model_4">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Files for Monday
+Files for Tuesday
+Files for Wednesday
+</code></pre></div>
+<p>Once Monday’s complete time window expires, the system may delete whole files rather than rewriting them to remove individual expired records.</p>
+<h3 id="benefits_2">Benefits</h3>
+<ul>
+<li>Efficient time-based expiry</li>
+<li>Reduced compaction of old immutable windows</li>
+<li>Whole-file deletion</li>
+<li>Good fit for time-series workloads</li>
+</ul>
+<h3 id="assumptions">Assumptions</h3>
+<ul>
+<li>Late-arriving data is limited or handled explicitly.</li>
+<li>Timestamps map records to suitable windows.</li>
+<li>Queries align reasonably with time ranges.</li>
+<li>Entire files eventually become obsolete.</li>
+</ul>
+<h3 id="common-mistakes_16">Common mistakes</h3>
+<ul>
+<li>Using event timestamps that arrive heavily out of order without accounting for late data.</li>
+<li>Mixing long-lived and short-lived records in one window.</li>
+<li>Compacting expired files instead of dropping them.</li>
+<li>Choosing windows much smaller than normal write batches.</li>
+<li>Assuming time-window compaction is best for arbitrary key access.</li>
+</ul>
+<h3 id="recall-questions_16">Recall questions</h3>
+<ol>
+<li>Why can time-window compaction drop entire files?</li>
+<li>Which workload characteristic makes it effective?</li>
+<li>How does late-arriving data complicate the design?</li>
+<li>Why should records with different retention periods be separated?</li>
+</ol>
+<hr />
+<h1 id="amplification-and-cost-models">Amplification and Cost Models</h1>
+<h2 id="18-read-write-and-space-amplification">18. Read, Write and Space Amplification</h2>
+<h3 id="read-amplification">Read amplification</h3>
+<p>Extra work caused by consulting several components for one logical read.</p>
+<p>Examples:</p>
+<ul>
+<li>Searching multiple tables</li>
+<li>Reading false-positive Bloom-filter candidates</li>
+<li>Reconciling versions</li>
+<li>Following indexes and data blocks</li>
+</ul>
+<h3 id="write-amplification">Write amplification</h3>
+<p>Total physical bytes written relative to logical user bytes written.</p>
+<p>In an LSM Tree, it is mainly caused by repeated compaction migration.</p>
+<div class="highlight"><pre><span></span><code>User writes 1 MB
+Storage writes 8 MB through flushes and compactions
+Write amplification = 8×
+</code></pre></div>
+<h3 id="space-amplification">Space amplification</h3>
+<p>Extra storage occupied beyond the latest logical dataset.</p>
+<p>Sources include:</p>
+<ul>
+<li>Duplicate versions</li>
+<li>Tombstones</li>
+<li>Compaction inputs and outputs coexisting</li>
+<li>Temporary files</li>
+<li>Indexes and filters</li>
+</ul>
+<h3 id="core-trade-off">Core trade-off</h3>
+<div class="highlight"><pre><span></span><code>Compact aggressively
+    → lower read amplification
+    → lower long-term space amplification
+    → higher write amplification
+
+Compact less
+    → lower immediate write amplification
+    → higher read and space amplification
+</code></pre></div>
+<h3 id="b-tree-comparison">B-Tree comparison</h3>
+<p>Write amplification has different causes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>B-Tree</th>
+<th>LSM Tree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page rewrite for small updates</td>
+<td>Repeated file migration during compaction</td>
+</tr>
+<tr>
+<td>Split and merge writes</td>
+<td>Multi-level rewriting</td>
+</tr>
+<tr>
+<td>Writes unused page bytes</td>
+<td>Writes older live records again</td>
+</tr>
+</tbody>
+</table></div>
+<p>Direct comparison requires workload, page size, compaction policy and hardware context.</p>
+<h3 id="common-mistakes_17">Common mistakes</h3>
+<ul>
+<li>Defining write amplification using operation count rather than bytes.</li>
+<li>Ignoring temporary compaction space.</li>
+<li>Claiming all LSM Trees have lower write amplification than all B-Trees.</li>
+<li>Optimising write amplification while causing unacceptable read latency.</li>
+<li>Measuring amplification only during idle periods.</li>
+</ul>
+<h3 id="recall-questions_17">Recall questions</h3>
+<ol>
+<li>What is the primary source of LSM write amplification?</li>
+<li>How can aggressive compaction reduce read amplification?</li>
+<li>Why do compaction inputs and outputs increase temporary space amplification?</li>
+<li>Why is a universal B-Tree-versus-LSM amplification claim unreliable?</li>
+</ol>
+<hr />
+<h2 id="19-rum-conjecture">19. RUM Conjecture</h2>
+<h3 id="core-idea_16">Core idea</h3>
+<p>The RUM model considers three overheads:</p>
+<ul>
+<li><strong>R — Read</strong></li>
+<li><strong>U — Update</strong></li>
+<li><strong>M — Memory</strong></li>
+</ul>
+<p>Improving two generally worsens the third. </p>
+<h3 id="mental-model_5">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Fast reads
+Fast updates
+Low memory
+
+Choose two to optimise strongly;
+the third usually pays.
+</code></pre></div>
+<h3 id="examples">Examples</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Design choice</th>
+<th>Improves</th>
+<th>Costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Large Bloom filters</td>
+<td>Read</td>
+<td>Memory</td>
+</tr>
+<tr>
+<td>More aggressive compaction</td>
+<td>Read, space</td>
+<td>Update/write work</td>
+</tr>
+<tr>
+<td>Large memtables</td>
+<td>Update batching</td>
+<td>Memory and recovery size</td>
+</tr>
+<tr>
+<td>More indexes</td>
+<td>Read</td>
+<td>Update and memory/storage</td>
+</tr>
+<tr>
+<td>Fewer compactions</td>
+<td>Update</td>
+<td>Read and space</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="b-tree-tendency">B-Tree tendency</h3>
+<ul>
+<li>Strong read performance</li>
+<li>More update work</li>
+<li>Reserved node space</li>
+</ul>
+<h3 id="lsm-tendency">LSM tendency</h3>
+<ul>
+<li>Fast foreground updates</li>
+<li>Dense immutable files</li>
+<li>More read reconciliation and auxiliary memory structures</li>
+</ul>
+<h3 id="important-limitation">Important limitation</h3>
+<p>RUM does not directly capture:</p>
+<ul>
+<li>Tail latency</li>
+<li>Compaction stalls</li>
+<li>Hardware behaviour</li>
+<li>Operational complexity</li>
+<li>Replication</li>
+<li>Distributed consistency</li>
+<li>Workload-specific access patterns</li>
+</ul>
+<h3 id="common-mistakes_18">Common mistakes</h3>
+<ul>
+<li>Treating RUM as a precise benchmark equation.</li>
+<li>Ignoring memory consumed by filters and indexes.</li>
+<li>Evaluating average cost while ignoring latency spikes.</li>
+<li>Assuming one storage engine is optimal for all three dimensions.</li>
+</ul>
+<h3 id="recall-questions_18">Recall questions</h3>
+<ol>
+<li>How can a Bloom filter illustrate the RUM trade-off?</li>
+<li>Which RUM dimension does a large memtable primarily consume?</li>
+<li>Why is RUM only a first-order model?</li>
+<li>How could lowering update cost increase read cost?</li>
+</ol>
+<hr />
+<h1 id="sstable-implementation">SSTable Implementation</h1>
+<h2 id="20-sorted-string-tables">20. Sorted String Tables</h2>
+<h3 id="core-idea_17">Core idea</h3>
+<p>An SSTable is an immutable file whose records are stored in sorted key order.</p>
+<p>Typical structure:</p>
+<div class="highlight"><pre><span></span><code>Index file
+    key or key prefix → data-file offset
+
+Data file
+    sorted key-value records
+</code></pre></div>
+<h3 id="index-options">Index options</h3>
+<p>An SSTable index may use:</p>
+<ul>
+<li>B-Tree</li>
+<li>Sparse sorted index</li>
+<li>Hash table</li>
+<li>Multi-level index</li>
+<li>Fence pointers</li>
+</ul>
+<h3 id="range-scans-with-hash-indexes">Range scans with hash indexes</h3>
+<p>A hash index can still support range scans because it only needs to locate the beginning of the range.</p>
+<p>After that:</p>
+<div class="highlight"><pre><span></span><code>locate first matching record
+    ↓
+read sorted data sequentially
+    ↓
+stop when upper bound is crossed
+</code></pre></div>
+<h3 id="file-construction">File construction</h3>
+<p>During flush or compaction:</p>
+<ol>
+<li>Write sorted records sequentially.</li>
+<li>Record each relevant data offset.</li>
+<li>Build the index using known offsets.</li>
+<li>Write metadata and checksums.</li>
+<li>Finalise the file.</li>
+<li>Publish it as immutable.</li>
+</ol>
+<p>Data offsets must be known when index entries are produced. </p>
+<h3 id="why-compaction-does-not-require-indexes-for-scanning">Why compaction does not require indexes for scanning</h3>
+<p>Compaction consumes every input record in order.</p>
+<p>It can read the data sections directly and sequentially because:</p>
+<ul>
+<li>Input files are sorted.</li>
+<li>No random key lookup is needed.</li>
+<li>Merge iteration preserves order.</li>
+</ul>
+<h3 id="common-mistakes_19">Common mistakes</h3>
+<ul>
+<li>Modifying an SSTable after publication.</li>
+<li>Building index offsets before final record positions are known.</li>
+<li>Assuming a hash index prevents sequential range scanning.</li>
+<li>Reading index blocks during full-file compaction unnecessarily.</li>
+<li>Publishing a file without complete footer or metadata.</li>
+</ul>
+<h3 id="recall-questions_19">Recall questions</h3>
+<ol>
+<li>What makes an SSTable suitable for sequential compaction?</li>
+<li>What does an index entry point to?</li>
+<li>How can a hash-indexed SSTable support a range scan?</li>
+<li>Why is the file immutable after completion?</li>
+<li>Which construction order ensures valid offsets?</li>
+</ol>
+<hr />
+<h2 id="21-sstable-attached-secondary-indexes">21. SSTable-Attached Secondary Indexes</h2>
+<h3 id="core-idea_18">Core idea</h3>
+<p>A secondary index can share the lifecycle of its SSTable.</p>
+<p>For every SSTable:</p>
+<div class="highlight"><pre><span></span><code>Primary data file
+Primary-key index
+Secondary index A
+Secondary index B
+</code></pre></div>
+<p>When the SSTable is created, compacted or deleted, its attached indexes follow the same transition. </p>
+<h3 id="memory-component">Memory component</h3>
+<p>Because recent records still reside in the memtable, the system also needs an in-memory secondary-index structure.</p>
+<p>A secondary-index lookup may therefore inspect:</p>
+<ul>
+<li>Memtable secondary index</li>
+<li>Flushing-memtable index</li>
+<li>Several SSTable-attached indexes</li>
+</ul>
+<h3 id="read-process">Read process</h3>
+<ol>
+<li>Search relevant secondary indexes.</li>
+<li>Produce candidate primary keys.</li>
+<li>Merge and reconcile index results.</li>
+<li>Fetch primary records.</li>
+<li>Reconcile current record versions.</li>
+<li>Verify the secondary predicate when necessary.</li>
+</ol>
+<h3 id="benefits_3">Benefits</h3>
+<ul>
+<li>Index construction fits naturally into flush and compaction.</li>
+<li>Index files are immutable.</li>
+<li>Obsolete index entries disappear through compaction.</li>
+<li>Index and data-file lifecycles remain coupled.</li>
+</ul>
+<h3 id="costs_2">Costs</h3>
+<ul>
+<li>One index per SSTable creates many index components.</li>
+<li>Queries may merge several index result sets.</li>
+<li>Secondary-key updates produce stale entries until compaction.</li>
+<li>Candidate primary records may require verification.</li>
+<li>Index construction increases flush and compaction work.</li>
+</ul>
+<h3 id="common-mistakes_20">Common mistakes</h3>
+<ul>
+<li>Maintaining only disk secondary indexes and ignoring memtable data.</li>
+<li>Returning secondary-index results without primary-record reconciliation.</li>
+<li>Deleting an SSTable while retaining its attached index.</li>
+<li>Assuming a secondary-index hit represents the newest record.</li>
+<li>Ignoring stale secondary values after a field update.</li>
+</ul>
+<h3 id="recall-questions_20">Recall questions</h3>
+<ol>
+<li>Why is a separate in-memory index required?</li>
+<li>How does compaction simplify index cleanup?</li>
+<li>Why must secondary-index results be reconciled?</li>
+<li>What happens to old secondary-key entries after an indexed field changes?</li>
+</ol>
+<hr />
+<h1 id="bloom-filters">Bloom Filters</h1>
+<h2 id="22-bloom-filter-core-model">22. Bloom Filter Core Model</h2>
+<h3 id="core-idea_19">Core idea</h3>
+<p>A Bloom filter answers:</p>
+<div class="highlight"><pre><span></span><code>Definitely not present
+or
+Might be present
+</code></pre></div>
+<p>It may return false positives, but not false negatives when implemented correctly. </p>
+<h3 id="why-lsm-trees-use-them">Why LSM Trees use them</h3>
+<p>Without a filter, an absent-key lookup may access every candidate SSTable.</p>
+<p>With one filter per table:</p>
+<div class="highlight"><pre><span></span><code>Bloom says no
+    → skip table
+
+Bloom says maybe
+    → search table index/data
+</code></pre></div>
+<h3 id="structure">Structure</h3>
+<p>A Bloom filter contains:</p>
+<ul>
+<li>A bit array</li>
+<li>Several hash functions</li>
+</ul>
+<p>Insert key:</p>
+<div class="highlight"><pre><span></span><code>hash1(key) → set bit a
+hash2(key) → set bit b
+hash3(key) → set bit c
+</code></pre></div>
+<p>Lookup key:</p>
+<div class="highlight"><pre><span></span><code>Any required bit = 0
+    → definitely absent
+
+All required bits = 1
+    → possibly present
+</code></pre></div>
+<h3 id="why-false-positives-occur">Why false positives occur</h3>
+<p>Different keys may set overlapping bit positions.</p>
+<p>A query key that was never inserted may hash only to bits set by other keys.</p>
+<h3 id="why-false-negatives-should-not-occur">Why false negatives should not occur</h3>
+<p>Every inserted key sets all of its required bits.</p>
+<p>If even one required bit is zero, that key could not have been inserted—assuming the filter has not been incorrectly modified.</p>
+<h3 id="important-rule">Important rule</h3>
+<p>Bloom filters do not contain values and cannot confirm exact membership.</p>
+<h3 id="common-mistakes_21">Common mistakes</h3>
+<ul>
+<li>Returning a record merely because the filter is positive.</li>
+<li>Skipping a table after a positive result.</li>
+<li>Clearing bits when individual keys are deleted.</li>
+<li>Building the filter from only part of an SSTable.</li>
+<li>Treating a negative result as probabilistic rather than definitive.</li>
+<li>Using inconsistent hash functions between construction and lookup.</li>
+</ul>
+<h3 id="recall-questions_21">Recall questions</h3>
+<ol>
+<li>Why can a Bloom filter safely skip a table after a negative result?</li>
+<li>Why must a positive result still access the table?</li>
+<li>What causes false positives?</li>
+<li>Why can individual bits not be cleared safely on deletion?</li>
+</ol>
+<hr />
+<h2 id="23-bloom-filter-tuning">23. Bloom Filter Tuning</h2>
+<h3 id="core-idea_20">Core idea</h3>
+<p>False-positive probability depends mainly on:</p>
+<ul>
+<li>Number of inserted keys</li>
+<li>Number of filter bits</li>
+<li>Number of hash functions</li>
+</ul>
+<h3 id="trade-off_3">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Larger bit array</th>
+<th>Smaller bit array</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lower false-positive rate</td>
+<td>Less memory</td>
+</tr>
+<tr>
+<td>Better read avoidance</td>
+<td>More table lookups</td>
+</tr>
+<tr>
+<td>More cache footprint</td>
+<td>Greater collisions</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>More hash functions</th>
+<th>Fewer hash functions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>More tested positions</td>
+<td>Lower CPU cost</td>
+</tr>
+<tr>
+<td>Can reduce false positives to a point</td>
+<td>May provide weaker filtering</td>
+</tr>
+<tr>
+<td>More hashing work</td>
+<td>Faster query</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="important-exception_2">Important exception</h3>
+<p>Adding hash functions indefinitely does not always improve accuracy.</p>
+<p>Too many hashes set too many bits, saturating the filter and eventually increasing false positives.</p>
+<h3 id="why-immutable-files-help">Why immutable files help</h3>
+<p>The SSTable’s key count is known during construction.</p>
+<p>The filter can therefore be sized for:</p>
+<ul>
+<li>Expected item count</li>
+<li>Desired false-positive rate</li>
+<li>Memory budget</li>
+</ul>
+<h3 id="common-mistakes_22">Common mistakes</h3>
+<ul>
+<li>Choosing filter size without expected key count.</li>
+<li>Assuming more hash functions are always better.</li>
+<li>Measuring only memory cost and not avoided I/O.</li>
+<li>Giving every level the same bits-per-key despite different read patterns.</li>
+<li>Keeping filters off-heap or on disk without considering their access latency.</li>
+</ul>
+<h3 id="quick-example_2">Quick example</h3>
+<p>A 16-bit example may report a key as “possibly present” because all three of its hashed positions were set by other keys, even though the key itself was never added. </p>
+<h3 id="recall-questions_22">Recall questions</h3>
+<ol>
+<li>How does increasing bits per key affect false positives?</li>
+<li>Why can too many hash functions hurt?</li>
+<li>Which workload benefits most from lower false-positive rates?</li>
+<li>Why is SSTable immutability useful when sizing the filter?</li>
+</ol>
+<hr />
+<h1 id="memtable-structures">Memtable Structures</h1>
+<h2 id="24-skiplists">24. Skiplists</h2>
+<h3 id="core-idea_21">Core idea</h3>
+<p>A skiplist is an ordered linked structure with multiple shortcut levels.</p>
+<div class="highlight"><pre><span></span><code>Level 3: HEAD ───────────────→ 40
+Level 2: HEAD ───→ 10 ──────→ 40
+Level 1: HEAD → 5 → 10 → 20 → 40
+</code></pre></div>
+<p>Higher levels skip over larger key ranges.</p>
+<p>Skiplists use probabilistic node heights rather than tree rotations for balancing.  </p>
+<h3 id="node-structure">Node structure</h3>
+<p>A node contains:</p>
+<ul>
+<li>Key</li>
+<li>Value or record metadata</li>
+<li>One or more forward pointers</li>
+<li>Randomly selected height</li>
+</ul>
+<p>There are exponentially fewer nodes at higher levels.</p>
+<h3 id="lookup-algorithm">Lookup algorithm</h3>
+<ol>
+<li>Begin at the highest level.</li>
+<li>Move forward while the next key is below the target.</li>
+<li>When the next key exceeds the target, move down one level.</li>
+<li>Continue until the target or predecessor is found.</li>
+</ol>
+<h3 id="mental-model_6">Mental model</h3>
+<div class="highlight"><pre><span></span><code>High levels → express lanes
+Low level   → local streets
+</code></pre></div>
+<h3 id="insert">Insert</h3>
+<ol>
+<li>Locate predecessors at every relevant level.</li>
+<li>Randomly select node height.</li>
+<li>Link the new node to its successors.</li>
+<li>Redirect predecessor pointers to the new node.</li>
+</ol>
+<h3 id="delete">Delete</h3>
+<p>Redirect predecessor pointers around the removed node at each level.</p>
+<h3 id="why-useful-for-memtables">Why useful for memtables</h3>
+<ul>
+<li>Maintains sorted order</li>
+<li>Supports point and range lookup</li>
+<li>No tree rotations</li>
+<li>Simpler concurrent implementation</li>
+<li>Incremental insertion</li>
+<li>Flush can iterate the bottom level sequentially</li>
+</ul>
+<h3 id="trade-off_4">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Skiplist</th>
+<th>In-memory B-Tree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simple probabilistic balancing</td>
+<td>Deterministic page/node balancing</td>
+</tr>
+<tr>
+<td>Pointer-heavy</td>
+<td>Better key density</td>
+</tr>
+<tr>
+<td>No rotations</td>
+<td>May require node splits</td>
+</tr>
+<tr>
+<td>Convenient concurrency</td>
+<td>Often more cache-friendly</td>
+</tr>
+<tr>
+<td>Sorted linked iteration</td>
+<td>Wider nodes reduce pointer chasing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Skiplists can be less cache-friendly because their nodes are small and scattered in memory. </p>
+<h3 id="concurrent-insertion">Concurrent insertion</h3>
+<p>A node may be linked across several levels in multiple steps.</p>
+<p>A completion flag can indicate whether all links have been installed.</p>
+<p>Readers must avoid treating a partially linked node as fully published.</p>
+<p>Safe memory reclamation may require:</p>
+<ul>
+<li>Reference counting</li>
+<li>Hazard pointers</li>
+<li>Epoch-based reclamation</li>
+</ul>
+<h3 id="common-mistakes_23">Common mistakes</h3>
+<ul>
+<li>Selecting every node at the maximum height.</li>
+<li>Publishing a node before required links are installed.</li>
+<li>Freeing a removed node while readers still hold pointers.</li>
+<li>Searching only the bottom level.</li>
+<li>Assuming probabilistic balancing means unbounded practical height.</li>
+<li>Ignoring poor cache locality in pointer-heavy layouts.</li>
+</ul>
+<h3 id="quick-example_3">Quick example</h3>
+<p>Search for key <code>7</code>:</p>
+<div class="highlight"><pre><span></span><code>High level jumps to 10
+10 &gt; 7
+    ↓ move down from predecessor
+
+Jump to 5
+5 &lt; 7
+    ↓ move forward/down
+
+Reach 7
+</code></pre></div>
+<h3 id="recall-questions_23">Recall questions</h3>
+<ol>
+<li>How do skiplist levels reduce lookup work?</li>
+<li>Why are there exponentially fewer high-level nodes?</li>
+<li>Which operation replaces tree rotation?</li>
+<li>Why is a publication flag useful in a concurrent skiplist?</li>
+<li>What makes a skiplist suitable for sequential memtable flushing?</li>
+<li>Why can an in-memory B-Tree have better cache locality?</li>
+</ol>
+<h2 id="25-disk-access-and-record-alignment">25. Disk Access and Record Alignment</h2>
+<h3 id="core-idea_22">Core idea</h3>
+<p>LSM files are immutable, but their records do not necessarily align with database pages or storage blocks.</p>
+<div class="highlight"><pre><span></span><code>Disk blocks:
+| Block 1        | Block 2        |
+
+Records:
+| Record A | Record B------------|
+</code></pre></div>
+<p>A record crossing a block boundary may require loading multiple blocks even when only one logical record is requested. </p>
+<h3 id="differences-from-mutable-pages">Differences from mutable pages</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mutable B-Tree page</th>
+<th>Immutable LSM file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Records addressed mainly through page IDs</td>
+<td>Records may use absolute file offsets</td>
+</tr>
+<tr>
+<td>Cached page may be modified</td>
+<td>Cached blocks are read-only</td>
+</tr>
+<tr>
+<td>Page latch protects modifications</td>
+<td>Reference tracking mainly protects file lifetime</td>
+</tr>
+<tr>
+<td>Records normally contained in page layout</td>
+<td>Records may cross block boundaries</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="immutable-page-concurrency">Immutable-page concurrency</h3>
+<p>Immutable cached data does not need write latches.</p>
+<p>It still needs lifetime management to ensure:</p>
+<ul>
+<li>A block is not evicted while being read.</li>
+<li>A file is not deleted while a request uses it.</li>
+<li>Compaction inputs remain accessible to old readers.</li>
+</ul>
+<h3 id="common-mistakes_24">Common mistakes</h3>
+<ul>
+<li>Assuming every record requires exactly one block read.</li>
+<li>Deleting an SSTable immediately after replacing it in the current view.</li>
+<li>Treating immutability as eliminating reference tracking.</li>
+<li>Using a page ID where the format stores an absolute byte offset.</li>
+</ul>
+<h3 id="recall-questions_24">Recall questions</h3>
+<ol>
+<li>Why can one logical record require two physical reads?</li>
+<li>Why do immutable blocks not need write latches?</li>
+<li>What prevents compaction from deleting a file still used by a reader?</li>
+<li>How does absolute-offset addressing differ from page-based addressing?</li>
+</ol>
+<hr />
+<h2 id="26-compression-in-lsm-tables">26. Compression in LSM Tables</h2>
+<h3 id="core-idea_23">Core idea</h3>
+<p>Immutable LSM tables can compress blocks independently as they are written sequentially.</p>
+<p>Compressed blocks normally have variable sizes, so their physical positions can no longer be calculated using:</p>
+<div class="highlight"><pre><span></span><code>offset = page_number × fixed_page_size
+</code></pre></div>
+<p>An indirection structure must record each compressed block’s:</p>
+<ul>
+<li>Physical offset</li>
+<li>Compressed size</li>
+<li>Logical or uncompressed page identity</li>
+</ul>
+<h3 id="read-path">Read path</h3>
+<div class="highlight"><pre><span></span><code>Logical block ID
+    ↓
+Look up compressed offset and size
+    ↓
+Read compressed bytes
+    ↓
+Decompress
+    ↓
+Materialise uncompressed block in cache
+</code></pre></div>
+<p>During flush or compaction, compressed blocks and their offset metadata can both be generated sequentially. </p>
+<h3 id="why-padding-is-undesirable">Why padding is undesirable</h3>
+<p>Padding every compressed block back to the original page size would restore simple addressing but waste most of the saved space.</p>
+<div class="highlight"><pre><span></span><code>Original page:   16 KiB
+Compressed data: 5 KiB
+Padding:         11 KiB
+</code></pre></div>
+<h3 id="rule_1">Rule</h3>
+<p>A block should normally be stored compressed only when the result is smaller than the original representation.</p>
+<h3 id="trade-off_5">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Benefit</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lower disk usage</td>
+<td>Offset table required</td>
+</tr>
+<tr>
+<td>More logical data per I/O</td>
+<td>Decompression CPU</td>
+</tr>
+<tr>
+<td>Reduced storage bandwidth</td>
+<td>Variable physical extents</td>
+</tr>
+<tr>
+<td>Immutable blocks compress cleanly</td>
+<td>More complex caching</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_25">Common mistakes</h3>
+<ul>
+<li>Assuming compressed blocks remain fixed-sized.</li>
+<li>Calculating physical position from logical block number alone.</li>
+<li>Padding every block and eliminating the space benefit.</li>
+<li>Keeping a compressed block when it is larger than the original.</li>
+<li>Forgetting that the offset metadata must also be crash-safe.</li>
+</ul>
+<h3 id="recall-questions_25">Recall questions</h3>
+<ol>
+<li>Why does compression require an extra address-translation layer?</li>
+<li>What metadata is needed to read one compressed block?</li>
+<li>When would storing a block uncompressed be preferable?</li>
+<li>How does immutable sequential writing simplify compression?</li>
+</ol>
+<hr />
+<h1 id="unordered-log-structured-storage">Unordered Log-Structured Storage</h1>
+<h2 id="27-ordered-vs-unordered-storage">27. Ordered vs Unordered Storage</h2>
+<h3 id="core-idea_24">Core idea</h3>
+<p>Sorted LSM Trees pay an in-memory sorting and maintenance cost so they can support ordered retrieval.</p>
+<p>Unordered log stores append records directly in arrival order.</p>
+<div class="highlight"><pre><span></span><code>Ordered:
+buffer → sort → write
+
+Unordered:
+append immediately
+</code></pre></div>
+<p>Unordered storage can reduce foreground write work and may use the data log itself as the durability log. </p>
+<h3 id="trade-off_6">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ordered LSM</th>
+<th>Unordered log store</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supports range scans</td>
+<td>Primarily point lookup</td>
+</tr>
+<tr>
+<td>Sorted compaction</td>
+<td>Simple append</td>
+</tr>
+<tr>
+<td>Index can exploit key order</td>
+<td>Requires separate key-location map</td>
+</tr>
+<tr>
+<td>Flush normally follows memtable sorting</td>
+<td>May write directly to log</td>
+</tr>
+<tr>
+<td>Sequential range access</td>
+<td>Range values may be scattered</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="mental-model_7">Mental model</h3>
+<ul>
+<li><strong>Sorted storage:</strong> organise data before or during persistence.</li>
+<li><strong>Unordered storage:</strong> persist cheaply, then maintain a directory pointing to the latest values.</li>
+</ul>
+<h3 id="common-mistakes_26">Common mistakes</h3>
+<ul>
+<li>Assuming sequential appends imply sorted keys.</li>
+<li>Expecting range scans from a hash-based key directory.</li>
+<li>Treating absence of a separate WAL as absence of durability.</li>
+<li>Ignoring the memory cost of the key-location directory.</li>
+</ul>
+<h3 id="recall-questions_26">Recall questions</h3>
+<ol>
+<li>Which write-path work does unordered storage avoid?</li>
+<li>Why does insertion order not support efficient key-range scans?</li>
+<li>What structure is required to locate the latest value?</li>
+<li>How can the data log also provide durability?</li>
+</ol>
+<hr />
+<h2 id="28-bitcask">28. Bitcask</h2>
+<h3 id="core-idea_25">Core idea</h3>
+<p>Bitcask stores records directly in append-only log files and maintains an in-memory hash map called <strong>keydir</strong>.</p>
+<div class="highlight"><pre><span></span><code>keydir:
+K1 → file 3, offset 820
+K2 → file 1, offset 140
+</code></pre></div>
+<p>Each keydir entry points only to the latest record for that key. Older physical records remain on disk until compaction. </p>
+<h3 id="write-path">Write path</h3>
+<div class="highlight"><pre><span></span><code>Append [key, value] to active logfile
+    ↓
+Update keydir[key] to new location
+</code></pre></div>
+<h3 id="read-path_1">Read path</h3>
+<div class="highlight"><pre><span></span><code>Hash lookup in keydir
+    ↓
+Read exact record location
+    ↓
+Return latest value
+</code></pre></div>
+<p>A point query does not need to reconcile multiple files because keydir already selects the newest location.</p>
+<h3 id="compaction_1">Compaction</h3>
+<div class="highlight"><pre><span></span><code>Read old logfiles sequentially
+    ↓
+Copy only live records
+    ↓
+Write compacted logfile
+    ↓
+Update keydir to new offsets
+    ↓
+Delete obsolete files safely
+</code></pre></div>
+<h3 id="why-a-separate-wal-is-unnecessary">Why a separate WAL is unnecessary</h3>
+<p>The appended data record is itself the persistent log entry.</p>
+<div class="highlight"><pre><span></span><code>One physical write:
+durability record + stored value
+</code></pre></div>
+<p>This can reduce:</p>
+<ul>
+<li>Duplicate logging</li>
+<li>Space overhead</li>
+<li>Write amplification</li>
+</ul>
+<h3 id="strengths">Strengths</h3>
+<ul>
+<li>Simple architecture</li>
+<li>Fast point writes</li>
+<li>Fast point reads</li>
+<li>Sequential disk writes</li>
+<li>No read-time multi-file reconciliation</li>
+</ul>
+<h3 id="limitations">Limitations</h3>
+<ul>
+<li>Every key must fit in memory.</li>
+<li>Keydir must be rebuilt after restart.</li>
+<li>No efficient range scans.</li>
+<li>Compaction must relocate live values and repair pointers.</li>
+<li>Startup time grows with log volume unless auxiliary summaries exist.</li>
+</ul>
+<h3 id="common-mistakes_27">Common mistakes</h3>
+<ul>
+<li>Assuming keydir contains the values themselves.</li>
+<li>Returning an old record found by scanning rather than following keydir.</li>
+<li>Compacting records without updating their keydir offsets.</li>
+<li>Selecting Bitcask for workloads requiring ordered scans.</li>
+<li>Underestimating keydir memory for billions of keys.</li>
+</ul>
+<h3 id="quick-example_4">Quick example</h3>
+<div class="highlight"><pre><span></span><code>Log:
+K1=V1
+K2=V2
+K1=V3
+
+keydir:
+K1 → V3 location
+K2 → V2 location
+</code></pre></div>
+<p><code>K1=V1</code> is physically present but logically dead.</p>
+<h3 id="recall-questions_27">Recall questions</h3>
+<ol>
+<li>Why does Bitcask avoid read-time version reconciliation?</li>
+<li>Which data must be reconstructed during startup?</li>
+<li>Why can its data file double as the WAL?</li>
+<li>What prevents efficient range queries?</li>
+<li>Which records can compaction discard?</li>
+</ol>
+<hr />
+<h2 id="29-wisckey-separating-keys-from-values">29. WiscKey: Separating Keys from Values</h2>
+<h3 id="core-idea_26">Core idea</h3>
+<p>WiscKey stores:</p>
+<ul>
+<li>Keys and value pointers in a sorted LSM Tree</li>
+<li>Large values in an unordered append-only <strong>value log</strong>, or vLog</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Sorted key LSM:
+K1 → vLog offset 800
+K2 → vLog offset 120
+
+Unordered vLog:
+... V2 ... V1 ...
+</code></pre></div>
+<h3 id="mental-model_8">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Small ordered index
+    +
+Large unordered payload log
+</code></pre></div>
+<h3 id="why-it-helps">Why it helps</h3>
+<p>Keys are usually much smaller than values.</p>
+<p>Compacting only keys and pointers means fewer bytes are repeatedly rewritten.</p>
+<div class="highlight"><pre><span></span><code>Value size: 10 KiB
+Key + pointer: 40 B
+
+Compaction can move 40 B
+instead of repeatedly moving 10 KiB
+</code></pre></div>
+<h3 id="point-lookup">Point lookup</h3>
+<div class="highlight"><pre><span></span><code>Search sorted key LSM
+    ↓
+Obtain latest vLog pointer
+    ↓
+Read value from vLog
+</code></pre></div>
+<h3 id="range-scan">Range scan</h3>
+<ol>
+<li>Scan keys in sorted order.</li>
+<li>Collect their vLog locations.</li>
+<li>Fetch values from unordered positions.</li>
+</ol>
+<p>The keys are sequential, but value reads may be random. WiscKey attempts to reduce latency by using SSD parallelism and prefetching several value blocks concurrently. </p>
+<h3 id="value-log-garbage-collection">Value-log garbage collection</h3>
+<p>Compaction or garbage collection:</p>
+<ol>
+<li>Reads vLog segments.</li>
+<li>Determines which records remain live using the key index.</li>
+<li>Copies live values elsewhere.</li>
+<li>Updates pointers in the key LSM Tree.</li>
+<li>Reclaims old segments.</li>
+</ol>
+<p>Head and tail metadata can help limit which vLog regions need examination. </p>
+<h3 id="trade-off_7">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Benefit</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Much lower value rewrite amplification</td>
+<td>Extra pointer lookup</td>
+</tr>
+<tr>
+<td>Smaller LSM levels</td>
+<td>Random value reads</td>
+</tr>
+<tr>
+<td>Ordered key scans</td>
+<td>Range payloads are physically scattered</td>
+</tr>
+<tr>
+<td>Large values append cheaply</td>
+<td>Complex vLog garbage collection</td>
+</tr>
+<tr>
+<td>Key directory need not contain all keys in RAM</td>
+<td>Key tree must validate value liveness</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="best-fit">Best fit</h3>
+<p>WiscKey is especially attractive when:</p>
+<ul>
+<li>Values are much larger than keys.</li>
+<li>SSD random-read parallelism is available.</li>
+<li>Updates and deletes are not so frequent that vLog garbage collection dominates.</li>
+<li>Range scans need key order but can tolerate scattered value reads.</li>
+</ul>
+<h3 id="common-mistakes_28">Common mistakes</h3>
+<ul>
+<li>Assuming sorted keys imply sorted values.</li>
+<li>Compacting the key tree without preserving correct vLog pointers.</li>
+<li>Treating every vLog record as live.</li>
+<li>Ignoring full-block reads for small scattered values.</li>
+<li>Using the approach when values are tiny and indirection dominates.</li>
+</ul>
+<h3 id="recall-questions_28">Recall questions</h3>
+<ol>
+<li>How does key-value separation reduce compaction bytes?</li>
+<li>Why do range scans still incur random I/O?</li>
+<li>How does garbage collection determine whether a vLog value is live?</li>
+<li>When would value separation provide little benefit?</li>
+<li>How does WiscKey solve Bitcask’s all-keys-in-memory limitation?</li>
+</ol>
+<hr />
+<h1 id="lsm-concurrency">LSM Concurrency</h1>
+<h2 id="30-atomic-table-view-changes">30. Atomic Table-View Changes</h2>
+<h3 id="core-idea_27">Core idea</h3>
+<p>An LSM reader observes a <strong>table view</strong>: the current collection of memory and disk components.</p>
+<p>Flush and compaction replace that collection while operations continue.</p>
+<div class="highlight"><pre><span></span><code>Old view:
+current memtable + flushing memtable + tables A, B
+
+New view:
+current memtable + new table C + tables A, B
+</code></pre></div>
+<p>Correctness depends on publishing complete new views atomically. </p>
+<h3 id="flush-synchronisation-points">Flush synchronisation points</h3>
+<ol>
+<li><strong>Memtable switch</strong></li>
+</ol>
+<ul>
+<li>New writes move to a new memtable.</li>
+<li>Old memtable becomes immutable.</li>
+<li>Both remain readable.</li>
+</ul>
+<ol start="2">
+<li><strong>Flush finalisation</strong></li>
+</ol>
+<ul>
+<li>Completed SSTable replaces the flushing memtable in the view.</li>
+</ul>
+<ol start="3">
+<li><strong>WAL truncation</strong></li>
+</ol>
+<ul>
+<li>Log records protected by the durable SSTable become removable.</li>
+</ul>
+<h3 id="required-ordering">Required ordering</h3>
+<div class="highlight"><pre><span></span><code>Freeze old memtable
+    ↓
+Install new write target
+    ↓
+Complete all accepted old writes
+    ↓
+Flush old memtable
+    ↓
+Make SSTable durable
+    ↓
+Atomically publish SSTable
+    ↓
+Retire old memtable
+    ↓
+Truncate covered WAL
+</code></pre></div>
+<h3 id="failure-consequences">Failure consequences</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Incorrect action</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Continue writing to partially flushed memtable</td>
+<td>Some writes may never reach the SSTable</td>
+</tr>
+<tr>
+<td>Remove old memtable before table publication</td>
+<td>Reads can miss records</td>
+</tr>
+<tr>
+<td>Truncate WAL before flush durability</td>
+<td>Crash can lose acknowledged writes</td>
+</tr>
+<tr>
+<td>Expose incomplete output</td>
+<td>Reads see partial state</td>
+</tr>
+<tr>
+<td>Compact the same table in two jobs</td>
+<td>Conflicting replacements</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="compaction-publication">Compaction publication</h3>
+<p>Old tables remain readable until all replacement files are complete.</p>
+<p>Then the table view atomically changes:</p>
+<div class="highlight"><pre><span></span><code>{A, B, C} → {D, E}
+</code></pre></div>
+<p>Readers using the old view may finish against <code>A</code>, <code>B</code> and <code>C</code>; new readers use <code>D</code> and <code>E</code>.</p>
+<h3 id="common-mistakes_29">Common mistakes</h3>
+<ul>
+<li>Updating the table-view collection entry by entry.</li>
+<li>Truncating WAL by time rather than flush coverage.</li>
+<li>Deleting old files immediately after current-view replacement.</li>
+<li>Allowing one SSTable into overlapping compactions.</li>
+<li>Forgetting writes accepted just before memtable freezing.</li>
+</ul>
+<h3 id="recall-questions_29">Recall questions</h3>
+<ol>
+<li>Why must the old memtable remain readable during flush?</li>
+<li>What exact event makes WAL truncation safe?</li>
+<li>Why should table-view replacement be atomic?</li>
+<li>How can old and new readers safely use different table views?</li>
+<li>What happens if writes continue into an already flushed memtable region?</li>
+</ol>
+<hr />
+<h1 id="log-stacking">Log Stacking</h1>
+<h2 id="31-multiple-log-structured-layers">31. Multiple Log-Structured Layers</h2>
+<h3 id="core-idea_28">Core idea</h3>
+<p>Log structuring may exist at several layers:</p>
+<div class="highlight"><pre><span></span><code>Database LSM or WAL
+    ↓
+Log-structured filesystem
+    ↓
+SSD flash translation layer
+    ↓
+Physical flash blocks
+</code></pre></div>
+<p>Each layer independently:</p>
+<ul>
+<li>Batches writes</li>
+<li>Relocates live data</li>
+<li>Reclaims obsolete regions</li>
+<li>Maintains metadata</li>
+<li>Performs garbage collection</li>
+</ul>
+<p>Stacking them without coordination can recreate the write amplification and fragmentation each layer was designed to reduce. </p>
+<h3 id="mental-model_9">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Upper layer says:
+“This segment is sequential.”
+
+Lower layer may see:
+several interleaved, misaligned fragments
+</code></pre></div>
+<h3 id="causes-of-inefficiency">Causes of inefficiency</h3>
+<ul>
+<li>Different segment sizes</li>
+<li>Misaligned boundaries</li>
+<li>Independent garbage-collection schedules</li>
+<li>Duplicate liveness tracking</li>
+<li>Multiple simultaneous write streams</li>
+<li>Lower layer moving data the upper layer will soon delete</li>
+</ul>
+<h3 id="common-mistakes_30">Common mistakes</h3>
+<ul>
+<li>Assuming sequential application calls produce sequential physical placement.</li>
+<li>Measuring database write amplification without device-level amplification.</li>
+<li>Ignoring filesystem and SSD garbage collection.</li>
+<li>Using arbitrary segment sizes unrelated to underlying erase or page units.</li>
+<li>Running several write streams without considering physical interleaving.</li>
+</ul>
+<h3 id="recall-questions_30">Recall questions</h3>
+<ol>
+<li>Why can several individually efficient logs be inefficient when stacked?</li>
+<li>Which work is duplicated between layers?</li>
+<li>Why might the lower layer relocate data that is about to be deleted?</li>
+<li>What information could upper and lower layers share to reduce work?</li>
+</ol>
+<hr />
+<h2 id="32-ssd-flash-translation-layer">32. SSD Flash Translation Layer</h2>
+<h3 id="core-idea_29">Core idea</h3>
+<p>Flash memory cannot overwrite a programmed page directly.</p>
+<div class="highlight"><pre><span></span><code>Write page:
+must target empty page
+
+Reuse old page:
+mark old page invalid
+write new copy elsewhere
+erase old block later
+</code></pre></div>
+<p>Pages are erased only in larger groups called blocks. An SSD’s flash translation layer maps logical addresses to current physical pages and tracks whether pages are:</p>
+<ul>
+<li>Live</li>
+<li>Discarded</li>
+<li>Empty</li>
+</ul>
+<h3 id="garbage-collection">Garbage collection</h3>
+<div class="highlight"><pre><span></span><code>Choose block
+    ↓
+Copy its live pages elsewhere
+    ↓
+Update logical mappings
+    ↓
+Erase entire block
+    ↓
+Return pages to free pool
+</code></pre></div>
+<h3 id="wear-levelling">Wear levelling</h3>
+<p>Flash cells tolerate a limited number of program/erase cycles.</p>
+<p>Wear levelling distributes erasures and writes across blocks to avoid early failure of heavily used regions. </p>
+<h3 id="why-batching-helps">Why batching helps</h3>
+<p>Combining small random writes into larger sequential writes can:</p>
+<ul>
+<li>Use flash pages more fully</li>
+<li>Reduce relocation frequency</li>
+<li>Reduce garbage-collection pressure</li>
+<li>Improve device lifespan</li>
+</ul>
+<h3 id="important-exception_3">Important exception</h3>
+<p>Application-level sequentiality does not guarantee low device write amplification.</p>
+<p>The outcome also depends on:</p>
+<ul>
+<li>Free-space availability</li>
+<li>Block alignment</li>
+<li>FTL policy</li>
+<li>Overprovisioning</li>
+<li>Concurrent write streams</li>
+<li>TRIM/discard information</li>
+</ul>
+<h3 id="common-mistakes_31">Common mistakes</h3>
+<ul>
+<li>Treating logical overwrite as physical overwrite.</li>
+<li>Ignoring erase-block granularity.</li>
+<li>Assuming garbage collection moves only obsolete pages.</li>
+<li>Concentrating writes on a small physical region.</li>
+<li>Equating filesystem offsets with stable flash locations.</li>
+</ul>
+<h3 id="recall-questions_31">Recall questions</h3>
+<ol>
+<li>Why must live pages be relocated before block erasure?</li>
+<li>What information does the FTL mapping maintain?</li>
+<li>How does wear levelling extend device lifetime?</li>
+<li>Why may a sequential database workload still cause physical relocation?</li>
+</ol>
+<hr />
+<h2 id="33-filesystem-logging-and-alignment">33. Filesystem Logging and Alignment</h2>
+<h3 id="core-idea_30">Core idea</h3>
+<p>A log-structured filesystem may rewrite and collect data independently of the database log above it.</p>
+<p>When segment boundaries differ:</p>
+<div class="highlight"><pre><span></span><code>Database segment:
+|---------- A ----------|---------- B ----------|
+
+Filesystem segments:
+|------ 1 ------|------ 2 ------|------ 3 ------|
+</code></pre></div>
+<p>Deleting database segment <code>A</code> may leave filesystem segments <code>1</code> and <code>2</code> only partially free, forcing relocation of neighbouring live data. </p>
+<h3 id="multiple-write-streams">Multiple write streams</h3>
+<p>A database may write concurrently to:</p>
+<ul>
+<li>WAL</li>
+<li>SSTables</li>
+<li>Temporary compaction files</li>
+<li>Metadata</li>
+<li>Checkpoints</li>
+</ul>
+<p>Although each stream is individually sequential, their writes may interleave physically:</p>
+<div class="highlight"><pre><span></span><code>WAL1, DATA1, WAL2, DATA2, META, DATA3
+</code></pre></div>
+<p>The device therefore sees a fragmented aggregate stream. </p>
+<h3 id="mitigations">Mitigations</h3>
+<ul>
+<li>Align write sizes with storage pages.</li>
+<li>Align partitions and file extents appropriately.</li>
+<li>Use compatible segment sizes.</li>
+<li>Isolate WAL and data streams where useful.</li>
+<li>Communicate discarded ranges to lower layers.</li>
+<li>Limit unnecessary concurrent write streams.</li>
+<li>Consider filesystem and device allocation behaviour.</li>
+</ul>
+<h3 id="rule_2">Rule</h3>
+<p>Separating the WAL onto another device may reduce stream interference, but alignment and layer coordination remain important.</p>
+<h3 id="common-mistakes_32">Common mistakes</h3>
+<ul>
+<li>Calling every append workload physically sequential.</li>
+<li>Separating logs without measuring the actual bottleneck.</li>
+<li>Writing blocks smaller than the device’s efficient unit.</li>
+<li>Assuming deleting an application file immediately releases aligned erase blocks.</li>
+<li>Ignoring temporary compaction streams.</li>
+</ul>
+<h3 id="recall-questions_32">Recall questions</h3>
+<ol>
+<li>How do mismatched segment boundaries create fragmentation?</li>
+<li>Why can two sequential streams produce random physical placement?</li>
+<li>What benefit can a separate WAL device provide?</li>
+<li>Why is write alignment still important after stream separation?</li>
+</ol>
+<hr />
+<h2 id="34-llama-and-mindful-stacking">34. LLAMA and Mindful Stacking</h2>
+<h3 id="core-idea_31">Core idea</h3>
+<p>Layering is not inherently inefficient.</p>
+<p>It becomes efficient when the lower storage layer understands the upper access method’s semantics.</p>
+<p>LLAMA is a log-structured storage subsystem designed with awareness of Bw-Tree logical nodes. </p>
+<h3 id="ordinary-unaware-storage">Ordinary unaware storage</h3>
+<p>Updates for different logical nodes may be interleaved by arrival order:</p>
+<div class="highlight"><pre><span></span><code>Delta A1
+Delta B1
+Delta A2
+Delta C1
+Delta B2
+</code></pre></div>
+<p>Even though writes are sequential, one logical node becomes physically fragmented.</p>
+<h3 id="access-method-aware-storage">Access-method-aware storage</h3>
+<p>LLAMA can identify which deltas belong to the same Bw-Tree node and:</p>
+<ul>
+<li>Place related deltas together</li>
+<li>Cancel redundant operations</li>
+<li>Consolidate deltas into a new base node</li>
+<li>Combine garbage collection with logical maintenance</li>
+</ul>
+<h3 id="example-of-semantic-consolidation">Example of semantic consolidation</h3>
+<div class="highlight"><pre><span></span><code>Delta 1: insert K
+Delta 2: delete K
+</code></pre></div>
+<p>A semantics-aware layer may avoid writing both final effects and preserve only the required resulting state.</p>
+<h3 id="combined-garbage-collection">Combined garbage collection</h3>
+<p>Without coordination:</p>
+<div class="highlight"><pre><span></span><code>Bw-Tree consolidates deltas
+    ↓
+Storage layer later relocates and collects old physical records
+</code></pre></div>
+<p>The data may be processed twice.</p>
+<p>With LLAMA awareness:</p>
+<div class="highlight"><pre><span></span><code>Storage garbage collection
+    +
+Bw-Tree delta consolidation
+    ↓
+one rewritten compact base node
+</code></pre></div>
+<h3 id="why-it-matters_3">Why it matters</h3>
+<p>Mindful stacking can reduce:</p>
+<ul>
+<li>Read-time delta traversal</li>
+<li>Physical fragmentation</li>
+<li>Stored bytes</li>
+<li>Duplicate maintenance</li>
+<li>Write and garbage-collection work</li>
+</ul>
+<h3 id="design-principle">Design principle</h3>
+<p>Expose enough semantic information across layers to coordinate optimisation without forcing all functionality into one tightly coupled component.</p>
+<h3 id="common-mistakes_33">Common mistakes</h3>
+<ul>
+<li>Assuming abstraction boundaries should hide all lower-level information.</li>
+<li>Co-locating bytes without logically consolidating them.</li>
+<li>Consolidating deltas but leaving storage garbage collection to repeat the same work.</li>
+<li>Allowing lower layers to reinterpret upper-layer semantics incorrectly.</li>
+<li>Coupling layers so tightly that they cannot evolve independently.</li>
+</ul>
+<h3 id="recall-questions_33">Recall questions</h3>
+<ol>
+<li>How does access-method awareness improve physical placement?</li>
+<li>Why is simply storing delta nodes contiguously insufficient?</li>
+<li>Which two maintenance processes can LLAMA combine?</li>
+<li>What information must the Bw-Tree expose to the storage layer?</li>
+<li>How can a useful abstraction expose semantics without eliminating modularity?</li>
+</ol>
+<hr />
+<h2 id="35-open-channel-ssds">35. Open-Channel SSDs</h2>
+<h3 id="core-idea_32">Core idea</h3>
+<p>An Open-Channel SSD exposes internal storage-management responsibilities to software instead of hiding them behind a conventional FTL.</p>
+<p>Software may control:</p>
+<ul>
+<li>Data placement</li>
+<li>Garbage collection</li>
+<li>Wear levelling</li>
+<li>Page relocation</li>
+<li>I/O scheduling</li>
+<li>Device parallelism</li>
+</ul>
+<h3 id="mental-model_10">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Conventional SSD:
+application → filesystem → FTL → flash
+
+Open-channel:
+storage engine → exposed flash geometry
+</code></pre></div>
+<h3 id="benefits_4">Benefits</h3>
+<ul>
+<li>Avoid duplicated garbage collection.</li>
+<li>Coordinate database layout directly with erase units.</li>
+<li>Exploit separate flash channels.</li>
+<li>Reduce layer-induced write amplification.</li>
+<li>Make placement decisions using application semantics.</li>
+</ul>
+<h3 id="costs_3">Costs</h3>
+<ul>
+<li>Much greater implementation complexity</li>
+<li>Hardware-specific behaviour</li>
+<li>Responsibility for wear levelling</li>
+<li>More failure cases</li>
+<li>Less portability</li>
+<li>More demanding operational testing</li>
+</ul>
+<h3 id="asymmetric-i-o">Asymmetric I/O</h3>
+<p>Some software-defined-flash designs expose different read and write units.</p>
+<p>A write unit aligned with the erase unit can reduce rewrite and relocation overhead, particularly for log-structured storage. </p>
+<h3 id="relationship-to-direct-i-o">Relationship to direct I/O</h3>
+<p>Both approaches exchange abstraction convenience for greater control:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Direct I/O</th>
+<th>Open-channel SSD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bypasses kernel page cache</td>
+<td>Bypasses conventional FTL abstraction</td>
+</tr>
+<tr>
+<td>Database manages buffering</td>
+<td>Software manages flash placement</td>
+</tr>
+<tr>
+<td>More predictable cache control</td>
+<td>More predictable erase and GC control</td>
+</tr>
+<tr>
+<td>Increased application complexity</td>
+<td>Much deeper hardware responsibility</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_34">Common mistakes</h3>
+<ul>
+<li>Assuming removing layers automatically improves performance.</li>
+<li>Ignoring wear levelling and bad-block handling.</li>
+<li>Applying HDD assumptions to flash geometry.</li>
+<li>Building a device-specific engine without a portability strategy.</li>
+<li>Exposing hardware details without sufficient correctness testing.</li>
+</ul>
+<h3 id="recall-questions_34">Recall questions</h3>
+<ol>
+<li>Which FTL responsibilities move into software?</li>
+<li>Why can aligning write and erase units reduce amplification?</li>
+<li>How does exposing flash channels improve parallelism?</li>
+<li>What engineering costs replace the removed abstraction layers?</li>
+<li>How is Open-Channel storage conceptually similar to direct I/O?</li>
+</ol>
+<hr />
+<h2 id="36-chapter-7-design-summary">36. Chapter 7 Design Summary</h2>
+<h3 id="core-mental-model">Core mental model</h3>
+<div class="highlight"><pre><span></span><code>LSM write:
+log → memory → immutable file
+
+LSM read:
+memory + candidate files → merge → reconcile
+
+LSM maintenance:
+immutable inputs → compacted outputs → retire old files
+</code></pre></div>
+<h3 id="key-relationships">Key relationships</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Benefit</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memtable</td>
+<td>Batches and sorts writes</td>
+<td>RAM and flush management</td>
+</tr>
+<tr>
+<td>WAL</td>
+<td>Crash durability</td>
+<td>Additional append I/O</td>
+</tr>
+<tr>
+<td>Immutable SSTable</td>
+<td>Dense sequential storage</td>
+<td>Multiple versions</td>
+</tr>
+<tr>
+<td>Compaction</td>
+<td>Reduces files and obsolete records</td>
+<td>Write amplification</td>
+</tr>
+<tr>
+<td>Tombstone</td>
+<td>Represents deletion across files</td>
+<td>Read and space overhead</td>
+</tr>
+<tr>
+<td>Bloom filter</td>
+<td>Skips definitely absent tables</td>
+<td>Memory and false positives</td>
+</tr>
+<tr>
+<td>Skiplist</td>
+<td>Concurrent sorted memtable</td>
+<td>Pointer and cache overhead</td>
+</tr>
+<tr>
+<td>Key-value separation</td>
+<td>Reduces large-value rewrites</td>
+<td>Random value access</td>
+</tr>
+<tr>
+<td>Unordered value log</td>
+<td>Fast append</td>
+<td>Garbage collection</td>
+</tr>
+<tr>
+<td>Table-view publication</td>
+<td>Lock-light component replacement</td>
+<td>Lifecycle complexity</td>
+</tr>
+<tr>
+<td>Layer coordination</td>
+<td>Reduces duplicated work</td>
+<td>Cross-layer interface complexity</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="rules-to-retain">Rules to retain</h3>
+<ul>
+<li>LSM Trees write immutable files and reconcile versions later.</li>
+<li>A memtable requires a WAL unless another durable append serves the same role.</li>
+<li>A flushing memtable remains visible until its table is complete.</li>
+<li>The WAL can be truncated only after covered data is durably flushed.</li>
+<li>Deletes require tombstones while older values may exist.</li>
+<li>Point tombstones and range tombstones participate in normal ordering.</li>
+<li>Multiway iteration determines key order; reconciliation determines visibility.</li>
+<li>Compaction must preserve tombstones until no older record can reappear.</li>
+<li>Bloom-filter negatives are definitive; positives are only possibilities.</li>
+<li>Bitcask optimises point lookups but cannot naturally provide range scans.</li>
+<li>WiscKey orders keys while leaving large values unordered.</li>
+<li>Several log-structured layers can amplify one another unless coordinated.</li>
+<li>Logical sequentiality does not guarantee physical sequentiality.</li>
+</ul>
+<h3 id="applied-recall-questions">Applied recall questions</h3>
+<ol>
+<li>A memtable has been flushed, but its SSTable footer is not yet durable. Can its WAL segment be discarded?</li>
+<li>A Bloom filter reports that a key may exist in three tables. What work remains?</li>
+<li>A Bitcask deployment runs out of RAM while disk capacity remains plentiful. Which design requirement caused this?</li>
+<li>WiscKey reduces compaction bytes but range-query latency rises. Explain the cause.</li>
+<li>A range tombstone and a newer point insertion overlap. Which record should become visible?</li>
+<li>A compaction output is published while old readers still reference its inputs. Which lifecycle mechanism is needed?</li>
+<li>An application performs sequential WAL and SSTable writes, but device traces show fragmented placement. Why?</li>
+<li>How can access-method-aware garbage collection reduce both read and write costs?</li>
+<li>Which amplification type increases when compaction is delayed too long?</li>
+<li>Why does removing the FTL require the database to understand erase-block behaviour?</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch05-06-b-tree-variants.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">B-Tree Variants</span>
+  <span class="pager-sub">Chapter V: Database Internals</span>
+</a>
+          <a class="pager-card next" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Part I Conclusion: Storage-Engine Mental Models</span>
+  <span class="pager-sub">Chapter V: Database Internals</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch05-06-b-tree-variants.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

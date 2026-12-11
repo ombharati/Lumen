@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Hardware, the Kernel, and User Applications | Chapter II: Operating Systems">
+  <title>Hardware, the Kernel, and User Applications | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch02-02-hardware-the-kernel-and-user-applications.html" data-article-title="Hardware, the Kernel, and User Applications" data-chapter-numeral="Chapter II" data-chapter-title="Operating Systems">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter II</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch02-02-hardware-the-kernel-and-user-applications.html" aria-current="page">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-2">Chapter II: Operating Systems</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="hardware-the-kernel-and-user-applications">Hardware, the Kernel, and User Applications</h1>
+<p>The previous section described the operating system as a manager between applications and hardware.</p>
+<p>We now need a more precise model:</p>
+<div class="highlight"><pre><span></span><code>┌──────────────────────────────────────┐
+│ User applications                    │
+│ Browser, editor, game, music player  │
+├──────────────────────────────────────┤
+│ Operating-system services            │
+├──────────────────────────────────────┤
+│ Kernel                               │
+│ Scheduling, memory, devices, safety  │
+├──────────────────────────────────────┤
+│ Hardware                             │
+│ CPU, RAM, storage, network, display  │
+└──────────────────────────────────────┘
+</code></pre></div>
+<p>The three central parts are:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Main role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hardware</strong></td>
+<td>Physically performs computation and input/output</td>
+</tr>
+<tr>
+<td><strong>Kernel</strong></td>
+<td>Controls hardware and manages protected system resources</td>
+</tr>
+<tr>
+<td><strong>User applications</strong></td>
+<td>Perform tasks for users within OS-imposed limits</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-1-hardware">2.1 Hardware</h2>
+<h3 id="what-it-is">What it is</h3>
+<p><strong>Hardware</strong> means the physical components of a computer.</p>
+<p>Important examples include:</p>
+<ul>
+<li>CPU</li>
+<li>Main memory, commonly called RAM</li>
+<li>Storage devices</li>
+<li>Keyboard and mouse</li>
+<li>Display hardware</li>
+<li>Network adapter</li>
+<li>Audio hardware</li>
+<li>Timers and other controllers</li>
+</ul>
+<p>Hardware is capable of performing operations, but it does not independently understand concepts such as:</p>
+<ul>
+<li>Users</li>
+<li>Documents</li>
+<li>Applications</li>
+<li>Folders</li>
+<li>Windows</li>
+<li>Permissions</li>
+</ul>
+<p>Those are software-created concepts.</p>
+<hr />
+<h2 id="2-2-major-hardware-components">2.2 Major hardware components</h2>
+<h3 id="cpu">CPU</h3>
+<p>The <strong>central processing unit</strong>, or CPU, executes machine instructions.</p>
+<p>Its work includes:</p>
+<ul>
+<li>Performing arithmetic</li>
+<li>Comparing values</li>
+<li>Moving information</li>
+<li>Following decisions</li>
+<li>Communicating with memory</li>
+<li>Responding to special hardware events</li>
+</ul>
+<p>A CPU does not inherently know that it is running a browser or music player. It sees instructions and data.</p>
+<h3 id="mental-model">Mental model</h3>
+<p>Think of the CPU as a worker who follows extremely small instructions very quickly.</p>
+<div class="highlight"><pre><span></span><code>Instruction 1 → Instruction 2 → Instruction 3 → Instruction 4
+</code></pre></div>
+<p>The CPU performs the work, while the operating system controls which program receives opportunities to use it.</p>
+<hr />
+<h3 id="main-memory">Main memory</h3>
+<p><strong>Main memory</strong>, usually called <strong>RAM</strong>, holds information that the CPU needs while programs are running.</p>
+<p>It may contain:</p>
+<ul>
+<li>Program instructions</li>
+<li>Application data</li>
+<li>Operating-system data</li>
+<li>Recently accessed file contents</li>
+<li>Temporary results</li>
+</ul>
+<p>RAM is much faster to access than long-term storage, but its contents normally disappear when power is removed.</p>
+<h3 id="simplified-mental-model">Simplified mental model</h3>
+<div class="highlight"><pre><span></span><code>Storage: long-term filing cabinet
+RAM:     active workbench
+CPU:     worker using the workbench
+</code></pre></div>
+<p>A program stored on an SSD generally must have relevant parts loaded into RAM before the CPU can execute them.</p>
+<hr />
+<h3 id="storage">Storage</h3>
+<p>Storage devices preserve information for longer periods.</p>
+<p>Examples include:</p>
+<ul>
+<li>Solid-state drives</li>
+<li>Hard-disk drives</li>
+<li>USB drives</li>
+<li>Memory cards</li>
+</ul>
+<p>Storage may contain:</p>
+<ul>
+<li>Operating-system files</li>
+<li>Installed applications</li>
+<li>User documents</li>
+<li>Images and videos</li>
+<li>Configuration information</li>
+</ul>
+<p>The CPU usually cannot treat storage exactly like RAM. Data must be transferred through storage controllers and operating-system mechanisms.</p>
+<hr />
+<h3 id="input-devices">Input devices</h3>
+<p>Input devices provide information to the computer.</p>
+<p>Examples:</p>
+<ul>
+<li>Keyboard</li>
+<li>Mouse</li>
+<li>Touchscreen</li>
+<li>Microphone</li>
+<li>Camera</li>
+<li>Sensors</li>
+</ul>
+<p>The operating system receives and interprets device events before delivering useful information to applications.</p>
+<p>For example, a keyboard produces hardware-level events. The OS helps turn them into concepts such as:</p>
+<blockquote>
+<p>“The user pressed the letter A while this application had keyboard focus.”</p>
+</blockquote>
+<hr />
+<h3 id="output-devices">Output devices</h3>
+<p>Output devices present results.</p>
+<p>Examples:</p>
+<ul>
+<li>Display</li>
+<li>Speakers</li>
+<li>Printer</li>
+<li>Haptic motor</li>
+</ul>
+<p>Applications usually do not control these devices freely. They use OS-controlled interfaces.</p>
+<hr />
+<h3 id="hardware-controllers">Hardware controllers</h3>
+<p>Many devices are managed through electronic components called <strong>controllers</strong>.</p>
+<p>For example:</p>
+<ul>
+<li>A storage controller manages communication with an SSD.</li>
+<li>A graphics controller manages graphics operations.</li>
+<li>A USB controller manages connected USB devices.</li>
+</ul>
+<p>The CPU communicates with these controllers using hardware-defined rules.</p>
+<p>The operating system must understand those rules, often through device drivers.</p>
+<hr />
+<h2 id="2-3-why-applications-do-not-directly-control-everything">2.3 Why applications do not directly control everything</h2>
+<p>Suppose a browser could directly control the physical display, keyboard, memory, disk, and network adapter without restrictions.</p>
+<p>Several problems would appear.</p>
+<h3 id="conflict">Conflict</h3>
+<p>Two applications might try to control the same device at once.</p>
+<div class="highlight"><pre><span></span><code>Browser ──────┐
+              ├──▶ Display hardware
+Video player ─┘
+</code></pre></div>
+<p>Without coordination, their commands could interfere.</p>
+<hr />
+<h3 id="security">Security</h3>
+<p>A malicious application might:</p>
+<ul>
+<li>Read keyboard input intended for another application</li>
+<li>Access another program’s memory</li>
+<li>Read private files</li>
+<li>Turn on the camera</li>
+<li>Modify operating-system data</li>
+</ul>
+<hr />
+<h3 id="reliability">Reliability</h3>
+<p>A defective application might send invalid commands and leave a device unusable.</p>
+<hr />
+<h3 id="hardware-complexity">Hardware complexity</h3>
+<p>Every application would need separate support for thousands of hardware models.</p>
+<hr />
+<h3 id="portability">Portability</h3>
+<p>An application written for one machine might fail on another because the hardware differs.</p>
+<p>The operating system solves these problems by controlling access and providing standard interfaces.</p>
+<hr />
+<h1 id="2-4-the-kernel">2.4 The Kernel</h1>
+<h2 id="what-it-is_1">What it is</h2>
+<p>The <strong>kernel</strong> is the privileged core of an operating system.</p>
+<p>It performs the most sensitive system-management tasks, including:</p>
+<ul>
+<li>CPU scheduling</li>
+<li>Process management</li>
+<li>Memory protection</li>
+<li>Device access</li>
+<li>Interrupt handling</li>
+<li>Communication between programs</li>
+<li>Permission enforcement</li>
+<li>System-call handling</li>
+</ul>
+<p>The kernel normally remains active from early in the boot process until the computer shuts down.</p>
+<hr />
+<h2 id="why-it-exists">Why it exists</h2>
+<p>Some component must have the authority to:</p>
+<ul>
+<li>Control hardware</li>
+<li>Enforce isolation</li>
+<li>Decide which program runs</li>
+<li>Protect memory</li>
+<li>Validate application requests</li>
+<li>Recover resources when programs stop</li>
+</ul>
+<p>That component is the kernel.</p>
+<p>An ordinary application cannot safely be trusted with all these powers.</p>
+<hr />
+<h2 id="the-problem-it-solves">The problem it solves</h2>
+<p>Without a protected kernel, every application would need to cooperate perfectly.</p>
+<p>One faulty or malicious program could:</p>
+<ul>
+<li>Take all CPU time</li>
+<li>Overwrite another program</li>
+<li>Change security rules</li>
+<li>Read every file</li>
+<li>Disable hardware</li>
+<li>Crash the entire system</li>
+</ul>
+<p>The kernel acts as a trusted control layer.</p>
+<hr />
+<h2 id="mental-model-the-kernel-as-an-air-traffic-controller">Mental model: the kernel as an air-traffic controller</h2>
+<p>An airport contains many aircraft that need shared infrastructure:</p>
+<ul>
+<li>Runways</li>
+<li>Airspace</li>
+<li>Gates</li>
+<li>Fuel services</li>
+<li>Navigation systems</li>
+</ul>
+<p>Individual pilots cannot safely decide all access themselves.</p>
+<p>Air-traffic control coordinates them and enforces rules.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Airport</th>
+<th>Computer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aircraft</td>
+<td>Applications</td>
+</tr>
+<tr>
+<td>Runway time</td>
+<td>CPU time</td>
+</tr>
+<tr>
+<td>Gates</td>
+<td>Memory and devices</td>
+</tr>
+<tr>
+<td>Air-traffic controller</td>
+<td>Kernel</td>
+</tr>
+<tr>
+<td>Flight request</td>
+<td>System call</td>
+</tr>
+<tr>
+<td>Aviation rules</td>
+<td>Protection policies</td>
+</tr>
+</tbody>
+</table></div>
+<p>The kernel does not perform every task that applications perform. It coordinates access to shared system resources.</p>
+<hr />
+<h2 id="the-kernel-is-not-the-entire-operating-system">The kernel is not the entire operating system</h2>
+<p>This distinction is important.</p>
+<h3 id="kernel">Kernel</h3>
+<p>The protected core that manages hardware and fundamental resources.</p>
+<h3 id="operating-system">Operating system</h3>
+<p>A broader collection that may include:</p>
+<ul>
+<li>The kernel</li>
+<li>System libraries</li>
+<li>Background services</li>
+<li>Command-line tools</li>
+<li>Graphical interface components</li>
+<li>Administrative utilities</li>
+<li>File-management tools</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Operating system
+├── Kernel
+├── System services
+├── System libraries
+├── Device-management tools
+├── User interface
+└── Utilities
+</code></pre></div>
+<p>Linux is technically the name of a kernel, although people often use “Linux” to refer to an entire operating-system distribution.</p>
+<p>Windows and macOS also include kernels, but their operating systems contain much more than those kernels.</p>
+<hr />
+<h1 id="2-5-user-applications">2.5 User Applications</h1>
+<h2 id="what-they-are">What they are</h2>
+<p>A <strong>user application</strong> is software designed to perform a task for a person or another program.</p>
+<p>Examples:</p>
+<ul>
+<li>Web browser</li>
+<li>Text editor</li>
+<li>Game</li>
+<li>Video player</li>
+<li>Calculator</li>
+<li>Development environment</li>
+<li>Messaging application</li>
+</ul>
+<p>They are called “user applications” partly because they run outside the kernel’s highly privileged environment.</p>
+<p>The term does not mean the application is always visibly controlled by a human.</p>
+<hr />
+<h2 id="why-applications-are-separate-from-the-kernel">Why applications are separate from the kernel</h2>
+<p>Applications vary greatly and may contain defects.</p>
+<p>Keeping them outside the kernel provides several benefits:</p>
+<ul>
+<li>A browser crash does not normally crash the OS.</li>
+<li>A game cannot normally inspect another application’s private memory.</li>
+<li>Applications can be started and stopped independently.</li>
+<li>Different permissions can be assigned to different programs.</li>
+<li>Application development does not require modifying the kernel.</li>
+</ul>
+<hr />
+<h2 id="what-an-application-receives-from-the-os">What an application receives from the OS</h2>
+<p>When an application runs, the operating system gives it a controlled environment containing:</p>
+<ul>
+<li>CPU execution time</li>
+<li>A private-looking memory space</li>
+<li>Access to permitted files</li>
+<li>Access to approved devices</li>
+<li>Ways to communicate with other programs</li>
+<li>Ways to request OS services</li>
+</ul>
+<p>This environment is powerful but restricted.</p>
+<hr />
+<h2 id="what-an-application-can-do-by-itself">What an application can do by itself</h2>
+<p>An application can perform many ordinary calculations without asking the kernel every time.</p>
+<p>For example, it can:</p>
+<ul>
+<li>Add numbers</li>
+<li>Compare text</li>
+<li>Reorganize information already in its memory</li>
+<li>Decode an image already loaded into memory</li>
+<li>Update its internal state</li>
+</ul>
+<p>These instructions usually execute directly on the CPU.</p>
+<hr />
+<h2 id="what-requires-kernel-involvement">What requires kernel involvement</h2>
+<p>An application generally needs kernel assistance when it wants to:</p>
+<ul>
+<li>Open or read a file</li>
+<li>Request additional memory</li>
+<li>Create a process</li>
+<li>Send network data</li>
+<li>Read keyboard input</li>
+<li>Access a device</li>
+<li>Wait for an event</li>
+<li>Communicate through protected OS mechanisms</li>
+</ul>
+<p>These actions affect resources controlled by the operating system.</p>
+<hr />
+<h1 id="2-6-the-boundary-between-applications-and-the-kernel">2.6 The Boundary Between Applications and the Kernel</h1>
+<p>Applications and the kernel do not usually interact through arbitrary access.</p>
+<p>They use carefully defined request mechanisms.</p>
+<p>A simplified flow looks like this:</p>
+<div class="highlight"><pre><span></span><code>User application
+       │
+       │ Request an OS service
+       ▼
+Kernel checks the request
+       │
+       ├── Is the request valid?
+       ├── Is access permitted?
+       ├── Is the resource available?
+       └── What hardware action is required?
+       │
+       ▼
+Kernel performs or coordinates the operation
+       │
+       ▼
+Result returned to application
+</code></pre></div>
+<p>Later, we will call these controlled requests <strong>system calls</strong>.</p>
+<hr />
+<h2 id="example-application-reads-a-file">Example: application reads a file</h2>
+<p>Suppose a photo viewer wants to read <code>holiday.jpg</code>.</p>
+<h3 id="step-1-the-application-requests-the-file">Step 1: The application requests the file</h3>
+<p>The application asks the operating system to open the file.</p>
+<p>The application uses a filename, not raw storage-sector commands.</p>
+<p><strong>Responsible component:</strong> Application and OS interface</p>
+<hr />
+<h3 id="step-2-the-request-enters-the-kernel">Step 2: The request enters the kernel</h3>
+<p>The kernel receives the request through a controlled entry point.</p>
+<p><strong>Responsible component:</strong> Kernel</p>
+<hr />
+<h3 id="step-3-the-kernel-checks-permissions">Step 3: The kernel checks permissions</h3>
+<p>The kernel checks whether the current process is allowed to access the file.</p>
+<p><strong>Responsible component:</strong> Security and file-system mechanisms</p>
+<hr />
+<h3 id="step-4-the-file-system-locates-the-data">Step 4: The file system locates the data</h3>
+<p>The OS determines where the file’s data is stored.</p>
+<p><strong>Responsible component:</strong> File-system code</p>
+<hr />
+<h3 id="step-5-a-device-driver-communicates-with-storage">Step 5: A device driver communicates with storage</h3>
+<p>The appropriate driver sends device-specific instructions to the storage controller.</p>
+<p><strong>Responsible component:</strong> Device driver</p>
+<hr />
+<h3 id="step-6-the-hardware-retrieves-the-data">Step 6: The hardware retrieves the data</h3>
+<p>The storage device reads the required data.</p>
+<p><strong>Responsible component:</strong> Storage hardware and controller</p>
+<hr />
+<h3 id="step-7-the-data-reaches-memory">Step 7: The data reaches memory</h3>
+<p>The requested data is transferred into RAM under OS control.</p>
+<p><strong>Responsible components:</strong> Hardware, driver, and kernel memory management</p>
+<hr />
+<h3 id="step-8-the-application-receives-access-to-the-data">Step 8: The application receives access to the data</h3>
+<p>The kernel reports success and allows the application to use the retrieved information.</p>
+<p><strong>Responsible component:</strong> Kernel and application</p>
+<hr />
+<h3 id="full-path">Full path</h3>
+<div class="highlight"><pre><span></span><code>Photo viewer
+     │
+     │ “Read holiday.jpg”
+     ▼
+Kernel
+     │
+     ├── Check permission
+     ├── Find file data
+     └── Request storage operation
+     ▼
+Storage driver
+     │
+     ▼
+Storage controller and SSD
+     │
+     │ File data
+     ▼
+RAM
+     │
+     ▼
+Photo viewer
+</code></pre></div>
+<hr />
+<h1 id="2-7-device-drivers">2.7 Device Drivers</h1>
+<h2 id="what-a-driver-is">What a driver is</h2>
+<p>A <strong>device driver</strong> is software that allows the operating system to communicate with a particular type of hardware.</p>
+<p>Hardware devices have device-specific rules.</p>
+<p>A driver understands details such as:</p>
+<ul>
+<li>Which commands a device accepts</li>
+<li>How to configure it</li>
+<li>How to send or receive data</li>
+<li>How the device reports completion</li>
+<li>How to handle errors</li>
+</ul>
+<hr />
+<h2 id="why-drivers-exist">Why drivers exist</h2>
+<p>The operating system wants to provide general operations such as:</p>
+<ul>
+<li>Read data</li>
+<li>Play sound</li>
+<li>Display an image</li>
+<li>Send a network packet</li>
+</ul>
+<p>Different hardware implements these actions differently.</p>
+<p>Drivers translate general OS operations into device-specific instructions.</p>
+<div class="highlight"><pre><span></span><code>General OS request
+“Send this network data”
+          │
+          ▼
+Network driver
+“Use these device-specific commands”
+          │
+          ▼
+Network adapter
+</code></pre></div>
+<hr />
+<h2 id="driver-mental-model-a-translator">Driver mental model: a translator</h2>
+<p>Imagine two people who do not speak the same language.</p>
+<ul>
+<li>The kernel speaks in general device operations.</li>
+<li>The device speaks in hardware-specific commands.</li>
+<li>The driver translates between them.</li>
+</ul>
+<p>This analogy is useful, although a driver does more than language translation. It also manages device state, timing, errors, and coordination.</p>
+<hr />
+<h2 id="are-drivers-part-of-the-kernel">Are drivers part of the kernel?</h2>
+<p>There is no single universal answer.</p>
+<p>Depending on the operating system and driver design, a driver may run:</p>
+<ul>
+<li>Inside the kernel</li>
+<li>Partly inside and partly outside the kernel</li>
+<li>In a less-privileged user-space service</li>
+</ul>
+<p>Many traditional drivers run with kernel privileges because they need close hardware access.</p>
+<p>This improves performance and convenience but increases risk: a faulty privileged driver can damage the entire operating system.</p>
+<hr />
+<h1 id="2-8-system-libraries-and-background-services">2.8 System Libraries and Background Services</h1>
+<p>The application-to-kernel model is useful, but real systems often contain additional layers.</p>
+<div class="highlight"><pre><span></span><code>┌─────────────────────────────────┐
+│ Application                     │
+├─────────────────────────────────┤
+│ Libraries and system services   │
+├─────────────────────────────────┤
+│ Kernel                          │
+├─────────────────────────────────┤
+│ Drivers and hardware            │
+└─────────────────────────────────┘
+</code></pre></div>
+<hr />
+<h2 id="system-libraries">System libraries</h2>
+<p>A <strong>library</strong> is reusable software that applications can use.</p>
+<p>A system library may:</p>
+<ul>
+<li>Provide convenient file operations</li>
+<li>Handle text and graphics</li>
+<li>Prepare system-call requests</li>
+<li>Hide operating-system-specific details</li>
+</ul>
+<p>An application may call a library function, and the library may then request kernel assistance.</p>
+<div class="highlight"><pre><span></span><code>Application
+    │
+    ▼
+Library
+    │
+    ▼
+Kernel
+</code></pre></div>
+<p>The library is not necessarily part of the kernel.</p>
+<hr />
+<h2 id="background-services">Background services</h2>
+<p>A <strong>background service</strong> is a program that runs without being the user’s main visible application.</p>
+<p>Examples may manage:</p>
+<ul>
+<li>Printing</li>
+<li>Networking</li>
+<li>Audio</li>
+<li>Login sessions</li>
+<li>Software updates</li>
+<li>Notifications</li>
+</ul>
+<p>These services are ordinary processes or specially managed system processes, not necessarily kernel components.</p>
+<p>An application may communicate with a background service, which may then communicate with the kernel.</p>
+<div class="highlight"><pre><span></span><code>Application
+    │
+    ▼
+Background service
+    │
+    ▼
+Kernel
+    │
+    ▼
+Hardware
+</code></pre></div>
+<hr />
+<h1 id="2-9-step-by-step-example-playing-music">2.9 Step-by-Step Example: Playing Music</h1>
+<p>Consider a music application playing a song.</p>
+<h2 id="stage-1-the-application-requests-file-access">Stage 1: The application requests file access</h2>
+<p>The music player asks the OS to open the song file.</p>
+<p><strong>Handled by:</strong> Application, system library, and kernel</p>
+<hr />
+<h2 id="stage-2-the-kernel-checks-access">Stage 2: The kernel checks access</h2>
+<p>The kernel verifies that the process has permission to read the file.</p>
+<p><strong>Handled by:</strong> Kernel security and file system</p>
+<hr />
+<h2 id="stage-3-the-file-data-is-retrieved">Stage 3: The file data is retrieved</h2>
+<p>The kernel coordinates with the storage driver and device.</p>
+<p><strong>Handled by:</strong> File system, storage driver, and storage hardware</p>
+<hr />
+<h2 id="stage-4-data-enters-ram">Stage 4: Data enters RAM</h2>
+<p>The song data is placed into memory accessible to the music application.</p>
+<p><strong>Handled by:</strong> Kernel memory management and hardware</p>
+<hr />
+<h2 id="stage-5-the-application-decodes-the-audio">Stage 5: The application decodes the audio</h2>
+<p>The application converts compressed song data into audio samples.</p>
+<p>Much of this is ordinary computation performed directly by the CPU.</p>
+<p><strong>Handled by:</strong> Application running on the CPU</p>
+<hr />
+<h2 id="stage-6-the-application-submits-audio">Stage 6: The application submits audio</h2>
+<p>The application sends the prepared audio to an operating-system audio service or interface.</p>
+<p><strong>Handled by:</strong> Application and OS audio system</p>
+<hr />
+<h2 id="stage-7-the-driver-controls-the-audio-device">Stage 7: The driver controls the audio device</h2>
+<p>The audio driver converts the request into commands appropriate for the device.</p>
+<p><strong>Handled by:</strong> Driver</p>
+<hr />
+<h2 id="stage-8-hardware-produces-sound">Stage 8: Hardware produces sound</h2>
+<p>The audio hardware converts digital audio information into an output signal.</p>
+<p><strong>Handled by:</strong> Audio hardware and speakers</p>
+<hr />
+<h2 id="timeline">Timeline</h2>
+<div class="highlight"><pre><span></span><code>Time ─────────────────────────────────────────────────────────▶
+
+Application:  request file | decode audio | provide samples
+Kernel:       check access | manage read  | coordinate output
+Drivers:                   storage work   | audio-device work
+Hardware:                  read SSD       | produce sound
+</code></pre></div>
+<p>These stages overlap in real systems. The application may decode one part of the song while the OS retrieves another part.</p>
+<hr />
+<h1 id="2-10-step-by-step-example-typing-into-a-text-editor">2.10 Step-by-Step Example: Typing into a Text Editor</h1>
+<h2 id="1-a-key-is-physically-pressed">1. A key is physically pressed</h2>
+<p>The keyboard detects the action.</p>
+<p><strong>Component:</strong> Hardware</p>
+<h2 id="2-the-keyboard-reports-an-event">2. The keyboard reports an event</h2>
+<p>The keyboard controller sends information to the computer.</p>
+<p><strong>Component:</strong> Hardware controller</p>
+<h2 id="3-the-operating-system-notices-the-event">3. The operating system notices the event</h2>
+<p>The CPU is informed that the keyboard needs attention.</p>
+<p><strong>Component:</strong> Hardware and kernel interrupt handling</p>
+<h2 id="4-the-driver-interprets-the-device-information">4. The driver interprets the device information</h2>
+<p>The keyboard driver converts low-level information into an OS-understood event.</p>
+<p><strong>Component:</strong> Driver</p>
+<h2 id="5-the-os-identifies-the-intended-application">5. The OS identifies the intended application</h2>
+<p>The graphical system determines which application currently receives keyboard input.</p>
+<p><strong>Component:</strong> OS service or graphical environment</p>
+<h2 id="6-the-text-editor-receives-the-event">6. The text editor receives the event</h2>
+<p>The application interprets the event according to its current state.</p>
+<p>For example, it may insert a character into a document.</p>
+<p><strong>Component:</strong> Application</p>
+<h2 id="7-the-text-editor-requests-a-display-update">7. The text editor requests a display update</h2>
+<p>The application asks the graphical system to redraw the text.</p>
+<p><strong>Component:</strong> Application and OS graphics services</p>
+<h2 id="8-the-display-hardware-updates">8. The display hardware updates</h2>
+<p>Graphics software and hardware produce the visible result.</p>
+<p><strong>Component:</strong> Graphics system, driver, and hardware</p>
+<div class="highlight"><pre><span></span><code>Keyboard
+   │
+   ▼
+Keyboard driver
+   │
+   ▼
+Kernel and input system
+   │
+   ▼
+Text editor
+   │
+   ▼
+Graphics system and driver
+   │
+   ▼
+Display
+</code></pre></div>
+<hr />
+<h1 id="2-11-how-this-connects-to-the-previous-section">2.11 How This Connects to the Previous Section</h1>
+<p>Previously, the OS was described as:</p>
+<ul>
+<li>A resource manager</li>
+<li>A rule enforcer</li>
+<li>An abstraction provider</li>
+</ul>
+<p>The kernel is the component that implements many of these responsibilities.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Earlier concept</th>
+<th>Component involved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sharing CPU time</td>
+<td>Kernel scheduler</td>
+</tr>
+<tr>
+<td>Separating memory</td>
+<td>Kernel and CPU memory-protection hardware</td>
+</tr>
+<tr>
+<td>Opening files</td>
+<td>Kernel file-system mechanisms</td>
+</tr>
+<tr>
+<td>Controlling devices</td>
+<td>Kernel, services, and drivers</td>
+</tr>
+<tr>
+<td>Checking permissions</td>
+<td>Kernel security mechanisms</td>
+</tr>
+<tr>
+<td>Providing abstractions</td>
+<td>Kernel plus OS libraries and services</td>
+</tr>
+</tbody>
+</table></div>
+<p>The kernel is therefore central, but it does not work alone. Hardware provides enforcement mechanisms, while libraries and services provide higher-level interfaces.</p>
+<hr />
+<h1 id="2-12-what-can-go-wrong">2.12 What Can Go Wrong?</h1>
+<h2 id="an-application-crashes">An application crashes</h2>
+<p>A defect may cause the application to perform an invalid operation.</p>
+<p>Expected result:</p>
+<ul>
+<li>The kernel stops or restricts the faulty application.</li>
+<li>Other applications continue running.</li>
+<li>Resources owned by the failed application are reclaimed.</li>
+</ul>
+<p>Isolation makes this possible.</p>
+<hr />
+<h2 id="a-privileged-driver-crashes">A privileged driver crashes</h2>
+<p>A driver running inside the kernel may corrupt protected state.</p>
+<p>Possible results:</p>
+<ul>
+<li>Device failure</li>
+<li>Frozen system</li>
+<li>Kernel panic or system stop</li>
+<li>Data loss</li>
+</ul>
+<p>A kernel-level failure is usually more serious than an ordinary application failure.</p>
+<hr />
+<h2 id="the-kernel-has-a-defect">The kernel has a defect</h2>
+<p>A kernel bug may affect:</p>
+<ul>
+<li>Scheduling</li>
+<li>Memory protection</li>
+<li>File integrity</li>
+<li>Security</li>
+<li>Hardware operation</li>
+</ul>
+<p>Because all applications rely on the kernel, its failure can affect the whole system.</p>
+<hr />
+<h2 id="hardware-behaves-incorrectly">Hardware behaves incorrectly</h2>
+<p>Software cannot fully compensate for all hardware failures.</p>
+<p>Examples:</p>
+<ul>
+<li>Faulty RAM changes stored information.</li>
+<li>A failing SSD loses data.</li>
+<li>An overheating CPU becomes unstable.</li>
+<li>A device reports invalid results.</li>
+</ul>
+<p>The OS may detect some failures, but not all.</p>
+<hr />
+<h2 id="an-application-receives-excessive-permission">An application receives excessive permission</h2>
+<p>Even when the kernel functions correctly, an application may cause damage if the user or system grants it too much access.</p>
+<p>Isolation is only effective when permission policies are appropriately configured.</p>
+<hr />
+<h2 id="a-driver-does-not-match-the-hardware">A driver does not match the hardware</h2>
+<p>Possible effects include:</p>
+<ul>
+<li>Device not recognized</li>
+<li>Missing functionality</li>
+<li>Incorrect output</li>
+<li>Instability</li>
+<li>Poor performance</li>
+</ul>
+<p>The driver must understand the actual hardware and the OS interface it is using.</p>
+<hr />
+<h1 id="2-13-common-misconceptions">2.13 Common Misconceptions</h1>
+<h2 id="misconception-the-kernel-is-the-graphical-desktop">Misconception: “The kernel is the graphical desktop”</h2>
+<p>The kernel is not the desktop, taskbar, file browser, or window manager.</p>
+<p>Those are higher-level components.</p>
+<p>A kernel can operate without a graphical interface.</p>
+<hr />
+<h2 id="misconception-applications-never-access-hardware">Misconception: “Applications never access hardware”</h2>
+<p>This is too absolute.</p>
+<p>Applications generally cannot freely control hardware. They may use OS-approved interfaces, shared memory regions, mapped device resources, or specialized APIs.</p>
+<p>The more accurate statement is:</p>
+<blockquote>
+<p>Applications access hardware under restrictions established by the operating system and hardware.</p>
+</blockquote>
+<hr />
+<h2 id="misconception-the-os-sits-between-every-cpu-instruction-and-the-cpu">Misconception: “The OS sits between every CPU instruction and the CPU”</h2>
+<p>Ordinary application instructions usually execute directly on the CPU.</p>
+<p>The kernel does not inspect every arithmetic operation.</p>
+<p>The OS regains control when events occur, such as:</p>
+<ul>
+<li>A system-service request</li>
+<li>A timer event</li>
+<li>A hardware event</li>
+<li>A fault or exception</li>
+</ul>
+<hr />
+<h2 id="misconception-a-driver-is-the-physical-device">Misconception: “A driver is the physical device”</h2>
+<p>A driver is software.</p>
+<p>The device is hardware.</p>
+<p>The driver allows software to communicate with the device.</p>
+<hr />
+<h2 id="misconception-every-os-component-runs-inside-the-kernel">Misconception: “Every OS component runs inside the kernel”</h2>
+<p>Many OS components run outside it.</p>
+<p>Examples include:</p>
+<ul>
+<li>Graphical desktops</li>
+<li>Login managers</li>
+<li>Printing services</li>
+<li>Network configuration services</li>
+<li>Command-line tools</li>
+</ul>
+<p>Keeping components outside the kernel can improve isolation and maintainability.</p>
+<hr />
+<h2 id="misconception-kernel-access-means-unlimited-physical-control">Misconception: “Kernel access means unlimited physical control”</h2>
+<p>The kernel has high privilege, but it is still constrained by:</p>
+<ul>
+<li>Hardware capabilities</li>
+<li>Firmware</li>
+<li>Device design</li>
+<li>Physical failures</li>
+<li>Configuration</li>
+<li>Its own implementation</li>
+</ul>
+<p>Privilege grants authority, not magical control.</p>
+<hr />
+<h1 id="2-14-simplified-model-versus-technical-reality">2.14 Simplified Model Versus Technical Reality</h1>
+<h2 id="simplified-model">Simplified model</h2>
+<div class="highlight"><pre><span></span><code>Application → Kernel → Hardware
+</code></pre></div>
+<p>This is the most useful model for beginning OS study.</p>
+<hr />
+<h2 id="more-exact-model">More exact model</h2>
+<p>A real interaction might be:</p>
+<div class="highlight"><pre><span></span><code>Application
+    │
+    ▼
+Application library
+    │
+    ▼
+Background system service
+    │
+    ▼
+Kernel
+    │
+    ▼
+Driver
+    │
+    ▼
+Hardware controller
+    │
+    ▼
+Physical device
+</code></pre></div>
+<p>Not every operation uses every layer.</p>
+<p>For example:</p>
+<ul>
+<li>An arithmetic operation may require only the application and CPU.</li>
+<li>Reading a file requires kernel involvement.</li>
+<li>Displaying a window may involve graphical services, libraries, the kernel, and a driver.</li>
+<li>Some device work continues independently after the kernel starts it.</li>
+</ul>
+<p>The simple model remains useful as long as we remember that it hides intermediate components.</p>
+<hr />
+<h1 id="2-15-core-mental-model">2.15 Core Mental Model</h1>
+<p>Keep the following distinction clear:</p>
+<div class="highlight"><pre><span></span><code>Applications decide what task to perform.
+The kernel decides what access is allowed and coordinates resources.
+Hardware physically executes and transfers information.
+</code></pre></div>
+<p>Another useful diagram is:</p>
+<div class="highlight"><pre><span></span><code>┌───────────────────────────────────────────┐
+│ Applications                              │
+│ “What should this program accomplish?”   │
+├───────────────────────────────────────────┤
+│ Kernel                                    │
+│ “How can resources be used safely?”       │
+├───────────────────────────────────────────┤
+│ Hardware                                  │
+│ “Perform the physical operation.”         │
+└───────────────────────────────────────────┘
+</code></pre></div>
+<p>This model prepares us for the next distinction:</p>
+<ul>
+<li>Applications usually run with limited privileges.</li>
+<li>The kernel runs with greater privileges.</li>
+</ul>
+<p>That separation is called <strong>user mode and kernel mode</strong>.</p>
+<hr />
+<h1 id="learning-check">Learning Check</h1>
+<p>Do not provide answers yet.</p>
+<h2 id="conceptual-questions">Conceptual questions</h2>
+<ol>
+<li>What is the difference between hardware, the kernel, and a user application?</li>
+<li>Why is the kernel considered the privileged core of the operating system?</li>
+<li>What role does a device driver play between the kernel and hardware?</li>
+</ol>
+<h2 id="cause-and-effect-questions">Cause-and-effect questions</h2>
+<ol start="4">
+<li>Why can a defective kernel-level driver be more dangerous than a defective text editor?</li>
+<li>Why would allowing every application to directly control storage hardware make systems less portable and less reliable?</li>
+</ol>
+<h2 id="misconception-question">Misconception question</h2>
+<ol start="6">
+<li>A student says, “Every action performed by an application must first be interpreted by the kernel.” What is inaccurate about this statement?</li>
+</ol>
+<h2 id="scenario-based-question">Scenario-based question</h2>
+<ol start="7">
+<li>A music player reads a song from an SSD and plays it through speakers. Describe the roles of the application, kernel, drivers, RAM, CPU, storage hardware, and audio hardware.</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch02-01-what-an-operating-system-actually-does.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">What an Operating System Actually Does</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+          <a class="pager-card next" href="ch02-03-user-mode-and-kernel-mode.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">User Mode and Kernel Mode</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch02-01-what-an-operating-system-actually-does.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch02-03-user-mode-and-kernel-mode.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,3269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Part 8 — Application Protocols and HTTP | Chapter III: Computer Networking">
+  <title>Part 8 — Application Protocols and HTTP | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch03-08-application-protocols-and-http.html" data-article-title="Part 8 — Application Protocols and HTTP" data-chapter-numeral="Chapter III" data-chapter-title="Computer Networking">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter III</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch03-08-application-protocols-and-http.html" aria-current="page">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-3">Chapter III: Computer Networking</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="part-8-application-protocols-and-http">Part 8 — Application Protocols and HTTP</h1>
+<h1 id="123-the-application-layer">123. The Application Layer</h1>
+<h2 id="123-1-what-an-application-protocol-is">123.1 What an application protocol is</h2>
+<p>An application protocol defines how networked applications interpret exchanged data.</p>
+<p>It specifies concepts such as:</p>
+<ul>
+<li>Message structure</li>
+<li>Request and response semantics</li>
+<li>Commands and operations</li>
+<li>Error representation</li>
+<li>State transitions</li>
+<li>Data encoding</li>
+<li>Connection reuse</li>
+<li>Version negotiation</li>
+</ul>
+<p>Examples include:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Typical purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP</td>
+<td>Web resources and APIs</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>Name resolution</td>
+</tr>
+<tr>
+<td>SSH</td>
+<td>Remote command sessions</td>
+</tr>
+<tr>
+<td>SMTP</td>
+<td>Email transfer</td>
+</tr>
+<tr>
+<td>IMAP</td>
+<td>Mailbox access</td>
+</tr>
+<tr>
+<td>NTP</td>
+<td>Time synchronization</td>
+</tr>
+</tbody>
+</table></div>
+<p>TCP or UDP moves bytes or datagrams. The application protocol defines what those bytes mean.</p>
+<hr />
+<h2 id="123-2-transport-delivery-versus-application-meaning">123.2 Transport delivery versus application meaning</h2>
+<p>Consider this TCP payload:</p>
+<div class="highlight"><pre><span></span><code>GET /index.html HTTP/1.1\r\n
+Host: www.example.com\r\n
+\r\n
+</code></pre></div>
+<p>TCP treats it as an ordered sequence of bytes.</p>
+<p>HTTP interprets it as:</p>
+<ul>
+<li>Method: <code>GET</code></li>
+<li>Target: <code>/index.html</code></li>
+<li>Version: <code>HTTP/1.1</code></li>
+<li>Header: <code>Host</code></li>
+<li>End of header section</li>
+</ul>
+<p>The transport layer does not know that the bytes request a webpage.</p>
+<hr />
+<h2 id="123-3-application-protocols-need-framing">123.3 Application protocols need framing</h2>
+<p>TCP does not preserve message boundaries.</p>
+<p>An application protocol must determine where one message ends.</p>
+<p>Common strategies include:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Framing method</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delimiter</td>
+<td>Newline-terminated command</td>
+</tr>
+<tr>
+<td>Blank line</td>
+<td>End of HTTP header section</td>
+</tr>
+<tr>
+<td>Length field</td>
+<td>Payload length declared in header</td>
+</tr>
+<tr>
+<td>Fixed size</td>
+<td>Every record has the same size</td>
+</tr>
+<tr>
+<td>Connection closure</td>
+<td>End of stream marks end of body</td>
+</tr>
+<tr>
+<td>Structured binary frames</td>
+<td>Length and type fields</td>
+</tr>
+</tbody>
+</table></div>
+<p>UDP preserves datagram boundaries, but the application still needs to define the fields inside each datagram.</p>
+<hr />
+<h2 id="123-4-application-protocol-state">123.4 Application protocol state</h2>
+<p>Some protocols are stateless at the message level.</p>
+<p>Others maintain session state.</p>
+<p>Example stateful conversation:</p>
+<div class="highlight"><pre><span></span><code>Client connects
+Client authenticates
+Client selects mailbox
+Client retrieves messages
+Client logs out
+</code></pre></div>
+<p>Each message is interpreted partly according to the current protocol state.</p>
+<p>Receiving valid bytes in the wrong state can produce an application error.</p>
+<hr />
+<h2 id="123-5-layer-relationship">123.5 Layer relationship</h2>
+<div class="mermaid">flowchart TD
+    APP[Application Logic]
+    PROTO[Application Protocol]
+    TLS[TLS, when used]
+    TRANS[TCP or UDP]
+    IP[IPv4 or IPv6]
+    LINK[Ethernet or Wi-Fi]
+    PHYS[Physical Transmission]
+
+    APP --&gt; PROTO --&gt; TLS --&gt; TRANS --&gt; IP --&gt; LINK --&gt; PHYS</div>
+<p>TLS is optional and does not sit in exactly the same architectural position for every protocol, but this is a useful web-traffic model.</p>
+<hr />
+<h2 id="123-6-simplified-versus-exact-model">123.6 Simplified versus exact model</h2>
+<h3 id="simplified-model">Simplified model</h3>
+<div class="highlight"><pre><span></span><code>HTTP uses TCP.
+</code></pre></div>
+<h3 id="more-exact-model">More exact model</h3>
+<p>Different HTTP versions can use different transports:</p>
+<ul>
+<li>HTTP/1.1 commonly uses TCP</li>
+<li>HTTP/2 commonly uses one TCP connection with binary frames</li>
+<li>HTTP/3 uses QUIC, which operates over UDP</li>
+</ul>
+<p>This section begins with HTTP/1.1 because its text format clearly exposes application-layer concepts.</p>
+<hr />
+<h2 id="questions">Questions</h2>
+<ol>
+<li>Why can TCP deliver bytes successfully while the application still rejects them?</li>
+<li>What problem does application-layer framing solve?</li>
+<li>Why can the same byte sequence have different meanings in different protocol states?</li>
+<li>Which layer understands that <code>GET</code> requests a resource?</li>
+<li>Why is “HTTP uses TCP” useful but incomplete?</li>
+</ol>
+<hr />
+<h1 id="124-url-structure">124. URL Structure</h1>
+<h2 id="124-1-what-a-url-is">124.1 What a URL is</h2>
+<p>A URL identifies how and where a resource should be accessed.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>https://www.example.com:443/products?id=42#details
+</code></pre></div>
+<p>Main components:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scheme</td>
+<td><code>https</code></td>
+</tr>
+<tr>
+<td>Host</td>
+<td><code>www.example.com</code></td>
+</tr>
+<tr>
+<td>Port</td>
+<td><code>443</code></td>
+</tr>
+<tr>
+<td>Path</td>
+<td><code>/products</code></td>
+</tr>
+<tr>
+<td>Query</td>
+<td><code>id=42</code></td>
+</tr>
+<tr>
+<td>Fragment</td>
+<td><code>details</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="124-2-scheme">124.2 Scheme</h2>
+<p>The scheme identifies the access mechanism.</p>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>http
+https
+ftp
+file
+</code></pre></div>
+<p>For a web URL:</p>
+<div class="highlight"><pre><span></span><code>https://www.example.com/
+</code></pre></div>
+<p>the scheme influences:</p>
+<ul>
+<li>Default port</li>
+<li>Whether TLS is expected</li>
+<li>Protocol handling</li>
+<li>Security context</li>
+<li>URL interpretation</li>
+</ul>
+<hr />
+<h2 id="124-3-host">124.3 Host</h2>
+<p>The host may be:</p>
+<ul>
+<li>DNS hostname</li>
+<li>IPv4 address</li>
+<li>Bracketed IPv6 address</li>
+</ul>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>https://www.example.com/
+https://203.0.113.20/
+https://[2001:db8::20]/
+</code></pre></div>
+<p>A hostname normally triggers name resolution before connection establishment.</p>
+<hr />
+<h2 id="124-4-port">124.4 Port</h2>
+<p>If omitted, the application uses the scheme's default.</p>
+<p>Common defaults:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scheme</th>
+<th style="text-align: right;">Default port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP</td>
+<td style="text-align: right;">TCP 80</td>
+</tr>
+<tr>
+<td>HTTPS</td>
+<td style="text-align: right;">TCP 443</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>http://www.example.com/
+</code></pre></div>
+<p>is normally interpreted as:</p>
+<div class="highlight"><pre><span></span><code>www.example.com:80
+</code></pre></div>
+<p>A port number is transport configuration, not part of the DNS hostname.</p>
+<p>DNS normally resolves:</p>
+<div class="highlight"><pre><span></span><code>www.example.com
+</code></pre></div>
+<p>not:</p>
+<div class="highlight"><pre><span></span><code>www.example.com:443
+</code></pre></div>
+<hr />
+<h2 id="124-5-path">124.5 Path</h2>
+<p>The path identifies a resource within the application namespace.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>/articles/networking.html
+</code></pre></div>
+<p>The path is interpreted by the HTTP server or application.</p>
+<p>It does not necessarily correspond directly to a disk file.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>/users/42
+</code></pre></div>
+<p>may be handled by application code that queries a database.</p>
+<hr />
+<h2 id="124-6-query-string">124.6 Query string</h2>
+<p>The query follows <code>?</code>.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>/search?q=networking&amp;page=2
+</code></pre></div>
+<p>It supplies application parameters.</p>
+<p>The HTTP server receives the query as part of the request target.</p>
+<p>How parameters are interpreted depends on the application.</p>
+<hr />
+<h2 id="124-7-fragment">124.7 Fragment</h2>
+<p>The fragment follows <code>#</code>.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>/documentation#routing
+</code></pre></div>
+<p>The fragment is normally interpreted by the client, such as the browser.</p>
+<p>It is not normally sent in the HTTP request.</p>
+<p>Request target:</p>
+<div class="highlight"><pre><span></span><code>/documentation
+</code></pre></div>
+<p>Browser-local navigation target:</p>
+<div class="highlight"><pre><span></span><code>routing
+</code></pre></div>
+<hr />
+<h2 id="124-8-url-parsing-data-flow">124.8 URL parsing data flow</h2>
+<div class="highlight"><pre><span></span><code>https://www.example.com:443/products?id=42#details
+│       │                 │        │     │
+scheme  hostname          port     query fragment
+                         path=/products
+</code></pre></div>
+<p>The browser:</p>
+<ol>
+<li>Parses the scheme.</li>
+<li>Determines the hostname.</li>
+<li>determines the effective port.</li>
+<li>Resolves the hostname.</li>
+<li>Opens the transport connection.</li>
+<li>Sends the path and query in the HTTP request.</li>
+<li>Processes the fragment locally.</li>
+</ol>
+<hr />
+<h2 id="questions_1">Questions</h2>
+<ol>
+<li>Which URL component determines the default transport port?</li>
+<li>Why is the fragment normally absent from the HTTP request?</li>
+<li>Does <code>/users/42</code> necessarily refer to a file named <code>42</code>?</li>
+<li>Which part of a URL is passed to DNS?</li>
+<li>Why must an IPv6 literal be enclosed in brackets in a URL?</li>
+</ol>
+<hr />
+<h1 id="125-http-mental-model">125. HTTP Mental Model</h1>
+<h2 id="125-1-what-http-is">125.1 What HTTP is</h2>
+<p>HTTP stands for <strong>Hypertext Transfer Protocol</strong>.</p>
+<p>It defines request and response messages exchanged between clients and servers.</p>
+<p>A client sends a request:</p>
+<div class="highlight"><pre><span></span><code>Please perform this method on this resource.
+</code></pre></div>
+<p>The server returns a response:</p>
+<div class="highlight"><pre><span></span><code>Here is the result, status, metadata, and possibly a body.
+</code></pre></div>
+<hr />
+<h2 id="125-2-why-http-exists">125.2 Why HTTP exists</h2>
+<p>Web clients need a shared language for requesting resources from different servers.</p>
+<p>HTTP standardizes:</p>
+<ul>
+<li>Resource identifiers</li>
+<li>Request methods</li>
+<li>Status codes</li>
+<li>Metadata headers</li>
+<li>Message bodies</li>
+<li>Caching instructions</li>
+<li>Connection behavior</li>
+<li>Content representation</li>
+</ul>
+<p>Without a shared protocol, every web server would require a custom client.</p>
+<hr />
+<h2 id="125-3-http-request-response-model">125.3 HTTP request-response model</h2>
+<div class="mermaid">sequenceDiagram
+    participant C as HTTP Client
+    participant S as HTTP Server
+
+    C-&gt;&gt;S: Request method, target, headers, optional body
+    S--&gt;&gt;C: Status, headers, optional body</div>
+<p>A single transport connection may carry one or multiple request-response exchanges depending on HTTP version and connection behavior.</p>
+<hr />
+<h2 id="125-4-http-is-an-application-protocol">125.4 HTTP is an application protocol</h2>
+<p>HTTP does not itself:</p>
+<ul>
+<li>Route packets</li>
+<li>Resolve MAC addresses</li>
+<li>Retransmit lost TCP segments</li>
+<li>Assign IP addresses</li>
+<li>Resolve hostnames</li>
+<li>Encrypt traffic by itself</li>
+</ul>
+<p>Those functions belong to other protocols or layers.</p>
+<hr />
+<h2 id="125-5-http-versus-https">125.5 HTTP versus HTTPS</h2>
+<h3 id="http">HTTP</h3>
+<p>HTTP messages are carried without TLS protection.</p>
+<p>Typical endpoint:</p>
+<div class="highlight"><pre><span></span><code>TCP port 80
+</code></pre></div>
+<h3 id="https">HTTPS</h3>
+<p>HTTP is carried through TLS.</p>
+<p>Typical endpoint:</p>
+<div class="highlight"><pre><span></span><code>TCP port 443
+</code></pre></div>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>HTTP message
+    ↓
+TLS records
+    ↓
+TCP byte stream
+    ↓
+IP packets
+</code></pre></div>
+<p>HTTPS is not a separate replacement for HTTP semantics. It is HTTP communication protected by TLS.</p>
+<hr />
+<h2 id="125-6-request-response-does-not-imply-one-packet-each">125.6 Request-response does not imply one packet each</h2>
+<p>One HTTP request may span multiple TCP segments.</p>
+<p>One response may involve thousands of TCP segments.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>HTTP response body: 5 MB
+</code></pre></div>
+<p>The response is not one network packet.</p>
+<p>It is encoded into application bytes and divided across transport and network units.</p>
+<hr />
+<h2 id="questions_2">Questions</h2>
+<ol>
+<li>What does HTTP define that TCP does not?</li>
+<li>Which layer retransmits missing data for HTTP/1.1 over TCP?</li>
+<li>Why is an HTTP response not necessarily one TCP segment?</li>
+<li>What additional protocol protects HTTPS traffic?</li>
+<li>Does successful TCP establishment guarantee a valid HTTP response?</li>
+</ol>
+<hr />
+<h1 id="126-http-1-1-request-format">126. HTTP/1.1 Request Format</h1>
+<h2 id="126-1-basic-structure">126.1 Basic structure</h2>
+<p>An HTTP/1.1 request contains:</p>
+<div class="highlight"><pre><span></span><code>Request line
+Header fields
+Blank line
+Optional message body
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="nf">GET</span> <span class="nn">/articles/networking</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">www.example.com</span>
+<span class="na">User-Agent</span><span class="o">:</span> <span class="l">ExampleClient/1.0</span>
+<span class="na">Accept</span><span class="o">:</span> <span class="l">text/html</span>
+</code></pre></div>
+<p>The blank line marks the end of the header section.</p>
+<hr />
+<h2 id="126-2-request-line">126.2 Request line</h2>
+<div class="highlight"><pre><span></span><code>GET /articles/networking HTTP/1.1
+</code></pre></div>
+<p>Components:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td><code>GET</code></td>
+</tr>
+<tr>
+<td>Request target</td>
+<td><code>/articles/networking</code></td>
+</tr>
+<tr>
+<td>HTTP version</td>
+<td><code>HTTP/1.1</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="126-3-method">126.3 Method</h2>
+<p>The method describes the requested operation.</p>
+<p>Common methods include:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Typical meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td>Retrieve a representation</td>
+</tr>
+<tr>
+<td><code>HEAD</code></td>
+<td>Retrieve headers without response body</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td>Submit data for processing</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td>Create or replace a resource representation</td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td>Apply a partial modification</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td>Request resource deletion</td>
+</tr>
+<tr>
+<td><code>OPTIONS</code></td>
+<td>Ask about communication options</td>
+</tr>
+</tbody>
+</table></div>
+<p>The exact effect is controlled by the server application.</p>
+<p>A method name does not guarantee that the server implements the intended semantics correctly.</p>
+<hr />
+<h2 id="126-4-request-target">126.4 Request target</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>/articles/networking?format=html
+</code></pre></div>
+<p>It commonly contains:</p>
+<ul>
+<li>Path</li>
+<li>Optional query string</li>
+</ul>
+<p>For a normal origin-server request, the scheme and hostname are usually represented elsewhere, particularly through connection context and the <code>Host</code> header.</p>
+<hr />
+<h2 id="126-5-host-header">126.5 Host header</h2>
+<div class="highlight"><pre><span></span><code><span class="err">Host: www.example.com</span>
+</code></pre></div>
+<p>The Host header identifies the intended hostname.</p>
+<p>It is important because multiple websites can share one IP address.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+├── www.example.com
+├── api.example.com
+└── shop.example.net
+</code></pre></div>
+<p>The server uses application-layer hostname information to select the correct virtual host.</p>
+<hr />
+<h2 id="126-6-why-ip-address-alone-is-insufficient">126.6 Why IP address alone is insufficient</h2>
+<p>The client connects to:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:80
+</code></pre></div>
+<p>but requests:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Host: www.example.com</span>
+</code></pre></div>
+<p>Another client connects to the same IP and port but sends:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Host: shop.example.net</span>
+</code></pre></div>
+<p>The server can return different content.</p>
+<p>Thus:</p>
+<div class="highlight"><pre><span></span><code>IP and port identify the network service endpoint.
+Host identifies the intended HTTP site.
+</code></pre></div>
+<hr />
+<h2 id="126-7-headers">126.7 Headers</h2>
+<p>Headers carry metadata.</p>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Accept: text/html</span>
+<span class="err">Accept-Encoding: gzip</span>
+<span class="err">User-Agent: ExampleClient/1.0</span>
+<span class="err">Content-Type: application/json</span>
+<span class="err">Content-Length: 128</span>
+</code></pre></div>
+<p>The interpretation depends on the header.</p>
+<p>Headers do not all apply to every request.</p>
+<hr />
+<h2 id="126-8-request-body">126.8 Request body</h2>
+<p>Some requests contain a body.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/api/users</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">api.example.com</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json</span>
+<span class="na">Content-Length</span><span class="o">:</span> <span class="l">27</span>
+
+<span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"Om"</span><span class="p">,</span><span class="nt">"active"</span><span class="p">:</span><span class="kc">true</span><span class="p">}</span>
+</code></pre></div>
+<p>The blank line separates headers from the body.</p>
+<p><code>Content-Length</code> describes the body size in octets for this message framing.</p>
+<hr />
+<h2 id="126-9-body-framing">126.9 Body framing</h2>
+<p>The receiver must know where the body ends.</p>
+<p>HTTP/1.1 mechanisms include:</p>
+<ul>
+<li><code>Content-Length</code></li>
+<li>Chunked transfer coding</li>
+<li>Request-specific rules</li>
+<li>Connection closure in applicable response cases</li>
+</ul>
+<p>Incorrect body framing can cause:</p>
+<ul>
+<li>Truncated messages</li>
+<li>Hanging reads</li>
+<li>Parsing errors</li>
+<li>Misinterpretation of subsequent bytes</li>
+</ul>
+<hr />
+<h2 id="questions_3">Questions</h2>
+<ol>
+<li>What marks the end of an HTTP/1.1 header section?</li>
+<li>Why is the Host header important when several sites share one IP address?</li>
+<li>What information does <code>Content-Length</code> provide?</li>
+<li>Why does a POST request not inherently mean “create a database row”?</li>
+<li>Which URL components normally appear in the request target?</li>
+<li>Why must the protocol define body framing over TCP?</li>
+</ol>
+<hr />
+<h1 id="127-http-response-format">127. HTTP Response Format</h1>
+<h2 id="127-1-basic-structure">127.1 Basic structure</h2>
+<p>An HTTP/1.1 response contains:</p>
+<div class="highlight"><pre><span></span><code>Status line
+Header fields
+Blank line
+Optional message body
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">200</span> <span class="ne">OK</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">text/html</span>
+<span class="na">Content-Length</span><span class="o">:</span> <span class="l">46</span>
+<span class="na">Cache-Control</span><span class="o">:</span> <span class="l">max-age=300</span>
+
+<span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;&lt;</span><span class="nt">body</span><span class="p">&gt;</span>Networking notes<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<hr />
+<h2 id="127-2-status-line">127.2 Status line</h2>
+<div class="highlight"><pre><span></span><code>HTTP/1.1 200 OK
+</code></pre></div>
+<p>Components:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version</td>
+<td><code>HTTP/1.1</code></td>
+</tr>
+<tr>
+<td>Status code</td>
+<td><code>200</code></td>
+</tr>
+<tr>
+<td>Reason phrase</td>
+<td><code>OK</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The numeric status code is authoritative for protocol handling.</p>
+<p>The reason phrase is descriptive and may vary.</p>
+<hr />
+<h2 id="127-3-status-code-classes">127.3 Status-code classes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Range</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><code>100–199</code></td>
+<td>Informational</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>200–299</code></td>
+<td>Successful</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>300–399</code></td>
+<td>Redirection</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>400–499</code></td>
+<td>Client-side request issue</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>500–599</code></td>
+<td>Server-side failure</td>
+</tr>
+</tbody>
+</table></div>
+<p>This classification is broad.</p>
+<p>The exact code matters.</p>
+<hr />
+<h2 id="127-4-common-status-codes">127.4 Common status codes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><code>200</code></td>
+<td>Request succeeded</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>201</code></td>
+<td>Resource created</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>204</code></td>
+<td>Successful response without body</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>301</code></td>
+<td>Permanent redirect</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>302</code></td>
+<td>Temporary-style redirect behavior</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>304</code></td>
+<td>Cached representation remains usable</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>400</code></td>
+<td>Malformed or invalid request</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>401</code></td>
+<td>Authentication required or failed</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>403</code></td>
+<td>Request understood but refused</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>404</code></td>
+<td>Requested resource not found</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>405</code></td>
+<td>Method not allowed</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>429</code></td>
+<td>Too many requests</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>500</code></td>
+<td>Internal server error</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>502</code></td>
+<td>Invalid upstream response</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>503</code></td>
+<td>Service unavailable</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>504</code></td>
+<td>Upstream timeout</td>
+</tr>
+</tbody>
+</table></div>
+<p>The cause behind a status code depends on application architecture.</p>
+<hr />
+<h2 id="127-5-response-headers">127.5 Response headers</h2>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Content-Type: application/json</span>
+<span class="err">Content-Length: 250</span>
+<span class="err">Location: https://www.example.com/new-path</span>
+<span class="err">Cache-Control: max-age=60</span>
+<span class="err">Server: example</span>
+</code></pre></div>
+<p>Headers can describe:</p>
+<ul>
+<li>Body type</li>
+<li>Body length</li>
+<li>Caching</li>
+<li>Redirect target</li>
+<li>Representation encoding</li>
+<li>Connection behavior</li>
+<li>Application metadata</li>
+</ul>
+<hr />
+<h2 id="127-6-response-body">127.6 Response body</h2>
+<p>The body can contain:</p>
+<ul>
+<li>HTML</li>
+<li>JSON</li>
+<li>Image data</li>
+<li>Video data</li>
+<li>Text</li>
+<li>Binary file</li>
+<li>No data</li>
+</ul>
+<p>HTTP does not require the body to be human-readable.</p>
+<hr />
+<h2 id="127-7-content-type">127.7 Content type</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Content-Type: application/json</span>
+</code></pre></div>
+<p>This tells the client how to interpret the body.</p>
+<p>A <code>.json</code> path does not guarantee JSON content.</p>
+<p>The declared media type and actual data should correspond.</p>
+<hr />
+<h2 id="127-8-status-code-versus-transport-success">127.8 Status code versus transport success</h2>
+<p>A response such as:</p>
+<div class="highlight"><pre><span></span><code>HTTP/1.1 500 Internal Server Error
+</code></pre></div>
+<p>means:</p>
+<ul>
+<li>DNS probably succeeded</li>
+<li>IP routing probably succeeded</li>
+<li>Transport connection succeeded</li>
+<li>HTTP request reached an HTTP-speaking server</li>
+<li>Server application reported a failure</li>
+</ul>
+<p>A <code>500</code> response is an application-layer failure, not a TCP connection failure.</p>
+<hr />
+<h2 id="questions_4">Questions</h2>
+<ol>
+<li>Why is HTTP 500 evidence that several lower layers worked?</li>
+<li>What is the difference between 404 and TCP connection refused?</li>
+<li>Which status-code class represents redirects?</li>
+<li>Why is the numeric status more important than the reason phrase?</li>
+<li>What does <code>Content-Type</code> tell the client?</li>
+<li>Can an HTTP response be successful while containing no body?</li>
+</ol>
+<hr />
+<h1 id="128-http-methods-and-semantics">128. HTTP Methods and Semantics</h1>
+<h2 id="128-1-safe-methods">128.1 Safe methods</h2>
+<p>A safe method is intended not to request a state-changing action.</p>
+<p>Examples commonly include:</p>
+<div class="highlight"><pre><span></span><code>GET
+HEAD
+OPTIONS
+</code></pre></div>
+<p>This is a protocol semantic expectation.</p>
+<p>A poorly designed server can still change state when handling GET, but doing so violates normal expectations and creates problems with:</p>
+<ul>
+<li>Caching</li>
+<li>Crawlers</li>
+<li>Retries</li>
+<li>Prefetching</li>
+<li>User navigation</li>
+</ul>
+<hr />
+<h2 id="128-2-idempotent-methods">128.2 Idempotent methods</h2>
+<p>An operation is idempotent when repeating the same request has the same intended effect as performing it once.</p>
+<p>Methods commonly intended to be idempotent include:</p>
+<div class="highlight"><pre><span></span><code>GET
+HEAD
+PUT
+DELETE
+OPTIONS
+</code></pre></div>
+<p>Idempotent does not mean:</p>
+<ul>
+<li>Response is always identical</li>
+<li>No logs are written</li>
+<li>No timestamps change</li>
+<li>Request cannot fail</li>
+</ul>
+<p>It concerns the intended effect on server state.</p>
+<hr />
+<h2 id="128-3-post">128.3 POST</h2>
+<p>POST commonly submits data for processing.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/orders</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">api.example.com</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json</span>
+
+<span class="p">{</span><span class="nt">"item"</span><span class="p">:</span><span class="s2">"book"</span><span class="p">,</span><span class="nt">"quantity"</span><span class="p">:</span><span class="mi">1</span><span class="p">}</span>
+</code></pre></div>
+<p>Repeating the request might create two orders.</p>
+<p>Therefore, automatic retries require care unless the application provides a request identifier or other deduplication mechanism.</p>
+<hr />
+<h2 id="128-4-put">128.4 PUT</h2>
+<p>PUT commonly creates or replaces the state of a known resource.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="nf">PUT</span> <span class="nn">/users/42/profile</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">api.example.com</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json</span>
+
+<span class="p">{</span><span class="nt">"displayName"</span><span class="p">:</span><span class="s2">"Om"</span><span class="p">}</span>
+</code></pre></div>
+<p>Sending the same representation repeatedly is intended to result in the same resource state.</p>
+<hr />
+<h2 id="128-5-delete">128.5 DELETE</h2>
+<p>DELETE requests removal of a resource.</p>
+<p>Repeating the request may return different status codes, but the intended final state remains:</p>
+<div class="highlight"><pre><span></span><code>Resource absent
+</code></pre></div>
+<p>That is why the method can be idempotent even when responses differ.</p>
+<hr />
+<h2 id="128-6-retry-implications">128.6 Retry implications</h2>
+<p>Suppose a TCP connection fails after the client sends a request but before it receives the response.</p>
+<p>The client may not know whether the server processed the request.</p>
+<p>Retrying:</p>
+<div class="highlight"><pre><span></span><code>GET /article
+</code></pre></div>
+<p>is usually less risky than retrying:</p>
+<div class="highlight"><pre><span></span><code>POST /payment
+</code></pre></div>
+<p>Application semantics determine safe retry behavior.</p>
+<p>TCP reliability does not solve ambiguity after the connection fails at the application-operation boundary.</p>
+<hr />
+<h2 id="questions_5">Questions</h2>
+<ol>
+<li>Why is GET expected not to change application state?</li>
+<li>How can DELETE be idempotent when the second response differs from the first?</li>
+<li>Why can retrying POST create duplicate operations?</li>
+<li>Does TCP acknowledgement prove that a POST operation completed?</li>
+<li>Why should retry logic understand application semantics?</li>
+</ol>
+<hr />
+<h1 id="129-persistent-connections">129. Persistent Connections</h1>
+<h2 id="129-1-what-connection-persistence-is">129.1 What connection persistence is</h2>
+<p>A persistent HTTP connection carries multiple requests and responses over one transport connection.</p>
+<p>Without reuse:</p>
+<div class="highlight"><pre><span></span><code>TCP handshake
+HTTP request
+HTTP response
+TCP close
+
+TCP handshake
+HTTP request
+HTTP response
+TCP close
+</code></pre></div>
+<p>With reuse:</p>
+<div class="highlight"><pre><span></span><code>One TCP handshake
+HTTP request 1
+HTTP response 1
+HTTP request 2
+HTTP response 2
+HTTP request 3
+HTTP response 3
+TCP close
+</code></pre></div>
+<hr />
+<h2 id="129-2-why-persistence-exists">129.2 Why persistence exists</h2>
+<p>Connection reuse reduces:</p>
+<ul>
+<li>TCP handshake overhead</li>
+<li>Initial congestion-control ramp-up</li>
+<li>TLS handshake overhead for HTTPS</li>
+<li>Ephemeral-port consumption</li>
+<li>Server connection churn</li>
+<li>Latency for later requests</li>
+</ul>
+<hr />
+<h2 id="129-3-http-1-1-default-behavior">129.3 HTTP/1.1 default behavior</h2>
+<p>HTTP/1.1 generally assumes persistent connections unless closure is indicated.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Connection: close</span>
+</code></pre></div>
+<p>indicates that the connection should close after the current exchange.</p>
+<p>Exact connection handling also depends on message framing and endpoint behavior.</p>
+<hr />
+<h2 id="129-4-one-connection-does-not-imply-one-request">129.4 One connection does not imply one request</h2>
+<p>Socket output may show one established TCP connection while the browser loads:</p>
+<ul>
+<li>HTML</li>
+<li>Stylesheets</li>
+<li>Scripts</li>
+<li>API responses</li>
+<li>Images</li>
+</ul>
+<p>Some resources may share a connection.</p>
+<p>Others may use separate connections or another protocol version.</p>
+<hr />
+<h2 id="129-5-idle-timeout">129.5 Idle timeout</h2>
+<p>Servers and clients do not keep every persistent connection forever.</p>
+<p>An idle connection may be closed after a timeout.</p>
+<p>A client attempting to reuse a connection that was silently closed may need to:</p>
+<ol>
+<li>Detect closure or reset.</li>
+<li>Create a new connection.</li>
+<li>Retry where application semantics allow.</li>
+</ol>
+<hr />
+<h2 id="129-6-connection-reuse-and-dns-changes">129.6 Connection reuse and DNS changes</h2>
+<p>Suppose DNS changes from:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+</code></pre></div>
+<p>to:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.40
+</code></pre></div>
+<p>An existing persistent connection remains attached to:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+</code></pre></div>
+<p>DNS is consulted when creating new connections, not for every HTTP request on an existing socket.</p>
+<hr />
+<h2 id="questions_6">Questions</h2>
+<ol>
+<li>Which types of overhead does persistent connection reuse avoid?</li>
+<li>Why does a DNS record change not move an existing connection?</li>
+<li>How can one TCP connection carry several webpage resources?</li>
+<li>What happens when a client tries to reuse an idle connection already closed by the server?</li>
+<li>Why does connection reuse reduce TIME-WAIT and ephemeral-port pressure?</li>
+</ol>
+<hr />
+<h1 id="130-http-1-1-message-framing">130. HTTP/1.1 Message Framing</h1>
+<h2 id="130-1-why-framing-is-critical">130.1 Why framing is critical</h2>
+<p>TCP provides:</p>
+<div class="highlight"><pre><span></span><code>An ordered stream of bytes
+</code></pre></div>
+<p>HTTP must identify:</p>
+<ul>
+<li>End of headers</li>
+<li>Whether a body exists</li>
+<li>Length of body</li>
+<li>Start of the next message</li>
+</ul>
+<p>Incorrect framing can make one endpoint treat body bytes as the beginning of another request or response.</p>
+<hr />
+<h2 id="130-2-header-termination">130.2 Header termination</h2>
+<p>HTTP/1.1 headers end with an empty line.</p>
+<p>At the byte level, line termination commonly uses:</p>
+<div class="highlight"><pre><span></span><code>\r\n
+</code></pre></div>
+<p>Header termination:</p>
+<div class="highlight"><pre><span></span><code>\r\n\r\n
+</code></pre></div>
+<p>Conceptual message:</p>
+<div class="highlight"><pre><span></span><code>GET / HTTP/1.1\r\n
+Host: www.example.com\r\n
+\r\n
+</code></pre></div>
+<hr />
+<h2 id="130-3-content-length">130.3 Content-Length</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Content-Length: 1000</span>
+</code></pre></div>
+<p>After the blank line, the receiver reads exactly 1000 body octets.</p>
+<p>If fewer bytes arrive and the connection ends, the message is incomplete.</p>
+<p>If the sender transmits more bytes, those bytes may belong to a subsequent message or indicate malformed framing.</p>
+<hr />
+<h2 id="130-4-chunked-transfer-coding">130.4 Chunked transfer coding</h2>
+<p>Chunked transfer coding allows the body to be sent as a sequence of chunks without knowing the final size in advance.</p>
+<p>Simplified example:</p>
+<div class="highlight"><pre><span></span><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">200</span> <span class="ne">OK</span>
+<span class="na">Transfer-Encoding</span><span class="o">:</span> <span class="l">chunked</span>
+
+5
+Hello
+6
+ World
+0
+</code></pre></div>
+<p>The chunk sizes are hexadecimal:</p>
+<div class="highlight"><pre><span></span><code>5 → five bytes
+6 → six bytes
+0 → final chunk
+</code></pre></div>
+<p>The actual wire syntax uses required line delimiters.</p>
+<hr />
+<h2 id="130-5-connection-close-framing">130.5 Connection-close framing</h2>
+<p>In some response cases, the end of the TCP connection can indicate the end of the response body.</p>
+<p>This prevents reusing that connection for another message.</p>
+<p>Explicit length framing is preferable when connection persistence is needed.</p>
+<hr />
+<h2 id="130-6-no-body-responses">130.6 No-body responses</h2>
+<p>Some responses do not contain a message body because of:</p>
+<ul>
+<li>Request method</li>
+<li>Status-code semantics</li>
+<li>Protocol rules</li>
+</ul>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>204 No Content
+</code></pre></div>
+<p>The client must apply HTTP rules, not merely wait for arbitrary body bytes.</p>
+<hr />
+<h2 id="130-7-framing-versus-packet-boundaries">130.7 Framing versus packet boundaries</h2>
+<p>Suppose a body is 1000 bytes.</p>
+<p>It may arrive as:</p>
+<div class="highlight"><pre><span></span><code>TCP read 1: 200 bytes
+TCP read 2: 500 bytes
+TCP read 3: 300 bytes
+</code></pre></div>
+<p>The application tracks the declared body length across reads.</p>
+<p>It cannot assume one <code>read()</code> returns the entire body.</p>
+<hr />
+<h2 id="questions_7">Questions</h2>
+<ol>
+<li>Why is <code>\r\n\r\n</code> important in HTTP/1.1?</li>
+<li>How does <code>Content-Length</code> support persistent connections?</li>
+<li>Why are chunk sizes written separately from TCP segment lengths?</li>
+<li>What does the zero-sized chunk indicate?</li>
+<li>Why cannot an HTTP parser rely on one socket read per message?</li>
+<li>When can connection closure frame a response body?</li>
+</ol>
+<hr />
+<h1 id="131-redirects">131. Redirects</h1>
+<h2 id="131-1-what-an-http-redirect-is">131.1 What an HTTP redirect is</h2>
+<p>A redirect response tells the client to make another request to a different location.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">301</span> <span class="ne">Moved Permanently</span>
+<span class="na">Location</span><span class="o">:</span> <span class="l">https://www.example.com/new-path</span>
+<span class="na">Content-Length</span><span class="o">:</span> <span class="l">0</span>
+</code></pre></div>
+<p>The client reads the <code>Location</code> header and creates a new request.</p>
+<hr />
+<h2 id="131-2-redirect-data-flow">131.2 Redirect data flow</h2>
+<div class="mermaid">sequenceDiagram
+    participant C as Browser
+    participant S1 as Original Server
+    participant S2 as Redirect Destination
+
+    C-&gt;&gt;S1: GET /old-path
+    S1--&gt;&gt;C: 301 Location: /new-path
+    C-&gt;&gt;S1: GET /new-path
+    S1--&gt;&gt;C: 200 response</div>
+<p>If the redirect changes hostname:</p>
+<div class="mermaid">sequenceDiagram
+    participant C as Browser
+    participant D as DNS
+    participant S1 as Original Server
+    participant S2 as New Server
+
+    C-&gt;&gt;S1: GET /old
+    S1--&gt;&gt;C: 302 Location: https://other.example/new
+    C-&gt;&gt;D: Resolve other.example
+    D--&gt;&gt;C: Return address
+    C-&gt;&gt;S2: New connection and request
+    S2--&gt;&gt;C: 200 response</div>
+<hr />
+<h2 id="131-3-redirects-may-trigger-new-lower-layer-work">131.3 Redirects may trigger new lower-layer work</h2>
+<p>A redirect to another hostname may require:</p>
+<ol>
+<li>New DNS lookup.</li>
+<li>New address selection.</li>
+<li>New route lookup.</li>
+<li>New neighbor resolution if next hop differs.</li>
+<li>New TCP connection.</li>
+<li>New TLS connection.</li>
+<li>New HTTP request.</li>
+</ol>
+<p>One entered URL can therefore produce communication with multiple systems.</p>
+<hr />
+<h2 id="131-4-redirect-loops">131.4 Redirect loops</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>/a redirects to /b
+/b redirects to /a
+</code></pre></div>
+<p>The client eventually stops after a redirect limit.</p>
+<p>This is an application configuration problem.</p>
+<p>Network delivery may be working perfectly.</p>
+<hr />
+<h2 id="131-5-redirect-versus-dns-alias">131.5 Redirect versus DNS alias</h2>
+<p>A CNAME:</p>
+<ul>
+<li>Changes DNS resolution path</li>
+<li>Does not return an HTTP status</li>
+<li>Does not directly alter browser URL</li>
+</ul>
+<p>An HTTP redirect:</p>
+<ul>
+<li>Occurs after an HTTP request</li>
+<li>Includes a status code and Location</li>
+<li>Can alter the browser-visible URL</li>
+</ul>
+<hr />
+<h2 id="questions_8">Questions</h2>
+<ol>
+<li>Which header identifies the redirect destination?</li>
+<li>Why can a cross-host redirect cause another DNS lookup?</li>
+<li>How does a redirect loop differ from a routing loop?</li>
+<li>Which layers may be functioning correctly during an HTTP redirect loop?</li>
+<li>Why is a CNAME not visible as an HTTP status code?</li>
+</ol>
+<hr />
+<h1 id="132-http-caching">132. HTTP Caching</h1>
+<h2 id="132-1-why-http-caching-exists">132.1 Why HTTP caching exists</h2>
+<p>HTTP caching allows previously received responses to be reused.</p>
+<p>Benefits include:</p>
+<ul>
+<li>Lower latency</li>
+<li>Reduced bandwidth use</li>
+<li>Reduced server load</li>
+<li>Faster repeat navigation</li>
+<li>Continued access in limited circumstances</li>
+</ul>
+<p>HTTP caching is distinct from DNS caching.</p>
+<hr />
+<h2 id="132-2-cache-locations">132.2 Cache locations</h2>
+<p>Responses may be cached by:</p>
+<ul>
+<li>Browser</li>
+<li>Application runtime</li>
+<li>Local proxy</li>
+<li>Shared intermediary</li>
+<li>Server-side delivery system</li>
+</ul>
+<p>Whether a response is cacheable depends on protocol rules and headers.</p>
+<hr />
+<h2 id="132-3-freshness">132.3 Freshness</h2>
+<p>A response may declare:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Cache-Control: max-age=300</span>
+</code></pre></div>
+<p>Meaning the cached response can be considered fresh for 300 seconds under applicable conditions.</p>
+<p>During freshness, the client may reuse it without contacting the server.</p>
+<hr />
+<h2 id="132-4-validation">132.4 Validation</h2>
+<p>After freshness expires, the client may ask whether its cached representation is still current.</p>
+<p>Example response header:</p>
+<div class="highlight"><pre><span></span><code><span class="err">ETag: "abc123"</span>
+</code></pre></div>
+<p>Later request:</p>
+<div class="highlight"><pre><span></span><code><span class="err">If-None-Match: "abc123"</span>
+</code></pre></div>
+<p>If unchanged, the server may respond:</p>
+<div class="highlight"><pre><span></span><code>304 Not Modified
+</code></pre></div>
+<p>The client reuses the cached body.</p>
+<hr />
+<h2 id="132-5-last-modified-validation">132.5 Last-Modified validation</h2>
+<p>Server response:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Last-Modified: Wed, 29 Jul 2026 10:00:00 GMT</span>
+</code></pre></div>
+<p>Later request:</p>
+<div class="highlight"><pre><span></span><code><span class="err">If-Modified-Since: Wed, 29 Jul 2026 10:00:00 GMT</span>
+</code></pre></div>
+<p>The server may return <code>304</code> if the representation has not changed.</p>
+<p>Entity tags often provide more precise validation than modification timestamps.</p>
+<hr />
+<h2 id="132-6-cache-control-directives">132.6 Cache-Control directives</h2>
+<p>Common directives include:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>General purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max-age=N</code></td>
+<td>Fresh for N seconds</td>
+</tr>
+<tr>
+<td><code>no-cache</code></td>
+<td>Revalidate before reuse</td>
+</tr>
+<tr>
+<td><code>no-store</code></td>
+<td>Do not store the response</td>
+</tr>
+<tr>
+<td><code>private</code></td>
+<td>Intended for a private cache</td>
+</tr>
+<tr>
+<td><code>public</code></td>
+<td>May be stored by shared caches</td>
+</tr>
+<tr>
+<td><code>must-revalidate</code></td>
+<td>Do not reuse stale response without validation</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>no-cache</code> does not mean “never store.”</p>
+<p>It generally means reuse requires validation.</p>
+<hr />
+<h2 id="132-7-http-cache-versus-dns-cache">132.7 HTTP cache versus DNS cache</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>DNS cache</th>
+<th>HTTP cache</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stores DNS records</td>
+<td>Stores HTTP responses</td>
+</tr>
+<tr>
+<td>Controlled partly by DNS TTL</td>
+<td>Controlled by HTTP caching rules</td>
+</tr>
+<tr>
+<td>Maps names to data such as addresses</td>
+<td>Stores resource representations</td>
+</tr>
+<tr>
+<td>Used before connection establishment</td>
+<td>Used at application-resource level</td>
+</tr>
+</tbody>
+</table></div>
+<p>Flushing DNS cache does not clear browser HTTP cache.</p>
+<hr />
+<h2 id="132-8-debugging-stale-content">132.8 Debugging stale content</h2>
+<p>A browser showing old content may result from:</p>
+<ul>
+<li>Browser HTTP cache</li>
+<li>Intermediary cache</li>
+<li>Service-side cache</li>
+<li>Application state</li>
+<li>Old server behind still-valid DNS</li>
+<li>Persistent connection to an older endpoint</li>
+</ul>
+<p>Do not assume DNS is responsible merely because content is stale.</p>
+<hr />
+<h2 id="questions_9">Questions</h2>
+<ol>
+<li>How does HTTP caching differ from DNS caching?</li>
+<li>What does <code>304 Not Modified</code> tell the client to do?</li>
+<li>Why does <code>no-cache</code> not necessarily prohibit storage?</li>
+<li>Which header can provide a content-specific validator?</li>
+<li>Why can flushing DNS fail to remove stale webpage content?</li>
+<li>What benefit does conditional validation provide over downloading the full body again?</li>
+</ol>
+<hr />
+<h1 id="133-content-encoding-and-transfer-representation">133. Content Encoding and Transfer Representation</h1>
+<h2 id="133-1-media-type-versus-content-encoding">133.1 Media type versus content encoding</h2>
+<p>Consider:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Content-Type: text/html</span>
+<span class="err">Content-Encoding: gzip</span>
+</code></pre></div>
+<p>These describe different things.</p>
+<h3 id="content-type">Content-Type</h3>
+<p>The underlying representation is HTML.</p>
+<h3 id="content-encoding">Content-Encoding</h3>
+<p>The representation was encoded using gzip for transmission.</p>
+<p>The client:</p>
+<ol>
+<li>Receives compressed bytes.</li>
+<li>Decompresses them.</li>
+<li>Interprets the result as HTML.</li>
+</ol>
+<hr />
+<h2 id="133-2-client-capability-advertisement">133.2 Client capability advertisement</h2>
+<p>A client may send:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Accept-Encoding: gzip, br</span>
+</code></pre></div>
+<p>This indicates supported content encodings.</p>
+<p>The server may choose one and declare it in the response.</p>
+<hr />
+<h2 id="133-3-why-compression-exists">133.3 Why compression exists</h2>
+<p>Compression can reduce:</p>
+<ul>
+<li>Bytes transferred</li>
+<li>Link usage</li>
+<li>Download time</li>
+</ul>
+<p>Costs include:</p>
+<ul>
+<li>CPU usage</li>
+<li>Encoding delay</li>
+<li>Decompression work</li>
+<li>Limited benefit for already compressed data</li>
+</ul>
+<p>Images and video formats may already be compressed.</p>
+<hr />
+<h2 id="133-4-transfer-encoding-versus-content-encoding">133.4 Transfer-Encoding versus Content-Encoding</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Header</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Content-Encoding</code></td>
+<td>Encoding applied to the representation, such as compression</td>
+</tr>
+<tr>
+<td><code>Transfer-Encoding</code></td>
+<td>Message transfer framing or coding, such as HTTP/1.1 chunked coding</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chunked transfer coding does not imply compression.</p>
+<p>Gzip content encoding does not determine the end of the HTTP message.</p>
+<hr />
+<h2 id="questions_10">Questions</h2>
+<ol>
+<li>How does Content-Type differ from Content-Encoding?</li>
+<li>Why might gzip reduce network time but increase CPU work?</li>
+<li>Does <code>Transfer-Encoding: chunked</code> mean the body is compressed?</li>
+<li>Which request header advertises supported content encodings?</li>
+<li>Why is compression less useful for some image and video formats?</li>
+</ol>
+<hr />
+<h1 id="134-http-2-mental-model">134. HTTP/2 Mental Model</h1>
+<h2 id="134-1-why-http-2-exists">134.1 Why HTTP/2 exists</h2>
+<p>HTTP/1.1 can reuse connections, but concurrent request handling has limitations.</p>
+<p>Clients often used multiple TCP connections to improve parallelism.</p>
+<p>HTTP/2 introduces binary framing and multiplexes multiple logical streams over one TCP connection.</p>
+<hr />
+<h2 id="134-2-binary-framing">134.2 Binary framing</h2>
+<p>HTTP/2 does not send requests as plain HTTP/1.1 text lines on the wire.</p>
+<p>It divides communication into binary frames.</p>
+<p>Frames belong to logical streams.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>One TCP connection
+├── Stream 1: HTML request and response
+├── Stream 3: CSS request and response
+├── Stream 5: Image request and response
+└── Stream 7: API request and response
+</code></pre></div>
+<hr />
+<h2 id="134-3-multiplexing">134.3 Multiplexing</h2>
+<p>Frames from different streams can be interleaved.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Stream 1 response frame
+Stream 3 response frame
+Stream 1 response frame
+Stream 5 response frame
+</code></pre></div>
+<p>The receiver uses stream identifiers to reconstruct each logical exchange.</p>
+<hr />
+<h2 id="134-4-what-http-2-changes-and-preserves">134.4 What HTTP/2 changes and preserves</h2>
+<p>HTTP/2 changes:</p>
+<ul>
+<li>Wire framing</li>
+<li>Stream multiplexing</li>
+<li>Header compression</li>
+<li>Request scheduling capabilities</li>
+</ul>
+<p>It preserves core HTTP concepts:</p>
+<ul>
+<li>Methods</li>
+<li>Status codes</li>
+<li>Headers</li>
+<li>Request targets</li>
+<li>Response bodies</li>
+</ul>
+<hr />
+<h2 id="134-5-tcp-head-of-line-limitation">134.5 TCP head-of-line limitation</h2>
+<p>HTTP/2 multiplexes application streams, but all frames commonly share one TCP byte stream.</p>
+<p>If one TCP segment is lost:</p>
+<ol>
+<li>TCP must recover the missing bytes.</li>
+<li>Later TCP bytes wait behind the gap.</li>
+<li>Multiple HTTP/2 streams can be delayed.</li>
+</ol>
+<p>HTTP/2 removes some HTTP/1.1 application-level blocking but remains subject to TCP ordering.</p>
+<hr />
+<h2 id="134-6-observability">134.6 Observability</h2>
+<p>A packet capture of HTTPS HTTP/2 normally shows:</p>
+<ul>
+<li>TCP packets</li>
+<li>TLS records</li>
+<li>Encrypted application bytes</li>
+</ul>
+<p>Without appropriate endpoint-side decryption information, the individual HTTP/2 headers and streams are not visible.</p>
+<hr />
+<h2 id="questions_11">Questions</h2>
+<ol>
+<li>What does HTTP/2 multiplex over one TCP connection?</li>
+<li>Which HTTP semantics remain unchanged from HTTP/1.1?</li>
+<li>Why can one lost TCP segment delay several HTTP/2 streams?</li>
+<li>Why are HTTP/2 requests not readable as plain text in an ordinary packet capture?</li>
+<li>How does HTTP/2 reduce the need for many parallel TCP connections?</li>
+</ol>
+<hr />
+<h1 id="135-http-3-and-quic-mental-model">135. HTTP/3 and QUIC Mental Model</h1>
+<h2 id="135-1-why-http-3-differs">135.1 Why HTTP/3 differs</h2>
+<p>HTTP/3 carries HTTP semantics over QUIC.</p>
+<p>QUIC operates over UDP but implements transport features itself, including:</p>
+<ul>
+<li>Connection establishment</li>
+<li>Reliable delivery</li>
+<li>Stream multiplexing</li>
+<li>Congestion control</li>
+<li>Encryption integration</li>
+<li>Loss recovery</li>
+</ul>
+<p>Therefore:</p>
+<div class="highlight"><pre><span></span><code>HTTP/3 uses UDP
+</code></pre></div>
+<p>does not mean:</p>
+<div class="highlight"><pre><span></span><code>HTTP/3 is unreliable.
+</code></pre></div>
+<p>Reliability exists in QUIC above UDP.</p>
+<hr />
+<h2 id="135-2-layering">135.2 Layering</h2>
+<div class="highlight"><pre><span></span><code>HTTP/3
+    ↓
+QUIC
+    ↓
+UDP
+    ↓
+IP
+    ↓
+Link layer
+</code></pre></div>
+<p>UDP provides datagram delivery and ports.</p>
+<p>QUIC supplies the richer connection behavior.</p>
+<hr />
+<h2 id="135-3-independent-streams">135.3 Independent streams</h2>
+<p>QUIC streams can recover independently at the transport framing level.</p>
+<p>Loss affecting one stream does not necessarily block delivery of data already available for unrelated streams in the same way as one ordered TCP byte stream.</p>
+<p>Network congestion still affects the overall connection.</p>
+<hr />
+<h2 id="135-4-connection-identifiers">135.4 Connection identifiers</h2>
+<p>QUIC uses connection identifiers in addition to the underlying IP and UDP endpoints.</p>
+<p>This supports maintaining logical connection identity through some network-path changes.</p>
+<p>The exact migration and validation mechanisms are beyond the current scope.</p>
+<hr />
+<h2 id="135-5-encrypted-transport-metadata">135.5 Encrypted transport metadata</h2>
+<p>Much of QUIC's transport information is encrypted.</p>
+<p>This changes packet-analysis visibility compared with TCP.</p>
+<p>Observers can still see information such as:</p>
+<ul>
+<li>IP addresses</li>
+<li>UDP ports</li>
+<li>Packet sizes</li>
+<li>Timing</li>
+<li>Some header information</li>
+</ul>
+<p>But they cannot read ordinary HTTP contents without endpoint access.</p>
+<hr />
+<h2 id="135-6-http-1-1-http-2-and-http-3-comparison">135.6 HTTP/1.1, HTTP/2, and HTTP/3 comparison</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>HTTP/1.1</th>
+<th>HTTP/2</th>
+<th>HTTP/3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Common transport</td>
+<td>TCP</td>
+<td>TCP</td>
+<td>QUIC over UDP</td>
+</tr>
+<tr>
+<td>Wire format</td>
+<td>Text-oriented headers</td>
+<td>Binary frames</td>
+<td>Binary frames over QUIC</td>
+</tr>
+<tr>
+<td>Multiplexing</td>
+<td>Limited</td>
+<td>Multiple streams</td>
+<td>Multiple streams</td>
+</tr>
+<tr>
+<td>TCP stream ordering</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Not based on one TCP stream</td>
+</tr>
+<tr>
+<td>TLS for normal secure use</td>
+<td>Separate layer</td>
+<td>Separate layer</td>
+<td>Integrated with QUIC operation</td>
+</tr>
+<tr>
+<td>Core HTTP methods/statuses</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="questions_12">Questions</h2>
+<ol>
+<li>Why is HTTP/3 reliable even though it uses UDP?</li>
+<li>Which protocol implements retransmission for HTTP/3?</li>
+<li>How does QUIC avoid relying on one TCP byte stream?</li>
+<li>Why is HTTP/3 traffic harder to decode from a passive capture?</li>
+<li>Which HTTP concepts remain common across all three versions?</li>
+</ol>
+<hr />
+<h1 id="136-basic-tls-placement">136. Basic TLS Placement</h1>
+<h2 id="136-1-what-tls-does">136.1 What TLS does</h2>
+<p>TLS provides security properties for application communication, primarily:</p>
+<ul>
+<li>Encryption</li>
+<li>Integrity protection</li>
+<li>Peer authentication, usually server authentication</li>
+<li>Negotiation of cryptographic parameters</li>
+</ul>
+<p>Detailed cryptography, certificate infrastructure, and enterprise security policy are outside the requested scope.</p>
+<p>The essential systems model is:</p>
+<div class="highlight"><pre><span></span><code>HTTP bytes
+    ↓
+TLS protects and frames them
+    ↓
+TCP transports TLS records
+</code></pre></div>
+<p>For HTTP/3, TLS functionality is integrated into QUIC's connection establishment.</p>
+<hr />
+<h2 id="136-2-why-tcp-port-443-is-not-encryption">136.2 Why TCP port 443 is not encryption</h2>
+<p>TCP port <code>443</code> is a conventional service port.</p>
+<p>Encryption occurs only if the endpoints perform TLS correctly.</p>
+<p>A program could technically listen on port 443 and send unencrypted arbitrary data.</p>
+<p>The port number does not transform data.</p>
+<hr />
+<h2 id="136-3-tls-handshake-position">136.3 TLS handshake position</h2>
+<p>For HTTPS over TCP:</p>
+<div class="highlight"><pre><span></span><code>DNS resolution
+    ↓
+TCP handshake
+    ↓
+TLS handshake
+    ↓
+HTTP request
+    ↓
+HTTP response
+</code></pre></div>
+<p>If TCP fails, TLS cannot begin.</p>
+<p>If TLS fails, HTTP application data may never be exchanged successfully.</p>
+<hr />
+<h2 id="136-4-hostname-remains-important">136.4 Hostname remains important</h2>
+<p>The browser connects to an IP address but expects a service for a hostname.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>URL hostname: www.example.com
+Connected IP: 203.0.113.20
+</code></pre></div>
+<p>TLS uses hostname-related information and certificate validation to determine whether the server is appropriate for the requested name.</p>
+<p>The same IP can serve multiple TLS hostnames.</p>
+<hr />
+<h2 id="136-5-tls-failure-is-not-a-tcp-failure">136.5 TLS failure is not a TCP failure</h2>
+<p>Possible sequence:</p>
+<div class="highlight"><pre><span></span><code>SYN
+SYN-ACK
+ACK
+TLS handshake messages
+TLS alert or connection close
+</code></pre></div>
+<p>Interpretation:</p>
+<ul>
+<li>TCP succeeded</li>
+<li>TLS negotiation or validation failed</li>
+<li>HTTP may not have begun</li>
+</ul>
+<hr />
+<h2 id="questions_13">Questions</h2>
+<ol>
+<li>At which stage does TLS begin for HTTPS over TCP?</li>
+<li>Why does TCP port 443 not itself provide encryption?</li>
+<li>Why is the URL hostname still needed after DNS returns an IP address?</li>
+<li>What does a TLS failure after a complete TCP handshake prove?</li>
+<li>Which lower layers must work before certificate validation can occur?</li>
+</ol>
+<hr />
+<h1 id="137-using-curl-to-observe-http">137. Using <code>curl</code> to Observe HTTP</h1>
+<h2 id="137-1-basic-request">137.1 Basic request</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>https://www.example.com/
+</code></pre></div>
+<h3 id="what-it-does">What it does</h3>
+<p>Requests the specified resource and writes the response body to standard output.</p>
+<h3 id="why-it-is-useful">Why it is useful</h3>
+<p>It provides a command-line HTTP client for:</p>
+<ul>
+<li>Testing URLs</li>
+<li>Inspecting responses</li>
+<li>Reproducing application behavior</li>
+<li>Separating browser issues from server issues</li>
+</ul>
+<h3 id="safety">Safety</h3>
+<p>The response body may contain binary or untrusted data.</p>
+<p>Avoid writing arbitrary binary responses directly into a terminal when the content type is unknown.</p>
+<p>Use output options where appropriate.</p>
+<hr />
+<h2 id="137-2-verbose-request">137.2 Verbose request</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>https://www.example.com/
+</code></pre></div>
+<h3 id="important-flag">Important flag</h3>
+<div class="highlight"><pre><span></span><code>-v
+</code></pre></div>
+<p>Displays verbose diagnostic information.</p>
+<p>It can show stages such as:</p>
+<ul>
+<li>DNS-resolved addresses</li>
+<li>Selected address</li>
+<li>TCP connection</li>
+<li>TLS negotiation summary</li>
+<li>Request headers</li>
+<li>Response headers</li>
+<li>Connection reuse</li>
+</ul>
+<p>Curl commonly prefixes:</p>
+<div class="highlight"><pre><span></span><code>&gt; outgoing request information
+&lt; incoming response information
+* diagnostic information
+</code></pre></div>
+<p>Exact output varies by version and protocol.</p>
+<hr />
+<h2 id="137-3-headers-only">137.3 Headers only</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-I<span class="w"> </span>https://www.example.com/
+</code></pre></div>
+<h3 id="what-it-does_1">What it does</h3>
+<p>Requests headers using HTTP HEAD behavior.</p>
+<h3 id="why-it-is-useful_1">Why it is useful</h3>
+<p>It can quickly inspect:</p>
+<ul>
+<li>Status</li>
+<li>Redirect</li>
+<li>Content type</li>
+<li>Cache headers</li>
+<li>Server metadata</li>
+</ul>
+<h3 id="caution">Caution</h3>
+<p>A server may implement HEAD incorrectly or differently from GET.</p>
+<p>A successful HEAD does not prove a large response body can be transferred.</p>
+<hr />
+<h2 id="137-4-include-response-headers">137.4 Include response headers</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-i<span class="w"> </span>https://www.example.com/
+</code></pre></div>
+<h3 id="important-flag_1">Important flag</h3>
+<div class="highlight"><pre><span></span><code>-i
+</code></pre></div>
+<p>Includes response headers in the output along with the body.</p>
+<hr />
+<h2 id="137-5-discard-the-body">137.5 Discard the body</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-D<span class="w"> </span>-<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://www.example.com/
+</code></pre></div>
+<h3 id="flags">Flags</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-s</code></td>
+<td>Silent progress output</td>
+</tr>
+<tr>
+<td><code>-S</code></td>
+<td>Still show errors when silent</td>
+</tr>
+<tr>
+<td><code>-o /dev/null</code></td>
+<td>Discard response body</td>
+</tr>
+<tr>
+<td><code>-D -</code></td>
+<td>Print response headers to standard output</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="why-it-is-useful_2">Why it is useful</h3>
+<p>It inspects HTTP headers without printing the content body.</p>
+<hr />
+<h2 id="137-6-follow-redirects">137.6 Follow redirects</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-L<span class="w"> </span>-v<span class="w"> </span>https://www.example.com/old-path
+</code></pre></div>
+<h3 id="important-flag_2">Important flag</h3>
+<div class="highlight"><pre><span></span><code>-L
+</code></pre></div>
+<p>Follows HTTP redirects.</p>
+<p>Without it, curl normally displays the first redirect response but does not automatically retrieve every redirect destination.</p>
+<hr />
+<h2 id="137-7-limit-redirect-count">137.7 Limit redirect count</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-L<span class="w"> </span>--max-redirs<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://www.example.com/
+</code></pre></div>
+<h3 id="why-it-is-useful_3">Why it is useful</h3>
+<p>It prevents indefinite redirect loops.</p>
+<hr />
+<h2 id="137-8-show-timing">137.8 Show timing</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-w<span class="w"> </span><span class="s1">'dns=%{time_namelookup}\nconnect=%{time_connect}\ntls=%{time_appconnect}\nfirst_byte=%{time_starttransfer}\ntotal=%{time_total}\n'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://www.example.com/
+</code></pre></div>
+<h3 id="what-it-does_2">What it does</h3>
+<p>Prints curl-observed timing milestones.</p>
+<p>Typical fields:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>General meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>time_namelookup</code></td>
+<td>DNS lookup completed</td>
+</tr>
+<tr>
+<td><code>time_connect</code></td>
+<td>Transport connection completed</td>
+</tr>
+<tr>
+<td><code>time_appconnect</code></td>
+<td>TLS or equivalent application connection completed</td>
+</tr>
+<tr>
+<td><code>time_starttransfer</code></td>
+<td>First response byte arrived</td>
+</tr>
+<tr>
+<td><code>time_total</code></td>
+<td>Operation completed</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="interpretation-caution">Interpretation caution</h3>
+<p>The values are cumulative from the start of the request.</p>
+<p>To estimate the TLS-only interval, compare relevant milestones rather than treating every field as an independent duration.</p>
+<hr />
+<h2 id="137-9-force-http-version">137.9 Force HTTP version</h2>
+<p>Depending on curl build support:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--http1.1<span class="w"> </span>-v<span class="w"> </span>https://www.example.com/
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--http2<span class="w"> </span>-v<span class="w"> </span>https://www.example.com/
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--http3<span class="w"> </span>-v<span class="w"> </span>https://www.example.com/
+</code></pre></div>
+<p>Not every curl installation supports every version.</p>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--version
+</code></pre></div>
+<p>Its feature list indicates compiled protocol support.</p>
+<hr />
+<h2 id="137-10-save-the-body-safely">137.10 Save the body safely</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-fL<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>output.html<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://www.example.com/
+</code></pre></div>
+<h3 id="flags_1">Flags</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-f</code></td>
+<td>Treat HTTP error status codes as command failure without outputting the error body normally</td>
+</tr>
+<tr>
+<td><code>-L</code></td>
+<td>Follow redirects</td>
+</tr>
+<tr>
+<td><code>-o output.html</code></td>
+<td>Save body to a file</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="safety_1">Safety</h3>
+<p>Do not execute downloaded files unless their source and contents are trusted.</p>
+<hr />
+<h2 id="questions_14">Questions</h2>
+<ol>
+<li>Which curl option shows request and response diagnostics?</li>
+<li>How does <code>-I</code> differ from <code>-i</code>?</li>
+<li>Why should redirect following have a limit?</li>
+<li>Which timing field approximates completion of DNS resolution?</li>
+<li>Why does successful HEAD not prove that a large GET body transfers correctly?</li>
+<li>How would you verify whether the local curl supports HTTP/3?</li>
+</ol>
+<hr />
+<h1 id="138-manual-http-1-1-request-with-netcat">138. Manual HTTP/1.1 Request with Netcat</h1>
+<p>Use this only for plain HTTP on a controlled test endpoint.</p>
+<p>Netcat does not provide HTTPS by itself.</p>
+<hr />
+<h2 id="138-1-send-a-basic-request">138.1 Send a basic request</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">printf</span><span class="w"> </span><span class="s1">'GET / HTTP/1.1\r\nHost: www.example.com\r\nConnection: close\r\n\r\n'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>nc<span class="w"> </span>www.example.com<span class="w"> </span><span class="m">80</span>
+</code></pre></div>
+<h3 id="what-it-does_3">What it does</h3>
+<ol>
+<li>Resolves <code>www.example.com</code>.</li>
+<li>Opens a TCP connection to port 80.</li>
+<li>Sends an HTTP/1.1 request.</li>
+<li>Reads the response.</li>
+<li>Requests connection closure after the exchange.</li>
+</ol>
+<hr />
+<h2 id="138-2-why-the-host-header-is-required">138.2 Why the Host header is required</h2>
+<p>HTTP/1.1 requests require host information.</p>
+<p>Without it, the server may return:</p>
+<div class="highlight"><pre><span></span><code>400 Bad Request
+</code></pre></div>
+<p>or select an unintended default virtual host.</p>
+<hr />
+<h2 id="138-3-why-r-n-r-n-is-required">138.3 Why <code>\r\n\r\n</code> is required</h2>
+<p>The sequence represents:</p>
+<div class="highlight"><pre><span></span><code>End of final header line
+Empty line
+</code></pre></div>
+<p>Without the blank line, the server may wait for more headers.</p>
+<p>The client then appears to hang even though TCP works.</p>
+<hr />
+<h2 id="138-4-why-connection-close-helps-this-demonstration">138.4 Why <code>Connection: close</code> helps this demonstration</h2>
+<p>It asks the server to close after the response.</p>
+<p>Netcat can then detect end-of-stream rather than needing to understand persistent HTTP message framing fully.</p>
+<hr />
+<h2 id="138-5-limitations">138.5 Limitations</h2>
+<p>This example does not handle:</p>
+<ul>
+<li>TLS</li>
+<li>HTTP/2</li>
+<li>HTTP/3</li>
+<li>Redirect following</li>
+<li>Compression decoding</li>
+<li>Complex authentication</li>
+<li>Chunked response processing in a user-friendly way</li>
+<li>Browser behavior</li>
+</ul>
+<p>Use curl for practical HTTP testing.</p>
+<p>Use manual requests to understand protocol framing.</p>
+<hr />
+<h2 id="questions_15">Questions</h2>
+<ol>
+<li>Why can a missing blank line cause the server to wait indefinitely?</li>
+<li>Why is Host required even though the TCP connection already targets an IP?</li>
+<li>What does <code>Connection: close</code> simplify for netcat?</li>
+<li>Why cannot ordinary netcat directly test HTTPS semantics?</li>
+<li>Which lower-layer steps occur before the server reads <code>GET</code>?</li>
+</ol>
+<hr />
+<h1 id="139-observing-http-with-packet-capture">139. Observing HTTP with Packet Capture</h1>
+<h2 id="139-1-capture-plain-http">139.1 Capture plain HTTP</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-A<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'tcp port 80'</span>
+</code></pre></div>
+<h3 id="flags_2">Flags</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-n</code></td>
+<td>Disable address and port name resolution</td>
+</tr>
+<tr>
+<td><code>-v</code></td>
+<td>Verbose output</td>
+</tr>
+<tr>
+<td><code>-i eth0</code></td>
+<td>Capture on interface</td>
+</tr>
+<tr>
+<td><code>-A</code></td>
+<td>Print packet payload as ASCII</td>
+</tr>
+<tr>
+<td><code>tcp port 80</code></td>
+<td>Match TCP port 80</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="why-it-is-useful_4">Why it is useful</h3>
+<p>For unencrypted HTTP, it may display:</p>
+<ul>
+<li>Request line</li>
+<li>Headers</li>
+<li>Response status</li>
+<li>Some body content</li>
+</ul>
+<hr />
+<h2 id="139-2-important-limitation">139.2 Important limitation</h2>
+<p>TCP segment boundaries do not equal HTTP message boundaries.</p>
+<p>A header may be split across packets.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Packet 1:
+GET / HTTP/1.
+
+Packet 2:
+1\r\nHost: www.example.com...
+</code></pre></div>
+<p>A packet analyzer that reassembles TCP streams provides a clearer application view than raw per-packet output.</p>
+<hr />
+<h2 id="139-3-https-capture">139.3 HTTPS capture</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'tcp port 443'</span>
+</code></pre></div>
+<p>This shows:</p>
+<ul>
+<li>TCP handshake</li>
+<li>Packet sizes</li>
+<li>Timing</li>
+<li>Retransmissions</li>
+<li>Connection closure</li>
+<li>TLS record traffic</li>
+</ul>
+<p>It does not normally reveal encrypted HTTP headers or bodies.</p>
+<hr />
+<h2 id="139-4-capture-a-specific-endpoint">139.4 Capture a specific endpoint</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host 203.0.113.20 and tcp port 443'</span>
+</code></pre></div>
+<p>This reduces unrelated traffic.</p>
+<hr />
+<h2 id="139-5-save-capture-for-stream-analysis">139.5 Save capture for stream analysis</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-w<span class="w"> </span>web-test.pcap<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host 203.0.113.20 and (tcp port 80 or tcp port 443)'</span>
+</code></pre></div>
+<h3 id="safety_2">Safety</h3>
+<p>HTTP captures may expose:</p>
+<ul>
+<li>URLs</li>
+<li>Headers</li>
+<li>Cookies</li>
+<li>Form contents</li>
+<li>Authentication data</li>
+<li>Personal information</li>
+<li>Response bodies</li>
+</ul>
+<p>Even HTTPS captures expose metadata.</p>
+<p>Capture only authorized traffic and protect the file.</p>
+<hr />
+<h2 id="questions_16">Questions</h2>
+<ol>
+<li>Why can <code>tcpdump -A</code> show plain HTTP but not normal HTTPS contents?</li>
+<li>Why can an HTTP header span several TCP packets?</li>
+<li>What can still be learned from an encrypted HTTPS capture?</li>
+<li>Why should capture filters be narrowed?</li>
+<li>Why is TCP stream reassembly helpful for HTTP analysis?</li>
+</ol>
+<hr />
+<h1 id="140-basic-http-server-observation">140. Basic HTTP Server Observation</h1>
+<p>Python includes a simple development HTTP server.</p>
+<p>Use it only on a controlled system.</p>
+<hr />
+<h2 id="140-1-start-on-loopback">140.1 Start on loopback</h2>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--bind<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="m">8000</span>
+</code></pre></div>
+<h3 id="what-it-does_4">What it does</h3>
+<p>Starts a basic HTTP server on:</p>
+<div class="highlight"><pre><span></span><code>127.0.0.1:8000
+</code></pre></div>
+<p>It serves files from the current working directory.</p>
+<h3 id="important-options">Important options</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--bind 127.0.0.1</code></td>
+<td>Listen only on IPv4 loopback</td>
+</tr>
+<tr>
+<td><code>8000</code></td>
+<td>Listening TCP port</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="safety_3">Safety</h3>
+<p>The server exposes files from the current directory.</p>
+<p>Start it only inside a directory containing files safe to serve.</p>
+<p>Binding to loopback prevents ordinary remote access.</p>
+<hr />
+<h2 id="140-2-inspect-listener">140.2 Inspect listener</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-ltnp<span class="w"> </span><span class="s1">'sport = :8000'</span>
+</code></pre></div>
+<p>Expected conceptual state:</p>
+<div class="highlight"><pre><span></span><code>LISTEN 127.0.0.1:8000
+</code></pre></div>
+<hr />
+<h2 id="140-3-send-request">140.3 Send request</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>http://127.0.0.1:8000/
+</code></pre></div>
+<p>Observe:</p>
+<ul>
+<li>TCP connection</li>
+<li>HTTP request</li>
+<li>Response status</li>
+<li>Headers</li>
+<li>Body</li>
+</ul>
+<hr />
+<h2 id="140-4-capture-loopback">140.4 Capture loopback</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>lo<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-A<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'tcp port 8000'</span>
+</code></pre></div>
+<p>Expected sequence:</p>
+<ol>
+<li>SYN</li>
+<li>SYN-ACK</li>
+<li>ACK</li>
+<li>HTTP request bytes</li>
+<li>TCP acknowledgement</li>
+<li>HTTP response bytes</li>
+<li>Connection close or reuse behavior</li>
+</ol>
+<hr />
+<h2 id="140-5-request-a-missing-resource">140.5 Request a missing resource</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-i<span class="w"> </span>http://127.0.0.1:8000/not-found
+</code></pre></div>
+<p>Expected application behavior is typically an HTTP error such as:</p>
+<div class="highlight"><pre><span></span><code>404
+</code></pre></div>
+<p>Interpretation:</p>
+<ul>
+<li>Loopback works</li>
+<li>TCP handshake works</li>
+<li>HTTP request parsing works</li>
+<li>Server application could not find the requested resource</li>
+</ul>
+<hr />
+<h2 id="140-6-remote-access-distinction">140.6 Remote-access distinction</h2>
+<p>Changing the bind address to:</p>
+<div class="highlight"><pre><span></span><code>0.0.0.0
+</code></pre></div>
+<p>would listen on suitable IPv4 interfaces.</p>
+<p>That changes exposure from local-only to potentially network-accessible.</p>
+<p>Do not do this on untrusted or production networks merely for testing.</p>
+<hr />
+<h2 id="questions_17">Questions</h2>
+<ol>
+<li>What does binding the server to <code>127.0.0.1</code> prevent?</li>
+<li>Why can a 404 response be considered evidence of successful networking?</li>
+<li>Which directory does the simple server expose?</li>
+<li>What would change if the server bound to <code>0.0.0.0</code>?</li>
+<li>Which commands verify both listener state and HTTP behavior?</li>
+</ol>
+<hr />
+<h1 id="141-http-failure-scenarios">141. HTTP Failure Scenarios</h1>
+<h2 id="141-1-dns-failure">141.1 DNS failure</h2>
+<p>Symptoms:</p>
+<div class="highlight"><pre><span></span><code>Could not resolve host
+</code></pre></div>
+<p>Likely stage:</p>
+<div class="highlight"><pre><span></span><code>Hostname → address resolution
+</code></pre></div>
+<p>No TCP connection to the web server may have begun.</p>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>getent<span class="w"> </span>ahosts<span class="w"> </span>www.example.com
+dig<span class="w"> </span>www.example.com<span class="w"> </span>A
+dig<span class="w"> </span>www.example.com<span class="w"> </span>AAAA
+</code></pre></div>
+<hr />
+<h2 id="141-2-tcp-timeout">141.2 TCP timeout</h2>
+<p>Symptoms:</p>
+<div class="highlight"><pre><span></span><code>Connection timed out
+</code></pre></div>
+<p>Possible capture:</p>
+<div class="highlight"><pre><span></span><code>SYN
+SYN retransmission
+SYN retransmission
+</code></pre></div>
+<p>The client has no established HTTP transport connection.</p>
+<p>Investigate:</p>
+<ul>
+<li>Route</li>
+<li>Next hop</li>
+<li>Forward path</li>
+<li>Return path</li>
+<li>Destination availability</li>
+</ul>
+<hr />
+<h2 id="141-3-connection-refused">141.3 Connection refused</h2>
+<p>Symptoms:</p>
+<div class="highlight"><pre><span></span><code>Connection refused
+</code></pre></div>
+<p>Possible capture:</p>
+<div class="highlight"><pre><span></span><code>SYN
+RST-ACK
+</code></pre></div>
+<p>The destination host or an intermediate responder actively rejected the TCP connection.</p>
+<p>Likely causes:</p>
+<ul>
+<li>No listener</li>
+<li>Wrong port</li>
+<li>Service not started</li>
+<li>Service listening only on another address</li>
+</ul>
+<hr />
+<h2 id="141-4-tcp-succeeds-tls-fails">141.4 TCP succeeds, TLS fails</h2>
+<p>Curl may show:</p>
+<div class="highlight"><pre><span></span><code>Connected to host
+TLS negotiation error
+</code></pre></div>
+<p>Interpretation:</p>
+<ul>
+<li>DNS succeeded</li>
+<li>Route succeeded</li>
+<li>TCP handshake succeeded</li>
+<li>TLS stage failed</li>
+<li>HTTP request may not have been sent</li>
+</ul>
+<hr />
+<h2 id="141-5-http-404">141.5 HTTP 404</h2>
+<p>Response:</p>
+<div class="highlight"><pre><span></span><code>404 Not Found
+</code></pre></div>
+<p>Interpretation:</p>
+<ul>
+<li>HTTP server received the request</li>
+<li>Requested resource was not found according to the application</li>
+</ul>
+<p>Changing routes or DNS is unlikely to fix a genuinely incorrect path.</p>
+<hr />
+<h2 id="141-6-http-500">141.6 HTTP 500</h2>
+<p>Response:</p>
+<div class="highlight"><pre><span></span><code>500 Internal Server Error
+</code></pre></div>
+<p>Interpretation:</p>
+<ul>
+<li>Request reached the application</li>
+<li>Application failed while processing it</li>
+</ul>
+<p>Inspect server application logs and dependencies.</p>
+<hr />
+<h2 id="141-7-http-502">141.7 HTTP 502</h2>
+<p>Response:</p>
+<div class="highlight"><pre><span></span><code>502 Bad Gateway
+</code></pre></div>
+<p>Common architecture:</p>
+<div class="highlight"><pre><span></span><code>Client → HTTP intermediary → Upstream application
+</code></pre></div>
+<p>The intermediary received the client request but could not obtain a valid upstream response.</p>
+<p>At least the client-to-intermediary path worked.</p>
+<hr />
+<h2 id="141-8-http-503">141.8 HTTP 503</h2>
+<p>Response:</p>
+<div class="highlight"><pre><span></span><code>503 Service Unavailable
+</code></pre></div>
+<p>Possible reasons:</p>
+<ul>
+<li>Service overloaded</li>
+<li>Maintenance</li>
+<li>No healthy application instance</li>
+<li>Temporary dependency failure</li>
+</ul>
+<p>The server or intermediary is explicitly reporting temporary unavailability.</p>
+<hr />
+<h2 id="141-9-http-504">141.9 HTTP 504</h2>
+<p>Response:</p>
+<div class="highlight"><pre><span></span><code>504 Gateway Timeout
+</code></pre></div>
+<p>An intermediary waited for an upstream system and timed out.</p>
+<p>The client's own TCP connection to the intermediary may be healthy.</p>
+<p>The failure is farther inside the application request path.</p>
+<hr />
+<h2 id="141-10-redirect-loop">141.10 Redirect loop</h2>
+<p>Curl with <code>-L</code> reports too many redirects.</p>
+<p>Possible causes:</p>
+<ul>
+<li><code>/a</code> redirects to <code>/b</code></li>
+<li><code>/b</code> redirects to <code>/a</code></li>
+<li>Scheme-detection mismatch</li>
+<li>Hostname canonicalization conflict</li>
+<li>Application configuration error</li>
+</ul>
+<p>Packet delivery may be functioning correctly.</p>
+<hr />
+<h2 id="141-11-request-sent-no-response-bytes">141.11 Request sent, no response bytes</h2>
+<p>TCP connection is established.</p>
+<p>Client sends request.</p>
+<p>No application response appears.</p>
+<p>Possible causes:</p>
+<ul>
+<li>Server application not reading</li>
+<li>Request framing incomplete</li>
+<li>Application deadlock</li>
+<li>Upstream dependency delay</li>
+<li>Server resource exhaustion</li>
+<li>Response packet loss</li>
+<li>Zero receive window</li>
+<li>Path MTU problem</li>
+</ul>
+<p>Examine both socket state and packet flow.</p>
+<hr />
+<h2 id="141-12-partial-response-stalls">141.12 Partial response stalls</h2>
+<p>Client receives headers and part of the body.</p>
+<p>Then progress stops.</p>
+<p>Possible causes:</p>
+<ul>
+<li>Packet loss and retransmission</li>
+<li>Path MTU failure</li>
+<li>Server stopped producing data</li>
+<li>Receiver flow-control pressure</li>
+<li>Upstream application stalled</li>
+<li>Incorrect Content-Length</li>
+<li>Connection interrupted</li>
+</ul>
+<p>Check whether TCP continues retransmitting or the sender simply stops writing.</p>
+<hr />
+<h2 id="141-13-content-length-mismatch">141.13 Content-Length mismatch</h2>
+<p>Response declares:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Content-Length: 10000</span>
+</code></pre></div>
+<p>but server sends only 8000 bytes and closes.</p>
+<p>The client treats the response as incomplete.</p>
+<p>Lower layers delivered every byte the server actually sent.</p>
+<p>The failure is application message framing.</p>
+<hr />
+<h2 id="141-14-wrong-virtual-host">141.14 Wrong virtual host</h2>
+<p>Client connects to the correct IP but sends:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Host: wrong.example.com</span>
+</code></pre></div>
+<p>The server may return:</p>
+<ul>
+<li>Default website</li>
+<li>404</li>
+<li>400</li>
+<li>Redirect</li>
+<li>Another application's content</li>
+</ul>
+<p>IP connectivity can be perfect while the wrong application hostname produces incorrect behavior.</p>
+<hr />
+<h2 id="questions_18">Questions</h2>
+<ol>
+<li>Which failure stage does “Could not resolve host” identify?</li>
+<li>Why does HTTP 502 imply that the client reached an intermediary?</li>
+<li>How does HTTP 504 differ from a client-side TCP timeout?</li>
+<li>Why can a Content-Length mismatch cause failure despite perfect packet delivery?</li>
+<li>What evidence distinguishes a server that is not reading from a lost response packet?</li>
+<li>Why can the correct IP and port still return the wrong website?</li>
+</ol>
+<hr />
+<h1 id="142-step-by-step-http-troubleshooting-workflow">142. Step-by-Step HTTP Troubleshooting Workflow</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>https://www.example.com/app
+</code></pre></div>
+<p>does not work.</p>
+<hr />
+<h2 id="step-1-parse-the-requested-endpoint">Step 1: Parse the requested endpoint</h2>
+<p>Record:</p>
+<div class="highlight"><pre><span></span><code>Scheme:   https
+Hostname: www.example.com
+Port:     443
+Path:     /app
+</code></pre></div>
+<p>Do not confuse:</p>
+<ul>
+<li>Hostname failure</li>
+<li>Port failure</li>
+<li>Path failure</li>
+<li>Protocol failure</li>
+</ul>
+<hr />
+<h2 id="step-2-resolve-addresses">Step 2: Resolve addresses</h2>
+<div class="highlight"><pre><span></span><code>getent<span class="w"> </span>ahosts<span class="w"> </span>www.example.com
+</code></pre></div>
+<p>For DNS details:</p>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>www.example.com<span class="w"> </span>A
+dig<span class="w"> </span>www.example.com<span class="w"> </span>AAAA
+</code></pre></div>
+<p>Record the exact addresses.</p>
+<hr />
+<h2 id="step-3-test-address-families-separately">Step 3: Test address families separately</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-4<span class="w"> </span>-v<span class="w"> </span>https://www.example.com/app
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-6<span class="w"> </span>-v<span class="w"> </span>https://www.example.com/app
+</code></pre></div>
+<p>This detects IPv4/IPv6-specific behavior.</p>
+<hr />
+<h2 id="step-4-inspect-route-selection">Step 4: Inspect route selection</h2>
+<p>For IPv4:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">203</span>.0.113.20
+</code></pre></div>
+<p>For IPv6:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">2001</span>:db8:9999:20::80
+</code></pre></div>
+<p>Check:</p>
+<ul>
+<li>Interface</li>
+<li>Source address</li>
+<li>Next hop</li>
+</ul>
+<hr />
+<h2 id="step-5-inspect-next-hop-resolution">Step 5: Inspect next-hop resolution</h2>
+<p>IPv4:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>neighbor<span class="w"> </span>show<span class="w"> </span><span class="m">192</span>.0.2.1
+</code></pre></div>
+<p>IPv6:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>neighbor<span class="w"> </span>show<span class="w"> </span>fe80::1
+</code></pre></div>
+<p>Use the actual selected next hop.</p>
+<hr />
+<h2 id="step-6-test-tcp-establishment">Step 6: Test TCP establishment</h2>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-vz<span class="w"> </span><span class="m">203</span>.0.113.20<span class="w"> </span><span class="m">443</span>
+</code></pre></div>
+<p>Possible results:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Success</td>
+<td>TCP handshake completed</td>
+</tr>
+<tr>
+<td>Refused</td>
+<td>Active TCP rejection</td>
+</tr>
+<tr>
+<td>Timeout</td>
+<td>No successful handshake or explicit rejection</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="step-7-test-the-full-url">Step 7: Test the full URL</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>https://www.example.com/app
+</code></pre></div>
+<p>Classify the stage from verbose output:</p>
+<div class="highlight"><pre><span></span><code>DNS
+TCP
+TLS
+HTTP request
+HTTP response
+Body transfer
+</code></pre></div>
+<hr />
+<h2 id="step-8-preserve-hostname-while-selecting-ip">Step 8: Preserve hostname while selecting IP</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--resolve<span class="w"> </span>www.example.com:443:203.0.113.20<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://www.example.com/app
+</code></pre></div>
+<p>This separates normal DNS lookup from later stages while retaining the intended hostname.</p>
+<hr />
+<h2 id="step-9-inspect-status-and-headers">Step 9: Inspect status and headers</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sS<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-D<span class="w"> </span>-<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://www.example.com/app
+</code></pre></div>
+<p>Check:</p>
+<ul>
+<li>Status code</li>
+<li>Redirect location</li>
+<li>Content length</li>
+<li>Transfer encoding</li>
+<li>Cache behavior</li>
+<li>Server timing headers where present</li>
+</ul>
+<hr />
+<h2 id="step-10-follow-redirects-explicitly">Step 10: Follow redirects explicitly</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-L<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max-redirs<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://www.example.com/app
+</code></pre></div>
+<p>Record every hostname and status in the redirect chain.</p>
+<p>A later redirect destination may be the failing host.</p>
+<hr />
+<h2 id="step-11-capture-packets-when-needed">Step 11: Capture packets when needed</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-w<span class="w"> </span>web-debug.pcap<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host 203.0.113.20 and tcp port 443'</span>
+</code></pre></div>
+<p>Inspect:</p>
+<ul>
+<li>Handshake</li>
+<li>Retransmissions</li>
+<li>FIN or RST</li>
+<li>Long periods with no sender data</li>
+<li>Packet-size-dependent behavior</li>
+</ul>
+<p>Encrypted HTTP contents will not normally be visible.</p>
+<hr />
+<h2 id="step-12-inspect-server-listener-when-controlled">Step 12: Inspect server listener when controlled</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-ltnp<span class="w"> </span><span class="s1">'sport = :443'</span>
+</code></pre></div>
+<p>Confirm:</p>
+<ul>
+<li>Correct port</li>
+<li>IPv4/IPv6 binding</li>
+<li>Correct local address</li>
+<li>Expected process</li>
+</ul>
+<hr />
+<h2 id="step-13-correlate-with-application-logs">Step 13: Correlate with application logs</h2>
+<p>If an HTTP status is returned, server logs may show:</p>
+<ul>
+<li>Requested host</li>
+<li>Method</li>
+<li>Path</li>
+<li>Status</li>
+<li>Processing time</li>
+<li>Upstream error</li>
+<li>Application exception</li>
+</ul>
+<p>Packet capture shows network events.</p>
+<p>Application logs explain application decisions.</p>
+<p>Neither source alone provides every layer.</p>
+<hr />
+<h1 id="143-website-data-flow-url-to-rendered-page">143. Website Data Flow: URL to Rendered Page</h1>
+<p>Follow one complete example:</p>
+<div class="highlight"><pre><span></span><code>https://www.example.com/index.html
+</code></pre></div>
+<p>Assumptions:</p>
+<div class="highlight"><pre><span></span><code>Client IPv4:      192.0.2.10/24
+Default gateway:  192.0.2.1
+DNS resolver:     192.0.2.53
+Server IPv4:      203.0.113.20
+Server port:      TCP 443
+</code></pre></div>
+<hr />
+<h2 id="stage-1-user-enters-url">Stage 1: User enters URL</h2>
+<p>Browser parses:</p>
+<div class="highlight"><pre><span></span><code>Scheme:   https
+Host:     www.example.com
+Port:     443
+Path:     /index.html
+</code></pre></div>
+<p>No packet must be sent merely to parse the URL.</p>
+<hr />
+<h2 id="stage-2-browser-checks-local-state">Stage 2: Browser checks local state</h2>
+<p>The browser may inspect:</p>
+<ul>
+<li>HTTP cache</li>
+<li>Existing connection pool</li>
+<li>DNS cache</li>
+<li>Security policy</li>
+<li>Previously stored redirect information</li>
+</ul>
+<p>The exact behavior is implementation-dependent.</p>
+<hr />
+<h2 id="stage-3-name-resolution">Stage 3: Name resolution</h2>
+<p>If no usable cached address exists:</p>
+<div class="highlight"><pre><span></span><code>Browser → system resolver
+System resolver → recursive DNS resolver
+Recursive resolver → authoritative infrastructure if needed
+</code></pre></div>
+<p>Result:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+</code></pre></div>
+<hr />
+<h2 id="stage-4-route-lookup">Stage 4: Route lookup</h2>
+<p>Kernel asks:</p>
+<div class="highlight"><pre><span></span><code>How should 203.0.113.20 be reached?
+</code></pre></div>
+<p>Result:</p>
+<div class="highlight"><pre><span></span><code>default via 192.0.2.1 dev eth0
+source 192.0.2.10
+</code></pre></div>
+<hr />
+<h2 id="stage-5-neighbor-resolution">Stage 5: Neighbor resolution</h2>
+<p>Client checks:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.1 → gateway MAC
+</code></pre></div>
+<p>If absent, ARP resolves it.</p>
+<hr />
+<h2 id="stage-6-tcp-handshake">Stage 6: TCP handshake</h2>
+<p>Client endpoint:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:49152
+</code></pre></div>
+<p>Server endpoint:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:443
+</code></pre></div>
+<p>Exchange:</p>
+<div class="highlight"><pre><span></span><code>SYN
+SYN-ACK
+ACK
+</code></pre></div>
+<hr />
+<h2 id="stage-7-tls-handshake">Stage 7: TLS handshake</h2>
+<p>Browser and server establish protected communication.</p>
+<p>The browser verifies that the server is appropriate for:</p>
+<div class="highlight"><pre><span></span><code>www.example.com
+</code></pre></div>
+<p>Detailed cryptographic steps remain outside this scope.</p>
+<hr />
+<h2 id="stage-8-http-request">Stage 8: HTTP request</h2>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code><span class="nf">GET</span> <span class="nn">/index.html</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">www.example.com</span>
+<span class="na">Accept</span><span class="o">:</span> <span class="l">text/html</span>
+<span class="na">Accept-Encoding</span><span class="o">:</span> <span class="l">gzip</span>
+<span class="na">Connection</span><span class="o">:</span> <span class="l">keep-alive</span>
+</code></pre></div>
+<p>Actual wire representation may be HTTP/2 or HTTP/3 rather than HTTP/1.1 text.</p>
+<hr />
+<h2 id="stage-9-server-side-socket-processing">Stage 9: Server-side socket processing</h2>
+<p>Server kernel:</p>
+<ol>
+<li>Receives TCP bytes.</li>
+<li>Matches the established socket.</li>
+<li>Places bytes in the receive queue.</li>
+<li>Wakes the application or runtime.</li>
+</ol>
+<p>TLS processing exposes HTTP data to the HTTP server.</p>
+<hr />
+<h2 id="stage-10-http-server-parses-request">Stage 10: HTTP server parses request</h2>
+<p>The server identifies:</p>
+<div class="highlight"><pre><span></span><code>Method: GET
+Host: www.example.com
+Path: /index.html
+</code></pre></div>
+<p>It selects:</p>
+<ul>
+<li>Virtual host</li>
+<li>Route handler</li>
+<li>Static-file logic</li>
+<li>Application logic</li>
+</ul>
+<hr />
+<h2 id="stage-11-application-obtains-content">Stage 11: Application obtains content</h2>
+<p>Possible paths:</p>
+<div class="highlight"><pre><span></span><code>Read file from disk
+Generate HTML
+Query database
+Call another service
+Read server-side cache
+</code></pre></div>
+<p>HTTP does not define how the server creates the representation.</p>
+<hr />
+<h2 id="stage-12-server-constructs-response">Stage 12: Server constructs response</h2>
+<p>Conceptual response:</p>
+<div class="highlight"><pre><span></span><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">200</span> <span class="ne">OK</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">text/html</span>
+<span class="na">Content-Length</span><span class="o">:</span> <span class="l">4200</span>
+<span class="na">Cache-Control</span><span class="o">:</span> <span class="l">max-age=60</span>
+
+<span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>...<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<hr />
+<h2 id="stage-13-response-enters-transport-stack">Stage 13: Response enters transport stack</h2>
+<p>Application writes response bytes.</p>
+<p>TLS protects them.</p>
+<p>TCP:</p>
+<ul>
+<li>Segments the byte stream</li>
+<li>Assigns sequence numbers</li>
+<li>Respects flow and congestion windows</li>
+<li>Retransmits loss</li>
+</ul>
+<p>IP adds source and destination addresses.</p>
+<p>Link layer sends each packet toward the next hop.</p>
+<hr />
+<h2 id="stage-14-browser-receives-response">Stage 14: Browser receives response</h2>
+<p>Client kernel:</p>
+<ol>
+<li>Receives frames.</li>
+<li>Extracts IP packets.</li>
+<li>Processes TCP segments.</li>
+<li>Reorders and acknowledges bytes.</li>
+<li>Delivers stream bytes to TLS.</li>
+<li>TLS verifies and decrypts records.</li>
+<li>HTTP parser interprets response.</li>
+</ol>
+<hr />
+<h2 id="stage-15-browser-interprets-html">Stage 15: Browser interprets HTML</h2>
+<p>The HTML may reference:</p>
+<div class="highlight"><pre><span></span><code>/styles/site.css
+/scripts/app.js
+/images/logo.png
+https://api.example.com/data
+</code></pre></div>
+<p>Each reference may cause:</p>
+<ul>
+<li>Cache lookup</li>
+<li>URL parsing</li>
+<li>DNS lookup</li>
+<li>Existing connection reuse</li>
+<li>New connection</li>
+<li>Additional HTTP request</li>
+</ul>
+<p>One webpage is usually many resource requests.</p>
+<hr />
+<h2 id="stage-16-browser-renders">Stage 16: Browser renders</h2>
+<p>The browser:</p>
+<ul>
+<li>Parses HTML</li>
+<li>Builds document structures</li>
+<li>Applies styles</li>
+<li>Executes scripts</li>
+<li>Decodes images</li>
+<li>Lays out content</li>
+<li>Draws pixels</li>
+</ul>
+<p>Rendering is primarily local application work after network data arrives.</p>
+<p>A slow page can therefore result from:</p>
+<ul>
+<li>Network delay</li>
+<li>Server processing</li>
+<li>Large resources</li>
+<li>Browser computation</li>
+<li>Script behavior</li>
+</ul>
+<hr />
+<h2 id="stage-17-complete-sequence-diagram">Stage 17: Complete sequence diagram</h2>
+<div class="mermaid">sequenceDiagram
+    participant U as User
+    participant B as Browser
+    participant DNS as DNS Resolver
+    participant K as Client Kernel
+    participant G as Gateway
+    participant S as Web Server
+    participant A as Server Application
+
+    U-&gt;&gt;B: Enter HTTPS URL
+    B-&gt;&gt;DNS: Resolve www.example.com
+    DNS--&gt;&gt;B: 203.0.113.20
+
+    B-&gt;&gt;K: connect(203.0.113.20:443)
+    K-&gt;&gt;K: Route and neighbor lookup
+    K-&gt;&gt;G: TCP SYN in IP packet
+    G-&gt;&gt;S: Forward SYN
+    S--&gt;&gt;K: SYN-ACK
+    K-&gt;&gt;S: ACK
+
+    B-&gt;&gt;S: TLS handshake through TCP
+    B-&gt;&gt;S: Protected HTTP request
+    S-&gt;&gt;A: Parsed request
+    A--&gt;&gt;S: Generated response
+    S--&gt;&gt;B: Protected HTTP response
+    B-&gt;&gt;B: Parse resources and render page</div>
+<hr />
+<h2 id="questions_19">Questions</h2>
+<ol>
+<li>Which stages can be satisfied from local caches?</li>
+<li>Why can one HTML response cause many later network requests?</li>
+<li>Which component selects the HTTP virtual host?</li>
+<li>At which stages does the hostname remain relevant after DNS resolution?</li>
+<li>Which part of the process turns response bytes into visible pixels?</li>
+<li>How would a slow database query appear differently from packet loss?</li>
+<li>Which headers change at every router, and which HTTP fields remain end-to-end?</li>
+</ol>
+<hr />
+<h1 id="144-application-layer-troubleshooting-scenarios">144. Application-Layer Troubleshooting Scenarios</h1>
+<h2 id="144-1-wrong-path">144.1 Wrong path</h2>
+<p>Request:</p>
+<div class="highlight"><pre><span></span><code><span class="nf">GET</span> <span class="nn">/indxe.html</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+</code></pre></div>
+<p>Response:</p>
+<div class="highlight"><pre><span></span><code>404 Not Found
+</code></pre></div>
+<p>Cause:</p>
+<div class="highlight"><pre><span></span><code>Typographical error in application resource path
+</code></pre></div>
+<p>Lower-layer network changes are not appropriate.</p>
+<hr />
+<h2 id="144-2-wrong-hostname">144.2 Wrong hostname</h2>
+<p>Connection reaches a shared server IP.</p>
+<p>Request:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Host: api.example.com</span>
+</code></pre></div>
+<p>but intended service is:</p>
+<div class="highlight"><pre><span></span><code>www.example.com
+</code></pre></div>
+<p>The server selects the API virtual host and returns unexpected content.</p>
+<p>Check both:</p>
+<ul>
+<li>Connected IP</li>
+<li>Application hostname</li>
+</ul>
+<hr />
+<h2 id="144-3-protocol-mismatch">144.3 Protocol mismatch</h2>
+<p>Client connects to a plain HTTP service but begins TLS.</p>
+<p>Possible result:</p>
+<ul>
+<li>Immediate close</li>
+<li>Reset</li>
+<li>TLS error</li>
+<li>Unrecognized bytes in server logs</li>
+</ul>
+<p>Or the client sends plain HTTP to a TLS-only port.</p>
+<p>The IP and TCP endpoint can be reachable while the application protocols disagree.</p>
+<hr />
+<h2 id="144-4-incomplete-request">144.4 Incomplete request</h2>
+<p>Manual client sends:</p>
+<div class="highlight"><pre><span></span><code>GET / HTTP/1.1\r\n
+Host: www.example.com\r\n
+</code></pre></div>
+<p>but omits the final blank line.</p>
+<p>Server waits for more headers.</p>
+<p>Symptoms:</p>
+<ul>
+<li>TCP established</li>
+<li>Request bytes visible</li>
+<li>No response</li>
+<li>Server timeout later</li>
+</ul>
+<hr />
+<h2 id="144-5-slow-server-processing">144.5 Slow server processing</h2>
+<p>Packet flow:</p>
+<div class="highlight"><pre><span></span><code>Request arrives completely
+Long pause
+Response begins
+</code></pre></div>
+<p>TCP has no retransmission storm.</p>
+<p>Server logs show high processing time.</p>
+<p>Likely cause:</p>
+<ul>
+<li>Application computation</li>
+<li>Database dependency</li>
+<li>Upstream service</li>
+<li>Resource exhaustion</li>
+</ul>
+<hr />
+<h2 id="144-6-slow-network-transfer">144.6 Slow network transfer</h2>
+<p>Packet flow:</p>
+<div class="highlight"><pre><span></span><code>Response begins quickly
+Repeated retransmissions
+Growing RTT
+Slow body completion
+</code></pre></div>
+<p>Likely issue is in transport or network behavior rather than initial server processing.</p>
+<hr />
+<h2 id="144-7-client-receive-pressure">144.7 Client receive pressure</h2>
+<p>Server sends data.</p>
+<p>Client advertises:</p>
+<div class="highlight"><pre><span></span><code>Window = 0
+</code></pre></div>
+<p>Server pauses.</p>
+<p>Likely cause:</p>
+<ul>
+<li>Client application not reading</li>
+<li>Client resource pressure</li>
+</ul>
+<p>The server cannot solve this by sending faster.</p>
+<hr />
+<h2 id="144-8-wrong-content-type">144.8 Wrong Content-Type</h2>
+<p>Server returns JSON:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"ok"</span><span class="p">}</span>
+</code></pre></div>
+<p>but declares:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Content-Type: text/html</span>
+</code></pre></div>
+<p>Transport delivery succeeds.</p>
+<p>The client may interpret the representation incorrectly.</p>
+<p>This is an application metadata problem.</p>
+<hr />
+<h2 id="144-9-truncated-body">144.9 Truncated body</h2>
+<p>Response declares:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Content-Length: 500000</span>
+</code></pre></div>
+<p>Connection closes after 250000 bytes.</p>
+<p>Possible causes:</p>
+<ul>
+<li>Application crash</li>
+<li>Upstream failure</li>
+<li>Connection reset</li>
+<li>Incorrect length calculation</li>
+<li>Mid-transfer network failure</li>
+</ul>
+<p>The client should treat the body as incomplete.</p>
+<hr />
+<h2 id="144-10-cached-error">144.10 Cached error</h2>
+<p>A client continues displaying an earlier error despite server recovery.</p>
+<p>Possible cache layers:</p>
+<ul>
+<li>Browser HTTP cache</li>
+<li>Application cache</li>
+<li>Resolver cache</li>
+<li>Intermediary cache</li>
+</ul>
+<p>Inspect status and cache headers rather than assuming the current request reached the server.</p>
+<hr />
+<h2 id="questions_20">Questions</h2>
+<ol>
+<li>How would an incomplete HTTP request differ from a lost TCP segment?</li>
+<li>Which evidence suggests slow server processing rather than slow transfer?</li>
+<li>Why can the correct IP and port still produce a protocol mismatch?</li>
+<li>What does a client-advertised zero window indicate?</li>
+<li>Why is a wrong Content-Type not a network-layer failure?</li>
+<li>How can caching prevent a new request from reaching the server?</li>
+</ol>
+<hr />
+<h1 id="145-http-performance-mental-model">145. HTTP Performance Mental Model</h1>
+<h2 id="145-1-total-request-time">145.1 Total request time</h2>
+<p>A rough application request can include:</p>
+<div class="highlight"><pre><span></span><code>DNS time
++ transport connection time
++ TLS setup time
++ request upload time
++ server processing time
++ first-byte return time
++ response transfer time
++ client processing time
+</code></pre></div>
+<p>Not every request pays every cost.</p>
+<p>Caches and connection reuse can remove some stages.</p>
+<hr />
+<h2 id="145-2-time-to-first-byte">145.2 Time to first byte</h2>
+<p>Time to first byte includes more than server computation.</p>
+<p>It can include:</p>
+<ul>
+<li>DNS lookup</li>
+<li>TCP connection</li>
+<li>TLS handshake</li>
+<li>Request transmission</li>
+<li>Server processing</li>
+<li>Initial response network delay</li>
+</ul>
+<p>When measured on an already established connection, fewer stages are included.</p>
+<p>Always understand the measurement boundary.</p>
+<hr />
+<h2 id="145-3-large-body-transfer">145.3 Large body transfer</h2>
+<p>Large-response time depends on:</p>
+<ul>
+<li>Available bandwidth</li>
+<li>RTT</li>
+<li>TCP congestion window</li>
+<li>Receive window</li>
+<li>Packet loss</li>
+<li>Server send rate</li>
+<li>Compression</li>
+<li>Client read rate</li>
+</ul>
+<p>A fast first byte can coexist with a slow complete transfer.</p>
+<hr />
+<h2 id="145-4-many-small-resources">145.4 Many small resources</h2>
+<p>A page with many resources can incur:</p>
+<ul>
+<li>Repeated request overhead</li>
+<li>Header overhead</li>
+<li>Scheduling delay</li>
+<li>Connection limits</li>
+<li>Processing overhead</li>
+</ul>
+<p>Connection reuse and multiplexing reduce some of these costs.</p>
+<hr />
+<h2 id="145-5-compression-tradeoff">145.5 Compression tradeoff</h2>
+<p>Compressed response:</p>
+<div class="highlight"><pre><span></span><code>Fewer bytes over network
+More CPU for compression and decompression
+</code></pre></div>
+<p>Compression is most useful when network savings exceed processing cost.</p>
+<hr />
+<h2 id="145-6-cache-benefit">145.6 Cache benefit</h2>
+<p>A fresh cached response may avoid:</p>
+<ul>
+<li>DNS</li>
+<li>Connection establishment</li>
+<li>Server request</li>
+<li>Body transfer</li>
+</ul>
+<p>Depending on cache location and connection state, some layers may be skipped entirely.</p>
+<hr />
+<h2 id="questions_21">Questions</h2>
+<ol>
+<li>Why is time to first byte not purely a server metric?</li>
+<li>How can first-byte latency be low while total download time is high?</li>
+<li>Which TCP mechanisms influence large-response throughput?</li>
+<li>How does connection reuse reduce application latency?</li>
+<li>Why is compression a CPU-versus-bandwidth tradeoff?</li>
+<li>Which stages can HTTP caching eliminate?</li>
+</ol>
+<hr />
+<h1 id="146-application-protocol-recall-questions">146. Application-Protocol Recall Questions</h1>
+<ol>
+<li>
+<p>What does an application protocol define beyond TCP or UDP?</p>
+</li>
+<li>
+<p>Why must protocols running over TCP define message boundaries?</p>
+</li>
+<li>
+<p>Parse:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>https://www.example.com:443/products?id=42#details
+</code></pre></div>
+<ol start="4">
+<li>
+<p>Which URL elements are normally sent to DNS?</p>
+</li>
+<li>
+<p>Which URL elements are sent in an HTTP request?</p>
+</li>
+<li>
+<p>Why is the fragment normally client-local?</p>
+</li>
+<li>
+<p>Explain every part of:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nf">GET</span> <span class="nn">/articles?id=5</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">www.example.com</span>
+</code></pre></div>
+<ol start="8">
+<li>
+<p>Why can multiple websites share one IP address and port?</p>
+</li>
+<li>
+<p>What is the difference between an HTTP method and a TCP operation?</p>
+</li>
+<li>
+<p>Why does a blank line terminate the HTTP/1.1 header section?</p>
+</li>
+<li>
+<p>How does Content-Length frame a body?</p>
+</li>
+<li>
+<p>How does chunked transfer coding frame a body?</p>
+</li>
+<li>
+<p>Why are chunk boundaries unrelated to TCP segment boundaries?</p>
+</li>
+<li>
+<p>What does HTTP 404 prove about lower layers?</p>
+</li>
+<li>
+<p>How does HTTP 404 differ from TCP connection refused?</p>
+</li>
+<li>
+<p>What does HTTP 502 suggest about an intermediary?</p>
+</li>
+<li>
+<p>How does HTTP 504 differ from a TCP handshake timeout?</p>
+</li>
+<li>
+<p>Why can a successful HTTP response still represent an application failure?</p>
+</li>
+<li>
+<p>What does idempotence mean?</p>
+</li>
+<li>
+<p>Why is retrying GET usually less risky than retrying a payment POST?</p>
+</li>
+<li>
+<p>Why can one TCP connection carry several HTTP exchanges?</p>
+</li>
+<li>
+<p>What happens to an existing persistent connection after DNS changes?</p>
+</li>
+<li>
+<p>How does HTTP caching differ from DNS caching?</p>
+</li>
+<li>
+<p>What does <code>304 Not Modified</code> mean?</p>
+</li>
+<li>
+<p>Why does <code>Cache-Control: no-cache</code> not necessarily prohibit storage?</p>
+</li>
+<li>
+<p>How does Content-Encoding differ from Transfer-Encoding?</p>
+</li>
+<li>
+<p>What does HTTP/2 multiplex?</p>
+</li>
+<li>
+<p>Why can TCP loss still delay several HTTP/2 streams?</p>
+</li>
+<li>
+<p>Why is HTTP/3 reliable despite using UDP?</p>
+</li>
+<li>
+<p>Which transport features does QUIC provide above UDP?</p>
+</li>
+<li>
+<p>What does TLS add between HTTP and TCP?</p>
+</li>
+<li>
+<p>Why does TCP port 443 not guarantee encrypted data?</p>
+</li>
+<li>
+<p>Which curl command separates IPv4 from IPv6 behavior?</p>
+</li>
+<li>
+<p>Which curl command bypasses ordinary DNS while preserving the intended hostname?</p>
+</li>
+<li>
+<p>How can curl timing distinguish DNS, connection, TLS, and server-response delays?</p>
+</li>
+<li>
+<p>Why can a missing <code>\r\n\r\n</code> make a manual HTTP request appear to hang?</p>
+</li>
+<li>
+<p>What can an HTTPS packet capture reveal despite encryption?</p>
+</li>
+<li>
+<p>Trace a <code>500 Internal Server Error</code> from the browser to the application and back.</p>
+</li>
+<li>
+<p>Distinguish these symptoms by layer:</p>
+</li>
+</ol>
+<ul>
+<li>Could not resolve host</li>
+<li>Connection refused</li>
+<li>Connection timed out</li>
+<li>TLS validation failed</li>
+<li>HTTP 404</li>
+<li>HTTP 500</li>
+<li>Body shorter than Content-Length</li>
+<li>Redirect loop</li>
+</ul>
+<ol start="40">
+<li>Follow a webpage request from URL parsing through browser rendering, identifying every component that handles the data.</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch03-07-dns-and-name-resolution.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Part 7 — DNS and Name Resolution</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+          <a class="pager-card next" href="ch03-09-common-application-protocols-and-service-discovery.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Part 9 — Common Application Protocols and Service Discovery</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch03-07-dns-and-name-resolution.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch03-09-common-application-protocols-and-service-discovery.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+  <script type="module">
+    try {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          darkMode: true,
+          background: '#0d0d0d',
+          primaryColor: '#1a1a1a',
+          primaryTextColor: '#f4f4f4',
+          primaryBorderColor: '#454545',
+          lineColor: '#a1a1aa',
+          secondaryColor: '#161616',
+          tertiaryColor: '#121212',
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '14px'
+        }
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+      if (window.ekbEnhanceDiagrams) window.ekbEnhanceDiagrams();
+    } catch (_) {}
+  </script>
+</body>
+</html>

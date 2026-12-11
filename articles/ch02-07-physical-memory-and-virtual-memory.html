@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Physical Memory and Virtual Memory | Chapter II: Operating Systems">
+  <title>Physical Memory and Virtual Memory | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch02-07-physical-memory-and-virtual-memory.html" data-article-title="Physical Memory and Virtual Memory" data-chapter-numeral="Chapter II" data-chapter-title="Operating Systems">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter II</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch02-07-physical-memory-and-virtual-memory.html" aria-current="page">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-2">Chapter II: Operating Systems</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="physical-memory-and-virtual-memory">Physical Memory and Virtual Memory</h1>
+<p>Programs need memory while they run.</p>
+<p>The computer has a limited amount of physical RAM, but many processes may need memory simultaneously. Each process must also be prevented from reading or overwriting another process’s private data.</p>
+<p>The operating system solves this using <strong>virtual memory</strong>.</p>
+<div class="highlight"><pre><span></span><code>Processes see virtual memory
+          │
+          ▼
+Kernel configures mappings
+          │
+          ▼
+Hardware translates addresses
+          │
+          ▼
+Physical RAM is accessed
+</code></pre></div>
+<hr />
+<h1 id="7-1-what-is-physical-memory">7.1 What Is Physical Memory?</h1>
+<h2 id="what-it-is">What it is</h2>
+<p><strong>Physical memory</strong> usually refers to the computer’s actual RAM hardware.</p>
+<p>RAM contains many storage locations that can temporarily hold:</p>
+<ul>
+<li>Program instructions</li>
+<li>Application data</li>
+<li>Kernel data</li>
+<li>File-system cache</li>
+<li>Device-related data</li>
+<li>Temporary calculation results</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Physical RAM
+┌─────────────────────────────┐
+│ Location 0                  │
+│ Location 1                  │
+│ Location 2                  │
+│ ...                         │
+│ Location N                  │
+└─────────────────────────────┘
+</code></pre></div>
+<p>Each physical location can be identified by a <strong>physical address</strong>.</p>
+<hr />
+<h2 id="physical-address">Physical address</h2>
+<p>A <strong>physical address</strong> identifies a location in actual RAM.</p>
+<p>A simplified example:</p>
+<div class="highlight"><pre><span></span><code>Physical address 1000 → some bytes in RAM
+Physical address 1001 → nearby bytes
+Physical address 1002 → nearby bytes
+</code></pre></div>
+<p>Real systems use much larger address values.</p>
+<p>Applications normally do not freely choose physical addresses.</p>
+<p>The kernel and memory-management hardware control how application memory accesses reach physical RAM.</p>
+<hr />
+<h2 id="why-physical-memory-exists">Why physical memory exists</h2>
+<p>The CPU needs fast temporary storage for active instructions and data.</p>
+<p>Long-term storage such as an SSD is much slower than RAM.</p>
+<p>A simplified comparison:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>RAM</th>
+<th>SSD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main purpose</td>
+<td>Active working memory</td>
+<td>Long-term storage</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Very fast</td>
+<td>Slower</td>
+</tr>
+<tr>
+<td>Power loss</td>
+<td>Contents usually disappear</td>
+<td>Contents persist</td>
+</tr>
+<tr>
+<td>Capacity</td>
+<td>Usually smaller</td>
+<td>Usually larger</td>
+</tr>
+</tbody>
+</table></div>
+<p>RAM acts as the computer’s active workspace.</p>
+<hr />
+<h2 id="mental-model-a-physical-warehouse">Mental model: a physical warehouse</h2>
+<p>Imagine RAM as a warehouse containing numbered shelves.</p>
+<div class="highlight"><pre><span></span><code>Warehouse shelves
+┌──────────┬──────────┬──────────┬──────────┐
+│ Shelf 0  │ Shelf 1  │ Shelf 2  │ Shelf 3  │
+└──────────┴──────────┴──────────┴──────────┘
+</code></pre></div>
+<p>The shelves are real physical storage locations.</p>
+<p>Many processes need to use this same warehouse, so some manager must decide:</p>
+<ul>
+<li>Which shelves are available</li>
+<li>Which shelves belong to which process</li>
+<li>Which shelves contain kernel data</li>
+<li>Whether a process may access a shelf</li>
+</ul>
+<p>That manager is the operating system, assisted by CPU hardware.</p>
+<hr />
+<h1 id="7-2-the-problem-with-giving-applications-physical-addresses">7.2 The Problem With Giving Applications Physical Addresses</h1>
+<p>Suppose applications directly used physical RAM locations.</p>
+<p>Process A might be told:</p>
+<div class="highlight"><pre><span></span><code>Use physical addresses 1000–1999
+</code></pre></div>
+<p>Process B might be told:</p>
+<div class="highlight"><pre><span></span><code>Use physical addresses 2000–2999
+</code></pre></div>
+<p>This appears simple, but it creates several problems.</p>
+<hr />
+<h2 id="problem-1-relocation">Problem 1: Relocation</h2>
+<p>A program might expect to use one memory location, but that location may already be occupied.</p>
+<div class="highlight"><pre><span></span><code>Program expects:  addresses 1000–1999
+Actual free RAM:  addresses 7000–7999
+</code></pre></div>
+<p>The program would need to be rewritten or adjusted depending on where it was loaded.</p>
+<hr />
+<h2 id="problem-2-isolation">Problem 2: Isolation</h2>
+<p>A faulty or malicious application might access another process’s physical memory.</p>
+<div class="highlight"><pre><span></span><code>Process A owns physical 1000–1999
+Process B attempts physical 1500
+</code></pre></div>
+<p>Without hardware protection, Process B could read or overwrite Process A’s data.</p>
+<hr />
+<h2 id="problem-3-fragmentation">Problem 3: Fragmentation</h2>
+<p>Free memory may be divided into separated regions.</p>
+<div class="highlight"><pre><span></span><code>Physical RAM
+[Used][Free][Used][Free][Used][Free]
+</code></pre></div>
+<p>There may be enough total free memory, but not one large continuous region.</p>
+<hr />
+<h2 id="problem-4-moving-processes">Problem 4: Moving processes</h2>
+<p>The OS may need to rearrange memory usage.</p>
+<p>If applications directly depend on physical addresses, moving their data would be difficult.</p>
+<hr />
+<h2 id="problem-5-sharing-selected-memory">Problem 5: Sharing selected memory</h2>
+<p>Sometimes two processes should share specific information while keeping everything else private.</p>
+<p>Direct physical addressing makes controlled sharing harder to manage safely.</p>
+<hr />
+<h2 id="problem-6-using-more-memory-than-is-currently-in-ram">Problem 6: Using more memory than is currently in RAM</h2>
+<p>Some memory contents can temporarily live on storage rather than RAM.</p>
+<p>Applications should not need to understand where every piece of memory currently resides.</p>
+<p>Virtual memory helps hide this detail.</p>
+<hr />
+<h1 id="7-3-what-is-virtual-memory">7.3 What Is Virtual Memory?</h1>
+<h2 id="what-it-is_1">What it is</h2>
+<p><strong>Virtual memory</strong> is a memory abstraction that gives each process its own view of addresses.</p>
+<p>A process uses <strong>virtual addresses</strong>.</p>
+<p>The hardware and operating system translate those virtual addresses into physical locations.</p>
+<div class="highlight"><pre><span></span><code>Process virtual address
+          │
+          ▼
+Address translation
+          │
+          ▼
+Physical RAM address
+</code></pre></div>
+<hr />
+<h2 id="virtual-address">Virtual address</h2>
+<p>A <strong>virtual address</strong> is an address used by a process inside its own virtual address space.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>Process A: virtual address 5000
+Process B: virtual address 5000
+</code></pre></div>
+<p>These identical-looking virtual addresses can refer to different physical memory.</p>
+<div class="highlight"><pre><span></span><code>Process A virtual 5000 → physical 12000
+Process B virtual 5000 → physical 47000
+</code></pre></div>
+<p>The two processes do not automatically access the same data.</p>
+<hr />
+<h1 id="7-4-virtual-address-space">7.4 Virtual Address Space</h1>
+<p>A <strong>virtual address space</strong> is the complete range of virtual addresses available to a process.</p>
+<p>Each process normally receives its own address space.</p>
+<div class="highlight"><pre><span></span><code>Process A virtual address space
+┌────────────────────────────┐
+│ Program instructions       │
+│ Program data               │
+│ Heap                       │
+│ Shared libraries           │
+│ Thread stacks              │
+└────────────────────────────┘
+
+Process B virtual address space
+┌────────────────────────────┐
+│ Program instructions       │
+│ Program data               │
+│ Heap                       │
+│ Shared libraries           │
+│ Thread stacks              │
+└────────────────────────────┘
+</code></pre></div>
+<p>The layouts may look similar, but their mappings can differ.</p>
+<hr />
+<h2 id="why-virtual-address-spaces-exist">Why virtual address spaces exist</h2>
+<p>They provide several major benefits:</p>
+<ul>
+<li>Process isolation</li>
+<li>Simpler memory layout</li>
+<li>Flexible physical-memory placement</li>
+<li>Controlled sharing</li>
+<li>Efficient program loading</li>
+<li>Support for memory larger than currently available RAM</li>
+<li>Protection of kernel memory</li>
+<li>Easier process creation and management</li>
+</ul>
+<hr />
+<h1 id="7-5-mental-model-private-numbering-systems">7.5 Mental Model: Private Numbering Systems</h1>
+<p>Imagine a hotel where every guest receives a private map.</p>
+<p>On each guest’s map:</p>
+<div class="highlight"><pre><span></span><code>Room 1
+Room 2
+Room 3
+</code></pre></div>
+<p>However, the hotel manager maps these private room numbers to actual physical rooms.</p>
+<div class="highlight"><pre><span></span><code>Guest A room 1 → physical room 204
+Guest B room 1 → physical room 518
+</code></pre></div>
+<p>Both guests can refer to “room 1,” but they mean different physical locations.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hotel concept</th>
+<th>Memory concept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guest’s private room number</td>
+<td>Virtual address</td>
+</tr>
+<tr>
+<td>Actual hotel room</td>
+<td>Physical address</td>
+</tr>
+<tr>
+<td>Guest’s map</td>
+<td>Process address mapping</td>
+</tr>
+<tr>
+<td>Hotel manager</td>
+<td>Kernel</td>
+</tr>
+<tr>
+<td>Access-control system</td>
+<td>CPU memory hardware</td>
+</tr>
+</tbody>
+</table></div>
+<p>The guest does not need to know the actual building coordinates.</p>
+<p>Similarly, a process usually works with virtual addresses rather than physical RAM locations.</p>
+<hr />
+<h1 id="7-6-address-translation">7.6 Address Translation</h1>
+<p>When a thread accesses memory, the CPU must translate the virtual address.</p>
+<p>A simplified path is:</p>
+<div class="highlight"><pre><span></span><code>Thread instruction
+      │
+      │ uses virtual address
+      ▼
+Memory-management hardware
+      │
+      │ consults mapping
+      ▼
+Physical address
+      │
+      ▼
+RAM
+</code></pre></div>
+<p>The CPU component responsible for much of this work is commonly called the <strong>memory management unit</strong>, or <strong>MMU</strong>.</p>
+<hr />
+<h1 id="7-7-the-memory-management-unit">7.7 The Memory Management Unit</h1>
+<h2 id="what-it-is_2">What it is</h2>
+<p>The <strong>MMU</strong> is processor hardware that helps translate virtual addresses into physical addresses and enforce memory-access rules.</p>
+<p>It helps answer:</p>
+<ul>
+<li>Does this virtual address have a valid mapping?</li>
+<li>Which physical memory location does it refer to?</li>
+<li>May the current process read it?</li>
+<li>May it write to it?</li>
+<li>May it execute instructions from it?</li>
+<li>Is the address currently available?</li>
+</ul>
+<hr />
+<h2 id="why-hardware-performs-translation">Why hardware performs translation</h2>
+<p>Memory accesses happen extremely frequently.</p>
+<p>If the kernel had to manually inspect every load and store operation, execution would be far too slow.</p>
+<p>Instead:</p>
+<ol>
+<li>The kernel creates and manages mapping information.</li>
+<li>The MMU applies those mappings during ordinary execution.</li>
+<li>The kernel is notified only when special handling is required.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Kernel configures rules occasionally
+                │
+                ▼
+MMU enforces rules on every access
+</code></pre></div>
+<p>This resembles user-mode privilege enforcement:</p>
+<blockquote>
+<p>The kernel defines the policy, while hardware enforces it efficiently.</p>
+</blockquote>
+<hr />
+<h1 id="7-8-page-tables">7.8 Page Tables</h1>
+<p>The operating system needs a way to describe virtual-to-physical mappings.</p>
+<p>A commonly used structure is a <strong>page table</strong>.</p>
+<p>A page table records how regions of virtual memory correspond to physical memory.</p>
+<p>A simplified example:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Virtual region</th>
+<th>Physical region</th>
+<th>Permissions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–999</td>
+<td>8000–8999</td>
+<td>Read and execute</td>
+</tr>
+<tr>
+<td>1000–1999</td>
+<td>12000–12999</td>
+<td>Read and write</td>
+</tr>
+<tr>
+<td>2000–2999</td>
+<td>Not currently mapped</td>
+<td>None</td>
+</tr>
+<tr>
+<td>3000–3999</td>
+<td>5000–5999</td>
+<td>Read only</td>
+</tr>
+</tbody>
+</table></div>
+<p>Real page tables operate on fixed-size units called pages rather than arbitrary ranges.</p>
+<p>Paging will be examined fully in the next section.</p>
+<hr />
+<h2 id="mental-model">Mental model</h2>
+<p>A page table is like a translation directory:</p>
+<div class="highlight"><pre><span></span><code>Virtual page 4 → Physical frame 18
+Virtual page 5 → Physical frame 72
+Virtual page 6 → Not present
+</code></pre></div>
+<p>The kernel controls this directory.</p>
+<p>The process cannot normally rewrite its own mapping rules freely.</p>
+<hr />
+<h1 id="7-9-pages-and-frames-preview">7.9 Pages and Frames: Preview</h1>
+<p>Virtual memory is usually divided into fixed-size blocks called <strong>pages</strong>.</p>
+<p>Physical RAM is divided into corresponding blocks commonly called <strong>frames</strong> or <strong>page frames</strong>.</p>
+<div class="highlight"><pre><span></span><code>Virtual memory pages       Physical RAM frames
+
+┌───────────────┐          ┌───────────────┐
+│ Virtual page 0│─────────▶│ Frame 8       │
+├───────────────┤          ├───────────────┤
+│ Virtual page 1│─────────▶│ Frame 2       │
+├───────────────┤          ├───────────────┤
+│ Virtual page 2│─────────▶│ Frame 15      │
+└───────────────┘          └───────────────┘
+</code></pre></div>
+<p>Virtual pages do not need to map to physically adjacent frames.</p>
+<div class="highlight"><pre><span></span><code>Virtual page 0 → Physical frame 30
+Virtual page 1 → Physical frame 4
+Virtual page 2 → Physical frame 81
+</code></pre></div>
+<p>To the process, the virtual pages may still appear consecutive.</p>
+<hr />
+<h1 id="7-10-continuous-virtual-memory-scattered-physical-memory">7.10 Continuous Virtual Memory, Scattered Physical Memory</h1>
+<p>Suppose a process needs three consecutive pages.</p>
+<p>Its virtual view can be:</p>
+<div class="highlight"><pre><span></span><code>Virtual pages:
+[Page 10][Page 11][Page 12]
+</code></pre></div>
+<p>But physical RAM may contain them in scattered frames:</p>
+<div class="highlight"><pre><span></span><code>Physical RAM:
+[Frame 2: Page 11]
+[Frame 9: Page 10]
+[Frame 27: Page 12]
+</code></pre></div>
+<p>The mapping hides the physical arrangement.</p>
+<div class="highlight"><pre><span></span><code>Virtual page 10 ──▶ Physical frame 9
+Virtual page 11 ──▶ Physical frame 2
+Virtual page 12 ──▶ Physical frame 27
+</code></pre></div>
+<p>This reduces the need for large continuous physical regions.</p>
+<hr />
+<h1 id="7-11-step-by-step-a-normal-memory-read">7.11 Step-by-Step: A Normal Memory Read</h1>
+<p>Suppose a thread wants to read data from virtual address <code>V</code>.</p>
+<h2 id="step-1-application-instruction-uses-a-virtual-address">Step 1: Application instruction uses a virtual address</h2>
+<p>The program executes an instruction conceptually meaning:</p>
+<blockquote>
+<p>Read the value at virtual address V.</p>
+</blockquote>
+<p><strong>CPU mode:</strong> User mode</p>
+<hr />
+<h2 id="step-2-the-mmu-examines-the-address">Step 2: The MMU examines the address</h2>
+<p>The MMU determines which virtual page contains <code>V</code>.</p>
+<p>It also identifies the position inside that page.</p>
+<hr />
+<h2 id="step-3-the-mmu-finds-the-mapping">Step 3: The MMU finds the mapping</h2>
+<p>It obtains information describing:</p>
+<ul>
+<li>The corresponding physical frame</li>
+<li>Whether the page is present</li>
+<li>Whether reading is allowed</li>
+<li>Whether user-mode access is allowed</li>
+</ul>
+<hr />
+<h2 id="step-4-permission-is-checked">Step 4: Permission is checked</h2>
+<p>If the page is readable by this process, access continues.</p>
+<hr />
+<h2 id="step-5-a-physical-address-is-formed">Step 5: A physical address is formed</h2>
+<p>The MMU combines:</p>
+<ul>
+<li>The mapped physical frame</li>
+<li>The position inside the page</li>
+</ul>
+<hr />
+<h2 id="step-6-ram-is-accessed">Step 6: RAM is accessed</h2>
+<p>The physical memory location supplies the requested data.</p>
+<hr />
+<h2 id="step-7-the-application-continues">Step 7: The application continues</h2>
+<p>The process receives the value without entering the kernel.</p>
+<div class="highlight"><pre><span></span><code>Application virtual address
+           │
+           ▼
+MMU finds valid mapping
+           │
+           ▼
+Permission check succeeds
+           │
+           ▼
+Physical RAM accessed
+           │
+           ▼
+Application continues
+</code></pre></div>
+<p>The kernel does not need to intervene in every valid memory access.</p>
+<hr />
+<h1 id="7-12-step-by-step-a-forbidden-memory-read">7.12 Step-by-Step: A Forbidden Memory Read</h1>
+<p>Suppose Process A tries to access an address that is not valid in its address space.</p>
+<h2 id="step-1-process-a-executes-a-memory-instruction">Step 1: Process A executes a memory instruction</h2>
+<p>The instruction uses a virtual address.</p>
+<hr />
+<h2 id="step-2-mmu-checks-process-a-s-current-mappings">Step 2: MMU checks Process A’s current mappings</h2>
+<p>The active page table does not permit this access.</p>
+<hr />
+<h2 id="step-3-hardware-blocks-the-access">Step 3: Hardware blocks the access</h2>
+<p>The forbidden read does not complete normally.</p>
+<hr />
+<h2 id="step-4-cpu-raises-an-exception">Step 4: CPU raises an exception</h2>
+<p>A memory-related exception transfers control to the kernel.</p>
+<p><strong>CPU mode:</strong> User → kernel</p>
+<hr />
+<h2 id="step-5-kernel-investigates">Step 5: Kernel investigates</h2>
+<p>The kernel determines whether:</p>
+<ul>
+<li>The access is valid but the page must be prepared</li>
+<li>The page should be loaded from storage</li>
+<li>A copy-on-write operation is needed</li>
+<li>The address is genuinely illegal</li>
+</ul>
+<hr />
+<h2 id="step-6-kernel-resolves-or-rejects">Step 6: Kernel resolves or rejects</h2>
+<div class="highlight"><pre><span></span><code>Memory access exception
+          │
+          ▼
+Is the access valid and recoverable?
+      ┌───┴───┐
+      │       │
+     Yes      No
+      │       │
+Map page   Report failure
+      │       │
+Retry      Possibly terminate process
+</code></pre></div>
+<p>The exception mechanism protects other processes and the kernel.</p>
+<hr />
+<h1 id="7-13-how-process-isolation-works">7.13 How Process Isolation Works</h1>
+<p>Suppose Process A and Process B both use virtual address <code>4000</code>.</p>
+<p>Their mappings can be:</p>
+<div class="highlight"><pre><span></span><code>Process A page table:
+Virtual 4000 → Physical 12000
+
+Process B page table:
+Virtual 4000 → Physical 35000
+</code></pre></div>
+<p>When Process A runs, the CPU uses Process A’s mappings.</p>
+<p>When Process B runs, the CPU uses Process B’s mappings.</p>
+<div class="highlight"><pre><span></span><code>Thread A running
+      │
+      ▼
+Use Process A memory mappings
+
+Context switch
+
+Thread B running
+      │
+      ▼
+Use Process B memory mappings
+</code></pre></div>
+<p>This is one reason a context switch between processes may require changing memory-management state.</p>
+<hr />
+<h2 id="isolation-is-not-merely-different-addresses">Isolation is not merely different addresses</h2>
+<p>The important protection is that Process A cannot normally ask the MMU to use Process B’s mappings.</p>
+<p>The kernel controls which address space is active.</p>
+<p>Hardware then enforces that choice.</p>
+<hr />
+<h1 id="7-14-kernel-memory-protection">7.14 Kernel Memory Protection</h1>
+<p>The kernel’s own instructions and data must also be protected.</p>
+<p>A process’s address space may conceptually include:</p>
+<div class="highlight"><pre><span></span><code>┌────────────────────────────┐
+│ Kernel-controlled region   │
+│ User access forbidden      │
+├────────────────────────────┤
+│ User-process region        │
+│ Access depends on mapping  │
+└────────────────────────────┘
+</code></pre></div>
+<p>The exact organization differs across operating systems.</p>
+<p>When the CPU runs application code in user mode:</p>
+<ul>
+<li>Kernel-only pages are inaccessible.</li>
+<li>User pages are accessible according to their permissions.</li>
+</ul>
+<p>When trusted kernel code executes:</p>
+<ul>
+<li>It can access protected kernel memory.</li>
+<li>It may also access process memory carefully when servicing requests.</li>
+</ul>
+<hr />
+<h1 id="7-15-memory-permissions">7.15 Memory Permissions</h1>
+<p>Virtual-memory mappings can carry permissions.</p>
+<p>Common conceptual permissions include:</p>
+<ul>
+<li>Read</li>
+<li>Write</li>
+<li>Execute</li>
+<li>User-accessible</li>
+<li>Kernel-only</li>
+</ul>
+<hr />
+<h2 id="read-permission">Read permission</h2>
+<p>The process may retrieve data from the page.</p>
+<hr />
+<h2 id="write-permission">Write permission</h2>
+<p>The process may modify the page.</p>
+<hr />
+<h2 id="execute-permission">Execute permission</h2>
+<p>The CPU may treat bytes in the page as executable instructions.</p>
+<hr />
+<h2 id="example-mapping">Example mapping</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Memory region</th>
+<th style="text-align: right;">Read</th>
+<th style="text-align: right;">Write</th>
+<th style="text-align: right;">Execute</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Program instructions</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Usually no</td>
+<td style="text-align: right;">Yes</td>
+</tr>
+<tr>
+<td>Program data</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Usually no</td>
+</tr>
+<tr>
+<td>Read-only constants</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">Usually no</td>
+</tr>
+<tr>
+<td>Thread stack</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Usually no</td>
+</tr>
+<tr>
+<td>Kernel code</td>
+<td style="text-align: right;">User mode: no</td>
+<td style="text-align: right;">User mode: no</td>
+<td style="text-align: right;">User mode: no</td>
+</tr>
+</tbody>
+</table></div>
+<p>These policies make accidental and malicious behavior harder.</p>
+<hr />
+<h2 id="why-writable-and-executable-are-often-separated">Why writable and executable are often separated</h2>
+<p>Suppose arbitrary data can also be executed as instructions.</p>
+<p>An attacker might place malicious instructions into writable memory and then run them.</p>
+<p>Systems therefore often try to separate:</p>
+<div class="highlight"><pre><span></span><code>Instruction memory: executable but not writable
+Data memory: writable but not executable
+</code></pre></div>
+<p>The protection is not universal or perfect, but it is an important security mechanism.</p>
+<hr />
+<h1 id="7-16-controlled-memory-sharing">7.16 Controlled Memory Sharing</h1>
+<p>Processes are normally isolated, but sometimes they need to share data.</p>
+<p>The kernel can intentionally map the same physical frame into multiple virtual address spaces.</p>
+<div class="highlight"><pre><span></span><code>Process A virtual page 20 ─┐
+                           ├──▶ Physical frame 42
+Process B virtual page 90 ─┘
+</code></pre></div>
+<p>Both processes can then access the shared physical data.</p>
+<p>The mappings may have different permissions.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>Process A: read and write
+Process B: read only
+</code></pre></div>
+<hr />
+<h2 id="why-shared-memory-exists">Why shared memory exists</h2>
+<p>It can support:</p>
+<ul>
+<li>Fast inter-process communication</li>
+<li>Shared libraries</li>
+<li>Shared file data</li>
+<li>Graphics buffers</li>
+<li>Communication with devices</li>
+<li>Memory-efficient duplication</li>
+</ul>
+<hr />
+<h2 id="what-problem-it-introduces">What problem it introduces</h2>
+<p>Shared memory weakens isolation for the shared region.</p>
+<p>Processes must coordinate access.</p>
+<p>If both modify the same data unpredictably, race conditions can occur.</p>
+<hr />
+<h1 id="7-17-shared-program-code">7.17 Shared Program Code</h1>
+<p>Two processes may run the same program.</p>
+<p>Their private data should remain separate, but unchanged program instructions may be shared.</p>
+<div class="highlight"><pre><span></span><code>Process A data ──▶ Private physical frames
+Process B data ──▶ Private physical frames
+
+Process A code ─┐
+                ├──▶ Shared read-only code frames
+Process B code ─┘
+</code></pre></div>
+<p>Because the program instructions are normally not modified, both processes can safely use the same physical copy.</p>
+<p>This saves RAM.</p>
+<hr />
+<h1 id="7-18-shared-libraries">7.18 Shared Libraries</h1>
+<p>Applications often use common system libraries.</p>
+<p>Instead of loading a separate physical copy of unchanged library instructions for every process, the OS may share them.</p>
+<div class="highlight"><pre><span></span><code>Browser ───────┐
+Editor ────────┼──▶ Shared library code in RAM
+Music player ──┘
+</code></pre></div>
+<p>Each process can still have separate private data associated with the library.</p>
+<hr />
+<h1 id="7-19-virtual-memory-does-not-mean-fake-memory">7.19 Virtual Memory Does Not Mean “Fake Memory”</h1>
+<p>The word “virtual” can be misleading.</p>
+<p>Virtual memory is not imaginary.</p>
+<p>It is a managed addressing system that maps process-visible addresses to real resources.</p>
+<p>Those resources may include:</p>
+<ul>
+<li>Physical RAM</li>
+<li>File-backed data</li>
+<li>Temporarily unavailable pages</li>
+<li>Device memory</li>
+<li>Shared memory</li>
+<li>Reserved address ranges</li>
+</ul>
+<p>A virtual address may currently have:</p>
+<ul>
+<li>A valid RAM mapping</li>
+<li>A valid mapping that must be loaded</li>
+<li>No valid mapping</li>
+<li>A protected mapping</li>
+</ul>
+<hr />
+<h1 id="7-20-virtual-address-space-is-not-the-same-as-ram-usage">7.20 Virtual Address Space Is Not the Same as RAM Usage</h1>
+<p>A process may have a large virtual address space without occupying the same amount of physical RAM.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>Process virtual address space: 4 GB
+Physical RAM currently used:   300 MB
+</code></pre></div>
+<p>Reasons include:</p>
+<ul>
+<li>Some address ranges are reserved but unused.</li>
+<li>Some pages have not yet been accessed.</li>
+<li>Some pages are shared.</li>
+<li>Some pages correspond to files.</li>
+<li>Some pages may be temporarily stored elsewhere.</li>
+</ul>
+<p>Therefore:</p>
+<blockquote>
+<p>Virtual address-space size does not directly equal physical-memory consumption.</p>
+</blockquote>
+<hr />
+<h1 id="7-21-reserved-memory-versus-committed-memory">7.21 Reserved Memory Versus Committed Memory</h1>
+<p>Operating systems use different terminology, but a useful conceptual distinction is:</p>
+<h2 id="reserved-virtual-range">Reserved virtual range</h2>
+<p>A range of virtual addresses has been set aside for a purpose.</p>
+<p>It may not yet have physical RAM behind every page.</p>
+<hr />
+<h2 id="backed-or-committed-memory">Backed or committed memory</h2>
+<p>The system has accepted responsibility for providing storage for the memory, whether immediately in RAM or through another supported mechanism.</p>
+<p>Exact definitions vary between operating systems.</p>
+<p>The foundational point is:</p>
+<div class="highlight"><pre><span></span><code>Owning virtual addresses
+does not always mean
+all corresponding physical pages exist now.
+</code></pre></div>
+<hr />
+<h1 id="7-22-demand-loading">7.22 Demand Loading</h1>
+<p>A process does not necessarily receive all program data in RAM at startup.</p>
+<p>Instead, memory can be supplied <strong>on demand</strong>.</p>
+<h2 id="step-by-step">Step-by-step</h2>
+<ol>
+<li>The process receives virtual mappings for program regions.</li>
+<li>Some pages are not physically loaded yet.</li>
+<li>The process accesses one of those pages.</li>
+<li>The CPU raises a page-fault exception.</li>
+<li>The kernel loads or maps the needed page.</li>
+<li>The instruction is retried.</li>
+<li>Execution continues.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Program starts
+     │
+     ▼
+Only immediately needed pages loaded
+     │
+     ▼
+Process accesses another page
+     │
+     ▼
+Page fault
+     │
+     ▼
+Kernel loads page
+</code></pre></div>
+<p>This reduces startup time and avoids loading parts that may never be used.</p>
+<hr />
+<h1 id="7-23-memory-and-files-can-be-connected">7.23 Memory and Files Can Be Connected</h1>
+<p>A virtual-memory region can be associated with a file.</p>
+<p>For example, program instructions may be backed by the program file on storage.</p>
+<div class="highlight"><pre><span></span><code>Virtual page
+     │
+     ▼
+Corresponding file data
+     │
+     ▼
+Loaded into physical frame when needed
+</code></pre></div>
+<p>This is one way executable programs and shared libraries can be loaded efficiently.</p>
+<p>The process still accesses virtual memory, while the OS handles the connection to the file.</p>
+<hr />
+<h1 id="7-24-the-translation-lookaside-buffer">7.24 The Translation Lookaside Buffer</h1>
+<p>Virtual-to-physical translation must be fast.</p>
+<p>Consulting full page-table structures for every memory access would be expensive.</p>
+<p>CPUs therefore commonly use a small, fast cache of recent address translations called the <strong>translation lookaside buffer</strong>, or <strong>TLB</strong>.</p>
+<div class="highlight"><pre><span></span><code>Virtual address
+      │
+      ▼
+Check recent translation cache
+      │
+  ┌───┴───┐
+  │       │
+Found   Not found
+  │       │
+Use it  Consult page table
+</code></pre></div>
+<hr />
+<h2 id="tlb-hit">TLB hit</h2>
+<p>The required translation is already cached.</p>
+<p>The CPU can proceed quickly.</p>
+<hr />
+<h2 id="tlb-miss">TLB miss</h2>
+<p>The translation is not cached.</p>
+<p>The processor or operating system must obtain it from the page-table structures.</p>
+<p>A TLB miss is not necessarily a page fault.</p>
+<p>This distinction is important.</p>
+<hr />
+<h2 id="tlb-miss-versus-page-fault">TLB miss versus page fault</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TLB miss</strong></td>
+<td>Translation is not in the CPU’s fast translation cache</td>
+</tr>
+<tr>
+<td><strong>Page fault</strong></td>
+<td>Current page-table state cannot satisfy the memory access directly</td>
+</tr>
+</tbody>
+</table></div>
+<p>A TLB miss may be resolved by finding a perfectly valid mapping in the page table.</p>
+<p>No kernel-level page loading may be required.</p>
+<hr />
+<h1 id="7-25-step-by-step-virtual-address-translation">7.25 Step-by-Step: Virtual Address Translation</h1>
+<p>Suppose an application accesses virtual address <code>V</code>.</p>
+<h2 id="step-1-split-the-address-conceptually">Step 1: Split the address conceptually</h2>
+<p>The address contains:</p>
+<ul>
+<li>A virtual page number</li>
+<li>A position inside that page, called an offset</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Virtual address
+┌──────────────────────┬─────────────┐
+│ Virtual page number  │ Page offset │
+└──────────────────────┴─────────────┘
+</code></pre></div>
+<hr />
+<h2 id="step-2-check-the-tlb">Step 2: Check the TLB</h2>
+<p>The CPU looks for a recent mapping for the virtual page.</p>
+<h3 id="if-found">If found</h3>
+<p>The physical frame is immediately known.</p>
+<h3 id="if-not-found">If not found</h3>
+<p>The page-table mapping must be consulted.</p>
+<hr />
+<h2 id="step-3-examine-the-page-table-entry">Step 3: Examine the page-table entry</h2>
+<p>The mapping describes:</p>
+<ul>
+<li>Physical frame number</li>
+<li>Present or absent state</li>
+<li>Read/write permission</li>
+<li>User/kernel permission</li>
+<li>Other status information</li>
+</ul>
+<hr />
+<h2 id="step-4-validate-access">Step 4: Validate access</h2>
+<p>The MMU checks whether the requested operation is allowed.</p>
+<p>For example:</p>
+<ul>
+<li>Reading from a readable page</li>
+<li>Writing to a writable page</li>
+<li>Executing from an executable page</li>
+</ul>
+<hr />
+<h2 id="step-5-form-the-physical-address">Step 5: Form the physical address</h2>
+<div class="highlight"><pre><span></span><code>Physical address
+┌──────────────────────┬─────────────┐
+│ Physical frame number│ Same offset │
+└──────────────────────┴─────────────┘
+</code></pre></div>
+<p>The position inside the page remains the same.</p>
+<hr />
+<h2 id="step-6-access-ram">Step 6: Access RAM</h2>
+<p>The CPU reads or writes the final physical location.</p>
+<hr />
+<h2 id="translation-flow">Translation flow</h2>
+<div class="highlight"><pre><span></span><code>Virtual address
+      │
+      ▼
+Find virtual page mapping
+      │
+      ▼
+Check permissions
+      │
+      ▼
+Physical frame + page offset
+      │
+      ▼
+Physical RAM
+</code></pre></div>
+<hr />
+<h1 id="7-26-context-switching-and-virtual-memory">7.26 Context Switching and Virtual Memory</h1>
+<p>When the scheduler switches between threads in different processes, the active virtual-memory context may also change.</p>
+<h2 id="before-the-switch">Before the switch</h2>
+<div class="highlight"><pre><span></span><code>CPU runs Process A
+Active mappings: Process A page tables
+</code></pre></div>
+<h2 id="after-the-switch">After the switch</h2>
+<div class="highlight"><pre><span></span><code>CPU runs Process B
+Active mappings: Process B page tables
+</code></pre></div>
+<p>The kernel changes processor state so that virtual addresses are interpreted using Process B’s mappings.</p>
+<hr />
+<h2 id="why-this-matters">Why this matters</h2>
+<p>Suppose both processes use virtual address <code>5000</code>.</p>
+<div class="highlight"><pre><span></span><code>Process A virtual 5000 → Physical 10000
+Process B virtual 5000 → Physical 30000
+</code></pre></div>
+<p>After the switch, the same virtual number leads to a different physical location.</p>
+<p>This preserves each process’s private view.</p>
+<hr />
+<h1 id="7-27-memory-allocation-foundational-walkthrough">7.27 Memory Allocation: Foundational Walkthrough</h1>
+<p>A detailed stack, heap, paging, and page-fault walkthrough comes next. For now, consider what happens when a process asks for more memory.</p>
+<h2 id="stage-1-application-requests-memory">Stage 1: Application requests memory</h2>
+<p>The application usually asks a memory-management library for a region of usable memory.</p>
+<p><strong>Component:</strong> Application and user-space library
+<strong>Mode:</strong> Usually user mode initially</p>
+<hr />
+<h2 id="stage-2-library-checks-existing-process-memory">Stage 2: Library checks existing process memory</h2>
+<p>The library may already control an unused portion of the process’s allocated memory.</p>
+<p>If enough exists, it can satisfy the request without immediately entering the kernel.</p>
+<div class="highlight"><pre><span></span><code>Application requests memory
+          │
+          ▼
+Library has unused region?
+      ┌───┴───┐
+      │       │
+     Yes      No
+      │       │
+Return it   Request more from OS
+</code></pre></div>
+<hr />
+<h2 id="stage-3-more-virtual-memory-may-be-requested">Stage 3: More virtual memory may be requested</h2>
+<p>If necessary, the process makes a system call requesting additional address-space capacity.</p>
+<p><strong>Component:</strong> Kernel memory manager
+<strong>Mode:</strong> User → kernel</p>
+<hr />
+<h2 id="stage-4-kernel-validates-the-request">Stage 4: Kernel validates the request</h2>
+<p>The kernel considers:</p>
+<ul>
+<li>Requested size</li>
+<li>Process limits</li>
+<li>Available address-space region</li>
+<li>System memory policy</li>
+<li>Permissions</li>
+<li>Resource limits</li>
+</ul>
+<hr />
+<h2 id="stage-5-kernel-creates-or-expands-mappings">Stage 5: Kernel creates or expands mappings</h2>
+<p>The kernel reserves virtual addresses and records how they may be used.</p>
+<p>Physical frames may be assigned immediately or later.</p>
+<hr />
+<h2 id="stage-6-system-call-returns">Stage 6: System call returns</h2>
+<p>The application receives access to a virtual-memory region.</p>
+<p><strong>Mode:</strong> Kernel → user</p>
+<hr />
+<h2 id="stage-7-process-first-accesses-the-region">Stage 7: Process first accesses the region</h2>
+<p>If no physical frame has been attached yet, the access causes a page fault.</p>
+<hr />
+<h2 id="stage-8-kernel-provides-physical-backing">Stage 8: Kernel provides physical backing</h2>
+<p>The kernel selects a physical frame, initializes it as required, and updates the page table.</p>
+<hr />
+<h2 id="stage-9-instruction-retries">Stage 9: Instruction retries</h2>
+<p>The original memory access now succeeds.</p>
+<div class="highlight"><pre><span></span><code>Request memory
+      │
+      ▼
+Receive virtual address range
+      │
+      ▼
+First access
+      │
+      ▼
+Page fault if page not backed yet
+      │
+      ▼
+Kernel assigns physical frame
+      │
+      ▼
+Access succeeds
+</code></pre></div>
+<p>This demonstrates why successful memory allocation does not always mean all physical RAM was immediately assigned.</p>
+<hr />
+<h1 id="7-28-what-happens-when-ram-becomes-scarce">7.28 What Happens When RAM Becomes Scarce?</h1>
+<p>Physical RAM is limited.</p>
+<p>When little free RAM remains, the operating system may try several strategies.</p>
+<hr />
+<h2 id="reclaim-cached-data">Reclaim cached data</h2>
+<p>Some RAM contains file data that can be read again from storage later.</p>
+<p>The OS may discard clean cached copies to free frames.</p>
+<div class="highlight"><pre><span></span><code>Cached file page in RAM
+        │
+        ▼
+Discard from RAM
+        │
+        ▼
+Reload from file later if needed
+</code></pre></div>
+<hr />
+<h2 id="move-inactive-memory-elsewhere">Move inactive memory elsewhere</h2>
+<p>Some systems can move less-active memory contents to a storage-backed area.</p>
+<p>This is commonly associated with:</p>
+<ul>
+<li>Swap</li>
+<li>Paging files</li>
+<li>Page files</li>
+</ul>
+<p>Storage is far slower than RAM, so heavy use can severely reduce performance.</p>
+<hr />
+<h2 id="ask-applications-to-release-memory">Ask applications to release memory</h2>
+<p>Some operating systems or application environments encourage processes to reduce memory use.</p>
+<hr />
+<h2 id="terminate-processes">Terminate processes</h2>
+<p>Under severe pressure, the OS may terminate one or more processes to preserve system operation.</p>
+<p>The policy differs across systems.</p>
+<hr />
+<h2 id="reject-new-allocations">Reject new allocations</h2>
+<p>A request for more memory may fail.</p>
+<p>Applications must handle this possibility safely.</p>
+<hr />
+<h1 id="7-29-swapping-and-paging-simplified-preview">7.29 Swapping and Paging: Simplified Preview</h1>
+<p>These terms are sometimes used loosely.</p>
+<h2 id="paging">Paging</h2>
+<p>Moving or managing memory in fixed-size pages.</p>
+<p>A page may be:</p>
+<ul>
+<li>In RAM</li>
+<li>Backed by a file</li>
+<li>Stored in a swap area</li>
+<li>Not yet allocated</li>
+<li>Discarded because it can be recreated</li>
+</ul>
+<hr />
+<h2 id="swapping">Swapping</h2>
+<p>Historically, swapping could mean moving an entire process between RAM and storage.</p>
+<p>Modern discussions often use “swap” more generally for storage used to hold memory pages.</p>
+<p>Exact terminology varies.</p>
+<p>The important mental model is:</p>
+<div class="highlight"><pre><span></span><code>Fast but limited RAM
+        │
+        │ inactive data may move
+        ▼
+Slower storage-backed memory
+</code></pre></div>
+<p>This can expand flexibility but not physical speed.</p>
+<hr />
+<h1 id="7-30-virtual-memory-does-not-create-unlimited-memory">7.30 Virtual Memory Does Not Create Unlimited Memory</h1>
+<p>Virtual memory can make memory management more flexible, but it does not create infinite resources.</p>
+<p>The system is still limited by:</p>
+<ul>
+<li>Physical RAM</li>
+<li>Storage capacity</li>
+<li>Address-space limits</li>
+<li>Kernel data structures</li>
+<li>Performance constraints</li>
+<li>Per-process resource limits</li>
+</ul>
+<p>If applications demand too much:</p>
+<ul>
+<li>Allocation may fail.</li>
+<li>The system may become extremely slow.</li>
+<li>Processes may be terminated.</li>
+<li>The system may become unstable.</li>
+</ul>
+<hr />
+<h1 id="7-31-memory-pressure-and-thrashing">7.31 Memory Pressure and Thrashing</h1>
+<p>If the system repeatedly moves pages between RAM and storage because active processes need more RAM than is available, it may spend most of its time managing pages rather than doing useful work.</p>
+<p>This is called <strong>thrashing</strong>.</p>
+<div class="highlight"><pre><span></span><code>Process needs page A
+      │
+Load A, remove B
+      │
+Process needs page B
+      │
+Load B, remove A
+      │
+Repeat continuously
+</code></pre></div>
+<p>Symptoms can include:</p>
+<ul>
+<li>Very slow application response</li>
+<li>Heavy storage activity</li>
+<li>Frequent page faults</li>
+<li>Low useful CPU progress</li>
+</ul>
+<p>Virtual memory allows graceful flexibility only up to a point.</p>
+<hr />
+<h1 id="7-32-copy-on-write-conceptual-introduction">7.32 Copy-on-Write: Conceptual Introduction</h1>
+<p>Sometimes two processes begin by sharing the same physical memory pages.</p>
+<p>If both only read those pages, sharing is safe.</p>
+<p>When one tries to modify a shared page, the kernel creates a private copy.</p>
+<p>This technique is called <strong>copy-on-write</strong>.</p>
+<div class="highlight"><pre><span></span><code>Initially:
+
+Process A ─┐
+           ├──▶ Shared read-only page
+Process B ─┘
+</code></pre></div>
+<p>When Process A writes:</p>
+<div class="highlight"><pre><span></span><code>Process A ──▶ Private copied page
+Process B ──▶ Original page
+</code></pre></div>
+<hr />
+<h2 id="why-copy-on-write-exists">Why copy-on-write exists</h2>
+<p>It avoids copying memory unnecessarily.</p>
+<p>The system copies only pages that are actually modified.</p>
+<p>This is useful when:</p>
+<ul>
+<li>Creating related processes</li>
+<li>Sharing unchanged data</li>
+<li>Managing memory efficiently</li>
+<li>Supporting snapshots or similar mechanisms</li>
+</ul>
+<hr />
+<h2 id="step-by-step_1">Step by step</h2>
+<ol>
+<li>Two processes map the same physical page.</li>
+<li>The mappings are marked non-writable or specially protected.</li>
+<li>One process attempts to write.</li>
+<li>The CPU raises a memory exception.</li>
+<li>The kernel recognizes a copy-on-write case.</li>
+<li>The kernel allocates a new physical frame.</li>
+<li>The original page’s data is copied.</li>
+<li>The writing process is mapped to the private copy.</li>
+<li>The instruction retries.</li>
+</ol>
+<p>The exception is intentional and recoverable.</p>
+<hr />
+<h1 id="7-33-memory-mapped-devices">7.33 Memory-Mapped Devices</h1>
+<p>Not every virtual address must refer to ordinary RAM.</p>
+<p>Some virtual-memory mappings can provide controlled access to device-related memory.</p>
+<p>For example, graphics or hardware-control regions may be exposed through special mappings.</p>
+<div class="highlight"><pre><span></span><code>Process virtual address
+          │
+          ▼
+Special kernel-approved mapping
+          │
+          ▼
+Device-related memory
+</code></pre></div>
+<p>Access remains controlled by:</p>
+<ul>
+<li>Kernel permissions</li>
+<li>Device drivers</li>
+<li>Hardware rules</li>
+<li>Process privileges</li>
+</ul>
+<p>Applications do not gain unrestricted device control merely because memory mapping is used.</p>
+<hr />
+<h1 id="7-34-what-can-go-wrong">7.34 What Can Go Wrong?</h1>
+<h2 id="invalid-memory-access">Invalid memory access</h2>
+<p>A process reads or writes an address that is not valid.</p>
+<p>Possible result:</p>
+<ul>
+<li>Memory exception</li>
+<li>Process termination</li>
+<li>Crash report</li>
+</ul>
+<hr />
+<h2 id="writing-to-read-only-memory">Writing to read-only memory</h2>
+<p>A program attempts to modify:</p>
+<ul>
+<li>Program instructions</li>
+<li>Shared read-only pages</li>
+<li>Protected constants</li>
+<li>Kernel mappings</li>
+</ul>
+<p>The MMU blocks the operation.</p>
+<hr />
+<h2 id="executing-non-executable-memory">Executing non-executable memory</h2>
+<p>A process attempts to run instructions from a data-only region.</p>
+<p>The CPU may raise a protection exception.</p>
+<hr />
+<h2 id="memory-leak">Memory leak</h2>
+<p>A process obtains memory but no longer needs it and fails to release or reuse it.</p>
+<p>Over time:</p>
+<ul>
+<li>Memory use grows.</li>
+<li>System pressure increases.</li>
+<li>Performance declines.</li>
+<li>Allocation may fail.</li>
+</ul>
+<p>The OS can reclaim the process’s memory when the process ends, but not necessarily while it continues running.</p>
+<hr />
+<h2 id="use-after-release-concept">Use-after-release concept</h2>
+<p>A process releases a region and later tries to use it again.</p>
+<p>The address may:</p>
+<ul>
+<li>Be unmapped</li>
+<li>Belong to another allocation</li>
+<li>Contain unrelated data</li>
+</ul>
+<p>Possible effects include crashes, corrupted data, or security vulnerabilities.</p>
+<hr />
+<h2 id="incorrect-kernel-mappings">Incorrect kernel mappings</h2>
+<p>A kernel defect may map:</p>
+<ul>
+<li>Another process’s private memory</li>
+<li>Kernel memory into user access</li>
+<li>A page with incorrect permissions</li>
+</ul>
+<p>This can break isolation and cause serious security problems.</p>
+<hr />
+<h2 id="excessive-page-faults">Excessive page faults</h2>
+<p>A process repeatedly accesses pages that are not resident in RAM.</p>
+<p>This may create high delay and storage activity.</p>
+<hr />
+<h2 id="out-of-memory-condition">Out-of-memory condition</h2>
+<p>The system cannot satisfy additional memory requirements.</p>
+<p>Possible outcomes include:</p>
+<ul>
+<li>Allocation failure</li>
+<li>Application termination</li>
+<li>System-wide slowdown</li>
+<li>Forced process termination</li>
+</ul>
+<hr />
+<h2 id="faulty-ram">Faulty RAM</h2>
+<p>Physical memory hardware may store incorrect values.</p>
+<p>Possible symptoms include:</p>
+<ul>
+<li>Random crashes</li>
+<li>Corrupted files</li>
+<li>Kernel failures</li>
+<li>Unpredictable application behavior</li>
+</ul>
+<p>Virtual-memory protection cannot fully solve defective hardware.</p>
+<hr />
+<h1 id="7-35-common-misconceptions">7.35 Common Misconceptions</h1>
+<h2 id="misconception-virtual-memory-is-just-ram-plus-swap">Misconception: “Virtual memory is just RAM plus swap”</h2>
+<p>That is incomplete.</p>
+<p>Virtual memory is primarily an addressing and protection abstraction.</p>
+<p>Swap is only one possible backing mechanism.</p>
+<p>Virtual memory also provides:</p>
+<ul>
+<li>Isolation</li>
+<li>Permission control</li>
+<li>Flexible mappings</li>
+<li>Shared memory</li>
+<li>File-backed memory</li>
+<li>Demand loading</li>
+</ul>
+<hr />
+<h2 id="misconception-a-virtual-address-is-fake">Misconception: “A virtual address is fake”</h2>
+<p>A virtual address is real within a process’s address space.</p>
+<p>It becomes useful through a mapping to a physical or otherwise backed resource.</p>
+<p>“Virtual” means indirect and translated, not meaningless.</p>
+<hr />
+<h2 id="misconception-every-process-has-its-own-physical-ram-chips">Misconception: “Every process has its own physical RAM chips”</h2>
+<p>No.</p>
+<p>Processes share the same physical RAM hardware.</p>
+<p>Each receives separate virtual mappings.</p>
+<hr />
+<h2 id="misconception-the-same-virtual-address-means-the-same-data">Misconception: “The same virtual address means the same data”</h2>
+<p>Not across different processes.</p>
+<div class="highlight"><pre><span></span><code>Process A virtual 1000 ≠ Process B virtual 1000
+</code></pre></div>
+<p>They may map to different physical frames.</p>
+<hr />
+<h2 id="misconception-virtual-memory-makes-memory-unlimited">Misconception: “Virtual memory makes memory unlimited”</h2>
+<p>No.</p>
+<p>It improves management and can use storage as support, but all underlying resources remain finite.</p>
+<hr />
+<h2 id="misconception-every-memory-access-requires-a-system-call">Misconception: “Every memory access requires a system call”</h2>
+<p>No.</p>
+<p>Valid mapped memory accesses happen directly through CPU and MMU hardware.</p>
+<p>The kernel is involved when mappings must change or an exception occurs.</p>
+<hr />
+<h2 id="misconception-every-page-fault-means-ram-is-full">Misconception: “Every page fault means RAM is full”</h2>
+<p>No.</p>
+<p>A page fault may occur because:</p>
+<ul>
+<li>A program page has not been loaded yet.</li>
+<li>A valid page must be created.</li>
+<li>Copy-on-write is occurring.</li>
+<li>Permissions are violated.</li>
+<li>The address is invalid.</li>
+</ul>
+<p>RAM pressure is only one possible context.</p>
+<hr />
+<h2 id="misconception-a-large-virtual-memory-size-means-the-process-uses-the-same-amount-of-ram">Misconception: “A large virtual-memory size means the process uses the same amount of RAM”</h2>
+<p>No.</p>
+<p>Reserved, shared, file-backed, or untouched pages may consume little or no private physical RAM.</p>
+<hr />
+<h2 id="misconception-a-tlb-miss-is-the-same-as-a-page-fault">Misconception: “A TLB miss is the same as a page fault”</h2>
+<p>No.</p>
+<p>A TLB miss means the fast translation cache lacks an entry.</p>
+<p>The page table may still contain a valid mapping.</p>
+<hr />
+<h1 id="7-36-real-world-analogy-library-catalog-and-shelves">7.36 Real-World Analogy: Library Catalog and Shelves</h1>
+<p>Imagine a large library.</p>
+<h2 id="physical-memory">Physical memory</h2>
+<p>The actual shelves holding books.</p>
+<p>Each shelf has a real physical location.</p>
+<hr />
+<h2 id="virtual-address_1">Virtual address</h2>
+<p>A catalog number used by a particular research group.</p>
+<p>Different groups may use their own numbering systems.</p>
+<div class="highlight"><pre><span></span><code>Group A catalog number 12 → Shelf 8
+Group B catalog number 12 → Shelf 41
+</code></pre></div>
+<hr />
+<h2 id="page-table">Page table</h2>
+<p>The catalog that maps each group’s numbering system to physical shelf locations.</p>
+<hr />
+<h2 id="mmu">MMU</h2>
+<p>The automated system that checks the catalog and directs each request to the correct shelf.</p>
+<hr />
+<h2 id="permissions">Permissions</h2>
+<p>Some catalog entries permit:</p>
+<ul>
+<li>Reading</li>
+<li>Editing</li>
+<li>Restricted staff access only</li>
+</ul>
+<hr />
+<h2 id="page-fault">Page fault</h2>
+<p>A requested book is valid but currently in remote storage.</p>
+<p>The librarian retrieves it and places it on a shelf.</p>
+<hr />
+<h2 id="invalid-access">Invalid access</h2>
+<p>The catalog number does not exist for that research group, or the group lacks permission.</p>
+<p>The request is rejected.</p>
+<hr />
+<h1 id="7-37-connection-to-earlier-concepts">7.37 Connection to Earlier Concepts</h1>
+<h2 id="connection-to-processes">Connection to processes</h2>
+<p>Each process normally receives its own virtual address space.</p>
+<p>This is a major part of process isolation.</p>
+<hr />
+<h2 id="connection-to-threads">Connection to threads</h2>
+<p>Threads in the same process usually share the same virtual address space.</p>
+<p>Each thread has its own stack, but all can normally access shared process memory.</p>
+<hr />
+<h2 id="connection-to-context-switching">Connection to context switching</h2>
+<p>Switching between processes may require changing the active address-space mappings.</p>
+<hr />
+<h2 id="connection-to-user-and-kernel-mode">Connection to user and kernel mode</h2>
+<p>User-mode memory accesses are limited by mapping permissions.</p>
+<p>Kernel mode can manage and change those mappings.</p>
+<hr />
+<h2 id="connection-to-exceptions">Connection to exceptions</h2>
+<p>An invalid or unresolved memory access causes a memory-related exception.</p>
+<p>The kernel may repair the condition or terminate the process.</p>
+<hr />
+<h2 id="connection-to-system-calls">Connection to system calls</h2>
+<p>A process may use system calls to:</p>
+<ul>
+<li>Request more memory</li>
+<li>Create shared memory</li>
+<li>Change memory permissions</li>
+<li>Map files</li>
+<li>Release memory</li>
+</ul>
+<hr />
+<h2 id="connection-to-security">Connection to security</h2>
+<p>Virtual-memory permissions help prevent:</p>
+<ul>
+<li>Reading other processes’ data</li>
+<li>Modifying kernel memory</li>
+<li>Executing arbitrary writable data</li>
+<li>Writing to protected code</li>
+</ul>
+<hr />
+<h1 id="7-38-simplified-model-versus-technical-reality">7.38 Simplified Model Versus Technical Reality</h1>
+<h2 id="simplified-mental-model">Simplified mental model</h2>
+<div class="highlight"><pre><span></span><code>Each process has private virtual memory.
+The MMU translates it into shared physical RAM.
+The kernel controls the mappings.
+</code></pre></div>
+<p>This is the key foundational model.</p>
+<hr />
+<h2 id="more-exact-reality">More exact reality</h2>
+<p>Modern memory systems may include:</p>
+<ul>
+<li>Multiple levels of page tables</li>
+<li>Several page sizes</li>
+<li>Per-core translation caches</li>
+<li>Shared and private mappings</li>
+<li>File-backed pages</li>
+<li>Copy-on-write pages</li>
+<li>Device mappings</li>
+<li>Memory compression</li>
+<li>Non-uniform memory access</li>
+<li>Hypervisor-controlled translation</li>
+<li>Security-specific address spaces</li>
+<li>Kernel mapping differences between operating systems</li>
+</ul>
+<p>Not every virtual page is backed by RAM at all times.</p>
+<p>Not every mapped address refers to ordinary memory.</p>
+<p>The central principle remains:</p>
+<blockquote>
+<p>A process uses virtual addresses, hardware translates them, and the kernel controls which resources those addresses may access.</p>
+</blockquote>
+<hr />
+<h1 id="7-39-core-mental-model">7.39 Core Mental Model</h1>
+<p>Keep this translation path:</p>
+<div class="highlight"><pre><span></span><code>Process uses virtual address
+            │
+            ▼
+MMU checks process mapping
+            │
+            ├── Is it mapped?
+            ├── Is the page present?
+            ├── Is access permitted?
+            └── Which physical frame?
+            │
+            ▼
+Physical RAM is accessed
+</code></pre></div>
+<p>Keep the isolation model:</p>
+<div class="highlight"><pre><span></span><code>Process A virtual address 5000
+            │
+            ▼
+Physical frame 10
+
+Process B virtual address 5000
+            │
+            ▼
+Physical frame 73
+</code></pre></div>
+<p>And remember:</p>
+<div class="highlight"><pre><span></span><code>Physical memory = actual RAM hardware
+Virtual memory  = process-visible addressing and protection system
+Page table      = mapping information
+MMU             = hardware that applies the mapping
+</code></pre></div>
+<p>The next section examines how memory is organized inside a process:</p>
+<ul>
+<li>Stack</li>
+<li>Heap</li>
+<li>Pages</li>
+<li>Page faults</li>
+<li>Memory allocation behavior</li>
+</ul>
+<h1 id="learning-check">Learning Check</h1>
+<p>Do not look for answers yet.</p>
+<h2 id="conceptual-questions">Conceptual questions</h2>
+<ol>
+<li>What is the difference between a virtual address and a physical address?</li>
+<li>What roles do the kernel, page tables, and MMU play in address translation?</li>
+<li>How can two processes use the same virtual address without accessing the same data?</li>
+</ol>
+<h2 id="cause-and-effect-questions">Cause-and-effect questions</h2>
+<ol start="4">
+<li>Why can a process have a virtual address space larger than the amount of physical RAM it currently occupies?</li>
+<li>Why might switching between threads in different processes require more memory-management work than switching between threads in the same process?</li>
+</ol>
+<h2 id="misconception-question">Misconception question</h2>
+<ol start="6">
+<li>A student says, “A page fault proves that the process attempted an illegal memory access.” What is wrong with this statement?</li>
+</ol>
+<h2 id="scenario-based-question">Scenario-based question</h2>
+<ol start="7">
+<li>Process A and Process B both access virtual address <code>8000</code>. Process A’s access succeeds, while Process B’s access causes an exception. Explain how their separate page tables and permissions can produce this result.</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch02-06-system-calls-interrupts-and-exceptions.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">System Calls, Interrupts, and Exceptions</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+          <a class="pager-card next" href="ch02-08-stack-heap-paging-and-page-faults.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Stack, Heap, Paging, and Page Faults</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch02-06-system-calls-interrupts-and-exceptions.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch02-08-stack-heap-paging-and-page-faults.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

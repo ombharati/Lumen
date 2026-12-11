@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Transaction Processing and Recovery | Chapter V: Database Internals">
+  <title>Transaction Processing and Recovery | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch05-05-transaction-processing-and-recovery.html" data-article-title="Transaction Processing and Recovery" data-chapter-numeral="Chapter V" data-chapter-title="Database Internals">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter V</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch05-05-transaction-processing-and-recovery.html" aria-current="page">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-5">Chapter V: Database Internals</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="chapter-5-transaction-processing-and-recovery">Chapter 5: Transaction Processing and Recovery</h1>
+<h2 id="1-transactions-and-acid">1. Transactions and ACID</h2>
+<h3 id="core-idea">Core idea</h3>
+<p>A transaction groups several database operations into one logical unit.</p>
+<div class="highlight"><pre><span></span><code>BEGIN
+  read A
+  update A
+  update B
+COMMIT
+</code></pre></div>
+<p>The transaction should behave as one indivisible operation, even though it contains multiple reads and writes.</p>
+<h3 id="acid-model">ACID model</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Core guarantee</th>
+<th>Main mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Atomicity</strong></td>
+<td>All operations happen or none do</td>
+<td>Undo, rollback, transaction log</td>
+</tr>
+<tr>
+<td><strong>Consistency</strong></td>
+<td>Valid state becomes another valid state</td>
+<td>Constraints and application logic</td>
+</tr>
+<tr>
+<td><strong>Isolation</strong></td>
+<td>Concurrent transactions do not produce invalid interference</td>
+<td>Locks, MVCC, validation</td>
+</tr>
+<tr>
+<td><strong>Durability</strong></td>
+<td>Committed changes survive failures</td>
+<td>WAL, page flushing, recovery</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="atomicity">Atomicity</h2>
+<p>A transaction has two final outcomes:</p>
+<div class="highlight"><pre><span></span><code>Commit → make all effects permanent
+Abort  → remove all effects
+</code></pre></div>
+<p>A partially applied transaction must not remain visible as a valid result.</p>
+<h3 id="important-exception">Important exception</h3>
+<p>Abort may require physical cleanup after the logical transaction has already been declared failed.</p>
+<h2 id="consistency">Consistency</h2>
+<p>Consistency means preserving database invariants, such as:</p>
+<ul>
+<li>Unique-key constraints</li>
+<li>Referential integrity</li>
+<li>Valid account balances</li>
+<li>Application-specific business rules</li>
+</ul>
+<h3 id="important-distinction">Important distinction</h3>
+<p>Consistency is not supplied entirely by the storage engine.</p>
+<p>The database can enforce declared constraints, but the application must define correct invariants and transaction logic.</p>
+<h2 id="isolation">Isolation</h2>
+<p>Concurrent transactions should produce results equivalent to an allowed execution in which their interference is controlled.</p>
+<p>Practical databases often weaken isolation to improve throughput.</p>
+<h2 id="durability">Durability</h2>
+<p>Once commit is acknowledged, the system must have enough persistent information to reconstruct the committed state after:</p>
+<ul>
+<li>Process crash</li>
+<li>Operating-system failure</li>
+<li>Power loss</li>
+<li>Node restart</li>
+</ul>
+<h3 id="common-mistakes">Common mistakes</h3>
+<ul>
+<li>Treating consistency as the same concept as replica consistency.</li>
+<li>Assuming a transaction is atomic merely because each individual statement is atomic.</li>
+<li>Acknowledging commit before the required log record is durable.</li>
+<li>Assuming all isolation levels provide serializability.</li>
+<li>Believing rollback means the original bytes are immediately erased.</li>
+</ul>
+<h3 id="quick-example">Quick example</h3>
+<p>Transferring £100:</p>
+<div class="highlight"><pre><span></span><code>1. Subtract £100 from account A
+2. Add £100 to account B
+</code></pre></div>
+<p>Atomicity prevents only step 1 from remaining after failure.</p>
+<p>Consistency requires the total balance invariant to remain correct.</p>
+<p>Isolation prevents concurrent transfers from reading misleading intermediate states.</p>
+<p>Durability ensures the committed transfer survives restart.</p>
+<h3 id="recall-questions">Recall questions</h3>
+<ol>
+<li>Which ACID property prevents half of a transfer from remaining?</li>
+<li>Why can a database not guarantee application consistency by itself?</li>
+<li>How can a transaction be durable before its modified pages are flushed?</li>
+<li>Why do weaker isolation levels usually improve concurrency?</li>
+</ol>
+<hr />
+<h2 id="2-components-supporting-transactions">2. Components Supporting Transactions</h2>
+<h3 id="core-idea_1">Core idea</h3>
+<p>Transactions emerge from coordination among several storage-engine components.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Transaction manager</strong></td>
+<td>Tracks, schedules, commits and aborts transactions</td>
+</tr>
+<tr>
+<td><strong>Lock manager</strong></td>
+<td>Controls conflicting access to logical resources</td>
+</tr>
+<tr>
+<td><strong>Page cache</strong></td>
+<td>Holds and modifies database pages in memory</td>
+</tr>
+<tr>
+<td><strong>Log manager</strong></td>
+<td>Persists operations needed for redo and undo</td>
+</tr>
+<tr>
+<td><strong>Recovery manager</strong></td>
+<td>Reconstructs a correct state after failure</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="mental-model">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Transaction manager
+        │
+        ├── coordinates locks
+        ├── changes cached pages
+        └── records durable log entries
+</code></pre></div>
+<h3 id="cause-and-effect">Cause and effect</h3>
+<div class="highlight"><pre><span></span><code>Page cache permits deferred disk writes
+    ↓
+Unflushed changes can disappear in a crash
+    ↓
+WAL preserves enough information to reconstruct them
+</code></pre></div>
+<h3 id="common-mistake">Common mistake</h3>
+<p>Thinking that transaction support belongs to one isolated component.</p>
+<p>Correctness depends on agreements between:</p>
+<ul>
+<li>Cache flushing</li>
+<li>Log flushing</li>
+<li>Lock release</li>
+<li>Commit acknowledgement</li>
+<li>Recovery</li>
+</ul>
+<h3 id="recall-questions_1">Recall questions</h3>
+<ol>
+<li>Why must the log manager coordinate with the page cache?</li>
+<li>Which component determines whether a requested exclusive lock can be granted?</li>
+<li>What information is required to undo an aborted transaction?</li>
+</ol>
+<hr />
+<h1 id="buffer-management">Buffer Management</h1>
+<h2 id="3-page-cache">3. Page Cache</h2>
+<h3 id="core-idea_2">Core idea</h3>
+<p>A page cache stores frequently used disk pages in RAM.</p>
+<div class="highlight"><pre><span></span><code>Request page
+    ↓
+Is page cached?
+ ├─ Yes → return cached page
+ └─ No  → read from disk and cache
+</code></pre></div>
+<p>The cache is also called a <strong>buffer pool</strong>, although the book prefers “page cache.” </p>
+<h3 id="why-it-matters">Why it matters</h3>
+<p>RAM access is faster than persistent-storage access.</p>
+<p>Caching provides two major benefits:</p>
+<ul>
+<li>Repeated reads avoid disk I/O.</li>
+<li>Several writes to one page can be combined before flushing.</li>
+</ul>
+<h3 id="page-states">Page states</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cached</strong></td>
+<td>An in-memory copy exists</td>
+</tr>
+<tr>
+<td><strong>Clean</strong></td>
+<td>Memory and disk versions match</td>
+</tr>
+<tr>
+<td><strong>Dirty</strong></td>
+<td>Memory contains changes not reflected on disk</td>
+</tr>
+<tr>
+<td><strong>Referenced</strong></td>
+<td>A current operation is using the page</td>
+</tr>
+<tr>
+<td><strong>Pinned</strong></td>
+<td>The eviction system must retain the page</td>
+</tr>
+<tr>
+<td><strong>Evictable</strong></td>
+<td>The page may be removed from cache</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="important-rule">Important rule</h3>
+<p>The physical order of cache slots does not need to match page order on disk.</p>
+<div class="highlight"><pre><span></span><code>Disk page 100 → cache slot 3
+Disk page 4   → cache slot 8
+Disk page 72  → cache slot 1
+</code></pre></div>
+<h3 id="page-cache-responsibilities">Page-cache responsibilities</h3>
+<ul>
+<li>Locate cached pages</li>
+<li>Translate page IDs into disk locations</li>
+<li>Read missing pages</li>
+<li>Track references</li>
+<li>Buffer changes</li>
+<li>Mark dirty pages</li>
+<li>Select eviction victims</li>
+<li>Flush dirty pages</li>
+<li>Prevent active pages from eviction</li>
+</ul>
+<h3 id="common-mistakes_1">Common mistakes</h3>
+<ul>
+<li>Treating a cached page as a separate logical copy that may diverge freely from disk.</li>
+<li>Evicting a page while another thread still uses it.</li>
+<li>Losing track of whether a page is dirty.</li>
+<li>Assuming cache position can be derived from page ID.</li>
+<li>Assuming a large cache removes the need for recovery.</li>
+</ul>
+<h3 id="recall-questions_2">Recall questions</h3>
+<ol>
+<li>What changes when a clean page becomes dirty?</li>
+<li>Why can multiple writes to a cached page reduce disk I/O?</li>
+<li>Which page states prevent immediate eviction?</li>
+<li>Why are cache-slot order and disk-page order independent?</li>
+</ol>
+<hr />
+<h2 id="4-database-cache-vs-kernel-page-cache">4. Database Cache vs Kernel Page Cache</h2>
+<h3 id="core-idea_3">Core idea</h3>
+<p>The operating system may cache file contents, while the database maintains its own page cache.</p>
+<p>Without direct I/O:</p>
+<div class="highlight"><pre><span></span><code>Database cache
+     ↓
+Kernel page cache
+     ↓
+Storage device
+</code></pre></div>
+<p>This can create duplicate caching and reduce database control.</p>
+<h3 id="direct-i-o">Direct I/O</h3>
+<p>Some databases use mechanisms such as <code>O_DIRECT</code> to bypass the kernel page cache and perform database-specific buffering.</p>
+<p>Benefits:</p>
+<ul>
+<li>Explicit eviction control</li>
+<li>Predictable memory ownership</li>
+<li>Database-aware prefetching</li>
+<li>Reduced duplicate caching</li>
+</ul>
+<p>Costs:</p>
+<ul>
+<li>Database must implement more I/O logic</li>
+<li>Direct-I/O restrictions may complicate alignment</li>
+<li>Kernel readahead may be unavailable</li>
+<li>Platform behaviour differs</li>
+</ul>
+<h3 id="memory-mapping-alternative">Memory mapping alternative</h3>
+<p>Memory mapping can reduce explicit read/write system calls, but gives the operating system more control over paging and eviction.</p>
+<h3 id="trade-off">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Database-managed I/O</th>
+<th>OS-managed I/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workload-aware policies</td>
+<td>Simpler application</td>
+</tr>
+<tr>
+<td>Explicit dirty-page control</td>
+<td>Kernel handles paging</td>
+</tr>
+<tr>
+<td>More implementation effort</td>
+<td>Less predictable eviction</td>
+</tr>
+<tr>
+<td>Can avoid duplicate cache</td>
+<td>May benefit from general OS optimisation</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_2">Common mistakes</h3>
+<ul>
+<li>Assuming bypassing the kernel is always faster.</li>
+<li>Maintaining two large caches without accounting for duplicated memory.</li>
+<li>Expecting advisory calls to guarantee kernel behaviour.</li>
+<li>Using direct I/O without satisfying alignment requirements.</li>
+</ul>
+<h3 id="recall-questions_3">Recall questions</h3>
+<ol>
+<li>Why might two cache layers waste memory?</li>
+<li>What control does direct I/O return to the database?</li>
+<li>Why might a database still prefer the kernel cache?</li>
+<li>What cache-management control is lost with memory mapping?</li>
+</ol>
+<hr />
+<h2 id="5-cache-references-pinning-and-dirty-pages">5. Cache References, Pinning and Dirty Pages</h2>
+<h3 id="core-idea_4">Core idea</h3>
+<p>When the storage engine requests a page, it receives a reference to a cached buffer.</p>
+<p>The engine must release that reference when finished.</p>
+<div class="highlight"><pre><span></span><code>reference(page)
+    ↓
+read or modify
+    ↓
+dereference(page)
+</code></pre></div>
+<p>A page that must remain resident can be <strong>pinned</strong>. </p>
+<h3 id="referenced-vs-pinned">Referenced vs pinned</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Referenced</th>
+<th>Pinned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In active use now</td>
+<td>Intentionally retained</td>
+</tr>
+<tr>
+<td>Temporary protection</td>
+<td>Potentially long-lived</td>
+</tr>
+<tr>
+<td>Released after operation</td>
+<td>Released by explicit policy</td>
+</tr>
+<tr>
+<td>Prevents unsafe eviction</td>
+<td>Improves expected future performance</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="dirty-page-rule">Dirty-page rule</h3>
+<p>A modified cached page is marked dirty:</p>
+<div class="highlight"><pre><span></span><code>cached version ≠ disk version
+</code></pre></div>
+<p>It must eventually be flushed, but durability may already be protected by the WAL.</p>
+<h3 id="pinning-higher-b-tree-levels">Pinning higher B-Tree levels</h3>
+<p>Root and upper internal pages are accessed by nearly every lookup.</p>
+<p>Because there are relatively few upper-level pages, they can often remain permanently cached.</p>
+<div class="highlight"><pre><span></span><code>Tree height = 4
+Root and level 1 pinned
+    ↓
+Lookup may require disk I/O only for levels 2–4
+</code></pre></div>
+<h3 id="benefit-of-buffered-structural-changes">Benefit of buffered structural changes</h3>
+<p>Several in-memory changes can cancel or combine before disk flush:</p>
+<div class="highlight"><pre><span></span><code>split-related change
+merge-related change
+additional update
+       ↓
+one final page write
+</code></pre></div>
+<h3 id="common-mistakes_3">Common mistakes</h3>
+<ul>
+<li>Using “pinned” and “locked” interchangeably.</li>
+<li>Forgetting to decrement reference counts.</li>
+<li>Pinning too many pages and leaving no eviction candidates.</li>
+<li>Assuming dirty means corrupted.</li>
+<li>Flushing every small modification immediately.</li>
+</ul>
+<h3 id="recall-questions_4">Recall questions</h3>
+<ol>
+<li>Why are upper B-Tree pages strong pinning candidates?</li>
+<li>How does pinning differ from transaction locking?</li>
+<li>What happens if all cache pages are pinned?</li>
+<li>Why can delaying a dirty-page flush reduce writes?</li>
+</ol>
+<hr />
+<h2 id="6-cache-eviction">6. Cache Eviction</h2>
+<h3 id="core-idea_5">Core idea</h3>
+<p>When the cache is full, one page must leave before another can enter.</p>
+<div class="highlight"><pre><span></span><code>Need new page
+    ↓
+Select victim
+    ↓
+Is victim dirty?
+ ├─ Yes → flush safely
+ └─ No  → evict directly
+</code></pre></div>
+<h3 id="eviction-conditions">Eviction conditions</h3>
+<p>A page can generally be evicted when:</p>
+<ul>
+<li>It is not referenced.</li>
+<li>It is not pinned.</li>
+<li>Its dirty contents have been safely flushed.</li>
+<li>WAL ordering requirements are satisfied.</li>
+</ul>
+<h3 id="background-flushing">Background flushing</h3>
+<p>Flushing only when eviction is required places I/O directly on the request path.</p>
+<p>A background writer can pre-flush likely victims:</p>
+<div class="highlight"><pre><span></span><code>Background:
+dirty page → flush → clean eviction candidate
+
+Foreground:
+need slot → evict quickly
+</code></pre></div>
+<h3 id="competing-goals">Competing goals</h3>
+<ul>
+<li>Delay writes to combine modifications.</li>
+<li>Flush early enough to avoid eviction stalls.</li>
+<li>Avoid flooding storage with background writes.</li>
+<li>Keep cache inside its memory limit.</li>
+<li>Preserve durability.</li>
+<li>Select low-value pages for eviction.</li>
+</ul>
+<h3 id="common-mistakes_4">Common mistakes</h3>
+<ul>
+<li>Evicting dirty pages before their log records are durable.</li>
+<li>Performing every flush synchronously on the user request path.</li>
+<li>Letting the background writer saturate storage.</li>
+<li>Choosing victims without considering whether they are currently referenced.</li>
+<li>Keeping dirty pages indefinitely and creating large recovery work.</li>
+</ul>
+<h3 id="recall-questions_5">Recall questions</h3>
+<ol>
+<li>Why can a clean page be evicted more cheaply than a dirty one?</li>
+<li>How does background flushing reduce tail latency?</li>
+<li>Why should dirty pages not always be flushed immediately?</li>
+<li>Which ordering constraint links WAL flushing and page eviction?</li>
+</ol>
+<hr />
+<h2 id="7-prefetching-and-immediate-eviction">7. Prefetching and Immediate Eviction</h2>
+<h3 id="prefetching">Prefetching</h3>
+<p>The database can load a page before it is explicitly requested.</p>
+<p>Example: range scan</p>
+<div class="highlight"><pre><span></span><code>Read leaf 10
+    ↓
+Predict leaf 11
+    ↓
+Load leaf 11 while processing leaf 10
+</code></pre></div>
+<h3 id="immediate-eviction">Immediate eviction</h3>
+<p>Some pages are unlikely to be reused after one operation, such as pages read during:</p>
+<ul>
+<li>Full sequential scans</li>
+<li>Backup</li>
+<li>Vacuum</li>
+<li>Bulk maintenance</li>
+</ul>
+<p>These pages can be placed in a temporary or circular cache region and evicted quickly.</p>
+<h3 id="cache-pollution">Cache pollution</h3>
+<p>A large sequential scan can replace highly reused pages with one-time pages:</p>
+<div class="highlight"><pre><span></span><code>Hot index pages evicted
+    ↓
+Scan pages used once
+    ↓
+Later queries reload hot pages
+</code></pre></div>
+<p>A dedicated scan buffer prevents the full scan from destroying the main working set.</p>
+<h3 id="trade-off_1">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aggressive prefetch</th>
+<th>Conservative prefetch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hides I/O latency</td>
+<td>Lower wasted I/O</td>
+</tr>
+<tr>
+<td>Helps predictable scans</td>
+<td>Better for random access</td>
+</tr>
+<tr>
+<td>Uses more cache space</td>
+<td>May stall when prediction is correct</td>
+</tr>
+<tr>
+<td>Can read unused pages</td>
+<td>Less cache pollution</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_5">Common mistakes</h3>
+<ul>
+<li>Prefetching random access patterns with low predictability.</li>
+<li>Allowing one large scan to occupy the entire cache.</li>
+<li>Immediately evicting a page that may soon be revisited.</li>
+<li>Prefetching faster than the consumer can process.</li>
+</ul>
+<h3 id="recall-questions_6">Recall questions</h3>
+<ol>
+<li>How does prefetching hide storage latency?</li>
+<li>Why can full-table scans harm unrelated queries?</li>
+<li>When is immediate eviction appropriate?</li>
+<li>How can over-prefetching reduce performance?</li>
+</ol>
+<hr />
+<h1 id="page-replacement-policies">Page-Replacement Policies</h1>
+<h2 id="8-replacement-policy-mental-model">8. Replacement Policy Mental Model</h2>
+<h3 id="core-idea_6">Core idea</h3>
+<p>The eviction policy approximates this impossible ideal:</p>
+<blockquote>
+<p>Evict the page whose next access is furthest in the future.</p>
+</blockquote>
+<p>Since future access is unknown, practical policies use past behaviour as a prediction.</p>
+<h3 id="possible-signals">Possible signals</h3>
+<ul>
+<li>Time loaded</li>
+<li>Most recent access</li>
+<li>Access frequency</li>
+<li>Number of recent accesses</li>
+<li>Scan classification</li>
+<li>Page type</li>
+<li>Dirty status</li>
+<li>Eviction cost</li>
+</ul>
+<h3 id="b-l-dy-s-anomaly">Bélády’s anomaly</h3>
+<p>For some policies such as FIFO, increasing cache capacity can unexpectedly increase the number of misses.</p>
+<p>The problem is not that larger caches are inherently harmful; it is that some policies do not preserve useful inclusion properties. </p>
+<h3 id="common-mistakes_6">Common mistakes</h3>
+<ul>
+<li>Assuming the oldest page is the least useful.</li>
+<li>Evaluating only hit ratio while ignoring eviction and flush cost.</li>
+<li>Assuming a larger cache compensates for a poor policy.</li>
+<li>Applying one policy identically to point queries and sequential scans.</li>
+</ul>
+<h3 id="recall-questions_7">Recall questions</h3>
+<ol>
+<li>What future information would an optimal policy need?</li>
+<li>Why is recency only an approximation of reuse?</li>
+<li>How can increasing FIFO cache capacity increase misses?</li>
+<li>Why might a dirty page be retained over a clean page even if both seem equally cold?</li>
+</ol>
+<hr />
+<h2 id="9-fifo">9. FIFO</h2>
+<h3 id="how-it-works">How it works</h3>
+<p>FIFO evicts the page loaded earliest.</p>
+<div class="highlight"><pre><span></span><code>Load order:
+A → B → C → D
+
+First victim:
+A
+</code></pre></div>
+<h3 id="benefit">Benefit</h3>
+<ul>
+<li>Simple queue</li>
+<li>Low tracking overhead</li>
+</ul>
+<h3 id="failure-mode">Failure mode</h3>
+<p>It ignores all accesses after initial loading.</p>
+<p>A root page loaded at startup may be frequently used but still become the first eviction candidate. </p>
+<h3 id="common-mistake_1">Common mistake</h3>
+<p>Equating “oldest loaded” with “least likely to be used again.”</p>
+<h3 id="recall-questions_8">Recall questions</h3>
+<ol>
+<li>Why does FIFO perform poorly for repeatedly accessed root pages?</li>
+<li>Which workload might make FIFO acceptable?</li>
+<li>What information does FIFO discard?</li>
+</ol>
+<hr />
+<h2 id="10-lru-and-variants">10. LRU and Variants</h2>
+<h2 id="least-recently-used">Least Recently Used</h2>
+<p>LRU evicts the page whose latest access occurred furthest in the past.</p>
+<div class="highlight"><pre><span></span><code>Access A
+Access B
+Access A
+
+Recency:
+B older than A
+</code></pre></div>
+<h3 id="benefit_1">Benefit</h3>
+<p>Recent use often predicts near-future reuse.</p>
+<h3 id="cost">Cost</h3>
+<p>Updating a global ordering on every access can become expensive under concurrency.</p>
+<h2 id="2q">2Q</h2>
+<p>Two queues distinguish:</p>
+<ul>
+<li>Recently accessed once</li>
+<li>Repeatedly accessed and therefore “hot”</li>
+</ul>
+<p>This prevents a one-time scan page from receiving the same status as a frequently reused page.</p>
+<h2 id="lru-k">LRU-K</h2>
+<p>LRU-K tracks the last <code>K</code> accesses rather than only the latest one.</p>
+<p>Mental model:</p>
+<div class="highlight"><pre><span></span><code>One access  → possibly accidental
+Many accesses → stronger reuse evidence
+</code></pre></div>
+<h3 id="common-mistakes_7">Common mistakes</h3>
+<ul>
+<li>Implementing exact LRU with a globally contended list.</li>
+<li>Letting sequential scans make every page appear recently used.</li>
+<li>Treating one recent access as proof of frequent reuse.</li>
+<li>Forgetting to remove evicted pages from recency metadata.</li>
+</ul>
+<h3 id="recall-questions_9">Recall questions</h3>
+<ol>
+<li>Why is exact LRU expensive in concurrent systems?</li>
+<li>How does 2Q distinguish scan pages from hot pages?</li>
+<li>What extra evidence does LRU-K collect?</li>
+<li>When can recency be a poor predictor?</li>
+</ol>
+<hr />
+<h2 id="11-clock">11. CLOCK</h2>
+<h3 id="core-idea_7">Core idea</h3>
+<p>CLOCK approximates LRU using a circular array and access bits.</p>
+<div class="highlight"><pre><span></span><code>[A:1] [B:0] [C:1] [D:0]
+        ↑ clock hand
+</code></pre></div>
+<h3 id="algorithm">Algorithm</h3>
+<p>When the hand inspects a page:</p>
+<ul>
+<li>Access bit <code>1</code> → clear it and continue.</li>
+<li>Access bit <code>0</code> → consider the page for eviction.</li>
+<li>Currently referenced page → skip it.</li>
+</ul>
+<h3 id="mental-model-second-chance">Mental model: second chance</h3>
+<p>A recently used page receives one more cycle before eviction.</p>
+<h3 id="benefits">Benefits</h3>
+<ul>
+<li>Compact metadata</li>
+<li>No exact recency list</li>
+<li>Cache-friendly</li>
+<li>Lower coordination cost</li>
+<li>Can use atomic operations</li>
+</ul>
+<h3 id="variants">Variants</h3>
+<p>Some implementations use counters rather than one-bit flags:</p>
+<div class="highlight"><pre><span></span><code>Higher counter → more chances before eviction
+</code></pre></div>
+<h3 id="common-mistakes_8">Common mistakes</h3>
+<ul>
+<li>Clearing the bit of a page currently in active use.</li>
+<li>Assuming CLOCK reproduces exact LRU order.</li>
+<li>Allowing the hand to loop indefinitely when every page is pinned.</li>
+<li>Failing to account for dirty-page flush cost.</li>
+</ul>
+<h3 id="recall-questions_10">Recall questions</h3>
+<ol>
+<li>Why is CLOCK called a second-chance algorithm?</li>
+<li>How does it reduce LRU metadata overhead?</li>
+<li>What happens when every candidate is referenced or pinned?</li>
+<li>How could counters make CLOCK frequency-aware?</li>
+</ol>
+<hr />
+<h2 id="12-lfu-and-tinylfu">12. LFU and TinyLFU</h2>
+<h3 id="least-frequently-used">Least Frequently Used</h3>
+<p>LFU prioritises access frequency rather than access recency.</p>
+<div class="highlight"><pre><span></span><code>Page A: 100 accesses
+Page B: 2 accesses
+
+B is a stronger eviction candidate
+</code></pre></div>
+<h3 id="limitation-of-simple-lfu">Limitation of simple LFU</h3>
+<p>A page that was popular long ago can remain protected indefinitely unless counts decay.</p>
+<h2 id="tinylfu">TinyLFU</h2>
+<p>TinyLFU uses a compact frequency estimator and separates pages into logical regions:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Admission</strong></td>
+<td>Newly seen pages</td>
+</tr>
+<tr>
+<td><strong>Probation</strong></td>
+<td>Pages competing for retention</td>
+</tr>
+<tr>
+<td><strong>Protected</strong></td>
+<td>Frequently reused pages</td>
+</tr>
+</tbody>
+</table></div>
+<p>A candidate is promoted only when its estimated frequency justifies displacing another page.  </p>
+<h3 id="mental-model_1">Mental model</h3>
+<p>Instead of asking only:</p>
+<blockquote>
+<p>Which page should leave?</p>
+</blockquote>
+<p>TinyLFU also asks:</p>
+<blockquote>
+<p>Does this new page deserve admission over an existing page?</p>
+</blockquote>
+<h3 id="trade-off_2">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Frequency-based</th>
+<th>Recency-based</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protects repeatedly used pages</td>
+<td>Adapts quickly to recent changes</td>
+</tr>
+<tr>
+<td>Resistant to one-time scans</td>
+<td>Simpler metadata</td>
+</tr>
+<tr>
+<td>Needs approximate counters</td>
+<td>Can forget long-term popularity</td>
+</tr>
+<tr>
+<td>Requires ageing/decay</td>
+<td>Vulnerable to cache pollution</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_9">Common mistakes</h3>
+<ul>
+<li>Maintaining unbounded lifetime frequency counts.</li>
+<li>Admitting every new page into the protected region.</li>
+<li>Treating approximate frequency estimates as exact.</li>
+<li>Ignoring workload phase changes.</li>
+</ul>
+<h3 id="recall-questions_11">Recall questions</h3>
+<ol>
+<li>Why can lifetime LFU retain obsolete pages?</li>
+<li>What decision does TinyLFU make before promotion?</li>
+<li>How does an admission region protect the main cache?</li>
+<li>Under what workload could LRU outperform frequency-based retention?</li>
+</ol>
+<hr />
+<h1 id="recovery">Recovery</h1>
+<h2 id="13-write-ahead-logging">13. Write-Ahead Logging</h2>
+<h3 id="core-idea_8">Core idea</h3>
+<p>A write-ahead log is an append-only record of database changes used for transaction and crash recovery.</p>
+<div class="highlight"><pre><span></span><code>Modify cached page
+    ↓
+Page may remain only in RAM
+    ↓
+WAL preserves the change durably
+</code></pre></div>
+<h3 id="fundamental-wal-rules">Fundamental WAL rules</h3>
+<ol>
+<li>A log record describing a change must be created before the modified page can be safely flushed.</li>
+<li>The log record must reach durable storage before the corresponding dirty page reaches durable storage.</li>
+<li>A commit record must be durable before commit is acknowledged.</li>
+<li>Log records must be flushed in LSN order.</li>
+</ol>
+<h3 id="mental-model_2">Mental model</h3>
+<div class="highlight"><pre><span></span><code>WAL = durable instructions
+Page file = materialised result
+</code></pre></div>
+<p>If the materialised result is lost or incomplete, the instructions can recreate it.</p>
+<h3 id="why-append-only-helps">Why append-only helps</h3>
+<ul>
+<li>Sequential writes</li>
+<li>Simpler ordering</li>
+<li>Efficient batching</li>
+<li>Immutable earlier records</li>
+<li>Readers can scan stable log prefixes while the writer appends</li>
+</ul>
+<h3 id="common-mistakes_10">Common mistakes</h3>
+<ul>
+<li>Flushing a dirty page before its WAL record.</li>
+<li>Acknowledging commit when only an in-memory log buffer contains the commit.</li>
+<li>Writing log records out of LSN order.</li>
+<li>Truncating log records merely because a transaction committed.</li>
+<li>Assuming WAL eliminates all need for page checksums.</li>
+</ul>
+<h3 id="quick-example_1">Quick example</h3>
+<div class="highlight"><pre><span></span><code>LSN 100: update page 7
+LSN 101: commit transaction T
+</code></pre></div>
+<p>Before acknowledging <code>T</code>:</p>
+<ul>
+<li>The log must be durable through LSN 101.</li>
+<li>Page 7 itself may still be dirty in RAM under a no-force policy.</li>
+</ul>
+<h3 id="recall-questions_12">Recall questions</h3>
+<ol>
+<li>Why can a transaction commit while its data page remains unflushed?</li>
+<li>What must be durable before a dirty page is written?</li>
+<li>Why is the WAL sequential?</li>
+<li>Why can committed log records not always be discarded immediately?</li>
+</ol>
+<hr />
+<h2 id="14-log-sequence-numbers">14. Log Sequence Numbers</h2>
+<h3 id="core-idea_9">Core idea</h3>
+<p>Each WAL record receives a monotonically increasing <strong>log sequence number</strong>.</p>
+<div class="highlight"><pre><span></span><code>LSN 100
+LSN 101
+LSN 102
+...
+</code></pre></div>
+<p>LSNs establish:</p>
+<ul>
+<li>Log order</li>
+<li>Recovery position</li>
+<li>Page freshness</li>
+<li>Checkpoint boundaries</li>
+<li>Commit durability threshold</li>
+</ul>
+<h3 id="page-lsn">Page LSN</h3>
+<p>A page can record the LSN of the latest change applied to it.</p>
+<p>During redo:</p>
+<div class="highlight"><pre><span></span><code>page_LSN ≥ record_LSN
+    → change already applied
+
+page_LSN &lt; record_LSN
+    → redo may be required
+</code></pre></div>
+<h3 id="force-operation">Force operation</h3>
+<p>A log force flushes the log buffer through a requested LSN.</p>
+<div class="highlight"><pre><span></span><code>force(LSN 250)
+</code></pre></div>
+<p>means records up to that point must reach durable storage before returning successfully.</p>
+<h3 id="common-mistakes_11">Common mistakes</h3>
+<ul>
+<li>Treating LSN as a wall-clock timestamp with perfect temporal meaning.</li>
+<li>Reapplying a log record without checking page state.</li>
+<li>Allowing commit acknowledgement before forcing through the commit LSN.</li>
+<li>Reusing LSN values after restart.</li>
+</ul>
+<h3 id="recall-questions_13">Recall questions</h3>
+<ol>
+<li>How does a page LSN make redo idempotent?</li>
+<li>What guarantee does forcing through a particular LSN provide?</li>
+<li>Why must LSNs be monotonically ordered?</li>
+<li>How do checkpoints use LSNs?</li>
+</ol>
+<hr />
+<h2 id="15-commit-records-and-compensation-records">15. Commit Records and Compensation Records</h2>
+<h2 id="commit-record">Commit record</h2>
+<p>A transaction is not durable merely because its data operations have log entries.</p>
+<p>Its commit decision must also be logged and forced.</p>
+<div class="highlight"><pre><span></span><code>operation records
+    ↓
+commit record
+    ↓
+force log
+    ↓
+acknowledge commit
+</code></pre></div>
+<h2 id="compensation-log-record">Compensation log record</h2>
+<p>A compensation log record records work performed while undoing another log record.</p>
+<p>Purpose:</p>
+<ul>
+<li>Make rollback itself recoverable.</li>
+<li>Prevent the same undo action from being repeated incorrectly after another crash.</li>
+<li>Record progress through recovery.</li>
+</ul>
+<h3 id="mental-model_3">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Normal log record: “I changed X.”
+CLR:               “I reversed that change.”
+</code></pre></div>
+<h3 id="common-mistakes_12">Common mistakes</h3>
+<ul>
+<li>Assuming recovery cannot crash.</li>
+<li>Performing undo without logging its progress.</li>
+<li>Treating a compensation record as an ordinary user transaction update.</li>
+<li>Undoing an operation twice after repeated crashes.</li>
+</ul>
+<h3 id="recall-questions_14">Recall questions</h3>
+<ol>
+<li>Why must the commit decision itself be durable?</li>
+<li>What problem do compensation log records solve?</li>
+<li>Why must rollback be restartable?</li>
+<li>How can a CLR prevent repeated undo?</li>
+</ol>
+<hr />
+<h2 id="16-checkpoints">16. Checkpoints</h2>
+<h3 id="core-idea_10">Core idea</h3>
+<p>A checkpoint establishes a position from which recovery can begin without scanning the entire historical log.</p>
+<div class="highlight"><pre><span></span><code>Earlier WAL records
+    ↓
+Changes reflected safely in database pages
+    ↓
+Checkpoint boundary
+    ↓
+Earlier log may eventually be trimmed
+</code></pre></div>
+<h2 id="synchronous-checkpoint">Synchronous checkpoint</h2>
+<p>Flush all required dirty pages before completing the checkpoint.</p>
+<h3 id="problem">Problem</h3>
+<p>This may:</p>
+<ul>
+<li>Pause normal work</li>
+<li>Produce a large I/O spike</li>
+<li>Increase latency</li>
+<li>Require substantial time</li>
+</ul>
+<h2 id="fuzzy-checkpoint">Fuzzy checkpoint</h2>
+<p>A fuzzy checkpoint records the recovery state while transactions continue.</p>
+<p>Typical information:</p>
+<ul>
+<li>Dirty-page table</li>
+<li>Active-transaction table</li>
+<li>Checkpoint starting LSN</li>
+<li>Checkpoint completion record</li>
+</ul>
+<p>Pages may be flushed asynchronously after checkpoint initiation.  </p>
+<h3 id="mental-model_4">Mental model</h3>
+<p>A checkpoint does not necessarily mean:</p>
+<blockquote>
+<p>Every page is clean at this exact instant.</p>
+</blockquote>
+<p>It means:</p>
+<blockquote>
+<p>Recovery has a durable description of where to begin and which work may remain.</p>
+</blockquote>
+<h3 id="log-trimming-rule">Log-trimming rule</h3>
+<p>A WAL segment can be removed only when no recovery path still depends on it.</p>
+<p>That may require considering:</p>
+<ul>
+<li>Dirty pages</li>
+<li>Active transactions</li>
+<li>Replication</li>
+<li>Backups</li>
+<li>Archive recovery</li>
+<li>Long-running snapshots</li>
+</ul>
+<h3 id="common-mistakes_13">Common mistakes</h3>
+<ul>
+<li>Truncating the WAL at checkpoint start rather than successful completion.</li>
+<li>Assuming a fuzzy checkpoint flushes every page immediately.</li>
+<li>Pausing all transaction processing unnecessarily.</li>
+<li>Forgetting active transactions when calculating the recovery boundary.</li>
+<li>Treating checkpoints as substitutes for backups.</li>
+</ul>
+<h3 id="recall-questions_15">Recall questions</h3>
+<ol>
+<li>Why does checkpointing reduce restart time?</li>
+<li>What does a fuzzy checkpoint record?</li>
+<li>Why can log truncation lag behind commit?</li>
+<li>Which state can prevent an old WAL segment from being deleted?</li>
+</ol>
+<hr />
+<h2 id="17-storage-and-fsync-failure-semantics">17. Storage and <code>fsync</code> Failure Semantics</h2>
+<h3 id="core-idea_11">Core idea</h3>
+<p>Recovery correctness depends on the actual guarantees provided by the storage stack.</p>
+<p>A successful-looking write path may still fail because of:</p>
+<ul>
+<li>Delayed writeback</li>
+<li>Device-cache behaviour</li>
+<li>Lost error reporting</li>
+<li>Filesystem semantics</li>
+<li>Partial writes</li>
+<li>Torn pages</li>
+<li>Hardware failure</li>
+</ul>
+<p>The book discusses historical cases where writeback errors and dirty-page handling could make reliable failure detection difficult. </p>
+<h3 id="mental-model_5">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Application requested flush
+    ≠ automatically
+Bytes safely stored forever
+</code></pre></div>
+<p>The database must understand and test its complete persistence path.</p>
+<h3 id="rule">Rule</h3>
+<p>Recovery mechanisms should be tested under injected failures, including:</p>
+<ul>
+<li>Failure before log write</li>
+<li>Failure during log write</li>
+<li>Failure after log but before page write</li>
+<li>Failure during page write</li>
+<li>Failure during checkpoint</li>
+<li>Failure during recovery</li>
+<li>Repeated recovery failure</li>
+</ul>
+<h3 id="common-mistakes_14">Common mistakes</h3>
+<ul>
+<li>Assuming all storage devices honour flushes identically.</li>
+<li>Ignoring write errors after a retry.</li>
+<li>Testing only clean shutdown.</li>
+<li>Assuming a system call contract is implemented perfectly on every platform.</li>
+<li>Failing to test crash recovery during checkpoint or rollback.</li>
+</ul>
+<h3 id="recall-questions_16">Recall questions</h3>
+<ol>
+<li>Why does database durability depend on lower storage layers?</li>
+<li>Which failure point tests the WAL ordering guarantee?</li>
+<li>Why must recovery itself be fault-tested?</li>
+<li>What is a torn-page scenario?</li>
+</ol>
+<hr />
+<h2 id="18-physical-vs-logical-logging">18. Physical vs Logical Logging</h2>
+<h3 id="core-idea_12">Core idea</h3>
+<p>A log can describe either data state or operations.</p>
+<h2 id="physical-logging">Physical logging</h2>
+<p>Records exact byte or page changes:</p>
+<div class="highlight"><pre><span></span><code>Before image
+After image
+</code></pre></div>
+<p>Examples:</p>
+<ul>
+<li>Replace bytes 100–120.</li>
+<li>Restore the full previous page.</li>
+<li>Write this exact page image.</li>
+</ul>
+<h2 id="logical-logging">Logical logging</h2>
+<p>Records the operation’s meaning:</p>
+<div class="highlight"><pre><span></span><code>Insert key K with value V
+Delete key K
+Increment field X
+</code></pre></div>
+<h3 id="comparison">Comparison</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Physical log</th>
+<th>Logical log</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tied to page representation</td>
+<td>Tied to operation semantics</td>
+</tr>
+<tr>
+<td>Fast, direct redo</td>
+<td>More flexible application</td>
+</tr>
+<tr>
+<td>Can be large</td>
+<td>Often smaller</td>
+</tr>
+<tr>
+<td>Requires correct page state</td>
+<td>Requires operation interpretation</td>
+</tr>
+<tr>
+<td>Easier byte-level restoration</td>
+<td>Better for logical undo/concurrency</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="physiological-logging">Physiological logging</h3>
+<p>Many systems combine both ideas:</p>
+<ul>
+<li>Identify a physical page.</li>
+<li>Describe a logical change within that page.</li>
+</ul>
+<h3 id="before-image-and-after-image">Before-image and after-image</h3>
+<div class="highlight"><pre><span></span><code>redo(before-image) → after-image
+undo(after-image)  → before-image
+</code></pre></div>
+<h3 id="shadow-paging-alternative">Shadow paging alternative</h3>
+<p>Copy-on-write can place updated content in a new page, then atomically switch a pointer from the old page to the new page.</p>
+<p>Benefits:</p>
+<ul>
+<li>Old version remains intact until publication.</li>
+<li>Atomic pointer switch can publish the change.</li>
+</ul>
+<p>Costs:</p>
+<ul>
+<li>Page copying</li>
+<li>Fragmentation</li>
+<li>Pointer maintenance</li>
+<li>Garbage collection</li>
+<li>Poor fit for some concurrent workloads</li>
+</ul>
+<h3 id="common-mistakes_15">Common mistakes</h3>
+<ul>
+<li>Applying a logical operation to an unexpected page state.</li>
+<li>Logging full pages for every tiny modification without measuring overhead.</li>
+<li>Assuming physical logs require no operation metadata.</li>
+<li>Treating shadow paging as free of recovery or reclamation complexity.</li>
+<li>Using an undo operation that is not the true inverse under concurrency.</li>
+</ul>
+<h3 id="recall-questions_17">Recall questions</h3>
+<ol>
+<li>Why can physical redo be faster than logical redo?</li>
+<li>Why is logical undo useful under concurrency?</li>
+<li>What page-state assumption must be validated before applying a log record?</li>
+<li>How does shadow paging publish a new version?</li>
+</ol>
+<hr />
+<h2 id="19-steal-and-force-policies">19. Steal and Force Policies</h2>
+<h3 id="core-idea_13">Core idea</h3>
+<p>Two independent decisions determine when dirty pages may reach disk.</p>
+<h2 id="steal-vs-no-steal">Steal vs no-steal</h2>
+<p><strong>Steal:</strong> the cache may flush a page containing uncommitted changes.</p>
+<p><strong>No-steal:</strong> pages with uncommitted changes cannot be flushed.</p>
+<h2 id="force-vs-no-force">Force vs no-force</h2>
+<p><strong>Force:</strong> all pages changed by a transaction must be flushed before commit completes.</p>
+<p><strong>No-force:</strong> commit can complete before those data pages are flushed.</p>
+<h3 id="recovery-requirements">Recovery requirements</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Steal</strong></td>
+<td>Uncommitted data may be on disk → <strong>undo required</strong></td>
+</tr>
+<tr>
+<td><strong>No-steal</strong></td>
+<td>Uncommitted data stays in RAM → disk undo not required</td>
+</tr>
+<tr>
+<td><strong>Force</strong></td>
+<td>Committed changes already on pages → redo usually unnecessary</td>
+</tr>
+<tr>
+<td><strong>No-force</strong></td>
+<td>Committed pages may be unflushed → <strong>redo required</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="four-combinations">Four combinations</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Combination</th>
+<th style="text-align: right;">Undo?</th>
+<th style="text-align: right;">Redo?</th>
+<th>Main trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No-steal + force</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">No</td>
+<td>Simple recovery, expensive memory and commit</td>
+</tr>
+<tr>
+<td>No-steal + no-force</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">Yes</td>
+<td>More memory pressure</td>
+</tr>
+<tr>
+<td>Steal + force</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">No</td>
+<td>Slow commit, permits eviction</td>
+</tr>
+<tr>
+<td>Steal + no-force</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Yes</td>
+<td>Flexible and efficient; complex recovery</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="mental-model_6">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Steal asks:
+“May uncommitted changes reach disk?”
+
+Force asks:
+“Must committed changes reach data pages before commit?”
+</code></pre></div>
+<h3 id="why-steal-is-useful">Why steal is useful</h3>
+<p>A long transaction may dirty more pages than fit in memory.</p>
+<p>Steal allows some pages to be flushed and evicted before transaction completion.</p>
+<h3 id="why-no-force-is-useful">Why no-force is useful</h3>
+<p>Many transactions may update the same page.</p>
+<p>No-force allows:</p>
+<ul>
+<li>Log commit now</li>
+<li>Combine page changes</li>
+<li>Flush the page later once</li>
+</ul>
+<h3 id="common-mistakes_16">Common mistakes</h3>
+<ul>
+<li>Confusing force of the WAL with force of data pages.</li>
+<li>Assuming no-force weakens durability.</li>
+<li>Forgetting undo information under steal.</li>
+<li>Forgetting redo information under no-force.</li>
+<li>Treating steal and force as opposites; they are separate axes.</li>
+</ul>
+<h3 id="recall-questions_18">Recall questions</h3>
+<ol>
+<li>Which policy permits uncommitted data on disk?</li>
+<li>Why does no-force require redo?</li>
+<li>Why can steal reduce cache pressure?</li>
+<li>Which combination does ARIES use?</li>
+<li>Why is WAL forcing still required under no-force?</li>
+</ol>
+<hr />
+<h2 id="20-aries">20. ARIES</h2>
+<h3 id="core-idea_14">Core idea</h3>
+<p>ARIES is a recovery approach designed for <strong>steal/no-force</strong> systems.</p>
+<p>It combines:</p>
+<ul>
+<li>WAL</li>
+<li>Physical redo</li>
+<li>Logical undo</li>
+<li>Fuzzy checkpoints</li>
+<li>Dirty-page tracking</li>
+<li>Compensation log records</li>
+<li>Repeat-history recovery</li>
+</ul>
+<h3 id="recovery-phases">Recovery phases</h3>
+<h2 id="phase-1-analysis">Phase 1: Analysis</h2>
+<p>Determine:</p>
+<ul>
+<li>Which transactions were active at crash time</li>
+<li>Which transactions committed</li>
+<li>Which pages may be dirty</li>
+<li>Where redo should begin</li>
+</ul>
+<p>Outputs include:</p>
+<ul>
+<li>Transaction table</li>
+<li>Dirty-page table</li>
+</ul>
+<h2 id="phase-2-redo">Phase 2: Redo</h2>
+<p>Repeat history from the required point.</p>
+<p>Redo includes operations from:</p>
+<ul>
+<li>Committed transactions whose pages were unflushed</li>
+<li>Transactions that were still incomplete at crash time</li>
+</ul>
+<p>The purpose is to reconstruct the exact pre-crash state before selectively undoing losers.</p>
+<h2 id="phase-3-undo">Phase 3: Undo</h2>
+<p>Roll back incomplete transactions in reverse log order.</p>
+<p>Undo progress is itself logged using compensation records.</p>
+<h3 id="mental-model_7">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Analysis: What was happening?
+Redo:     Rebuild what happened.
+Undo:     Remove what never committed.
+</code></pre></div>
+<h3 id="why-redo-incomplete-transactions">Why redo incomplete transactions?</h3>
+<p>It may seem wasteful to redo work that will later be undone.</p>
+<p>The benefit is a uniform process:</p>
+<ol>
+<li>Recreate the precise historical state.</li>
+<li>Apply correct transaction-level rollback.</li>
+<li>Support idempotent repeated recovery.</li>
+</ol>
+<h3 id="winner-and-loser-transactions">Winner and loser transactions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Winner</strong></td>
+<td>Committed before crash</td>
+</tr>
+<tr>
+<td><strong>Loser</strong></td>
+<td>Active or uncommitted at crash</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_17">Common mistakes</h3>
+<ul>
+<li>Undoing immediately without first reconstructing history.</li>
+<li>Redoing every record without checking page LSN.</li>
+<li>Forgetting to log undo progress.</li>
+<li>Starting redo at the latest checkpoint without using dirty-page information.</li>
+<li>Treating every transaction active at checkpoint time as a loser.</li>
+</ul>
+<h3 id="recall-questions_19">Recall questions</h3>
+<ol>
+<li>What does the ARIES analysis phase reconstruct?</li>
+<li>Why does redo include loser transactions?</li>
+<li>In what order are loser operations undone?</li>
+<li>How do compensation records make recovery restartable?</li>
+<li>Why is ARIES suited to steal/no-force buffering?</li>
+</ol>
+<hr />
+<h1 id="concurrency-control">Concurrency Control</h1>
+<h2 id="21-core-approaches">21. Core Approaches</h2>
+<h3 id="core-idea_15">Core idea</h3>
+<p>Concurrency control permits overlap while preserving a correct transaction schedule.</p>
+<p>Three broad approaches are:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Assumption</th>
+<th>Conflict response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Optimistic</strong></td>
+<td>Conflicts are rare</td>
+<td>Validate near commit; abort on conflict</td>
+</tr>
+<tr>
+<td><strong>MVCC</strong></td>
+<td>Readers can use older versions</td>
+<td>Select visible version; resolve writes</td>
+</tr>
+<tr>
+<td><strong>Pessimistic</strong></td>
+<td>Conflicts must be controlled early</td>
+<td>Block, order or abort during execution</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="trade-off_3">Trade-off</h3>
+<div class="highlight"><pre><span></span><code>More coordination before conflict
+    → fewer wasted retries
+    → more blocking
+
+Less coordination before conflict
+    → greater concurrency
+    → more possible abort work
+</code></pre></div>
+<h3 id="common-mistake_2">Common mistake</h3>
+<p>Treating these categories as mutually exclusive.</p>
+<p>A database may combine:</p>
+<ul>
+<li>MVCC for reads</li>
+<li>Locks for writes</li>
+<li>Validation at commit</li>
+<li>Latches for physical pages</li>
+</ul>
+<h3 id="recall-questions_20">Recall questions</h3>
+<ol>
+<li>Which approach delays conflict detection until validation?</li>
+<li>Why does MVCC reduce read/write interference?</li>
+<li>Under what workload is pessimistic control preferable?</li>
+<li>How can one system combine MVCC and locks?</li>
+</ol>
+<hr />
+<h2 id="22-schedules-and-serializability">22. Schedules and Serializability</h2>
+<h3 id="schedule">Schedule</h3>
+<p>A schedule is the database-visible ordering of operations from one or more transactions:</p>
+<ul>
+<li>Read</li>
+<li>Write</li>
+<li>Commit</li>
+<li>Abort</li>
+</ul>
+<p>A complete schedule includes all operations of all participating transactions. </p>
+<h2 id="serial-schedule">Serial schedule</h2>
+<p>Transactions run without interleaving:</p>
+<div class="highlight"><pre><span></span><code>T1: R A, W A, COMMIT
+T2: R B, W B, COMMIT
+</code></pre></div>
+<p>Serial execution is simple but limits throughput.</p>
+<h2 id="serializable-schedule">Serializable schedule</h2>
+<p>Operations may interleave, but the final observable result must be equivalent to some serial transaction order.</p>
+<div class="highlight"><pre><span></span><code>Concurrent history
+    ≡
+T2 then T1
+</code></pre></div>
+<h3 id="mental-model_8">Mental model</h3>
+<p>Serializable does not mean:</p>
+<blockquote>
+<p>Transactions literally run one at a time.</p>
+</blockquote>
+<p>It means:</p>
+<blockquote>
+<p>Their combined outcome can be explained as though they did.</p>
+</blockquote>
+<h3 id="serializability-vs-linearizability">Serializability vs linearizability</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Serializability</th>
+<th>Linearizability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Concerns transaction-operation ordering</td>
+<td>Concerns real-time behaviour of individual operations</td>
+</tr>
+<tr>
+<td>Requires equivalence to some serial order</td>
+<td>Must preserve external real-time order</td>
+</tr>
+<tr>
+<td>Serial order may differ from wall-clock order</td>
+<td>Later invocation cannot appear before earlier completed operation</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_18">Common mistakes</h3>
+<ul>
+<li>Equating concurrent execution with nonserializable execution.</li>
+<li>Assuming serializability fixes a specific transaction order.</li>
+<li>Confusing serializability with linearizability.</li>
+<li>Checking only final values while ignoring intermediate observations.</li>
+</ul>
+<h3 id="recall-questions_21">Recall questions</h3>
+<ol>
+<li>How can an interleaved schedule still be serializable?</li>
+<li>Why is literal serial execution inefficient?</li>
+<li>What additional ordering requirement does linearizability impose?</li>
+<li>Why is matching only the final database state sometimes insufficient?</li>
+</ol>
+<hr />
+<h2 id="23-isolation-and-coordination-cost">23. Isolation and Coordination Cost</h2>
+<h3 id="core-idea_16">Core idea</h3>
+<p>An isolation level defines which concurrent effects a transaction may observe.</p>
+<p>Stronger isolation usually requires more:</p>
+<ul>
+<li>Locking</li>
+<li>Validation</li>
+<li>Version tracking</li>
+<li>Abort handling</li>
+<li>Communication</li>
+<li>Waiting</li>
+</ul>
+<h3 id="trade-off_4">Trade-off</h3>
+<div class="highlight"><pre><span></span><code>Stronger isolation
+    → fewer anomalies
+    → more coordination
+    → potentially lower throughput
+
+Weaker isolation
+    → greater concurrency
+    → application must tolerate more anomalies
+</code></pre></div>
+<h3 id="rule_1">Rule</h3>
+<p>Isolation should be selected from the application’s invariants, not only from benchmark performance.</p>
+<h3 id="common-mistakes_19">Common mistakes</h3>
+<ul>
+<li>Selecting read committed because it is a default without analysing anomalies.</li>
+<li>Assuming database constraints compensate for every weak-isolation anomaly.</li>
+<li>Testing transactions only without concurrency.</li>
+<li>Treating isolation-level names as identical across all database products.</li>
+</ul>
+<h3 id="recall-questions_22">Recall questions</h3>
+<ol>
+<li>Why does stronger isolation require coordination?</li>
+<li>Which application invariants determine whether weaker isolation is safe?</li>
+<li>Why should isolation behaviour be tested on the actual DBMS?</li>
+</ol>
+<hr />
+<h1 id="read-and-write-anomalies">Read and Write Anomalies</h1>
+<h2 id="24-dirty-read">24. Dirty Read</h2>
+<h3 id="pattern">Pattern</h3>
+<div class="highlight"><pre><span></span><code>T1: write X = 20
+T2: read X → 20
+T1: abort
+</code></pre></div>
+<p><code>T2</code> observed a value that never committed.</p>
+<h3 id="why-it-matters_1">Why it matters</h3>
+<p><code>T2</code> may:</p>
+<ul>
+<li>Return invalid data</li>
+<li>Perform dependent writes</li>
+<li>Trigger external side effects</li>
+<li>Make decisions using a nonexistent state</li>
+</ul>
+<h3 id="recall-questions_23">Recall questions</h3>
+<ol>
+<li>Why can a dirty read not be corrected merely by rolling back the writer?</li>
+<li>What external side effect could make a dirty read especially harmful?</li>
+</ol>
+<hr />
+<h2 id="25-nonrepeatable-read">25. Nonrepeatable Read</h2>
+<h3 id="pattern_1">Pattern</h3>
+<div class="highlight"><pre><span></span><code>T1: read X → 10
+T2: write X = 20
+T2: commit
+T1: read X → 20
+</code></pre></div>
+<p>The same row yields different values inside one transaction. </p>
+<h3 id="distinction">Distinction</h3>
+<p>The row already existed during both reads; one of its values changed.</p>
+<h3 id="recall-questions_24">Recall questions</h3>
+<ol>
+<li>How does a nonrepeatable read differ from a dirty read?</li>
+<li>Which transaction commits in the nonrepeatable-read example?</li>
+</ol>
+<hr />
+<h2 id="26-phantom-read">26. Phantom Read</h2>
+<h3 id="pattern_2">Pattern</h3>
+<div class="highlight"><pre><span></span><code>T1: SELECT rows WHERE score &gt; 80 → 5 rows
+T2: INSERT row with score 90
+T2: COMMIT
+T1: same query → 6 rows
+</code></pre></div>
+<p>A repeated predicate query returns a different set of rows. </p>
+<h3 id="distinction_1">Distinction</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nonrepeatable read</th>
+<th>Phantom read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Existing row changes</td>
+<td>Matching set changes</td>
+</tr>
+<tr>
+<td>Row-level phenomenon</td>
+<td>Predicate/range phenomenon</td>
+</tr>
+<tr>
+<td>Same identifier differs</td>
+<td>New or removed identifier appears</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="recall-questions_25">Recall questions</h3>
+<ol>
+<li>Why is row locking alone insufficient to prevent every phantom?</li>
+<li>What logical resource must be protected to prevent a range insertion?</li>
+</ol>
+<hr />
+<h2 id="27-lost-update">27. Lost Update</h2>
+<h3 id="pattern_3">Pattern</h3>
+<div class="highlight"><pre><span></span><code>Initial X = 10
+
+T1: read X → 10
+T2: read X → 10
+T1: write X = 11
+T2: write X = 12
+</code></pre></div>
+<p><code>T2</code> overwrites <code>T1</code> without incorporating its change. </p>
+<h3 id="common-prevention">Common prevention</h3>
+<ul>
+<li>Exclusive write locks</li>
+<li>Compare-and-swap/version checks</li>
+<li>First-committer-wins</li>
+<li>Serializable execution</li>
+<li>Atomic database expressions such as <code>X = X + 1</code></li>
+</ul>
+<h3 id="common-mistake_3">Common mistake</h3>
+<p>Using read-modify-write logic without checking whether the value changed after the read.</p>
+<h3 id="recall-questions_26">Recall questions</h3>
+<ol>
+<li>Why does an atomic increment prevent this lost-update pattern?</li>
+<li>How can a version number detect the conflict?</li>
+</ol>
+<hr />
+<h2 id="28-dirty-write">28. Dirty Write</h2>
+<h3 id="pattern_4">Pattern</h3>
+<p>A transaction overwrites or bases a write on another transaction’s uncommitted value.</p>
+<div class="highlight"><pre><span></span><code>T1: write X, not committed
+T2: overwrite X
+T1: abort
+</code></pre></div>
+<p>Rollback becomes ambiguous because <code>T2</code> depends on an unstable state. </p>
+<h3 id="rule_2">Rule</h3>
+<p>Dirty writes are normally prevented even at weak practical isolation levels.</p>
+<h3 id="recall-questions_27">Recall questions</h3>
+<ol>
+<li>Why is rollback difficult after a dirty write?</li>
+<li>How does an exclusive write lock prevent it?</li>
+</ol>
+<hr />
+<h2 id="29-write-skew">29. Write Skew</h2>
+<h3 id="core-idea_17">Core idea</h3>
+<p>Two transactions modify different records, so no direct write/write conflict occurs, but together they violate a shared invariant.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Invariant:
+account_A + account_B ≥ £0
+
+Initial:
+A = £100
+B = £150
+
+T1 reads both and withdraws £200 from A
+T2 reads both and withdraws £200 from B
+</code></pre></div>
+<p>Each sees total funds of £250 and considers its update valid.</p>
+<p>Final:</p>
+<div class="highlight"><pre><span></span><code>A = -£100
+B = -£50
+Total = -£150
+</code></pre></div>
+<p>The combined result violates the invariant. </p>
+<h3 id="why-simple-write-conflict-detection-misses-it">Why simple write-conflict detection misses it</h3>
+<div class="highlight"><pre><span></span><code>T1 writes A
+T2 writes B
+</code></pre></div>
+<p>The write sets do not overlap, but their read dependencies do.</p>
+<h3 id="common-prevention_1">Common prevention</h3>
+<ul>
+<li>Serializable isolation</li>
+<li>Predicate or range locks</li>
+<li>Explicitly lock all records participating in the invariant</li>
+<li>Materialise the invariant into one contested record</li>
+<li>Serializable validation of read/write dependencies</li>
+</ul>
+<h3 id="common-mistakes_20">Common mistakes</h3>
+<ul>
+<li>Checking only write/write conflicts.</li>
+<li>Assuming snapshot isolation is serializable.</li>
+<li>Validating an invariant only against a transaction’s starting snapshot.</li>
+<li>Splitting one invariant across independent records without coordination.</li>
+</ul>
+<h3 id="recall-questions_28">Recall questions</h3>
+<ol>
+<li>Why does first-committer-wins not prevent this example?</li>
+<li>Which read/write dependency creates the conflict?</li>
+<li>How could the schema be changed to make the conflict explicit?</li>
+</ol>
+<hr />
+<h1 id="isolation-levels">Isolation Levels</h1>
+<h2 id="30-standard-isolation-hierarchy">30. Standard Isolation Hierarchy</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Isolation level</th>
+<th style="text-align: right;">Dirty reads</th>
+<th style="text-align: right;">Nonrepeatable reads</th>
+<th style="text-align: right;">Phantoms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Read uncommitted</strong></td>
+<td style="text-align: right;">Possible</td>
+<td style="text-align: right;">Possible</td>
+<td style="text-align: right;">Possible</td>
+</tr>
+<tr>
+<td><strong>Read committed</strong></td>
+<td style="text-align: right;">Prevented</td>
+<td style="text-align: right;">Possible</td>
+<td style="text-align: right;">Possible</td>
+</tr>
+<tr>
+<td><strong>Repeatable read</strong></td>
+<td style="text-align: right;">Prevented</td>
+<td style="text-align: right;">Prevented</td>
+<td style="text-align: right;">May be possible</td>
+</tr>
+<tr>
+<td><strong>Serializable</strong></td>
+<td style="text-align: right;">Prevented</td>
+<td style="text-align: right;">Prevented</td>
+<td style="text-align: right;">Prevented</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="important-exception_1">Important exception</h3>
+<p>Actual database implementations may provide semantics stronger or different from this simplified SQL-standard table.</p>
+<p>For example, a product’s repeatable-read implementation may use snapshots and prevent some phantom observations while still allowing write skew.</p>
+<h2 id="read-uncommitted">Read uncommitted</h2>
+<p>Transactions may observe uncommitted values.</p>
+<h2 id="read-committed">Read committed</h2>
+<p>Each statement reads committed data, but two statements in one transaction may see different committed states.</p>
+<h2 id="repeatable-read">Repeatable read</h2>
+<p>Repeated reads of an already observed row remain stable.</p>
+<p>Predicate-level changes may still appear, depending on implementation.</p>
+<h2 id="serializable">Serializable</h2>
+<p>The outcome must correspond to some serial schedule.</p>
+<h3 id="common-mistakes_21">Common mistakes</h3>
+<ul>
+<li>Assuming repeatable read means the entire query result remains unchanged.</li>
+<li>Assuming serializable means transactions do not run concurrently.</li>
+<li>Depending only on level names rather than tested product semantics.</li>
+<li>Treating read committed as safe for multi-statement read-modify-write logic.</li>
+</ul>
+<h3 id="recall-questions_29">Recall questions</h3>
+<ol>
+<li>Which anomaly distinguishes read committed from repeatable read?</li>
+<li>Why can repeatable row values coexist with phantoms?</li>
+<li>What outcome does serializable isolation guarantee?</li>
+<li>Why may two databases implement “repeatable read” differently?</li>
+</ol>
+<hr />
+<h2 id="31-snapshot-isolation">31. Snapshot Isolation</h2>
+<h3 id="core-idea_18">Core idea</h3>
+<p>A transaction reads from a stable snapshot representing committed state at its start time.</p>
+<div class="highlight"><pre><span></span><code>Transaction starts at timestamp S
+    ↓
+All reads use snapshot S
+</code></pre></div>
+<p>Its snapshot does not change during execution.</p>
+<p>At commit, write conflicts are checked. If another transaction has already changed the same written item, one transaction aborts. </p>
+<h3 id="guarantees">Guarantees</h3>
+<p>Typically prevents:</p>
+<ul>
+<li>Dirty reads</li>
+<li>Nonrepeatable reads</li>
+<li>Lost updates between writers of the same item</li>
+</ul>
+<h3 id="does-not-necessarily-prevent">Does not necessarily prevent</h3>
+<ul>
+<li>Write skew</li>
+<li>Predicate invariant violations</li>
+<li>Every serializability anomaly</li>
+</ul>
+<h3 id="mental-model_9">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Reads:
+stable historical photograph
+
+Writes:
+accepted only if direct write conflicts permit
+</code></pre></div>
+<h3 id="common-mistakes_22">Common mistakes</h3>
+<ul>
+<li>Equating snapshot isolation with serializability.</li>
+<li>Assuming a stable snapshot automatically preserves multi-record invariants.</li>
+<li>Keeping snapshots indefinitely without accounting for old-version retention.</li>
+<li>Checking only direct write/write overlap.</li>
+</ul>
+<h3 id="recall-questions_30">Recall questions</h3>
+<ol>
+<li>Why does snapshot isolation prevent nonrepeatable reads?</li>
+<li>Why can two transactions writing different records both commit?</li>
+<li>How does first-committer-wins prevent lost updates?</li>
+<li>How do long-running snapshots affect garbage collection?</li>
+</ol>
+<hr />
+<h1 id="concurrency-control-mechanisms">Concurrency-Control Mechanisms</h1>
+<h2 id="32-optimistic-concurrency-control">32. Optimistic Concurrency Control</h2>
+<h3 id="assumption">Assumption</h3>
+<p>Conflicts are uncommon, so transactions should execute without blocking and validate before commit.</p>
+<h3 id="phases">Phases</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Read</strong></td>
+<td>Read data and prepare writes in private state</td>
+</tr>
+<tr>
+<td><strong>Validation</strong></td>
+<td>Check read/write conflicts</td>
+</tr>
+<tr>
+<td><strong>Write</strong></td>
+<td>Publish changes if validation succeeds</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="read-and-write-sets">Read and write sets</h3>
+<ul>
+<li><strong>Read set:</strong> values observed by the transaction.</li>
+<li><strong>Write set:</strong> values the transaction intends to change.</li>
+</ul>
+<h3 id="validation-questions">Validation questions</h3>
+<ul>
+<li>Did anything read by the transaction change?</li>
+<li>Would its write overwrite a newer committed value?</li>
+<li>Do concurrent transaction dependencies violate serializability?</li>
+</ul>
+<h3 id="conflict-result">Conflict result</h3>
+<div class="highlight"><pre><span></span><code>Validation succeeds → commit
+Validation fails    → abort and retry
+</code></pre></div>
+<h3 id="backward-validation">Backward validation</h3>
+<p>Compare against transactions that committed during the current transaction’s execution.</p>
+<h3 id="forward-validation">Forward validation</h3>
+<p>Compare against other transactions currently validating or executing.</p>
+<p>Validation and publication require a short critical section to prevent inconsistent interleaving. </p>
+<h3 id="best-workload">Best workload</h3>
+<ul>
+<li>Low contention</li>
+<li>Short transactions</li>
+<li>Small read/write sets</li>
+<li>Cheap retries</li>
+<li>Mostly independent data</li>
+</ul>
+<h3 id="poor-workload">Poor workload</h3>
+<ul>
+<li>Hot records</li>
+<li>Long transactions</li>
+<li>Expensive business logic</li>
+<li>High conflict rates</li>
+<li>External side effects before commit</li>
+</ul>
+<h3 id="common-mistakes_23">Common mistakes</h3>
+<ul>
+<li>Performing irreversible external effects before validation.</li>
+<li>Retrying indefinitely under sustained contention.</li>
+<li>Validating only write/write conflicts.</li>
+<li>Publishing part of the write set before validation completes.</li>
+<li>Assuming “lock-free transaction execution” means no internal latches are used.</li>
+</ul>
+<h3 id="recall-questions_31">Recall questions</h3>
+<ol>
+<li>Why is OCC attractive when conflicts are rare?</li>
+<li>What work is wasted after a validation failure?</li>
+<li>Why must validation and write publication be coordinated?</li>
+<li>What makes a transaction expensive to retry?</li>
+</ol>
+<hr />
+<h2 id="33-mvcc">33. MVCC</h2>
+<h3 id="core-idea_19">Core idea</h3>
+<p>MVCC keeps multiple timestamped record versions so readers can access an older consistent value while writers create newer versions.</p>
+<div class="highlight"><pre><span></span><code>X@10 = old committed version
+X@20 = new uncommitted version
+</code></pre></div>
+<p>A reader’s transaction timestamp determines which version is visible. </p>
+<h3 id="mental-model_10">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Writer creates a new timeline entry
+Reader continues observing an earlier timeline point
+</code></pre></div>
+<h3 id="visibility-questions">Visibility questions</h3>
+<p>For each version:</p>
+<ul>
+<li>Which transaction created it?</li>
+<li>Has that transaction committed?</li>
+<li>When did it commit?</li>
+<li>Was the version deleted?</li>
+<li>Is it visible to this reader’s snapshot?</li>
+</ul>
+<h3 id="benefits_1">Benefits</h3>
+<ul>
+<li>Readers often avoid blocking writers.</li>
+<li>Writers need not overwrite values in place.</li>
+<li>Snapshot isolation becomes practical.</li>
+<li>Read consistency is tied to transaction timestamps.</li>
+</ul>
+<h3 id="costs">Costs</h3>
+<ul>
+<li>Multiple physical versions</li>
+<li>Visibility metadata</li>
+<li>Vacuum/garbage collection</li>
+<li>Longer reads through version chains</li>
+<li>Storage amplification</li>
+<li>Old-version retention for long snapshots</li>
+</ul>
+<h3 id="important-rule_1">Important rule</h3>
+<p>A version is reclaimable only when no active transaction can still see it.</p>
+<h3 id="common-mistakes_24">Common mistakes</h3>
+<ul>
+<li>Deleting an old version immediately after a new commit.</li>
+<li>Assuming MVCC removes write/write conflicts.</li>
+<li>Allowing multiple uncommitted versions without a resolution rule.</li>
+<li>Ignoring version-chain lookup cost.</li>
+<li>Treating timestamp ordering and wall-clock time as identical.</li>
+</ul>
+<h3 id="recall-questions_32">Recall questions</h3>
+<ol>
+<li>How does MVCC allow a reader and writer to proceed concurrently?</li>
+<li>Why do long transactions delay vacuum?</li>
+<li>Which conflicts remain even with MVCC?</li>
+<li>What metadata determines version visibility?</li>
+</ol>
+<hr />
+<h2 id="34-timestamp-ordering">34. Timestamp Ordering</h2>
+<h3 id="core-idea_20">Core idea</h3>
+<p>Each transaction receives a timestamp that defines its logical order.</p>
+<p>Each value tracks information such as:</p>
+<ul>
+<li>Maximum read timestamp</li>
+<li>Maximum write timestamp</li>
+</ul>
+<p>Operations that violate the timestamp order are rejected or ignored. </p>
+<h3 id="read-rule">Read rule</h3>
+<p>A transaction trying to read a value overwritten by a logically newer transaction may have to abort.</p>
+<h3 id="write-rule">Write rule</h3>
+<p>A write that conflicts with a logically later read may have to abort.</p>
+<h3 id="thomas-write-rule">Thomas Write Rule</h3>
+<p>An obsolete write older than an already accepted write can sometimes be ignored rather than aborting the transaction:</p>
+<div class="highlight"><pre><span></span><code>newer value already exists
+    ↓
+older write has no useful effect
+    ↓
+discard older write
+</code></pre></div>
+<h3 id="restart-rule">Restart rule</h3>
+<p>An aborted transaction normally receives a new timestamp; restarting with the same timestamp may reproduce the same conflict.</p>
+<h3 id="common-mistakes_25">Common mistakes</h3>
+<ul>
+<li>Using physical wall-clock timestamps without handling skew or ties.</li>
+<li>Accepting an old read that violates logical write order.</li>
+<li>Applying an obsolete write that should be ignored.</li>
+<li>Restarting with an unchanged timestamp.</li>
+<li>Assuming timestamp ordering cannot cause starvation.</li>
+</ul>
+<h3 id="recall-questions_33">Recall questions</h3>
+<ol>
+<li>Why can an outdated write sometimes be ignored safely?</li>
+<li>Why may a restarted transaction need a new timestamp?</li>
+<li>Which metadata must each record maintain?</li>
+<li>How can timestamp ordering cause repeated aborts?</li>
+</ol>
+<hr />
+<h2 id="35-two-phase-locking">35. Two-Phase Locking</h2>
+<h3 id="core-idea_21">Core idea</h3>
+<p>Two-phase locking divides lock ownership into two phases.</p>
+<h2 id="growing-phase">Growing phase</h2>
+<ul>
+<li>Acquire locks</li>
+<li>Do not release locks</li>
+</ul>
+<h2 id="shrinking-phase">Shrinking phase</h2>
+<ul>
+<li>Release locks</li>
+<li>Do not acquire new locks</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Acquire → acquire → acquire
+                  peak
+Release → release → release
+</code></pre></div>
+<h3 id="core-rule">Core rule</h3>
+<p>Once a transaction releases its first lock, it may not acquire another.</p>
+<h3 id="why-it-works">Why it works</h3>
+<p>The lock point—the moment at which the transaction owns its maximum lock set—helps establish a serial ordering.</p>
+<h3 id="variants_1">Variants</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Additional rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Basic 2PL</strong></td>
+<td>Growing then shrinking</td>
+</tr>
+<tr>
+<td><strong>Strict 2PL</strong></td>
+<td>Hold exclusive locks until commit/abort</td>
+</tr>
+<tr>
+<td><strong>Rigorous 2PL</strong></td>
+<td>Hold shared and exclusive locks until commit/abort</td>
+</tr>
+<tr>
+<td><strong>Conservative 2PL</strong></td>
+<td>Acquire all required locks before beginning</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="critical-distinction">Critical distinction</h3>
+<p><strong>Two-phase locking is not two-phase commit.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>2PL</th>
+<th>2PC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Concurrency-control protocol</td>
+<td>Distributed commit protocol</td>
+</tr>
+<tr>
+<td>Controls lock acquisition/release</td>
+<td>Coordinates commit across participants</td>
+</tr>
+<tr>
+<td>Often implements serializability</td>
+<td>Implements distributed atomicity</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_26">Common mistakes</h3>
+<ul>
+<li>Acquiring a new lock after releasing one.</li>
+<li>Confusing 2PL with 2PC.</li>
+<li>Assuming basic 2PL prevents cascading aborts.</li>
+<li>Holding locks only for statement duration when transaction duration is required.</li>
+<li>Acquiring locks in inconsistent order without deadlock handling.</li>
+</ul>
+<h3 id="recall-questions_34">Recall questions</h3>
+<ol>
+<li>What event ends the growing phase?</li>
+<li>Why does strict 2PL simplify recovery from cascading aborts?</li>
+<li>How does conservative 2PL reduce deadlock risk?</li>
+<li>Why are 2PL and 2PC unrelated despite similar names?</li>
+</ol>
+<hr />
+<h1 id="deadlocks">Deadlocks</h1>
+<h2 id="36-deadlock-model">36. Deadlock Model</h2>
+<h3 id="core-idea_22">Core idea</h3>
+<p>A deadlock occurs when transactions wait in a cycle.</p>
+<div class="highlight"><pre><span></span><code>T1 holds L1, waits for L2
+T2 holds L2, waits for L1
+</code></pre></div>
+<p>Neither can proceed. </p>
+<h3 id="necessary-pattern">Necessary pattern</h3>
+<div class="highlight"><pre><span></span><code>Transaction A waits for B
+Transaction B waits for C
+...
+Transaction N waits for A
+</code></pre></div>
+<h3 id="waits-for-graph">Waits-for graph</h3>
+<ul>
+<li>Vertex → transaction</li>
+<li>Edge <code>T1 → T2</code> → <code>T1</code> waits for a resource held by <code>T2</code></li>
+<li>Cycle → deadlock</li>
+</ul>
+<h3 id="resolution">Resolution</h3>
+<p>Choose a victim transaction:</p>
+<ol>
+<li>Abort it.</li>
+<li>Release its locks.</li>
+<li>Wake blocked transactions.</li>
+<li>Optionally retry the victim.</li>
+</ol>
+<p>Possible victim criteria:</p>
+<ul>
+<li>Youngest transaction</li>
+<li>Least work completed</li>
+<li>Fewest locks held</li>
+<li>Lowest rollback cost</li>
+<li>Lowest priority</li>
+</ul>
+<h3 id="timeout-limitation">Timeout limitation</h3>
+<p>A timeout detects long waiting, not deadlock itself.</p>
+<p>It can:</p>
+<ul>
+<li>Abort transactions that were merely slow.</li>
+<li>Take too long to resolve a real deadlock.</li>
+<li>Require workload-specific tuning.</li>
+</ul>
+<h3 id="common-mistakes_27">Common mistakes</h3>
+<ul>
+<li>Assuming lock waiting always indicates deadlock.</li>
+<li>Detecting a cycle but aborting no participant.</li>
+<li>Retrying immediately with the same acquisition pattern.</li>
+<li>Selecting victims without considering repeated starvation.</li>
+<li>Leaving victim locks held during rollback.</li>
+</ul>
+<h3 id="recall-questions_35">Recall questions</h3>
+<ol>
+<li>What graph structure proves a deadlock?</li>
+<li>Why can a timeout produce false positives?</li>
+<li>Which transaction makes a good victim?</li>
+<li>How can repeated victim selection cause starvation?</li>
+</ol>
+<hr />
+<h2 id="37-deadlock-prevention-wait-die-and-wound-wait">37. Deadlock Prevention: Wait-Die and Wound-Wait</h2>
+<p>Transactions receive priorities, commonly based on age:</p>
+<div class="highlight"><pre><span></span><code>Older transaction → higher priority
+</code></pre></div>
+<h2 id="wait-die">Wait-die</h2>
+<p>When requester <code>T1</code> conflicts with holder <code>T2</code>:</p>
+<ul>
+<li><code>T1</code> older → <code>T1</code> waits.</li>
+<li><code>T1</code> younger → <code>T1</code> aborts or “dies.”</li>
+</ul>
+<h2 id="wound-wait">Wound-wait</h2>
+<ul>
+<li><code>T1</code> older → abort younger holder <code>T2</code>.</li>
+<li><code>T1</code> younger → <code>T1</code> waits.</li>
+</ul>
+<h3 id="comparison_1">Comparison</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Wait-die</th>
+<th>Wound-wait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Older waits for younger</td>
+<td>Older pre-empts younger</td>
+</tr>
+<tr>
+<td>Younger requester aborts</td>
+<td>Younger requester waits</td>
+</tr>
+<tr>
+<td>Nonpreemptive</td>
+<td>Preemptive</td>
+</tr>
+<tr>
+<td>May leave old transactions waiting</td>
+<td>Favours old transaction progress</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="why-timestamps-prevent-cycles">Why timestamps prevent cycles</h3>
+<p>Waiting direction is constrained consistently by transaction age, preventing arbitrary cyclic dependencies.</p>
+<h3 id="common-mistakes_28">Common mistakes</h3>
+<ul>
+<li>Reversing older/younger rules.</li>
+<li>Assigning a fresh priority on every retry and causing starvation.</li>
+<li>Confusing deadlock prevention with deadlock detection.</li>
+<li>Applying transaction deadlock policies directly to low-level latches.</li>
+</ul>
+<h3 id="recall-questions_36">Recall questions</h3>
+<ol>
+<li>What happens when a younger transaction requests a lock from an older holder under wait-die?</li>
+<li>Who is aborted when an older requester conflicts with a younger holder under wound-wait?</li>
+<li>Why should a retried transaction often retain its original priority?</li>
+<li>How do these policies eliminate cycles before they form?</li>
+</ol>
+<hr />
+<h1 id="locks-and-latches">Locks and Latches</h1>
+<h2 id="38-logical-locks">38. Logical Locks</h2>
+<h3 id="core-idea_23">Core idea</h3>
+<p>Transaction locks protect logical database contents.</p>
+<p>They may cover:</p>
+<ul>
+<li>Existing key</li>
+<li>Nonexistent key</li>
+<li>Key range</li>
+<li>Table</li>
+<li>Row</li>
+<li>Predicate</li>
+</ul>
+<p>Locks are normally managed outside the B-Tree by the lock manager and are held for transaction-level correctness. </p>
+<h3 id="examples">Examples</h3>
+<div class="highlight"><pre><span></span><code>Lock key = 42
+Lock range [100, 200)
+Lock all rows matching status = 'pending'
+</code></pre></div>
+<h3 id="purpose">Purpose</h3>
+<ul>
+<li>Prevent dirty writes</li>
+<li>Control visibility</li>
+<li>Preserve serializable schedules</li>
+<li>Protect absent keys from phantom insertions</li>
+<li>Coordinate transaction-level invariants</li>
+</ul>
+<hr />
+<h2 id="39-physical-latches">39. Physical Latches</h2>
+<h3 id="core-idea_24">Core idea</h3>
+<p>Latches protect in-memory physical structures while threads inspect or modify them.</p>
+<p>Examples:</p>
+<ul>
+<li>Page contents</li>
+<li>Slot directory</li>
+<li>Parent pointer</li>
+<li>Sibling pointer</li>
+<li>B-Tree split</li>
+<li>Buffer-cache metadata</li>
+</ul>
+<h3 id="locks-vs-latches">Locks vs latches</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Logical lock</th>
+<th>Physical latch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protects transaction data</td>
+<td>Protects internal structure</td>
+</tr>
+<tr>
+<td>Key/range/table scope</td>
+<td>Page/object scope</td>
+</tr>
+<tr>
+<td>Held relatively long</td>
+<td>Held briefly</td>
+</tr>
+<tr>
+<td>Managed by lock manager</td>
+<td>Managed by storage implementation</td>
+</tr>
+<tr>
+<td>Deadlock manager may intervene</td>
+<td>Programmer must design safe ordering</td>
+</tr>
+<tr>
+<td>Needed for isolation</td>
+<td>Needed even in lock-free transaction schemes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="rule_3">Rule</h3>
+<p>Hold a latch for the smallest safe duration.</p>
+<h3 id="important-distinction_1">Important distinction</h3>
+<p>A transaction may own a logical row lock without continuously holding the page latch containing that row.</p>
+<h3 id="common-mistakes_29">Common mistakes</h3>
+<ul>
+<li>Holding a page latch for an entire transaction.</li>
+<li>Assuming MVCC removes the need for latches.</li>
+<li>Using a short latch where transaction-duration protection is required.</li>
+<li>Passing a raw page pointer to code after releasing its latch.</li>
+<li>Relying on the transaction deadlock detector to resolve latch deadlocks.</li>
+</ul>
+<h3 id="recall-questions_37">Recall questions</h3>
+<ol>
+<li>Why does a lock-free transaction protocol still need page latches?</li>
+<li>Which mechanism protects a B-Tree during a split?</li>
+<li>Which mechanism protects a row from another transaction?</li>
+<li>Why should latches be held briefly?</li>
+</ol>
+<hr />
+<h2 id="40-readers-writer-latches">40. Readers-Writer Latches</h2>
+<h3 id="core-idea_25">Core idea</h3>
+<p>A readers-writer latch permits:</p>
+<ul>
+<li>Multiple simultaneous readers</li>
+<li>One exclusive writer</li>
+<li>No reader/writer overlap</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Requested/current</th>
+<th style="text-align: right;">Shared reader</th>
+<th style="text-align: right;">Exclusive writer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shared reader</td>
+<td style="text-align: right;">Compatible</td>
+<td style="text-align: right;">Incompatible</td>
+</tr>
+<tr>
+<td>Exclusive writer</td>
+<td style="text-align: right;">Incompatible</td>
+<td style="text-align: right;">Incompatible</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="why-it-improves-concurrency">Why it improves concurrency</h3>
+<p>Readers do not modify physical state, so they can inspect the same stable page concurrently.</p>
+<h3 id="potential-problems">Potential problems</h3>
+<ul>
+<li>Writer starvation when readers continuously arrive</li>
+<li>Reader starvation under writer preference</li>
+<li>Upgrade deadlocks</li>
+<li>Queue-management overhead</li>
+</ul>
+<h3 id="common-mistakes_30">Common mistakes</h3>
+<ul>
+<li>Modifying page metadata while holding only a shared latch.</li>
+<li>Allowing a writer to overlap with a reader.</li>
+<li>Upgrading several shared holders simultaneously without a policy.</li>
+<li>Ignoring starvation in the admission policy.</li>
+</ul>
+<h3 id="recall-questions_38">Recall questions</h3>
+<ol>
+<li>Why can several readers safely share a page latch?</li>
+<li>What conflict arises when two readers both attempt upgrade?</li>
+<li>How can reader preference starve a writer?</li>
+<li>Which page operations require exclusive ownership?</li>
+</ol>
+<hr />
+<h2 id="41-blocking-vs-busy-waiting">41. Blocking vs Busy-Waiting</h2>
+<h3 id="blocking">Blocking</h3>
+<p>The waiting thread is descheduled and later awakened.</p>
+<p>Best when:</p>
+<ul>
+<li>Wait may be long</li>
+<li>CPU is scarce</li>
+<li>Lock holder may be paused</li>
+</ul>
+<h3 id="busy-waiting">Busy-waiting</h3>
+<p>The thread repeatedly checks until the latch becomes available.</p>
+<p>Best when:</p>
+<ul>
+<li>Critical sections are very short</li>
+<li>Context switching costs more than expected wait</li>
+<li>CPU resources are available</li>
+</ul>
+<h3 id="queue-locks">Queue locks</h3>
+<p>A queued latch can give each waiter a predecessor:</p>
+<div class="highlight"><pre><span></span><code>Thread A → Thread B → Thread C
+</code></pre></div>
+<p>Each thread waits primarily on state changed by its immediate predecessor, reducing shared-cache-line contention.</p>
+<h3 id="trade-off_5">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Spinning</th>
+<th>Blocking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low handoff latency</td>
+<td>Low wasted CPU</td>
+</tr>
+<tr>
+<td>Wastes cycles during long waits</td>
+<td>Scheduler overhead</td>
+</tr>
+<tr>
+<td>Good for short latches</td>
+<td>Good for long locks</td>
+</tr>
+<tr>
+<td>Sensitive to pre-emption</td>
+<td>Better under contention</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_31">Common mistakes</h3>
+<ul>
+<li>Spinning while the holder is blocked or descheduled.</li>
+<li>Blocking for a critical section lasting only a few instructions.</li>
+<li>Having every waiter spin on one shared variable.</li>
+<li>Using unfair queues that starve some threads.</li>
+</ul>
+<h3 id="recall-questions_39">Recall questions</h3>
+<ol>
+<li>When is spinning cheaper than blocking?</li>
+<li>Why is spinning harmful when the owner is descheduled?</li>
+<li>How does queueing reduce cache-line contention?</li>
+<li>Why do transaction locks usually favour blocking over spinning?</li>
+</ol>
+<hr />
+<h1 id="concurrent-b-tree-traversal">Concurrent B-Tree Traversal</h1>
+<h2 id="42-latch-crabbing">42. Latch Crabbing</h2>
+<h3 id="core-idea_26">Core idea</h3>
+<p>Latch crabbing acquires the child latch before releasing the parent latch.</p>
+<p>Read traversal:</p>
+<div class="highlight"><pre><span></span><code>Latch parent
+    ↓
+Find child
+    ↓
+Latch child
+    ↓
+Release parent
+</code></pre></div>
+<p>This ensures the child reference does not disappear between reading it and protecting the child. </p>
+<h3 id="insert-rule">Insert rule</h3>
+<p>The parent latch can be released when the child is <strong>safe</strong> from split.</p>
+<p>For insertion, safe usually means:</p>
+<div class="highlight"><pre><span></span><code>child has enough free space
+</code></pre></div>
+<h3 id="delete-rule">Delete rule</h3>
+<p>The parent can be released when the child is safe from merge or redistribution.</p>
+<div class="highlight"><pre><span></span><code>child remains above minimum occupancy after delete
+</code></pre></div>
+<h3 id="why-it-is-optimistic">Why it is optimistic</h3>
+<p>Most operations:</p>
+<ul>
+<li>Affect one leaf</li>
+<li>Do not split or merge</li>
+<li>Do not propagate upward</li>
+</ul>
+<p>Therefore most ancestor latches can be released early.</p>
+<h3 id="page-miss-complication">Page-miss complication</h3>
+<p>If the child is not cached, holding the parent latch during slow I/O increases contention.</p>
+<p>Options:</p>
+<ol>
+<li>Retain protection while loading.</li>
+<li>Release the parent, load the page and restart traversal.</li>
+<li>Use page versions to detect structural changes.</li>
+</ol>
+<h3 id="common-mistakes_32">Common mistakes</h3>
+<ul>
+<li>Releasing the parent before securing the child.</li>
+<li>Declaring a full child safe for insertion.</li>
+<li>Holding the root latch throughout every traversal.</li>
+<li>Waiting on disk I/O while unnecessarily blocking the root.</li>
+<li>Reusing a stale path after releasing latches without validation.</li>
+</ul>
+<h3 id="recall-questions_40">Recall questions</h3>
+<ol>
+<li>Why must the child be latched before the parent is released?</li>
+<li>What makes a node safe during insertion?</li>
+<li>Why does restart-based traversal improve concurrency?</li>
+<li>Why do structural changes become less probable at higher levels?</li>
+</ol>
+<hr />
+<h2 id="43-latch-upgrading">43. Latch Upgrading</h2>
+<h3 id="core-idea_27">Core idea</h3>
+<p>Traversal can begin with shared latches and upgrade only pages requiring modification.</p>
+<div class="highlight"><pre><span></span><code>Shared traversal
+    ↓
+Exclusive leaf latch
+    ↓
+Split needed?
+ ├─ No → modify leaf
+ └─ Yes → upgrade affected ancestors
+</code></pre></div>
+<h3 id="benefit_2">Benefit</h3>
+<p>Most traversals do not require exclusive ownership of upper pages.</p>
+<h3 id="risks">Risks</h3>
+<ul>
+<li>Two readers may both attempt upgrade.</li>
+<li>Upgrade may block while the transaction holds lower latches.</li>
+<li>Waiting order can deadlock.</li>
+<li>Failed upgrade may require restart.</li>
+</ul>
+<h3 id="root-bottleneck">Root bottleneck</h3>
+<p>Every traversal reaches the root, but root splits are rare.</p>
+<p>An implementation can read or latch the root optimistically, then restart if a structural version changed.</p>
+<h3 id="common-mistakes_33">Common mistakes</h3>
+<ul>
+<li>Waiting indefinitely for upgrade while holding conflicting latches.</li>
+<li>Assuming upgrade always succeeds atomically.</li>
+<li>Taking an exclusive root latch for every write.</li>
+<li>Failing to restart after an invalidated path.</li>
+</ul>
+<h3 id="recall-questions_41">Recall questions</h3>
+<ol>
+<li>Why does shared traversal improve concurrency?</li>
+<li>What conflict occurs when two threads upgrade the same page?</li>
+<li>Why is optimistic root access usually safe?</li>
+<li>When must traversal restart?</li>
+</ol>
+<hr />
+<h2 id="44-b-link-trees">44. B-link Trees</h2>
+<h3 id="core-idea_28">Core idea</h3>
+<p>A B-link Tree adds:</p>
+<ul>
+<li>A high key</li>
+<li>A right-sibling link</li>
+</ul>
+<p>These allow searches to remain correct during concurrent splits. </p>
+<h3 id="half-split-state">Half-split state</h3>
+<p>During a split:</p>
+<ol>
+<li>Create the new right sibling.</li>
+<li>Link the old page to it.</li>
+<li>Adjust high keys.</li>
+<li>Later add the new child pointer to the parent.</li>
+</ol>
+<p>For a short period, the new page is reachable through its sibling but not yet directly from the parent.</p>
+<div class="highlight"><pre><span></span><code>Parent
+  ↓
+Old page → New page
+</code></pre></div>
+<h3 id="search-correction">Search correction</h3>
+<p>A reader may descend through an outdated parent into the old page.</p>
+<p>It checks:</p>
+<div class="highlight"><pre><span></span><code>search_key ≥ old_page.high_key
+</code></pre></div>
+<p>If true, it follows the sibling link.</p>
+<h3 id="mental-model_11">Mental model</h3>
+<p>The parent route may be stale, but the page itself contains directions to the correct neighbour.</p>
+<h3 id="benefits_2">Benefits</h3>
+<ul>
+<li>Parent latch need not be held throughout split.</li>
+<li>Readers can continue during structural modification.</li>
+<li>Structural changes use a bounded number of latches.</li>
+<li>Less root-to-leaf restarting</li>
+<li>Reduced deadlock risk</li>
+</ul>
+<h3 id="cost_1">Cost</h3>
+<p>Occasionally, a search performs one extra sibling-page access.</p>
+<p>Since splits are comparatively rare, this is generally cheaper than locking ancestors aggressively.</p>
+<h3 id="required-invariants">Required invariants</h3>
+<ul>
+<li>High keys correctly bound page ranges.</li>
+<li>Sibling links connect to the next range.</li>
+<li>New page becomes sibling-reachable before parent publication.</li>
+<li>Parent is eventually updated.</li>
+<li>Searches follow right when a high-key violation occurs.</li>
+</ul>
+<h3 id="common-mistakes_34">Common mistakes</h3>
+<ul>
+<li>Publishing the parent pointer before the new page is fully initialised.</li>
+<li>Failing to install the sibling link before releasing latches.</li>
+<li>Treating the half-split state as corruption.</li>
+<li>Following left when the search exceeds the high key.</li>
+<li>Never completing the delayed parent update.</li>
+</ul>
+<h3 id="recall-questions_42">Recall questions</h3>
+<ol>
+<li>How can a new page be reachable before its parent points to it?</li>
+<li>What tells a reader that it descended through stale routing information?</li>
+<li>Why can the parent latch be released earlier?</li>
+<li>Which ordering makes a split safely visible?</li>
+<li>What is the performance cost of correcting through a sibling link?</li>
+</ol>
+<hr />
+<h2 id="45-chapter-5-design-summary">45. Chapter 5 Design Summary</h2>
+<h3 id="core-mental-model">Core mental model</h3>
+<p>Transaction processing coordinates three forms of state:</p>
+<div class="highlight"><pre><span></span><code>Logical transaction state
+    ↕
+Cached page state
+    ↕
+Durable log and page state
+</code></pre></div>
+<p>Concurrency control governs <strong>who may observe or modify data</strong>.</p>
+<p>Latches govern <strong>who may inspect or alter physical structures</strong>.</p>
+<p>Recovery governs <strong>how volatile and persistent state are reconciled after failure</strong>.</p>
+<h3 id="key-relationships">Key relationships</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Problem solved</th>
+<th>Main cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page cache</td>
+<td>Repeated disk access</td>
+<td>Memory and eviction complexity</td>
+</tr>
+<tr>
+<td>Pinning</td>
+<td>Retain high-value pages</td>
+<td>Reduces available cache</td>
+</tr>
+<tr>
+<td>Replacement policy</td>
+<td>Select eviction victims</td>
+<td>Tracking overhead</td>
+</tr>
+<tr>
+<td>WAL</td>
+<td>Recover unflushed changes</td>
+<td>Log I/O</td>
+</tr>
+<tr>
+<td>Checkpoint</td>
+<td>Bound recovery work</td>
+<td>Background flush cost</td>
+</tr>
+<tr>
+<td>Steal</td>
+<td>Reduce cache pressure</td>
+<td>Requires undo</td>
+</tr>
+<tr>
+<td>No-force</td>
+<td>Fast commit and write batching</td>
+<td>Requires redo</td>
+</tr>
+<tr>
+<td>ARIES</td>
+<td>Recovery for steal/no-force</td>
+<td>Complex logging</td>
+</tr>
+<tr>
+<td>Serializable schedule</td>
+<td>Correct concurrent outcome</td>
+<td>Coordination</td>
+</tr>
+<tr>
+<td>Snapshot isolation</td>
+<td>Stable reads</td>
+<td>Write skew possible</td>
+</tr>
+<tr>
+<td>OCC</td>
+<td>Avoid blocking</td>
+<td>Retry cost</td>
+</tr>
+<tr>
+<td>MVCC</td>
+<td>Readers avoid writers</td>
+<td>Version storage and vacuum</td>
+</tr>
+<tr>
+<td>2PL</td>
+<td>Early conflict control</td>
+<td>Blocking and deadlocks</td>
+</tr>
+<tr>
+<td>Logical locks</td>
+<td>Transaction isolation</td>
+<td>Long ownership</td>
+</tr>
+<tr>
+<td>Physical latches</td>
+<td>Structural integrity</td>
+<td>Short-term contention</td>
+</tr>
+<tr>
+<td>Latch crabbing</td>
+<td>Reduce ancestor latch duration</td>
+<td>Safety checks and retries</td>
+</tr>
+<tr>
+<td>B-link Tree</td>
+<td>Concurrent structural changes</td>
+<td>High-key and sibling maintenance</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="rules-to-retain">Rules to retain</h3>
+<ul>
+<li>Commit durability depends on the WAL, not necessarily immediate data-page flush.</li>
+<li>WAL must reach disk before its corresponding dirty page.</li>
+<li>Dirty pages require safe flushing before eviction.</li>
+<li>Steal implies undo; no-force implies redo.</li>
+<li>ARIES performs analysis, redo, then undo.</li>
+<li>Serializability means equivalence to some serial order.</li>
+<li>Snapshot isolation is not automatically serializable.</li>
+<li>Write skew can occur without overlapping write sets.</li>
+<li>OCC works best when conflicts and retries are rare.</li>
+<li>MVCC trades blocking for version-management work.</li>
+<li>Two-phase locking is unrelated to two-phase commit.</li>
+<li>Locks protect logical data; latches protect physical structures.</li>
+<li>A B-Tree operation should hold ancestor latches only while propagation remains possible.</li>
+<li>B-link sibling pointers and high keys make temporary half-splits searchable.</li>
+</ul>
+<h3 id="applied-recall-questions">Applied recall questions</h3>
+<ol>
+<li>A committed transaction’s page is still dirty when the server crashes. Which policy permits this, and how is the change recovered?</li>
+<li>An uncommitted transaction’s page reached disk before a crash. Which policy permitted it, and what recovery action is needed?</li>
+<li>A cache has a high hit ratio but poor write latency. Which dirty-page and eviction interactions should be investigated?</li>
+<li>A full-table scan evicts frequently used index roots. Which replacement or admission mechanism could reduce this?</li>
+<li>Two snapshot-isolated transactions update different records and violate a shared invariant. Name the anomaly and explain why direct write-conflict checks miss it.</li>
+<li>A transaction releases one row lock and then requests another under 2PL. Which rule has it violated?</li>
+<li>During recovery, why does ARIES redo an incomplete transaction before undoing it?</li>
+<li>A reader enters a B-link page and finds its target above the page high key. What happened, and how should it proceed?</li>
+<li>A long-running MVCC transaction causes database storage to grow. Explain the version-retention relationship.</li>
+<li>Why can holding an exclusive root latch during every insertion make a multi-core system scale poorly?</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch05-04-implementing-b-trees.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Implementing B-Trees</span>
+  <span class="pager-sub">Chapter V: Database Internals</span>
+</a>
+          <a class="pager-card next" href="ch05-06-b-tree-variants.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">B-Tree Variants</span>
+  <span class="pager-sub">Chapter V: Database Internals</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch05-04-implementing-b-trees.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch05-06-b-tree-variants.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

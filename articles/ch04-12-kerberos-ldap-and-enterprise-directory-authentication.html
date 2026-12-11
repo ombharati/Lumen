@@ -1,0 +1,3130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Kerberos, LDAP, and Enterprise Directory Authentication | Chapter IV: Authentication &amp; Authorization">
+  <title>Kerberos, LDAP, and Enterprise Directory Authentication | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html" data-article-title="Kerberos, LDAP, and Enterprise Directory Authentication" data-chapter-numeral="Chapter IV" data-chapter-title="Authentication &amp; Authorization">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter IV</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html" aria-current="page">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-4">Chapter IV: Authentication &amp; Authorization</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="12-kerberos-ldap-and-enterprise-directory-authentication">12. Kerberos, LDAP, and Enterprise Directory Authentication</h1>
+<p>Enterprise identity environments commonly combine several systems:</p>
+<div class="highlight"><pre><span></span><code>Directory:
+  stores users, groups, machines, and attributes
+
+Kerberos:
+  proves identities to network services
+
+LDAP:
+  queries and modifies directory information
+
+PAM:
+  connects Linux login applications to authentication policy
+
+NSS:
+  maps account names to Unix UIDs and groups
+
+GSS-API and SASL:
+  allow applications to use mechanisms such as Kerberos
+</code></pre></div>
+<p>These components solve related but different problems.</p>
+<p>A recurring debugging mistake is treating “the directory” as one indivisible authentication system.</p>
+<hr />
+<h1 id="12-1-core-distinction">12.1 Core distinction</h1>
+<h2 id="directory-service">Directory service</h2>
+<p>A directory answers questions such as:</p>
+<div class="highlight"><pre><span></span><code>Does Alice exist?
+What is Alice's email?
+Which groups contain Alice?
+What Unix UID maps to Alice?
+What is the service account's distinguished name?
+</code></pre></div>
+<p>LDAP is commonly used to access directory data.</p>
+<hr />
+<h2 id="authentication-service">Authentication service</h2>
+<p>An authentication service answers:</p>
+<div class="highlight"><pre><span></span><code>Can Alice prove control of her credential?
+Can reports-service prove its service identity?
+</code></pre></div>
+<p>Kerberos is commonly used for this purpose.</p>
+<hr />
+<h2 id="authorization-service">Authorization service</h2>
+<p>Authorization answers:</p>
+<div class="highlight"><pre><span></span><code>May Alice access this server?
+May Alice read this directory entry?
+May reports-service impersonate Alice?
+</code></pre></div>
+<p>Authorization may use:</p>
+<ul>
+<li>LDAP groups</li>
+<li>Kerberos authorization data</li>
+<li>Local application roles</li>
+<li>Filesystem permissions</li>
+<li>Sudo policy</li>
+<li>Service ACLs</li>
+<li>Database permissions</li>
+</ul>
+<hr />
+<h2 id="combined-architecture">Combined architecture</h2>
+<div class="mermaid">flowchart LR
+    U[Alice]
+    K[Kerberos KDC]
+    L[LDAP Directory]
+    S[Network Service]
+    P[Local Authorization Policy]
+
+    U --&gt;|Authenticate and obtain tickets| K
+    U --&gt;|Present service ticket| S
+    S --&gt;|Query user and group attributes| L
+    S --&gt;|Subject + attributes + action| P
+    P --&gt;|Allow or deny| S</div>
+<p>A successful Kerberos ticket proves an authenticated principal.</p>
+<p>It does not automatically answer every application authorization question.</p>
+<hr />
+<h1 id="12-2-kerberos-mental-model">12.2 Kerberos mental model</h1>
+<p>Kerberos is a trusted-third-party network authentication protocol.</p>
+<p>Instead of sending a password to every service:</p>
+<div class="highlight"><pre><span></span><code>Alice → password → file server
+Alice → password → email server
+Alice → password → database
+</code></pre></div>
+<p>Alice authenticates to a central Key Distribution Center and receives tickets:</p>
+<div class="highlight"><pre><span></span><code>Alice → proves identity to KDC
+KDC → issues Ticket-Granting Ticket
+Alice → requests service-specific ticket
+Alice → presents service ticket to target service
+</code></pre></div>
+<p>The target service does not need Alice’s password.</p>
+<p>Kerberos V5 defines a Key Distribution Center that maintains principals and long-term keys, issues Ticket-Granting Tickets and service tickets, and allows applications to use Kerberos directly or through an abstraction such as GSS-API.</p>
+<hr />
+<h2 id="12-3-main-kerberos-components">12.3 Main Kerberos components</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Principal</td>
+<td>Named Kerberos identity</td>
+</tr>
+<tr>
+<td>Realm</td>
+<td>Administrative Kerberos identity domain</td>
+</tr>
+<tr>
+<td>KDC</td>
+<td>Trusted ticket-issuing service</td>
+</tr>
+<tr>
+<td>Authentication Server, or AS</td>
+<td>Issues initial Ticket-Granting Ticket</td>
+</tr>
+<tr>
+<td>Ticket-Granting Server, or TGS</td>
+<td>Issues service tickets</td>
+</tr>
+<tr>
+<td>Ticket-Granting Ticket, or TGT</td>
+<td>Credential used to request service tickets</td>
+</tr>
+<tr>
+<td>Service ticket</td>
+<td>Credential intended for one service principal</td>
+</tr>
+<tr>
+<td>Authenticator</td>
+<td>Fresh client-created proof sent with a ticket</td>
+</tr>
+<tr>
+<td>Credential cache</td>
+<td>Client-side storage for tickets and session keys</td>
+</tr>
+<tr>
+<td>Keytab</td>
+<td>Storage containing long-term keys for service principals</td>
+</tr>
+<tr>
+<td>Replay cache</td>
+<td>Tracks reused authenticators where implemented</td>
+</tr>
+<tr>
+<td>Service principal</td>
+<td>Kerberos identity of a network service</td>
+</tr>
+</tbody>
+</table></div>
+<p>The AS and TGS are logical roles and are commonly implemented by the same KDC service.</p>
+<hr />
+<h1 id="12-4-realm">12.4 Realm</h1>
+<p>A Kerberos realm is an administrative namespace.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>EXAMPLE.INTERNAL
+</code></pre></div>
+<p>A user principal:</p>
+<div class="highlight"><pre><span></span><code>alice@EXAMPLE.INTERNAL
+</code></pre></div>
+<p>A service principal:</p>
+<div class="highlight"><pre><span></span><code>HTTP/reports.example.internal@EXAMPLE.INTERNAL
+</code></pre></div>
+<p>A ticket-granting service principal:</p>
+<div class="highlight"><pre><span></span><code>krbtgt/EXAMPLE.INTERNAL@EXAMPLE.INTERNAL
+</code></pre></div>
+<p>Realm names are commonly written in uppercase by convention, but implementations and identity mappings must follow configured semantics rather than assume that changing case is always harmless.</p>
+<hr />
+<h2 id="realm-is-not-necessarily-a-dns-domain">Realm is not necessarily a DNS domain</h2>
+<p>A common mapping is:</p>
+<div class="highlight"><pre><span></span><code>DNS domain:
+  example.internal
+
+Kerberos realm:
+  EXAMPLE.INTERNAL
+</code></pre></div>
+<p>But this relationship comes from configuration.</p>
+<p>A single DNS domain could use:</p>
+<ul>
+<li>More than one realm</li>
+<li>A differently named realm</li>
+<li>Cross-realm trust</li>
+<li>Explicit host-to-realm mappings</li>
+</ul>
+<p>Do not derive realm security decisions from capitalization alone.</p>
+<hr />
+<h1 id="12-5-principal-names">12.5 Principal names</h1>
+<p>A principal identifies a Kerberos subject.</p>
+<p>Common forms:</p>
+<div class="highlight"><pre><span></span><code>alice@EXAMPLE.INTERNAL
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>host/server01.example.internal@EXAMPLE.INTERNAL
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>HTTP/reports.example.internal@EXAMPLE.INTERNAL
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>postgres/db01.example.internal@EXAMPLE.INTERNAL
+</code></pre></div>
+<p>A service principal often contains:</p>
+<div class="highlight"><pre><span></span><code>service name / instance @ realm
+</code></pre></div>
+<p>The instance is commonly a fully qualified hostname.</p>
+<p>MIT Kerberos documentation distinguishes user principals from service principals whose instance commonly identifies the host providing the service.</p>
+<hr />
+<h2 id="principal-is-not-a-dns-connection">Principal is not a DNS connection</h2>
+<p>These may all differ:</p>
+<div class="highlight"><pre><span></span><code>URL:
+  https://reports.example.internal
+
+DNS result:
+  192.0.2.80
+
+Load balancer:
+  lb-prod-17.example.internal
+
+Kerberos service principal:
+  HTTP/reports.example.internal@EXAMPLE.INTERNAL
+
+Backend host:
+  reports-node-3.example.internal
+</code></pre></div>
+<p>The client and service must agree on which service principal protects the logical service.</p>
+<hr />
+<h1 id="12-6-long-term-keys-and-session-keys">12.6 Long-term keys and session keys</h1>
+<p>Kerberos uses several categories of cryptographic keys.</p>
+<h2 id="user-long-term-key">User long-term key</h2>
+<p>Traditionally derived from or otherwise associated with the user’s password.</p>
+<p>The KDC stores the user principal’s long-term key representation.</p>
+<p>The client derives or obtains the matching key during initial authentication.</p>
+<hr />
+<h2 id="service-long-term-key">Service long-term key</h2>
+<p>Associated with a service principal.</p>
+<p>The KDC has a copy in its principal database.</p>
+<p>The service has a copy in a keytab or equivalent protected key store.</p>
+<div class="highlight"><pre><span></span><code>KDC:
+  key for HTTP/reports.example.internal
+
+Reports service:
+  matching key in keytab
+</code></pre></div>
+<hr />
+<h2 id="session-key">Session key</h2>
+<p>A temporary key generated for a ticket exchange.</p>
+<p>Examples:</p>
+<ul>
+<li>Client–TGS session key</li>
+<li>Client–service session key</li>
+</ul>
+<p>Session keys reduce repeated use of long-term keys.</p>
+<div class="highlight"><pre><span></span><code>Long-term key:
+  establishes or protects initial credential
+
+Temporary session key:
+  protects current relationship
+</code></pre></div>
+<hr />
+<h1 id="12-7-kerberos-ticket-mental-model">12.7 Kerberos ticket mental model</h1>
+<p>A service ticket conceptually contains:</p>
+<div class="highlight"><pre><span></span><code>Client principal
+Service principal
+Client–service session key
+Start time
+Expiry time
+Ticket flags
+Authorization data
+Other policy information
+</code></pre></div>
+<p>The ticket is encrypted for the target service.</p>
+<div class="highlight"><pre><span></span><code>Ticket for reports-service
+→ encrypted with reports-service long-term key
+</code></pre></div>
+<p>Alice can carry the ticket but cannot alter its protected contents.</p>
+<p>Only a service with the correct long-term key can decrypt it.</p>
+<hr />
+<h2 id="client-side-ticket-response">Client-side ticket response</h2>
+<p>The KDC also sends the client information such as:</p>
+<div class="highlight"><pre><span></span><code>Client–service session key
+Ticket lifetime
+Service principal
+Flags
+</code></pre></div>
+<p>This client portion is protected using a key already shared with the client.</p>
+<p>The client therefore receives:</p>
+<div class="highlight"><pre><span></span><code>Opaque service ticket for target
++
+session key client can use with target
+</code></pre></div>
+<hr />
+<h1 id="12-8-authenticator">12.8 Authenticator</h1>
+<p>A ticket alone can be copied and replayed.</p>
+<p>Kerberos therefore commonly combines a ticket with a fresh <strong>authenticator</strong>.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Authenticator:
+  client principal
+  current timestamp
+  optional subkey
+  optional sequence information
+</code></pre></div>
+<p>It is encrypted or integrity-protected using the session key associated with the ticket.</p>
+<div class="highlight"><pre><span></span><code>Ticket:
+  long-enough-lived credential
+
+Authenticator:
+  fresh proof for this connection or request
+</code></pre></div>
+<p>The service verifies:</p>
+<ol>
+<li>Ticket is valid.</li>
+<li>Ticket is intended for this service.</li>
+<li>Authenticator can be verified using the ticket session key.</li>
+<li>Authenticator identity matches the ticket.</li>
+<li>Timestamp is within allowed clock skew.</li>
+<li>Authenticator has not already been accepted.</li>
+</ol>
+<hr />
+<h1 id="12-9-concrete-example">12.9 Concrete example</h1>
+<p>We will follow:</p>
+<blockquote>
+<p>Alice authenticates to Kerberos and accesses the protected web service <code>reports.example.internal</code>.</p>
+</blockquote>
+<p>Principals:</p>
+<div class="highlight"><pre><span></span><code>User:
+  alice@EXAMPLE.INTERNAL
+
+Ticket-granting service:
+  krbtgt/EXAMPLE.INTERNAL@EXAMPLE.INTERNAL
+
+Web service:
+  HTTP/reports.example.internal@EXAMPLE.INTERNAL
+</code></pre></div>
+<p>Components:</p>
+<div class="mermaid">flowchart LR
+    A[Alice's workstation]
+    AS[Authentication Server]
+    TGS[Ticket-Granting Server]
+    W[Reports Web Service]
+    KC[(Credential Cache)]
+    KT[(Service Keytab)]
+
+    A --&gt; AS
+    A --&gt; TGS
+    A --&gt; W
+    A --&gt; KC
+    W --&gt; KT</div>
+<hr />
+<h1 id="12-10-stage-1-alice-requests-an-initial-ticket">12.10 Stage 1: Alice requests an initial ticket</h1>
+<p>Alice runs:</p>
+<div class="highlight"><pre><span></span><code>kinit<span class="w"> </span>alice@EXAMPLE.INTERNAL
+</code></pre></div>
+<p>The Kerberos client sends an initial Authentication Service request:</p>
+<div class="highlight"><pre><span></span><code>AS-REQ
+</code></pre></div>
+<p>Conceptual fields:</p>
+<div class="highlight"><pre><span></span><code>Client:
+  alice@EXAMPLE.INTERNAL
+
+Requested service:
+  krbtgt/EXAMPLE.INTERNAL@EXAMPLE.INTERNAL
+
+Requested lifetime:
+  site or client policy
+
+Supported cryptographic algorithms:
+  client-supported set
+
+Preauthentication:
+  proof of access to Alice's credential
+</code></pre></div>
+<p><code>kinit</code> obtains and caches an initial Ticket-Granting Ticket for the requested principal.</p>
+<hr />
+<h1 id="12-11-kerberos-preauthentication">12.11 Kerberos preauthentication</h1>
+<p>Without preauthentication, a KDC might return password-derived encrypted material to anyone claiming to be Alice.</p>
+<p>That can allow offline password guessing against captured responses.</p>
+<p>A common preauthentication mechanism requires Alice’s client to demonstrate access to the long-term key first.</p>
+<p>Simplified password-based preauthentication:</p>
+<div class="highlight"><pre><span></span><code>Current timestamp
+→ encrypted using Alice's password-derived key
+→ sent to KDC
+</code></pre></div>
+<p>The KDC:</p>
+<ol>
+<li>Looks up Alice’s long-term key.</li>
+<li>Decrypts the preauthentication data.</li>
+<li>Checks freshness.</li>
+<li>Confirms Alice’s client had the appropriate key.</li>
+<li>Issues the initial response.</li>
+</ol>
+<p>Kerberos V5 supports extensible preauthentication mechanisms; deployments may use passwords, PKINIT, hardware-backed methods, or other mechanisms rather than one universal password flow.</p>
+<hr />
+<h2 id="simplified-password-path">Simplified password path</h2>
+<div class="mermaid">sequenceDiagram
+    actor Alice
+    participant Client as Kerberos Client
+    participant AS as KDC Authentication Server
+
+    Alice-&gt;&gt;Client: Enter password
+    Client-&gt;&gt;Client: Derive long-term key
+    Client-&gt;&gt;AS: AS-REQ + preauthentication proof
+    AS-&gt;&gt;AS: Look up Alice's principal key
+    AS-&gt;&gt;AS: Validate preauthentication
+    AS--&gt;&gt;Client: AS-REP containing TGT
+    Client-&gt;&gt;Client: Decrypt client portion
+    Client-&gt;&gt;Client: Store TGT in credential cache</div>
+<p>The password itself does not need to be sent to the target application service.</p>
+<hr />
+<h1 id="12-12-stage-2-kdc-issues-the-tgt">12.12 Stage 2: KDC issues the TGT</h1>
+<p>The AS creates:</p>
+<div class="highlight"><pre><span></span><code>Ticket-Granting Ticket
+</code></pre></div>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>TGT contents:
+  client = alice@EXAMPLE.INTERNAL
+  service = krbtgt/EXAMPLE.INTERNAL@EXAMPLE.INTERNAL
+  client–TGS session key
+  start time
+  end time
+  flags
+  authorization data
+</code></pre></div>
+<p>The TGT is encrypted using the ticket-granting service’s long-term key.</p>
+<div class="highlight"><pre><span></span><code>Only KDC/TGS
+can normally decrypt or create valid TGT contents
+</code></pre></div>
+<p>The client carries the TGT but does not need to decrypt its protected body.</p>
+<hr />
+<h2 id="client-portion-of-as-reply">Client portion of AS reply</h2>
+<p>The client also receives:</p>
+<div class="highlight"><pre><span></span><code>Client–TGS session key
+TGT metadata
+</code></pre></div>
+<p>protected using Alice’s long-term key or another key established by preauthentication.</p>
+<p>If Alice typed the wrong password:</p>
+<div class="highlight"><pre><span></span><code>Client cannot correctly use protected AS reply
+or
+preauthentication fails
+</code></pre></div>
+<p>No usable TGT is stored.</p>
+<hr />
+<h1 id="12-13-credential-cache">12.13 Credential cache</h1>
+<p>After <code>kinit</code>, Alice’s workstation stores:</p>
+<div class="highlight"><pre><span></span><code>TGT
+Client–TGS session key
+Ticket metadata
+</code></pre></div>
+<p>in a <strong>credential cache</strong>, often abbreviated <code>ccache</code>.</p>
+<p>Possible cache implementations include:</p>
+<ul>
+<li>File</li>
+<li>Kernel keyring</li>
+<li>Process memory</li>
+<li>Collection managed by a credential service</li>
+<li>Platform-specific cache</li>
+</ul>
+<p>The exact default varies by operating system and Kerberos implementation.</p>
+<p>MIT Kerberos uses <code>KRB5CCNAME</code> to select a credential cache and supports several cache types.</p>
+<hr />
+<h2 id="credential-cache-is-sensitive">Credential cache is sensitive</h2>
+<p>A stolen credential cache may let an attacker use Alice’s tickets without knowing Alice’s password.</p>
+<p>This is often described as:</p>
+<div class="highlight"><pre><span></span><code>Pass the ticket
+</code></pre></div>
+<p>The attacker may be limited by:</p>
+<ul>
+<li>Ticket expiry</li>
+<li>Ticket flags</li>
+<li>Network access</li>
+<li>Service authorization</li>
+<li>Credential-cache protections</li>
+<li>Channel binding</li>
+<li>Host confinement</li>
+</ul>
+<p>But the tickets are active credentials.</p>
+<hr />
+<h1 id="12-14-inspect-tickets-with-klist">12.14 Inspect tickets with <code>klist</code></h1>
+<div class="highlight"><pre><span></span><code>klist
+</code></pre></div>
+<h3 id="what-it-does">What it does</h3>
+<p>Lists the default credential cache and its Kerberos tickets.</p>
+<h3 id="why-it-is-useful">Why it is useful</h3>
+<p>It answers:</p>
+<ul>
+<li>Which client principal is active?</li>
+<li>Is a TGT present?</li>
+<li>When does it expire?</li>
+<li>Which service tickets have been obtained?</li>
+<li>Which realm issued them?</li>
+</ul>
+<h3 id="illustrative-output">Illustrative output</h3>
+<div class="highlight"><pre><span></span><code>Ticket cache: FILE:/tmp/krb5cc_1001
+Default principal: alice@EXAMPLE.INTERNAL
+
+Valid starting       Expires              Service principal
+31/07/2026 16:10:00  01/08/2026 02:10:00  krbtgt/EXAMPLE.INTERNAL@EXAMPLE.INTERNAL
+</code></pre></div>
+<p><code>klist</code> lists tickets in a credentials cache and can also inspect keytab entries.</p>
+<h3 id="safety">Safety</h3>
+<p>Ticket metadata is less sensitive than the ticket bytes, but it reveals:</p>
+<ul>
+<li>Identity names</li>
+<li>Service usage</li>
+<li>Realms</li>
+<li>Ticket lifetimes</li>
+<li>Internal hostnames</li>
+</ul>
+<p>Do not copy credential-cache files into support tickets.</p>
+<hr />
+<h2 id="show-flags-and-encryption-types">Show flags and encryption types</h2>
+<div class="highlight"><pre><span></span><code>klist<span class="w"> </span>-ef
+</code></pre></div>
+<h3 id="important-flags">Important flags</h3>
+<ul>
+<li><code>-e</code>: display encryption types</li>
+<li><code>-f</code>: display ticket flags</li>
+</ul>
+<p>Illustrative output:</p>
+<div class="highlight"><pre><span></span><code>31/07/2026 16:10:00  01/08/2026 02:10:00
+krbtgt/EXAMPLE.INTERNAL@EXAMPLE.INTERNAL
+    renew until 07/08/2026 16:10:00,
+    Flags: FRI
+    Etype: aes256-cts-hmac-sha384-192, ...
+</code></pre></div>
+<p>Exact algorithms and formatting vary by implementation and policy.</p>
+<p>Do not infer “secure” from an algorithm name alone; verify whether it is permitted by current organizational cryptographic policy.</p>
+<hr />
+<h1 id="12-15-stage-3-client-requests-a-service-ticket">12.15 Stage 3: Client requests a service ticket</h1>
+<p>Alice’s browser or GSS-enabled HTTP client wants:</p>
+<div class="highlight"><pre><span></span><code>HTTP/reports.example.internal@EXAMPLE.INTERNAL
+</code></pre></div>
+<p>The client sends a Ticket-Granting Service request:</p>
+<div class="highlight"><pre><span></span><code>TGS-REQ
+</code></pre></div>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Requested service principal
+TGT
+Fresh authenticator protected with client–TGS session key
+Requested flags and lifetime
+</code></pre></div>
+<p>The TGS:</p>
+<ol>
+<li>Decrypts the TGT.</li>
+<li>Extracts Alice’s identity and the client–TGS session key.</li>
+<li>Verifies the authenticator.</li>
+<li>Checks ticket lifetime and policy.</li>
+<li>Looks up the reports service principal.</li>
+<li>Generates a client–reports session key.</li>
+<li>Issues a reports service ticket.</li>
+</ol>
+<hr />
+<h2 id="tgs-response">TGS response</h2>
+<p>The TGS sends:</p>
+<div class="highlight"><pre><span></span><code>Service ticket:
+  encrypted for reports-service
+
+Client portion:
+  encrypted for Alice using client–TGS session key
+</code></pre></div>
+<p>Client now possesses:</p>
+<div class="highlight"><pre><span></span><code>Service ticket for reports-service
++
+client–reports session key
+</code></pre></div>
+<p>Alice’s password is not used again for this service-ticket request.</p>
+<hr />
+<h1 id="12-16-request-a-service-ticket-with-kvno">12.16 Request a service ticket with <code>kvno</code></h1>
+<div class="highlight"><pre><span></span><code>kvno<span class="w"> </span>HTTP/reports.example.internal@EXAMPLE.INTERNAL
+</code></pre></div>
+<h3 id="what-it-does_1">What it does</h3>
+<p>Requests a service ticket for the named service principal and prints its key version number.</p>
+<h3 id="why-it-is-useful_1">Why it is useful</h3>
+<p>It tests:</p>
+<ul>
+<li>TGT availability</li>
+<li>KDC reachability</li>
+<li>Realm routing</li>
+<li>Service-principal existence</li>
+<li>Ticket issuance</li>
+<li>Some encryption compatibility</li>
+</ul>
+<p>MIT’s <code>kvno</code> acquires a service ticket for the specified principal and reports the service key version number.</p>
+<h3 id="illustrative-output_1">Illustrative output</h3>
+<div class="highlight"><pre><span></span><code>HTTP/reports.example.internal@EXAMPLE.INTERNAL: kvno = 7
+</code></pre></div>
+<h3 id="interpretation">Interpretation</h3>
+<p>The KDC issued a ticket encrypted for key version 7 of the reports service principal.</p>
+<p>This does not prove that the reports server’s keytab currently contains version 7.</p>
+<hr />
+<h1 id="12-17-key-version-number">12.17 Key version number</h1>
+<p>Kerberos long-term keys can be rotated.</p>
+<p>Each generation is associated with a key version number, or <code>kvno</code>.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Service principal:
+  HTTP/reports.example.internal
+
+Old key:
+  kvno 6
+
+Current key:
+  kvno 7
+</code></pre></div>
+<p>A ticket issued using kvno 7 requires the service to have the corresponding key.</p>
+<hr />
+<h2 id="key-version-mismatch">Key-version mismatch</h2>
+<div class="highlight"><pre><span></span><code>KDC issues ticket with kvno 7
+Service keytab contains only kvno 6
+→ service cannot decrypt ticket
+</code></pre></div>
+<p>Common symptom:</p>
+<div class="highlight"><pre><span></span><code>Key version number for principal in key table is incorrect
+</code></pre></div>
+<p>Possible causes:</p>
+<ul>
+<li>Service password or key was rotated.</li>
+<li>New keytab was not deployed.</li>
+<li>Old server replica still runs.</li>
+<li>Wrong keytab path is configured.</li>
+<li>Duplicate service principal exists in another identity system.</li>
+<li>Load balancer reaches an outdated backend.</li>
+</ul>
+<hr />
+<h1 id="12-18-keytab">12.18 Keytab</h1>
+<p>A keytab stores principal names and long-term keys.</p>
+<p>Conceptual content:</p>
+<div class="highlight"><pre><span></span><code>Principal:
+  HTTP/reports.example.internal@EXAMPLE.INTERNAL
+
+KVNO:
+  7
+
+Encryption type:
+  approved algorithm
+
+Long-term key:
+  secret bytes
+</code></pre></div>
+<p>A keytab is equivalent to a service credential.</p>
+<p>Anyone who steals it may be able to impersonate the service or obtain credentials as that principal, depending on principal policy and usage.</p>
+<hr />
+<h2 id="inspect-keytab-metadata">Inspect keytab metadata</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>klist<span class="w"> </span>-kte<span class="w"> </span>/etc/krb5.keytab
+</code></pre></div>
+<h3 id="what-it-does_2">What it does</h3>
+<p>Lists keytab entries.</p>
+<h3 id="important-flags_1">Important flags</h3>
+<ul>
+<li><code>-k</code>: inspect keytab instead of ticket cache</li>
+<li><code>-t</code>: display entry timestamps</li>
+<li><code>-e</code>: display encryption types</li>
+</ul>
+<h3 id="illustrative-output_2">Illustrative output</h3>
+<div class="highlight"><pre><span></span><code>Keytab name: FILE:/etc/krb5.keytab
+KVNO Timestamp           Principal
+---- ------------------- ---------------------------------------------------
+   7 31/07/2026 15:40:00 HTTP/reports.example.internal@EXAMPLE.INTERNAL
+</code></pre></div>
+<h3 id="safety_1">Safety</h3>
+<p>Do not use:</p>
+<div class="highlight"><pre><span></span><code>klist<span class="w"> </span>-K
+</code></pre></div>
+<p>on a sensitive keytab unless you explicitly intend to display raw key material.</p>
+<p>MIT documentation notes that <code>-K</code> displays key values.</p>
+<hr />
+<h2 id="keytab-permissions">Keytab permissions</h2>
+<p>Inspect:</p>
+<div class="highlight"><pre><span></span><code>stat<span class="w"> </span>/etc/krb5.keytab
+</code></pre></div>
+<p>Typical intent:</p>
+<div class="highlight"><pre><span></span><code>Readable only by root
+or
+by the exact service account requiring it
+</code></pre></div>
+<p>World-readable keytabs are critical credential exposures.</p>
+<hr />
+<h1 id="12-19-stage-4-client-presents-the-service-ticket">12.19 Stage 4: Client presents the service ticket</h1>
+<p>The client sends an application request containing a Kerberos application exchange:</p>
+<div class="highlight"><pre><span></span><code>AP-REQ
+</code></pre></div>
+<p>Conceptual contents:</p>
+<div class="highlight"><pre><span></span><code>Service ticket
+Fresh authenticator
+Optional flags
+Optional subkey
+</code></pre></div>
+<p>The reports service:</p>
+<ol>
+<li>Selects its service key from the keytab.</li>
+<li>Decrypts the ticket.</li>
+<li>Obtains Alice’s principal and the client–service session key.</li>
+<li>Verifies the authenticator.</li>
+<li>Checks time and replay state.</li>
+<li>Confirms ticket is for the expected service.</li>
+<li>Creates an authenticated application context.</li>
+</ol>
+<div class="mermaid">sequenceDiagram
+    participant Client as Alice's Client
+    participant Service as Reports Service
+    participant Keytab
+
+    Client-&gt;&gt;Service: AP-REQ: service ticket + authenticator
+    Service-&gt;&gt;Keytab: Load matching principal, kvno, and key
+    Keytab--&gt;&gt;Service: Service long-term key
+    Service-&gt;&gt;Service: Decrypt ticket
+    Service-&gt;&gt;Service: Extract client–service session key
+    Service-&gt;&gt;Service: Verify authenticator and freshness
+    Service--&gt;&gt;Client: Authentication result or mutual AP-REP</div>
+<hr />
+<h1 id="12-20-mutual-authentication">12.20 Mutual authentication</h1>
+<p>Kerberos can support mutual authentication.</p>
+<p>The service returns an application reply:</p>
+<div class="highlight"><pre><span></span><code>AP-REP
+</code></pre></div>
+<p>protected with the shared session key.</p>
+<p>This allows the client to confirm:</p>
+<div class="highlight"><pre><span></span><code>The server could decrypt my service ticket
+and
+possesses the expected service key
+</code></pre></div>
+<p>Without mutual authentication, the service authenticates the client, but the application may rely on another mechanism for server authentication.</p>
+<hr />
+<h1 id="12-21-kerberos-does-not-automatically-encrypt-application-data">12.21 Kerberos does not automatically encrypt application data</h1>
+<p>Kerberos authenticates principals and establishes shared session keys.</p>
+<p>Applications can use those keys for:</p>
+<ul>
+<li>Integrity protection</li>
+<li>Confidentiality</li>
+<li>Sequence protection</li>
+</ul>
+<p>But an application may use Kerberos only during connection setup and then transmit data without Kerberos message protection.</p>
+<p>RFC 4120 explicitly notes that if an application does not apply encryption or integrity protection to the subsequent stream, Kerberos identity verification may apply only to connection initiation rather than every later message.</p>
+<p>Applications may combine:</p>
+<div class="highlight"><pre><span></span><code>Kerberos authentication
++
+TLS transport encryption
+</code></pre></div>
+<p>or use GSS-API confidentiality and integrity services.</p>
+<hr />
+<h1 id="12-22-gss-api">12.22 GSS-API</h1>
+<p>The Generic Security Service Application Program Interface, or GSS-API, provides a mechanism-independent authentication interface.</p>
+<p>Application code asks for operations such as:</p>
+<div class="highlight"><pre><span></span><code>Initiate security context
+Accept security context
+Wrap message
+Unwrap message
+Get peer name
+Delegate credential
+</code></pre></div>
+<p>A configured mechanism supplies the protocol details.</p>
+<p>Possible mechanisms can include:</p>
+<ul>
+<li>Kerberos</li>
+<li>Other platform-supported GSS mechanisms</li>
+</ul>
+<p>GSS-API itself is an abstraction; Kerberos V5 is one defined GSS-API mechanism.</p>
+<hr />
+<h2 id="simplified-gss-context-flow">Simplified GSS context flow</h2>
+<div class="mermaid">sequenceDiagram
+    participant C as Initiator Application
+    participant CG as Client GSS-API
+    participant SG as Server GSS-API
+    participant S as Acceptor Application
+
+    C-&gt;&gt;CG: Initialize context for service name
+    CG--&gt;&gt;C: Output token
+    C-&gt;&gt;S: Send token
+    S-&gt;&gt;SG: Accept context token
+    SG--&gt;&gt;S: Response token + authenticated principal
+    S-&gt;&gt;C: Send response token
+    C-&gt;&gt;CG: Continue context
+    CG--&gt;&gt;C: Context established</div>
+<p>The application may not parse raw Kerberos protocol messages itself.</p>
+<hr />
+<h2 id="initiator-and-acceptor">Initiator and acceptor</h2>
+<h3 id="initiator">Initiator</h3>
+<p>The side starting the security context.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Alice's client
+</code></pre></div>
+<h3 id="acceptor">Acceptor</h3>
+<p>The target service accepting authentication.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>reports-service
+</code></pre></div>
+<p>The acceptor needs access to the appropriate service key, commonly through a keytab.</p>
+<hr />
+<h2 id="gss-name-versus-local-account">GSS name versus local account</h2>
+<p>GSS may authenticate:</p>
+<div class="highlight"><pre><span></span><code>alice@EXAMPLE.INTERNAL
+</code></pre></div>
+<p>The application may map it to:</p>
+<div class="highlight"><pre><span></span><code>Local Unix account:
+  alice
+
+Application user:
+  u_1048
+</code></pre></div>
+<p>This mapping is a separate security decision.</p>
+<p>Do not remove the realm suffix blindly if multiple realms are trusted.</p>
+<hr />
+<h1 id="12-23-gss-integrity-and-confidentiality">12.23 GSS integrity and confidentiality</h1>
+<p>After a context is established, an application can request:</p>
+<div class="highlight"><pre><span></span><code>Integrity:
+  detect modification
+
+Confidentiality:
+  encrypt protected messages
+
+Replay detection:
+  detect reused messages
+
+Sequence protection:
+  detect reordering
+</code></pre></div>
+<p>The negotiated mechanism and application must agree on which services are required.</p>
+<p>A context that authenticates a peer but does not protect messages may still be exposed to modification elsewhere in the stack.</p>
+<hr />
+<h1 id="12-24-channel-binding">12.24 Channel binding</h1>
+<p>Channel binding connects application authentication to properties of an underlying secure channel.</p>
+<p>Conceptual goal:</p>
+<div class="highlight"><pre><span></span><code>Kerberos/GSS authentication context
+is bound to
+this TLS connection
+</code></pre></div>
+<p>This can reduce credential forwarding or man-in-the-middle risks in some protocol designs.</p>
+<p>Both ends must:</p>
+<ul>
+<li>Compute compatible channel-binding data.</li>
+<li>Pass it to the authentication mechanism.</li>
+<li>Enforce failure when binding is required.</li>
+</ul>
+<p>A configuration where one side treats binding as optional and the other assumes it is required can create compatibility or security failures.</p>
+<hr />
+<h1 id="12-25-sasl">12.25 SASL</h1>
+<p>The Simple Authentication and Security Layer, or SASL, allows application protocols to negotiate authentication mechanisms.</p>
+<p>Protocols using SASL may support mechanisms such as:</p>
+<div class="highlight"><pre><span></span><code>GSSAPI
+EXTERNAL
+SCRAM
+PLAIN
+</code></pre></div>
+<p>SASL does not itself define one universal credential format.</p>
+<p>It provides a framework in which a protocol selects and performs a mechanism.</p>
+<p>The <code>GSSAPI</code> SASL mechanism uses the Kerberos V5 GSS-API mechanism.</p>
+<hr />
+<h2 id="protocol-layering">Protocol layering</h2>
+<div class="highlight"><pre><span></span><code>LDAP
+  uses SASL
+    uses GSS-API
+      uses Kerberos
+        obtains tickets from KDC
+</code></pre></div>
+<div class="mermaid">flowchart TD
+    L[LDAP Protocol]
+    S[SASL Framework]
+    G[GSS-API]
+    K[Kerberos V5]
+    T[Kerberos Tickets]
+
+    L --&gt; S --&gt; G --&gt; K --&gt; T</div>
+<p>When an LDAP client reports:</p>
+<div class="highlight"><pre><span></span><code>SASL/GSSAPI authentication failure
+</code></pre></div>
+<p>the failure might originate from:</p>
+<ul>
+<li>LDAP mechanism negotiation</li>
+<li>GSS name construction</li>
+<li>Kerberos ticket acquisition</li>
+<li>Service-principal mismatch</li>
+<li>Keytab failure</li>
+<li>Channel binding</li>
+<li>LDAP authorization mapping</li>
+</ul>
+<hr />
+<h1 id="12-26-credential-delegation">12.26 Credential delegation</h1>
+<p>A client may delegate Kerberos credentials to a service.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Alice
+→ authenticates to SSH server
+→ SSH server needs to access file server as Alice
+</code></pre></div>
+<p>Without delegation:</p>
+<div class="highlight"><pre><span></span><code>SSH server knows Alice authenticated
+but
+does not have Alice's credentials for file server
+</code></pre></div>
+<p>With delegation:</p>
+<div class="highlight"><pre><span></span><code>SSH server receives delegated authority
+→ obtains or uses downstream tickets as Alice
+</code></pre></div>
+<p>This is powerful and risky.</p>
+<hr />
+<h2 id="forwarded-tgt">Forwarded TGT</h2>
+<p>A traditional forwarding model gives the remote host a forwarded form of Alice’s TGT.</p>
+<p>The remote host can then request other service tickets as Alice.</p>
+<p>MIT documentation warns that forwardable credentials should not be sent to untrusted machines because those machines then possess the user’s tickets.</p>
+<hr />
+<h2 id="delegation-risk">Delegation risk</h2>
+<div class="highlight"><pre><span></span><code>Alice forwards ticket to server
+→ server compromised
+→ attacker steals delegated ticket
+→ attacker accesses downstream services as Alice
+</code></pre></div>
+<p>Use delegation only when:</p>
+<ul>
+<li>The downstream action is required.</li>
+<li>The intermediate service is trusted.</li>
+<li>Credential lifetime is limited.</li>
+<li>Delegation scope is constrained where possible.</li>
+<li>Audit records preserve the delegation chain.</li>
+</ul>
+<hr />
+<h2 id="constrained-delegation">Constrained delegation</h2>
+<p>A constrained model limits which downstream services an intermediary may access.</p>
+<p>Conceptual policy:</p>
+<div class="highlight"><pre><span></span><code>frontend-service
+may act on behalf of users
+only to
+reports-service
+</code></pre></div>
+<p>It should not obtain user tickets for:</p>
+<div class="highlight"><pre><span></span><code>directory-admin
+database-admin
+all internal services
+</code></pre></div>
+<p>Constrained delegation reduces authority but makes identity and policy configuration more complex.</p>
+<hr />
+<h1 id="12-27-kerberos-ticket-flags">12.27 Kerberos ticket flags</h1>
+<p>Common ticket properties include:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>General meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial</td>
+<td>Issued through initial authentication</td>
+</tr>
+<tr>
+<td>Pre-authenticated</td>
+<td>Preauthentication was performed</td>
+</tr>
+<tr>
+<td>Forwardable</td>
+<td>Can be used to obtain forwarded credentials</td>
+</tr>
+<tr>
+<td>Forwarded</td>
+<td>Ticket represents forwarded credentials</td>
+</tr>
+<tr>
+<td>Renewable</td>
+<td>Can be renewed within a renewable lifetime</td>
+</tr>
+<tr>
+<td>Proxiable</td>
+<td>Can support proxy-style ticket use</td>
+</tr>
+<tr>
+<td>Renewable</td>
+<td>Ticket lifetime may be extended within policy</td>
+</tr>
+<tr>
+<td>Postdated</td>
+<td>Intended to become valid later</td>
+</tr>
+<tr>
+<td>Okay-as-delegate</td>
+<td>KDC indicates service may be trusted for delegation under policy</td>
+</tr>
+</tbody>
+</table></div>
+<p>Exact security meaning depends on the application, KDC policy, and implementation.</p>
+<p>A flag is an input to policy, not a command forcing an application to delegate.</p>
+<hr />
+<h1 id="12-28-ticket-lifetime">12.28 Ticket lifetime</h1>
+<p>A ticket can have:</p>
+<div class="highlight"><pre><span></span><code>Start time
+End time
+Renew-until time
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Valid:
+  10:00–20:00
+
+Renewable until:
+  Friday 20:00
+</code></pre></div>
+<p>A renewable ticket can be extended without re-entering the original credential, but only within its renewable lifetime and KDC policy.</p>
+<p>MIT <code>kinit -R</code> requests renewal; an expired ticket cannot generally be renewed after its renewable conditions are no longer satisfied.</p>
+<hr />
+<h2 id="request-a-specific-ticket-lifetime">Request a specific ticket lifetime</h2>
+<div class="highlight"><pre><span></span><code>kinit<span class="w"> </span>-l<span class="w"> </span>8h<span class="w"> </span>alice@EXAMPLE.INTERNAL
+</code></pre></div>
+<h3 id="what-it-does_3">What it does</h3>
+<p>Requests an eight-hour initial ticket lifetime.</p>
+<h3 id="important-flag">Important flag</h3>
+<ul>
+<li><code>-l 8h</code>: requested lifetime</li>
+</ul>
+<h3 id="important-limitation">Important limitation</h3>
+<p>The KDC can issue a shorter lifetime according to policy.</p>
+<p>A client request does not override KDC limits.</p>
+<hr />
+<h2 id="request-a-renewable-ticket">Request a renewable ticket</h2>
+<div class="highlight"><pre><span></span><code>kinit<span class="w"> </span>-l<span class="w"> </span>8h<span class="w"> </span>-r<span class="w"> </span>7d<span class="w"> </span>alice@EXAMPLE.INTERNAL
+</code></pre></div>
+<h3 id="what-it-does_4">What it does</h3>
+<p>Requests:</p>
+<div class="highlight"><pre><span></span><code>Initial lifetime:
+  8 hours
+
+Renewable lifetime:
+  7 days
+</code></pre></div>
+<h3 id="safety_2">Safety</h3>
+<p>Long renewable periods increase the duration for which stolen credentials may remain useful.</p>
+<p>Use the shortest lifetime that supports the operational requirement.</p>
+<hr />
+<h1 id="12-29-renew-a-tgt">12.29 Renew a TGT</h1>
+<div class="highlight"><pre><span></span><code>kinit<span class="w"> </span>-R
+</code></pre></div>
+<h3 id="what-it-does_5">What it does</h3>
+<p>Requests renewal of the current renewable TGT.</p>
+<h3 id="why-it-is-useful_2">Why it is useful</h3>
+<p>It supports long-running sessions without re-entering the user credential each time.</p>
+<h3 id="failure-causes">Failure causes</h3>
+<ul>
+<li>Ticket not renewable</li>
+<li>Renewable lifetime ended</li>
+<li>KDC unreachable</li>
+<li>Principal disabled</li>
+<li>Policy changed</li>
+<li>Cache points to another principal</li>
+<li>Clock problem</li>
+</ul>
+<hr />
+<h1 id="12-30-destroy-tickets">12.30 Destroy tickets</h1>
+<div class="highlight"><pre><span></span><code>kdestroy
+</code></pre></div>
+<h3 id="what-it-does_6">What it does</h3>
+<p>Destroys the default credential cache.</p>
+<p>MIT documents <code>kdestroy</code> as deleting the active Kerberos tickets in the selected credential cache.</p>
+<h3 id="why-it-is-useful_3">Why it is useful</h3>
+<p>It reduces the chance that another process or person can reuse cached tickets after the user is finished.</p>
+<h3 id="important-limitation_1">Important limitation</h3>
+<p>It does not necessarily:</p>
+<ul>
+<li>Revoke copies stolen earlier</li>
+<li>Terminate already-established service sessions</li>
+<li>Delete tickets in every cache collection</li>
+<li>Invalidate server-side application sessions</li>
+<li>Change the Kerberos password</li>
+</ul>
+<hr />
+<h2 id="destroy-all-caches-in-a-collection">Destroy all caches in a collection</h2>
+<div class="highlight"><pre><span></span><code>kdestroy<span class="w"> </span>-A
+</code></pre></div>
+<h3 id="important-flag_1">Important flag</h3>
+<ul>
+<li><code>-A</code>: destroy all caches in the cache collection where supported</li>
+</ul>
+<h3 id="safety_3">Safety</h3>
+<p>This may terminate access for multiple active identities or applications in the current login session.</p>
+<hr />
+<h1 id="12-31-service-authentication-with-a-keytab">12.31 Service authentication with a keytab</h1>
+<p>A non-human service may obtain initial credentials using a keytab:</p>
+<div class="highlight"><pre><span></span><code>kinit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-k<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-t<span class="w"> </span>/etc/reports-api.keytab<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>HTTP/reports.example.internal@EXAMPLE.INTERNAL
+</code></pre></div>
+<h3 id="what-it-does_7">What it does</h3>
+<p>Requests a TGT using a key from the specified keytab instead of an interactively entered password.</p>
+<h3 id="important-flags_2">Important flags</h3>
+<ul>
+<li><code>-k</code>: use keytab</li>
+<li><code>-t FILE</code>: select keytab file</li>
+</ul>
+<p>MIT <code>kinit</code> supports acquiring initial credentials from a keytab using <code>-k</code> and <code>-t</code>.</p>
+<h3 id="why-it-is-useful_4">Why it is useful</h3>
+<p>It supports:</p>
+<ul>
+<li>Services needing outbound Kerberos credentials</li>
+<li>Automated jobs</li>
+<li>Controlled service-to-service authentication</li>
+</ul>
+<h3 id="safety_4">Safety</h3>
+<p>A keytab is a long-term credential.</p>
+<p>Do not place it in:</p>
+<ul>
+<li>Container images</li>
+<li>Source repositories</li>
+<li>CI artifacts</li>
+<li>World-readable locations</li>
+<li>Unencrypted backups</li>
+</ul>
+<hr />
+<h1 id="12-32-kerberos-tracing">12.32 Kerberos tracing</h1>
+<p>MIT Kerberos supports trace output through <code>KRB5_TRACE</code>.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">KRB5_TRACE</span><span class="o">=</span>/dev/stderr<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>kinit<span class="w"> </span>alice@EXAMPLE.INTERNAL
+</code></pre></div>
+<h3 id="what-it-does_8">What it does</h3>
+<p>Emits Kerberos library trace information to standard error while running <code>kinit</code>.</p>
+<p>MIT documentation identifies <code>KRB5_TRACE</code> as the destination for Kerberos trace output.</p>
+<h3 id="why-it-is-useful_5">Why it is useful</h3>
+<p>It can show:</p>
+<ul>
+<li>Configuration file selection</li>
+<li>Realm discovery</li>
+<li>KDC addresses</li>
+<li>Preauthentication negotiation</li>
+<li>Encryption-type selection</li>
+<li>Cache behavior</li>
+<li>Referral processing</li>
+<li>Protocol errors</li>
+</ul>
+<h3 id="safety_5">Safety</h3>
+<p>Trace output may expose:</p>
+<ul>
+<li>Principal names</li>
+<li>Realm names</li>
+<li>Hostnames</li>
+<li>Ticket metadata</li>
+<li>Internal topology</li>
+<li>Preauthentication details</li>
+</ul>
+<p>Do not share unredacted traces publicly.</p>
+<hr />
+<h1 id="12-33-kerberos-dns-discovery">12.33 Kerberos DNS discovery</h1>
+<p>A realm may advertise KDC services through DNS SRV records.</p>
+<p>Inspect:</p>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>+short<span class="w"> </span>SRV<span class="w"> </span>_kerberos._udp.EXAMPLE.INTERNAL
+</code></pre></div>
+<p>and:</p>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>+short<span class="w"> </span>SRV<span class="w"> </span>_kerberos._tcp.EXAMPLE.INTERNAL
+</code></pre></div>
+<h3 id="what-it-does_9">What it does</h3>
+<p>Queries DNS for Kerberos service-location records.</p>
+<h3 id="why-it-is-useful_6">Why it is useful</h3>
+<p>It helps diagnose:</p>
+<ul>
+<li>Missing KDC discovery</li>
+<li>Wrong priority or port</li>
+<li>TCP versus UDP reachability</li>
+<li>Realm DNS misconfiguration</li>
+</ul>
+<h3 id="important-limitation_2">Important limitation</h3>
+<p>DNS discovery must be interpreted according to the Kerberos client’s trust and configuration model.</p>
+<p>A DNS answer identifies a network destination; it does not alone establish that the destination is a trustworthy KDC.</p>
+<hr />
+<h1 id="12-34-clock-synchronization">12.34 Clock synchronization</h1>
+<p>Kerberos authenticators and tickets depend heavily on time.</p>
+<p>Typical failure:</p>
+<div class="highlight"><pre><span></span><code>Clock skew too great
+</code></pre></div>
+<p>Possible causes:</p>
+<ul>
+<li>Client clock wrong</li>
+<li>KDC clock wrong</li>
+<li>Service clock wrong</li>
+<li>VM resumed with stale time</li>
+<li>Container inherits incorrect host time</li>
+<li>NTP unavailable</li>
+<li>Time zone displayed incorrectly even though UTC clock is correct</li>
+</ul>
+<p>The important comparison is the underlying time value, not merely the displayed local time zone.</p>
+<hr />
+<h2 id="observe-system-time">Observe system time</h2>
+<div class="highlight"><pre><span></span><code>timedatectl<span class="w"> </span>status
+</code></pre></div>
+<h3 id="what-it-does_10">What it does</h3>
+<p>On systemd-based Linux systems, displays:</p>
+<ul>
+<li>Local time</li>
+<li>Universal time</li>
+<li>Time zone</li>
+<li>Clock synchronization status</li>
+<li>NTP state</li>
+</ul>
+<h3 id="why-it-is-useful_7">Why it is useful</h3>
+<p>It provides an initial indication of time-health problems.</p>
+<h3 id="limitation">Limitation</h3>
+<p>It does not prove that all machines in the exchange agree within required skew.</p>
+<p>Compare client, KDC, and service systems.</p>
+<hr />
+<h1 id="12-35-replay-cache">12.35 Replay cache</h1>
+<p>A Kerberos service may record recently accepted authenticators.</p>
+<p>Conceptual entry:</p>
+<div class="highlight"><pre><span></span><code>Client principal
+Server principal
+Timestamp
+Microseconds
+Checksum or authenticator identity
+Expiry
+</code></pre></div>
+<p>A second identical use is rejected.</p>
+<p>Possible failure:</p>
+<div class="highlight"><pre><span></span><code>Request is a replay
+</code></pre></div>
+<p>Causes can include:</p>
+<ul>
+<li>Actual credential replay</li>
+<li>Application retry reusing the same authenticator incorrectly</li>
+<li>Shared replay-cache configuration failure</li>
+<li>Cloned virtual machines with duplicate state</li>
+<li>Load-balanced servers with inconsistent replay handling</li>
+<li>Incorrect time</li>
+<li>Container filesystem problems</li>
+</ul>
+<p>Disabling replay protection to remove errors can create a real authentication vulnerability.</p>
+<hr />
+<h1 id="12-36-cross-realm-authentication">12.36 Cross-realm authentication</h1>
+<p>Alice may belong to:</p>
+<div class="highlight"><pre><span></span><code>ENGINEERING.EXAMPLE
+</code></pre></div>
+<p>while the service belongs to:</p>
+<div class="highlight"><pre><span></span><code>FINANCE.EXAMPLE
+</code></pre></div>
+<p>Cross-realm trust allows a chain of ticket-granting relationships.</p>
+<p>Conceptual path:</p>
+<div class="highlight"><pre><span></span><code>alice@ENGINEERING.EXAMPLE
+→ ticket for FINANCE.EXAMPLE TGS
+→ service ticket in FINANCE.EXAMPLE
+</code></pre></div>
+<div class="mermaid">flowchart LR
+    A[Alice in Engineering Realm]
+    KE[Engineering KDC]
+    KF[Finance KDC]
+    S[Finance Service]
+
+    A --&gt; KE
+    KE --&gt;|Cross-realm TGT| A
+    A --&gt; KF
+    KF --&gt;|Finance service ticket| A
+    A --&gt; S</div>
+<p>Kerberos V5 supports cross-realm operation and referrals, but the trust path and name mapping must be explicitly understood.</p>
+<hr />
+<h2 id="cross-realm-is-not-automatically-transitive-authorization">Cross-realm is not automatically transitive authorization</h2>
+<p>A finance service may authenticate:</p>
+<div class="highlight"><pre><span></span><code>alice@ENGINEERING.EXAMPLE
+</code></pre></div>
+<p>but still deny access because:</p>
+<ul>
+<li>Foreign realm is not authorized.</li>
+<li>No local account mapping exists.</li>
+<li>Alice lacks a finance group.</li>
+<li>Transited-realm policy fails.</li>
+<li>Principal name conflicts with a local user.</li>
+<li>Application strips the realm incorrectly.</li>
+</ul>
+<hr />
+<h1 id="12-37-kerberos-authentication-versus-authorization-data">12.37 Kerberos authentication versus authorization data</h1>
+<p>A ticket may contain authorization-related information.</p>
+<p>Examples can include:</p>
+<ul>
+<li>Group membership data</li>
+<li>Privilege attributes</li>
+<li>Authentication indicators</li>
+<li>Delegation restrictions</li>
+<li>Platform-specific authorization data</li>
+</ul>
+<p>The service must:</p>
+<ol>
+<li>Verify the ticket.</li>
+<li>Understand the authorization-data format.</li>
+<li>Trust the issuer of that data.</li>
+<li>Apply local authorization policy.</li>
+<li>Handle stale or oversized data.</li>
+</ol>
+<p>A ticket authenticating Alice does not inherently grant Unix UID 0, database ownership, or application administration.</p>
+<hr />
+<h1 id="12-38-common-kerberos-failures">12.38 Common Kerberos failures</h1>
+<h2 id="client-not-found-in-kerberos-database"><code>Client not found in Kerberos database</code></h2>
+<p>Interpretation:</p>
+<div class="highlight"><pre><span></span><code>Requested client principal
+does not exist in selected realm
+</code></pre></div>
+<p>Possible causes:</p>
+<ul>
+<li>Wrong realm</li>
+<li>Typo</li>
+<li>Account not provisioned</li>
+<li>Realm mapping error</li>
+<li>Principal alias not configured</li>
+<li>Client contacted wrong KDC</li>
+</ul>
+<p>MIT documentation uses this error as the example of an unregistered Kerberos principal.</p>
+<hr />
+<h2 id="server-not-found-in-kerberos-database"><code>Server not found in Kerberos database</code></h2>
+<p>Interpretation:</p>
+<div class="highlight"><pre><span></span><code>Requested service principal
+does not exist in KDC database
+</code></pre></div>
+<p>Possible causes:</p>
+<ul>
+<li>Wrong hostname</li>
+<li>Wrong service class</li>
+<li>DNS alias mismatch</li>
+<li>Service principal not provisioned</li>
+<li>Wrong realm</li>
+<li>Client canonicalized name unexpectedly</li>
+</ul>
+<hr />
+<h2 id="password-incorrect-while-getting-initial-credentials"><code>Password incorrect while getting initial credentials</code></h2>
+<p>Possible causes:</p>
+<ul>
+<li>Wrong password</li>
+<li>Wrong principal</li>
+<li>Wrong realm</li>
+<li>Password recently changed and replication delayed</li>
+<li>Unsupported preauthentication mechanism</li>
+<li>Account disabled</li>
+<li>Client using stale cached configuration</li>
+</ul>
+<hr />
+<h2 id="clock-skew-too-great"><code>Clock skew too great</code></h2>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>Client time
+KDC time
+Service time
+</code></pre></div>
+<p>Do not only check the workstation.</p>
+<hr />
+<h2 id="cannot-contact-any-kdc"><code>Cannot contact any KDC</code></h2>
+<p>Possible causes:</p>
+<ul>
+<li>DNS failure</li>
+<li>Firewall</li>
+<li>Wrong realm configuration</li>
+<li>KDC outage</li>
+<li>UDP fragmentation or filtering</li>
+<li>TCP unavailable</li>
+<li>Proxy/network path issue</li>
+<li>IPv4/IPv6 mismatch</li>
+</ul>
+<hr />
+<h2 id="key-table-entry-not-found"><code>Key table entry not found</code></h2>
+<p>The service could not find a keytab entry matching:</p>
+<ul>
+<li>Requested service principal</li>
+<li>Required encryption type</li>
+<li>Required key version</li>
+<li>Configured keytab location</li>
+</ul>
+<hr />
+<h2 id="key-version-number-is-incorrect"><code>Key version number is incorrect</code></h2>
+<p>KDC and service disagree on the current service key generation.</p>
+<hr />
+<h2 id="ticket-expired"><code>Ticket expired</code></h2>
+<p>The cached ticket is outside its validity interval.</p>
+<p>Possible response:</p>
+<div class="highlight"><pre><span></span><code>kinit
+</code></pre></div>
+<p>or renewal if valid and policy permits:</p>
+<div class="highlight"><pre><span></span><code>kinit<span class="w"> </span>-R
+</code></pre></div>
+<hr />
+<h2 id="credential-cache-not-found"><code>Credential cache not found</code></h2>
+<p>Possible causes:</p>
+<ul>
+<li>User never ran <code>kinit</code></li>
+<li>Cache was destroyed</li>
+<li><code>KRB5CCNAME</code> points elsewhere</li>
+<li>Login session created another cache</li>
+<li>Container cannot access host cache</li>
+<li>File permissions deny access</li>
+<li>Cache collection selected another principal</li>
+</ul>
+<hr />
+<h1 id="12-39-kerberos-troubleshooting-order">12.39 Kerberos troubleshooting order</h1>
+<div class="mermaid">flowchart TD
+    A[Kerberos operation failed]
+    B{Principal and realm correct?}
+    C[Check configuration and explicit principal]
+    D{KDC reachable?}
+    E[Check DNS, ports, routing, trace]
+    F{Initial TGT available?}
+    G[Run kinit and inspect klist]
+    H{Service ticket obtainable?}
+    I[Run kvno for exact SPN]
+    J{Service can decrypt ticket?}
+    K[Inspect keytab principal, kvno, enctype]
+    L{Application mapping succeeds?}
+    M[Inspect GSS name and local account mapping]
+    N{Authorization succeeds?}
+    O[Inspect groups, roles, and service ACL]
+    P[Inspect message protection and application flow]
+
+    A --&gt; B
+    B --&gt;|No| C
+    B --&gt;|Yes| D
+    D --&gt;|No| E
+    D --&gt;|Yes| F
+    F --&gt;|No| G
+    F --&gt;|Yes| H
+    H --&gt;|No| I
+    H --&gt;|Yes| J
+    J --&gt;|No| K
+    J --&gt;|Yes| L
+    L --&gt;|No| M
+    L --&gt;|Yes| N
+    N --&gt;|No| O
+    N --&gt;|Yes| P</div>
+<hr />
+<h1 id="12-40-ldap-mental-model">12.40 LDAP mental model</h1>
+<p>LDAP is a protocol for accessing a directory.</p>
+<p>A directory stores entries organized in a hierarchy.</p>
+<p>Each entry has:</p>
+<ul>
+<li>Distinguished Name</li>
+<li>Attributes</li>
+<li>Object classes</li>
+<li>Values</li>
+<li>Schema constraints</li>
+</ul>
+<p>LDAP defines operations such as Bind, Search, Compare, Add, Modify, Delete, and extended operations. Requests and responses can be processed independently over a connection.</p>
+<hr />
+<h1 id="12-41-directory-information-tree">12.41 Directory Information Tree</h1>
+<p>Example directory:</p>
+<div class="highlight"><pre><span></span><code>dc=example,dc=internal
+├── ou=People
+│   ├── uid=alice
+│   └── uid=bob
+├── ou=Groups
+│   ├── cn=finance
+│   └── cn=developers
+└── ou=Services
+    └── cn=reports-api
+</code></pre></div>
+<div class="mermaid">flowchart TD
+    ROOT["dc=example,dc=internal"]
+    PEOPLE["ou=People"]
+    GROUPS["ou=Groups"]
+    SERVICES["ou=Services"]
+    ALICE["uid=alice"]
+    BOB["uid=bob"]
+    FIN["cn=finance"]
+    DEV["cn=developers"]
+    REPORTS["cn=reports-api"]
+
+    ROOT --&gt; PEOPLE
+    ROOT --&gt; GROUPS
+    ROOT --&gt; SERVICES
+    PEOPLE --&gt; ALICE
+    PEOPLE --&gt; BOB
+    GROUPS --&gt; FIN
+    GROUPS --&gt; DEV
+    SERVICES --&gt; REPORTS</div>
+<p>This hierarchy is called a Directory Information Tree, or DIT.</p>
+<hr />
+<h1 id="12-42-distinguished-name">12.42 Distinguished Name</h1>
+<p>A Distinguished Name, or DN, uniquely identifies an entry within a directory naming context.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>uid=alice,ou=People,dc=example,dc=internal
+</code></pre></div>
+<p>Components:</p>
+<div class="highlight"><pre><span></span><code>uid=alice
+ou=People
+dc=example
+dc=internal
+</code></pre></div>
+<p>The leftmost component is the entry’s Relative Distinguished Name relative to its parent.</p>
+<hr />
+<h2 id="dn-is-not-a-filesystem-path">DN is not a filesystem path</h2>
+<p>DN parsing follows LDAP and X.500 string rules.</p>
+<p>Special characters may require escaping.</p>
+<p>Do not parse a DN by simply splitting on commas.</p>
+<p>Example values can legally contain escaped commas or other special characters.</p>
+<p>Use an LDAP library.</p>
+<hr />
+<h1 id="12-43-attributes">12.43 Attributes</h1>
+<p>Example entry:</p>
+<div class="highlight"><pre><span></span><code>dn: uid=alice,ou=People,dc=example,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: alice
+cn: Alice Example
+sn: Example
+mail: alice@example.internal
+uidNumber: 1001
+gidNumber: 1001
+homeDirectory: /home/alice
+loginShell: /bin/bash
+</code></pre></div>
+<p>An attribute may be:</p>
+<ul>
+<li>Single-valued or multi-valued</li>
+<li>Case-sensitive or case-insensitive according to matching rules</li>
+<li>String, number, time, DN, binary data, or another syntax</li>
+<li>Required or optional according to object classes</li>
+</ul>
+<p>Do not compare every LDAP value using ordinary programming-language string equality.</p>
+<hr />
+<h1 id="12-44-schema-and-object-classes">12.44 Schema and object classes</h1>
+<p>A schema defines:</p>
+<ul>
+<li>Attribute types</li>
+<li>Object classes</li>
+<li>Required attributes</li>
+<li>Permitted attributes</li>
+<li>Value syntaxes</li>
+<li>Matching rules</li>
+<li>Naming behavior</li>
+</ul>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>posixAccount
+→ may require uidNumber, gidNumber, homeDirectory
+</code></pre></div>
+<p>An application that assumes every user entry has <code>uidNumber</code> may fail for directory users not intended to become Unix accounts.</p>
+<hr />
+<h1 id="12-45-ldap-connection-and-bind">12.45 LDAP connection and Bind</h1>
+<p>An LDAP connection begins without an automatically authenticated directory identity.</p>
+<p>The client may perform a Bind operation.</p>
+<p>Bind can establish or change the authentication state associated with the LDAP connection.</p>
+<p>LDAP authentication mechanisms include simple Bind and SASL Bind, with TLS commonly used to protect credentials and data.</p>
+<hr />
+<h2 id="important-mental-model">Important mental model</h2>
+<div class="highlight"><pre><span></span><code>TCP/TLS connection
+→ LDAP Bind
+→ authenticated LDAP authorization identity
+→ LDAP operations evaluated against directory ACLs
+</code></pre></div>
+<p>Bind does not retrieve user data by itself.</p>
+<p>Search and other operations occur separately.</p>
+<hr />
+<h1 id="12-46-anonymous-ldap-state">12.46 Anonymous LDAP state</h1>
+<p>Before authenticated Bind, the connection may have anonymous authorization identity.</p>
+<p>Anonymous access may allow:</p>
+<ul>
+<li>Root DSE discovery</li>
+<li>Schema discovery</li>
+<li>Selected public attributes</li>
+<li>No useful data</li>
+</ul>
+<p>The exact permissions are server policy.</p>
+<p>Do not assume anonymous access is either completely disabled or completely unrestricted.</p>
+<hr />
+<h1 id="12-47-simple-bind">12.47 Simple Bind</h1>
+<p>A simple Bind supplies:</p>
+<div class="highlight"><pre><span></span><code>Name
+Password
+</code></pre></div>
+<p>Example name:</p>
+<div class="highlight"><pre><span></span><code>uid=alice,ou=People,dc=example,dc=internal
+</code></pre></div>
+<p>The name is commonly a DN, though server-specific identity mapping may support other forms.</p>
+<hr />
+<h2 id="simple-bind-requires-channel-protection">Simple Bind requires channel protection</h2>
+<p>The name and password need protection from network observers.</p>
+<p>Use:</p>
+<ul>
+<li>LDAP with StartTLS</li>
+<li>LDAP over a directly established TLS connection</li>
+<li>Another channel that provides appropriate confidentiality and server authentication</li>
+</ul>
+<p>RFC 4513 recommends disabling name/password authentication when adequate data-security services are absent.</p>
+<hr />
+<h1 id="12-48-unauthenticated-simple-bind-trap">12.48 Unauthenticated simple Bind trap</h1>
+<p>An LDAP simple Bind with:</p>
+<div class="highlight"><pre><span></span><code>non-empty name
+empty password
+</code></pre></div>
+<p>can have special unauthenticated semantics rather than meaning “verify that this user has an empty password.”</p>
+<p>A buggy application might:</p>
+<ol>
+<li>Accept an empty password from a login form.</li>
+<li>Send a Bind with Alice’s DN and empty password.</li>
+<li>Receive an LDAP result it misinterprets.</li>
+<li>Treat Alice as authenticated.</li>
+</ol>
+<p>OpenLDAP documentation warns about applications accidentally producing unauthenticated Bind requests when authenticated access was intended and recommends not enabling such behavior generally.</p>
+<p>Application rule:</p>
+<div class="highlight"><pre><span></span><code>Reject empty user passwords before LDAP Bind
+unless an explicitly designed mechanism requires them
+</code></pre></div>
+<hr />
+<h1 id="12-49-starttls">12.49 StartTLS</h1>
+<p>StartTLS begins with a normal LDAP connection and upgrades it to TLS before credential submission.</p>
+<div class="mermaid">sequenceDiagram
+    participant Client
+    participant LDAP as LDAP Server
+
+    Client-&gt;&gt;LDAP: TCP connection
+    Client-&gt;&gt;LDAP: StartTLS extended operation
+    LDAP--&gt;&gt;Client: Ready for TLS
+    Client-&gt;&gt;LDAP: TLS handshake
+    Client-&gt;&gt;Client: Validate LDAP server certificate
+    Client-&gt;&gt;LDAP: Protected LDAP Bind</div>
+<p>LDAP StartTLS is defined as an LDAP operation establishing TLS protection on the existing connection.</p>
+<hr />
+<h2 id="fail-closed-on-starttls">Fail closed on StartTLS</h2>
+<p>The client must not continue with a password Bind if TLS upgrade fails.</p>
+<p>OpenLDAP command-line tools distinguish:</p>
+<div class="highlight"><pre><span></span><code>-Z:
+  request StartTLS
+
+-ZZ:
+  require StartTLS and stop if it fails
+</code></pre></div>
+<p>OpenLDAP documents <code>-ZZ</code> as requiring successful StartTLS, while <code>-Z</code> can permit continued processing if TLS cannot be started.</p>
+<p>For password authentication, prefer fail-closed behavior.</p>
+<hr />
+<h1 id="12-50-direct-ldap-over-tls">12.50 Direct LDAP over TLS</h1>
+<p>A client may connect using:</p>
+<div class="highlight"><pre><span></span><code>ldaps://directory.example.internal
+</code></pre></div>
+<p>This establishes TLS from the beginning of the connection.</p>
+<p>StartTLS commonly uses:</p>
+<div class="highlight"><pre><span></span><code>ldap://directory.example.internal
+</code></pre></div>
+<p>followed by the StartTLS operation.</p>
+<p>Both can provide protected LDAP when correctly configured and validated.</p>
+<p>The important security properties are:</p>
+<ul>
+<li>TLS actually established</li>
+<li>Server certificate validated</li>
+<li>Expected server identity checked</li>
+<li>Credentials sent only after protection</li>
+<li>TLS failure does not downgrade silently</li>
+</ul>
+<hr />
+<h1 id="12-51-search-ldap-anonymously">12.51 Search LDAP anonymously</h1>
+<div class="highlight"><pre><span></span><code>ldapsearch<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span>ldap://directory.example.internal<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-ZZ<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-x<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-b<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-s<span class="w"> </span>base<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"(objectClass=*)"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>namingContexts
+</code></pre></div>
+<h3 id="what-it-does_11">What it does</h3>
+<p>Requests the server’s root DSE information after requiring StartTLS.</p>
+<h3 id="important-flags_3">Important flags</h3>
+<ul>
+<li><code>-H URI</code>: LDAP server URI</li>
+<li><code>-ZZ</code>: require StartTLS</li>
+<li><code>-x</code>: use simple authentication rather than SASL</li>
+<li><code>-b ""</code>: empty base DN, selecting root DSE</li>
+<li><code>-s base</code>: search only the base object</li>
+<li>filter: match any object class</li>
+<li><code>namingContexts</code>: request only this attribute</li>
+</ul>
+<h3 id="why-it-is-useful_8">Why it is useful</h3>
+<p>It discovers directory naming contexts without enumerating the directory.</p>
+<h3 id="safety_6">Safety</h3>
+<p>Anonymous discovery may be disabled.</p>
+<p>Do not weaken server ACLs merely to make this diagnostic work.</p>
+<hr />
+<h1 id="12-52-authenticated-ldap-search">12.52 Authenticated LDAP search</h1>
+<div class="highlight"><pre><span></span><code>ldapsearch<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span>ldap://directory.example.internal<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-ZZ<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-x<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-D<span class="w"> </span><span class="s1">'uid=directory-reader,ou=Services,dc=example,dc=internal'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-W<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-b<span class="w"> </span><span class="s1">'ou=People,dc=example,dc=internal'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'(uid=alice)'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dn<span class="w"> </span>uid<span class="w"> </span>cn<span class="w"> </span>mail
+</code></pre></div>
+<h3 id="what-it-does_12">What it does</h3>
+<ol>
+<li>Connects to the directory.</li>
+<li>Requires StartTLS.</li>
+<li>Prompts for the directory-reader password.</li>
+<li>Binds using the provided DN.</li>
+<li>Searches under <code>ou=People</code>.</li>
+<li>Matches entries whose <code>uid</code> equals <code>alice</code>.</li>
+<li>Returns selected attributes.</li>
+</ol>
+<h3 id="important-flags_4">Important flags</h3>
+<ul>
+<li><code>-D</code>: Bind DN</li>
+<li><code>-W</code>: prompt for password</li>
+<li><code>-b</code>: search base</li>
+<li>final values: requested attributes</li>
+</ul>
+<h3 id="why-w-matters">Why <code>-W</code> matters</h3>
+<p>It avoids placing the password directly in the command line.</p>
+<p>Avoid:</p>
+<div class="highlight"><pre><span></span><code>-w<span class="w"> </span><span class="s1">'password'</span>
+</code></pre></div>
+<p>because command-line arguments may appear in:</p>
+<ul>
+<li>Shell history</li>
+<li>Process listings</li>
+<li>CI logs</li>
+<li>Terminal recordings</li>
+</ul>
+<hr />
+<h2 id="illustrative-output_3">Illustrative output</h2>
+<div class="highlight"><pre><span></span><code>dn: uid=alice,ou=People,dc=example,dc=internal
+uid: alice
+cn: Alice Example
+mail: alice@example.internal
+</code></pre></div>
+<p>This proves only that the bound directory-reader identity could retrieve the entry.</p>
+<p>It does not prove that Alice’s password is correct.</p>
+<hr />
+<h1 id="12-53-search-scopes">12.53 Search scopes</h1>
+<p>LDAP search scope can be:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base</code></td>
+<td>Search only the base entry</td>
+</tr>
+<tr>
+<td><code>one</code></td>
+<td>Search immediate children</td>
+</tr>
+<tr>
+<td><code>sub</code></td>
+<td>Search the entire subtree</td>
+</tr>
+<tr>
+<td>subordinate/subtree variants</td>
+<td>Implementation or protocol-specific forms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>-s<span class="w"> </span>base
+</code></pre></div>
+<p>versus:</p>
+<div class="highlight"><pre><span></span><code>-s<span class="w"> </span>sub
+</code></pre></div>
+<p>A broad subtree search can be expensive in a large directory.</p>
+<p>Use the narrowest base and scope that match the data model.</p>
+<hr />
+<h1 id="12-54-ldap-search-filter">12.54 LDAP search filter</h1>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>(&amp;(objectClass=person)(uid=alice))
+</code></pre></div>
+<p>Meaning:</p>
+<div class="highlight"><pre><span></span><code>objectClass is person
+AND
+uid is alice
+</code></pre></div>
+<p>Other operators include:</p>
+<div class="highlight"><pre><span></span><code>|
+  OR
+
+!
+  NOT
+
+*
+  presence or substring depending on position
+</code></pre></div>
+<p>Example presence:</p>
+<div class="highlight"><pre><span></span><code>(mail=*)
+</code></pre></div>
+<p>Example substring:</p>
+<div class="highlight"><pre><span></span><code>(cn=Alice*)
+</code></pre></div>
+<hr />
+<h1 id="12-55-ldap-injection">12.55 LDAP injection</h1>
+<p>Unsafe application:</p>
+<div class="highlight"><pre><span></span><code><span class="n">filter_text</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"(uid=</span><span class="si">{</span><span class="n">submitted_username</span><span class="si">}</span><span class="s2">)"</span>
+</code></pre></div>
+<p>Attacker input:</p>
+<div class="highlight"><pre><span></span><code>alice)(|(uid=*)
+</code></pre></div>
+<p>may change the filter’s structure.</p>
+<p>Use an LDAP library’s filter-escaping function.</p>
+<p>Do not attempt to escape using only:</p>
+<div class="highlight"><pre><span></span><code>replace "("
+replace ")"
+</code></pre></div>
+<p>LDAP filters and DNs have different escaping rules.</p>
+<p>A value safe in a DN is not automatically safe in a search filter.</p>
+<hr />
+<h1 id="12-56-search-first-login-pattern">12.56 Search-first login pattern</h1>
+<p>Many applications receive a username rather than a full DN.</p>
+<p>They use a service identity to locate the user entry.</p>
+<p>Flow:</p>
+<div class="mermaid">sequenceDiagram
+    actor Alice
+    participant App
+    participant LDAP
+
+    Alice-&gt;&gt;App: Username + password
+    App-&gt;&gt;LDAP: Bind as directory-search service
+    LDAP--&gt;&gt;App: Search identity accepted
+    App-&gt;&gt;LDAP: Search uid=alice
+    LDAP--&gt;&gt;App: Alice's unique DN
+    App-&gt;&gt;LDAP: Bind as Alice using submitted password
+    LDAP--&gt;&gt;App: Bind success or failure
+    App-&gt;&gt;LDAP: Rebind as service identity
+    App-&gt;&gt;LDAP: Fetch groups and attributes
+    LDAP--&gt;&gt;App: Authorization data
+    App-&gt;&gt;App: Create application session</div>
+<hr />
+<h1 id="12-57-search-first-login-step-by-step">12.57 Search-first login step by step</h1>
+<h2 id="step-1-validate-input">Step 1: Validate input</h2>
+<p>Reject:</p>
+<ul>
+<li>Empty password</li>
+<li>Oversized username</li>
+<li>Invalid encoding</li>
+<li>Ambiguous tenant</li>
+<li>Unexpected control characters</li>
+</ul>
+<p>Apply rate limits before expensive directory operations.</p>
+<hr />
+<h2 id="step-2-bind-as-search-service">Step 2: Bind as search service</h2>
+<p>The application uses a narrowly privileged service account.</p>
+<p>It should have permission to read only fields required for identity resolution.</p>
+<p>It should not have:</p>
+<ul>
+<li>Password-change rights</li>
+<li>Broad administrative write access</li>
+<li>Access to unrelated secrets</li>
+<li>Permission to read password hash material</li>
+</ul>
+<hr />
+<h2 id="step-3-search-for-user">Step 3: Search for user</h2>
+<p>Conceptual filter:</p>
+<div class="highlight"><pre><span></span><code>(&amp;(objectClass=person)(uid=alice))
+</code></pre></div>
+<p>The application should require exactly one acceptable result.</p>
+<p>Cases:</p>
+<div class="highlight"><pre><span></span><code>0 results:
+  unknown user
+
+1 result:
+  continue
+
+2 or more results:
+  ambiguous identity; reject and investigate
+</code></pre></div>
+<p>Selecting the first result can authenticate the wrong account.</p>
+<hr />
+<h2 id="step-4-bind-as-user">Step 4: Bind as user</h2>
+<p>The application opens a separate connection or changes Bind identity:</p>
+<div class="highlight"><pre><span></span><code>Bind DN:
+  uid=alice,ou=People,dc=example,dc=internal
+
+Password:
+  submitted secret
+</code></pre></div>
+<p>Success indicates the directory authentication mechanism accepted the credential for that DN.</p>
+<hr />
+<h2 id="step-5-restore-service-identity">Step 5: Restore service identity</h2>
+<p>After authenticating Alice, the application may need directory-readable group and profile attributes.</p>
+<p>It must not assume the connection remains bound as the original service account.</p>
+<p>Bind changes the connection’s authentication state.</p>
+<p>Safe designs often use separate connection pools:</p>
+<div class="highlight"><pre><span></span><code>Service-search pool:
+  bound as directory reader
+
+User-authentication connections:
+  short-lived, never returned as service connections
+</code></pre></div>
+<p>This prevents connection-pool identity confusion.</p>
+<hr />
+<h2 id="step-6-apply-local-policy">Step 6: Apply local policy</h2>
+<p>Directory authentication result:</p>
+<div class="highlight"><pre><span></span><code>Alice's password accepted
+</code></pre></div>
+<p>Application policy still checks:</p>
+<ul>
+<li>Account enabled</li>
+<li>Application assignment</li>
+<li>Tenant</li>
+<li>Groups</li>
+<li>Required MFA</li>
+<li>Local suspension</li>
+<li>Role mapping</li>
+<li>Resource authorization</li>
+</ul>
+<hr />
+<h1 id="12-58-direct-bind-login-pattern">12.58 Direct Bind login pattern</h1>
+<p>Some directories support constructing a user Bind name directly.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>uid=alice,ou=People,dc=example,dc=internal
+</code></pre></div>
+<p>or a directory-specific login form.</p>
+<p>Flow:</p>
+<div class="highlight"><pre><span></span><code>Username
+→ deterministic DN or authentication name
+→ user Bind
+</code></pre></div>
+<p>Advantages:</p>
+<ul>
+<li>No search service account</li>
+<li>Fewer LDAP operations</li>
+</ul>
+<p>Limitations:</p>
+<ul>
+<li>Requires predictable naming</li>
+<li>User may live in multiple organizational units</li>
+<li>Renames can change DN</li>
+<li>Aliases complicate mapping</li>
+<li>Directory-specific login names may differ from entry DNs</li>
+</ul>
+<hr />
+<h1 id="12-59-ldap-password-comparison-is-not-always-appropriate">12.59 LDAP password comparison is not always appropriate</h1>
+<p>An application could theoretically:</p>
+<div class="highlight"><pre><span></span><code>Read stored password representation
+→ verify locally
+</code></pre></div>
+<p>This is usually undesirable because it requires access to sensitive password-verification data and duplicates directory policy.</p>
+<p>Prefer a supported authentication operation such as:</p>
+<ul>
+<li>LDAP Bind</li>
+<li>Kerberos</li>
+<li>SASL mechanism</li>
+<li>Identity-provider flow</li>
+</ul>
+<p>Do not grant applications read access to password hashes merely to simplify login.</p>
+<hr />
+<h1 id="12-60-sasl-gssapi-ldap-bind">12.60 SASL GSSAPI LDAP Bind</h1>
+<p>A client with a valid Kerberos ticket can authenticate to LDAP using SASL GSSAPI.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>ldapsearch<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span>ldap://directory.example.internal<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-ZZ<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-Y<span class="w"> </span>GSSAPI<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-b<span class="w"> </span><span class="s1">'ou=People,dc=example,dc=internal'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'(uid=alice)'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dn<span class="w"> </span>cn<span class="w"> </span>mail
+</code></pre></div>
+<h3 id="what-it-does_13">What it does</h3>
+<ol>
+<li>Requires StartTLS.</li>
+<li>Negotiates the SASL <code>GSSAPI</code> mechanism.</li>
+<li>Uses Kerberos/GSS credentials from the current credential cache.</li>
+<li>Authenticates to the LDAP service.</li>
+<li>Performs the search under the resulting LDAP authorization identity.</li>
+</ol>
+<p>The SASL GSSAPI mechanism is defined as the use of the Kerberos V5 GSS mechanism inside SASL.</p>
+<hr />
+<h2 id="required-service-principal">Required service principal</h2>
+<p>The LDAP server may use a principal such as:</p>
+<div class="highlight"><pre><span></span><code>ldap/directory.example.internal@EXAMPLE.INTERNAL
+</code></pre></div>
+<p>The client requests a ticket for that exact service identity.</p>
+<p>Failure can arise if the server keytab instead contains:</p>
+<div class="highlight"><pre><span></span><code>ldap/directory-node-1.example.internal@EXAMPLE.INTERNAL
+</code></pre></div>
+<p>while clients connect using the logical alias:</p>
+<div class="highlight"><pre><span></span><code>directory.example.internal
+</code></pre></div>
+<p>Service-principal naming must match the service-discovery and load-balancing architecture.</p>
+<hr />
+<h1 id="12-61-sasl-authorization-identity">12.61 SASL authorization identity</h1>
+<p>SASL may distinguish:</p>
+<div class="highlight"><pre><span></span><code>Authentication identity:
+  who proved the credential
+
+Authorization identity:
+  identity under which operations are performed
+</code></pre></div>
+<p>Common case:</p>
+<div class="highlight"><pre><span></span><code>authcid = alice
+authzid = alice
+</code></pre></div>
+<p>Proxy authorization case:</p>
+<div class="highlight"><pre><span></span><code>authcid = directory-proxy
+authzid = alice
+</code></pre></div>
+<p>The server must explicitly authorize such identity switching.</p>
+<p>A client merely requesting another authorization identity must not be enough.</p>
+<hr />
+<h1 id="12-62-sasl-external">12.62 SASL EXTERNAL</h1>
+<p>The <code>EXTERNAL</code> mechanism uses identity established outside SASL.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>TLS client certificate authenticates peer
+→ SASL EXTERNAL maps certificate identity
+→ LDAP authorization identity created
+</code></pre></div>
+<p>OpenLDAP supports TLS client authentication combined with SASL EXTERNAL.</p>
+<p>The server still needs a mapping from certificate identity to directory authorization identity.</p>
+<hr />
+<h1 id="12-63-verify-ldap-starttls-with-openssl">12.63 Verify LDAP StartTLS with OpenSSL</h1>
+<div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>s_client<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-connect<span class="w"> </span>directory.example.internal:389<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-starttls<span class="w"> </span>ldap<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-servername<span class="w"> </span>directory.example.internal<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-verify_hostname<span class="w"> </span>directory.example.internal<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-verify_return_error
+</code></pre></div>
+<h3 id="what-it-does_14">What it does</h3>
+<ul>
+<li>Connects to the LDAP port.</li>
+<li>Requests LDAP StartTLS.</li>
+<li>Performs a TLS handshake.</li>
+<li>Checks the expected server hostname.</li>
+<li>Fails on certificate verification errors.</li>
+</ul>
+<h3 id="why-it-is-useful_9">Why it is useful</h3>
+<p>It isolates TLS problems from LDAP Bind and search problems.</p>
+<h3 id="what-it-does-not-test">What it does not test</h3>
+<ul>
+<li>LDAP password</li>
+<li>Kerberos Bind</li>
+<li>Directory ACL</li>
+<li>Search filter</li>
+<li>Group lookup</li>
+<li>Application account mapping</li>
+</ul>
+<hr />
+<h1 id="12-64-ldap-access-controls">12.64 LDAP access controls</h1>
+<p>LDAP servers apply ACLs to directory operations.</p>
+<p>Authorization can depend on:</p>
+<ul>
+<li>Bound identity</li>
+<li>Target entry</li>
+<li>Requested attribute</li>
+<li>Operation type</li>
+<li>Connection security</li>
+<li>Group membership</li>
+<li>Network source</li>
+<li>Authentication strength</li>
+<li>Proxy authorization state</li>
+</ul>
+<p>Example policy:</p>
+<div class="highlight"><pre><span></span><code>Anonymous:
+  read root DSE only
+
+Authenticated users:
+  read own profile
+
+Managers:
+  read direct-report phone numbers
+
+Directory reader:
+  search user IDs and groups
+
+Password administrator:
+  modify password attributes
+</code></pre></div>
+<p>A successful Bind does not imply unrestricted directory access.</p>
+<hr />
+<h1 id="12-65-attribute-level-authorization">12.65 Attribute-level authorization</h1>
+<p>An entry might contain:</p>
+<div class="highlight"><pre><span></span><code>cn
+mail
+telephoneNumber
+manager
+employeeNumber
+password policy state
+authentication factors
+</code></pre></div>
+<p>The same Bind identity may be permitted to read:</p>
+<div class="highlight"><pre><span></span><code>cn
+mail
+</code></pre></div>
+<p>but denied:</p>
+<div class="highlight"><pre><span></span><code>employeeNumber
+authentication-factor metadata
+</code></pre></div>
+<p>Application errors can occur when:</p>
+<div class="highlight"><pre><span></span><code>User search succeeds
+but
+required attribute is hidden by ACL
+</code></pre></div>
+<p>This is an authorization failure, not an authentication failure.</p>
+<hr />
+<h1 id="12-66-ldap-groups">12.66 LDAP groups</h1>
+<p>Group representations vary.</p>
+<p>Examples:</p>
+<h2 id="group-containing-member-dns">Group containing member DNs</h2>
+<div class="highlight"><pre><span></span><code>dn: cn=finance,ou=Groups,dc=example,dc=internal
+objectClass: groupOfNames
+member: uid=alice,ou=People,dc=example,dc=internal
+member: uid=bob,ou=People,dc=example,dc=internal
+</code></pre></div>
+<h2 id="user-containing-group-names">User containing group names</h2>
+<div class="highlight"><pre><span></span><code>dn: uid=alice,ou=People,dc=example,dc=internal
+memberOf: cn=finance,ou=Groups,dc=example,dc=internal
+</code></pre></div>
+<h2 id="posix-style-group">POSIX-style group</h2>
+<div class="highlight"><pre><span></span><code>dn: cn=finance,ou=Groups,dc=example,dc=internal
+objectClass: posixGroup
+gidNumber: 2001
+memberUid: alice
+</code></pre></div>
+<p>An application must understand the directory’s actual group model.</p>
+<hr />
+<h1 id="12-67-nested-groups">12.67 Nested groups</h1>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Alice
+→ member of finance-analysts
+
+finance-analysts
+→ member of finance-all
+
+finance-all
+→ allowed to use reports application
+</code></pre></div>
+<div class="mermaid">flowchart LR
+    A[Alice]
+    FA[finance-analysts]
+    F[finance-all]
+    APP[Reports Access]
+
+    A --&gt;|member| FA
+    FA --&gt;|member| F
+    F --&gt; APP</div>
+<p>Challenges:</p>
+<ul>
+<li>Recursive traversal</li>
+<li>Cycles</li>
+<li>Large graphs</li>
+<li>Cache invalidation</li>
+<li>Cross-domain groups</li>
+<li>Maximum nesting depth</li>
+<li>Inconsistent group representations</li>
+</ul>
+<hr />
+<h2 id="nested-group-cycle">Nested group cycle</h2>
+<div class="highlight"><pre><span></span><code>Group A contains Group B
+Group B contains Group C
+Group C contains Group A
+</code></pre></div>
+<p>A naïve recursive algorithm may:</p>
+<ul>
+<li>Loop forever</li>
+<li>Exhaust memory</li>
+<li>Repeat directory queries</li>
+<li>Produce inconsistent membership</li>
+</ul>
+<p>Use:</p>
+<ul>
+<li>Visited-set tracking</li>
+<li>Depth limits</li>
+<li>Server-supported membership operations where appropriate</li>
+<li>Well-defined cycle handling</li>
+</ul>
+<hr />
+<h1 id="12-68-group-cache-staleness">12.68 Group-cache staleness</h1>
+<p>Suppose Alice is removed from:</p>
+<div class="highlight"><pre><span></span><code>finance-admins
+</code></pre></div>
+<p>Directory update:</p>
+<div class="highlight"><pre><span></span><code>immediate
+</code></pre></div>
+<p>Application group cache:</p>
+<div class="highlight"><pre><span></span><code>valid for 30 minutes
+</code></pre></div>
+<p>Existing access may continue for 30 minutes.</p>
+<p>Additional caches may exist in:</p>
+<ul>
+<li>SSSD</li>
+<li>NSS</li>
+<li>Identity provider</li>
+<li>Kerberos authorization data</li>
+<li>Application session</li>
+<li>API token</li>
+<li>Reverse proxy</li>
+<li>Authorization engine</li>
+</ul>
+<p>Revocation analysis must identify every copy.</p>
+<hr />
+<h1 id="12-69-ldap-directory-as-nss-source">12.69 LDAP directory as NSS source</h1>
+<p>A Linux host may obtain:</p>
+<div class="highlight"><pre><span></span><code>username
+UID
+GID
+home directory
+shell
+supplementary groups
+</code></pre></div>
+<p>from LDAP through software such as SSSD or another NSS provider.</p>
+<p>Flow:</p>
+<div class="highlight"><pre><span></span><code>getent passwd alice
+→ NSS
+→ directory client/cache
+→ LDAP directory
+→ POSIX account attributes
+</code></pre></div>
+<p>Authentication might separately use Kerberos:</p>
+<div class="highlight"><pre><span></span><code>PAM
+→ Kerberos
+→ KDC
+</code></pre></div>
+<p>Thus:</p>
+<div class="highlight"><pre><span></span><code>LDAP:
+  identity and group lookup
+
+Kerberos:
+  password or credential authentication
+</code></pre></div>
+<hr />
+<h1 id="12-70-combined-linux-login-example">12.70 Combined Linux login example</h1>
+<p>Alice attempts SSH login.</p>
+<div class="mermaid">sequenceDiagram
+    actor Alice
+    participant SSHD
+    participant NSS
+    participant LDAP
+    participant PAM
+    participant KDC
+    participant Kernel
+
+    Alice-&gt;&gt;SSHD: Login as alice
+    SSHD-&gt;&gt;NSS: Resolve alice
+    NSS-&gt;&gt;LDAP: Search POSIX account entry
+    LDAP--&gt;&gt;NSS: UID, GID, home, shell
+    NSS--&gt;&gt;SSHD: Local account mapping
+
+    SSHD-&gt;&gt;PAM: Authenticate alice
+    PAM-&gt;&gt;KDC: Kerberos initial authentication
+    KDC--&gt;&gt;PAM: Authentication result
+    PAM-&gt;&gt;LDAP: Optional account/group policy lookup
+    LDAP--&gt;&gt;PAM: Account state and groups
+    PAM--&gt;&gt;SSHD: Allow
+
+    SSHD-&gt;&gt;Kernel: Start shell using mapped UID and groups</div>
+<p>Possible partial failures:</p>
+<div class="highlight"><pre><span></span><code>Kerberos succeeds
+but LDAP UID lookup fails
+→ user authenticated but no usable local account
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>LDAP resolves Alice
+but Kerberos fails
+→ account exists but credential rejected
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Both succeed
+but PAM account policy denies
+→ no session
+</code></pre></div>
+<hr />
+<h1 id="12-71-active-directory-mental-model">12.71 Active Directory mental model</h1>
+<p>Microsoft Active Directory commonly integrates:</p>
+<ul>
+<li>Directory data accessible through LDAP</li>
+<li>Kerberos authentication</li>
+<li>DNS service discovery</li>
+<li>Machine and user accounts</li>
+<li>Group-based authorization data</li>
+<li>Domain and forest trust relationships</li>
+<li>Windows access-token construction</li>
+</ul>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>LDAP:
+  users, computers, groups, attributes
+
+Kerberos:
+  tickets and service authentication
+
+DNS:
+  locate domain controllers and services
+
+Windows logon:
+  create local access token using authenticated identity and groups
+</code></pre></div>
+<p>The exact Active Directory implementation includes platform-specific behavior beyond generic LDAP and Kerberos.</p>
+<hr />
+<h1 id="12-72-service-principal-names">12.72 Service Principal Names</h1>
+<p>In Active Directory terminology, service identities are commonly represented through Service Principal Names, or SPNs, associated with accounts.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>HTTP/reports.example.internal
+</code></pre></div>
+<p>The KDC must map the requested service principal to a unique account and key.</p>
+<p>A duplicate SPN can create:</p>
+<ul>
+<li>Ticket issuance to the wrong account</li>
+<li>Service decryption failure</li>
+<li>Intermittent behavior</li>
+<li>Security ambiguity</li>
+<li>Load-balanced authentication failures</li>
+</ul>
+<p>The uniqueness of the service-principal mapping is a core part of service authentication.</p>
+<hr />
+<h1 id="12-73-password-change-and-replication">12.73 Password change and replication</h1>
+<p>In replicated identity environments:</p>
+<div class="highlight"><pre><span></span><code>Alice changes password at controller A
+Client authenticates against controller B
+</code></pre></div>
+<p>If replication has not completed:</p>
+<div class="highlight"><pre><span></span><code>New password may fail temporarily
+Old password behavior may depend on platform safeguards and cache
+</code></pre></div>
+<p>Similarly:</p>
+<ul>
+<li>New service key may not reach every KDC.</li>
+<li>New group membership may be stale.</li>
+<li>Disabled account may remain accepted by an offline cache.</li>
+<li>Keytab deployment may lag KDC update.</li>
+</ul>
+<p>Distributed identity is subject to consistency and replication delays.</p>
+<hr />
+<h1 id="12-74-directory-availability-and-offline-login">12.74 Directory availability and offline login</h1>
+<p>A directory client may cache enough information to allow login during an outage.</p>
+<p>Possible cached state:</p>
+<ul>
+<li>User identity</li>
+<li>UID and GID</li>
+<li>Group membership</li>
+<li>Password-derived verification data</li>
+<li>Kerberos tickets</li>
+<li>Account policy</li>
+</ul>
+<p>Availability benefit:</p>
+<div class="highlight"><pre><span></span><code>Directory unavailable
+→ previously known user can still log in
+</code></pre></div>
+<p>Security cost:</p>
+<div class="highlight"><pre><span></span><code>User disabled centrally
+→ offline host may still accept cached identity
+</code></pre></div>
+<p>Offline-login policy should define:</p>
+<ul>
+<li>Who is eligible</li>
+<li>How long cache remains valid</li>
+<li>Which services permit offline access</li>
+<li>Whether privileged users are excluded</li>
+<li>How revocation is handled</li>
+</ul>
+<hr />
+<h1 id="12-75-ldap-replication-consistency">12.75 LDAP replication consistency</h1>
+<p>Directory replicas may disagree temporarily.</p>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>Replica A:
+  Alice is finance-admin
+
+Replica B:
+  Alice has been removed
+</code></pre></div>
+<p>Application behavior depends on which replica it contacts.</p>
+<p>Potential mitigations:</p>
+<ul>
+<li>Stronger consistency for security-sensitive writes</li>
+<li>Sticky reads after write</li>
+<li>Version or change-sequence checks</li>
+<li>Short cache lifetimes</li>
+<li>Central authorization service</li>
+<li>Revocation events</li>
+<li>Explicit replication monitoring</li>
+</ul>
+<hr />
+<h1 id="12-76-directory-service-account-security">12.76 Directory service-account security</h1>
+<p>A directory-search account should be treated as a machine credential.</p>
+<p>Protect:</p>
+<ul>
+<li>Password or keytab</li>
+<li>Allowed source hosts</li>
+<li>Bind mechanism</li>
+<li>TLS trust</li>
+<li>Read permissions</li>
+<li>Rotation process</li>
+<li>Logs</li>
+<li>Connection pools</li>
+</ul>
+<p>Prefer:</p>
+<div class="highlight"><pre><span></span><code>Read only necessary identity attributes
+</code></pre></div>
+<p>Avoid:</p>
+<div class="highlight"><pre><span></span><code>Directory administrator account
+embedded in every application
+</code></pre></div>
+<p>Compromise of a broadly privileged search account can expose the entire identity directory.</p>
+<hr />
+<h1 id="12-77-ldap-connection-pooling">12.77 LDAP connection pooling</h1>
+<p>Applications pool LDAP connections for performance.</p>
+<p>Each connection has state:</p>
+<div class="highlight"><pre><span></span><code>TLS state
+Bind identity
+SASL security context
+Outstanding operations
+Server association
+</code></pre></div>
+<p>Dangerous flow:</p>
+<div class="highlight"><pre><span></span><code>Connection bound as Alice
+→ returned to service-account pool
+→ next request unknowingly operates as Alice
+</code></pre></div>
+<p>Safe design:</p>
+<ul>
+<li>Separate user-authentication connections</li>
+<li>Clear or rebind before reuse</li>
+<li>Validate pool identity</li>
+<li>Do not multiplex incompatible Bind state</li>
+<li>Fail closed after Bind error</li>
+<li>Bound connection ownership must be explicit</li>
+</ul>
+<hr />
+<h1 id="12-78-ldap-referrals">12.78 LDAP referrals</h1>
+<p>An LDAP server can refer a client to another server.</p>
+<p>Possible implications:</p>
+<div class="highlight"><pre><span></span><code>Client sends search
+→ server returns referral URL
+→ client follows referral
+</code></pre></div>
+<p>Security questions:</p>
+<ul>
+<li>Is referral target trusted?</li>
+<li>Will credentials be forwarded?</li>
+<li>Is TLS required?</li>
+<li>Is the target in the same directory trust boundary?</li>
+<li>Are search bases equivalent?</li>
+<li>Could referral create SSRF?</li>
+<li>Could it leak Bind credentials?</li>
+</ul>
+<p>Do not enable automatic credential forwarding to arbitrary referral targets without explicit trust rules.</p>
+<hr />
+<h1 id="12-79-pagination-and-size-limits">12.79 Pagination and size limits</h1>
+<p>Directories may enforce:</p>
+<ul>
+<li>Maximum result count</li>
+<li>Time limit</li>
+<li>Administrative size limit</li>
+<li>Paged-result controls</li>
+<li>Search-depth limits</li>
+</ul>
+<p>An application that assumes one search returns every group member can silently miss authorization data.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Group has 20,000 members
+Server limit returns first 1,000
+Application interprets result as complete
+</code></pre></div>
+<p>Authorization logic must detect partial results and paging controls.</p>
+<hr />
+<h1 id="12-80-ldap-indexes-and-authentication-performance">12.80 LDAP indexes and authentication performance</h1>
+<p>Login may require searches on:</p>
+<div class="highlight"><pre><span></span><code>uid
+mail
+employeeNumber
+member
+memberOf
+</code></pre></div>
+<p>Without appropriate directory indexes:</p>
+<div class="highlight"><pre><span></span><code>Login request
+→ large subtree scan
+→ high latency and directory load
+</code></pre></div>
+<p>Performance fixes should preserve security semantics.</p>
+<p>Changing:</p>
+<div class="highlight"><pre><span></span><code>unique user lookup
+</code></pre></div>
+<p>to:</p>
+<div class="highlight"><pre><span></span><code>broad cached search
+</code></pre></div>
+<p>can create account ambiguity or stale access.</p>
+<hr />
+<h1 id="12-81-ldap-troubleshooting-by-stage">12.81 LDAP troubleshooting by stage</h1>
+<div class="mermaid">flowchart TD
+    A[LDAP-backed login failed]
+    B{Network and TLS succeed?}
+    C[Check DNS, port, certificate, StartTLS]
+    D{Service Bind succeeds?}
+    E[Check Bind DN, password, SASL mechanism, ACL]
+    F{User search returns exactly one entry?}
+    G[Check base, scope, filter, escaping, indexes]
+    H{User Bind succeeds?}
+    I[Check empty password, DN, password, account state]
+    J{Attributes and groups readable?}
+    K[Check ACL, paging, nesting, schema]
+    L{Local mapping succeeds?}
+    M[Check UID, tenant, stable ID, duplicate accounts]
+    N{Authorization succeeds?}
+    O[Check roles, groups, cache, resource policy]
+
+    A --&gt; B
+    B --&gt;|No| C
+    B --&gt;|Yes| D
+    D --&gt;|No| E
+    D --&gt;|Yes| F
+    F --&gt;|No| G
+    F --&gt;|Yes| H
+    H --&gt;|No| I
+    H --&gt;|Yes| J
+    J --&gt;|No| K
+    J --&gt;|Yes| L
+    L --&gt;|No| M
+    L --&gt;|Yes| N
+    N --&gt;|No| O</div>
+<hr />
+<h1 id="12-82-practical-scenario-ldap-search-succeeds-login-fails">12.82 Practical scenario: LDAP search succeeds, login fails</h1>
+<p>Observed:</p>
+<div class="highlight"><pre><span></span><code>Directory reader can find Alice
+User login says invalid credentials
+</code></pre></div>
+<p>Possible causes:</p>
+<ul>
+<li>Wrong user DN used for Bind</li>
+<li>Password wrong</li>
+<li>Empty password rejected</li>
+<li>User account locked</li>
+<li>Password expired</li>
+<li>Authentication disabled for that entry</li>
+<li>Client sends Bind before TLS</li>
+<li>User belongs to another directory realm</li>
+<li>Connection pool retains wrong Bind state</li>
+<li>Password changed on another replica</li>
+</ul>
+<p>The search service’s success proves only its own Bind and search authorization.</p>
+<hr />
+<h1 id="12-83-practical-scenario-login-succeeds-groups-are-empty">12.83 Practical scenario: login succeeds, groups are empty</h1>
+<p>Possible causes:</p>
+<ul>
+<li>Group attribute hidden by ACL</li>
+<li>Wrong group schema expected</li>
+<li>Nested groups not expanded</li>
+<li>Search base excludes groups</li>
+<li>Directory replica stale</li>
+<li>Paging incomplete</li>
+<li>Application queries <code>memberOf</code> but directory does not maintain it</li>
+<li>DN normalization mismatch</li>
+<li>Group cache stale</li>
+<li>User authenticated against one tenant and searched in another</li>
+</ul>
+<p>Debug the raw group data before changing application roles manually.</p>
+<hr />
+<h1 id="12-84-practical-scenario-kerberos-works-by-hostname-but-not-alias">12.84 Practical scenario: Kerberos works by hostname but not alias</h1>
+<p>Working:</p>
+<div class="highlight"><pre><span></span><code>ldap/node-1.example.internal
+</code></pre></div>
+<p>Failing:</p>
+<div class="highlight"><pre><span></span><code>ldap/directory.example.internal
+</code></pre></div>
+<p>Likely issue:</p>
+<div class="highlight"><pre><span></span><code>Client requests service principal for alias
+but
+KDC or keytab contains only node hostname principal
+</code></pre></div>
+<p>Possible solutions depend on architecture:</p>
+<ul>
+<li>Provision logical service principal.</li>
+<li>Configure service to accept it.</li>
+<li>Correct client canonicalization.</li>
+<li>Ensure unique SPN mapping.</li>
+<li>Avoid untrusted DNS alias manipulation.</li>
+</ul>
+<p>Do not solve by disabling service-name verification.</p>
+<hr />
+<h1 id="12-85-practical-scenario-first-request-works-later-request-fails">12.85 Practical scenario: first request works, later request fails</h1>
+<p>Possible causes:</p>
+<ul>
+<li>Ticket expires</li>
+<li>Credential cache replaced</li>
+<li>LDAP pooled connection closes</li>
+<li>TLS session resumed with changed policy</li>
+<li>Group cache refreshes to a denial</li>
+<li>KDC key rotates</li>
+<li>Service keytab reload fails</li>
+<li>Long-running process points to deleted credential cache</li>
+<li>Renewal job runs under another UID</li>
+<li>Clock jumps</li>
+</ul>
+<p>Capture:</p>
+<div class="highlight"><pre><span></span><code>Ticket lifetime
+Credential-cache path
+Process UID
+Service principal
+KVNO
+Connection identity
+Policy version
+Exact failure timestamp
+</code></pre></div>
+<hr />
+<h1 id="12-86-security-considerations">12.86 Security considerations</h1>
+<h2 id="protect-kdcs">Protect KDCs</h2>
+<p>A KDC holds or controls keys for many principals.</p>
+<p>Compromise can allow:</p>
+<ul>
+<li>Ticket forgery</li>
+<li>Service impersonation</li>
+<li>User impersonation</li>
+<li>Trust manipulation</li>
+<li>Long-term credential exposure</li>
+<li>Cross-realm compromise</li>
+</ul>
+<p>KDC systems should have:</p>
+<ul>
+<li>Narrow administrative access</li>
+<li>Strong host security</li>
+<li>Protected backups</li>
+<li>Audit logging</li>
+<li>Replicated availability</li>
+<li>Controlled time synchronization</li>
+<li>Secure key lifecycle</li>
+<li>Minimal unrelated services</li>
+</ul>
+<hr />
+<h2 id="protect-keytabs-like-passwords">Protect keytabs like passwords</h2>
+<p>A keytab is not harmless configuration.</p>
+<p>Treat it as:</p>
+<div class="highlight"><pre><span></span><code>Long-term non-human credential
+</code></pre></div>
+<p>Use:</p>
+<ul>
+<li>Minimal file permissions</li>
+<li>Separate keytab per service where practical</li>
+<li>Secret-managed deployment</li>
+<li>Rotation</li>
+<li>Inventory</li>
+<li>Avoidance of image embedding</li>
+<li>Limited principal authority</li>
+</ul>
+<hr />
+<h2 id="minimize-delegated-credentials">Minimize delegated credentials</h2>
+<p>A forwarded TGT can represent broad user authority.</p>
+<p>Prefer:</p>
+<ul>
+<li>No delegation when unnecessary</li>
+<li>Service-specific constrained delegation</li>
+<li>Short lifetimes</li>
+<li>Trusted intermediaries</li>
+<li>Explicit downstream audience</li>
+<li>Audited actor and subject</li>
+</ul>
+<hr />
+<h2 id="require-tls-for-password-bind">Require TLS for password Bind</h2>
+<p>A directory password sent without confidentiality protection can be captured.</p>
+<p>Client and server must both enforce:</p>
+<div class="highlight"><pre><span></span><code>No password Bind before protected channel
+</code></pre></div>
+<p>Do not rely only on user instructions.</p>
+<hr />
+<h2 id="escape-ldap-input-correctly">Escape LDAP input correctly</h2>
+<p>Use separate library functions for:</p>
+<ul>
+<li>Search-filter values</li>
+<li>Distinguished-name values</li>
+<li>LDAP URLs where applicable</li>
+</ul>
+<p>These syntaxes have different escaping rules.</p>
+<hr />
+<h2 id="treat-group-data-as-authorization-critical">Treat group data as authorization-critical</h2>
+<p>Protect against:</p>
+<ul>
+<li>Unauthorized group writes</li>
+<li>Stale cache</li>
+<li>Nested membership confusion</li>
+<li>Duplicate groups</li>
+<li>Cross-tenant groups</li>
+<li>Partial search results</li>
+<li>Case and DN normalization errors</li>
+</ul>
+<hr />
+<h2 id="keep-local-and-federated-identity-distinct">Keep local and federated identity distinct</h2>
+<p>Do not reduce:</p>
+<div class="highlight"><pre><span></span><code>alice@ENGINEERING.EXAMPLE
+alice@FINANCE.EXAMPLE
+</code></pre></div>
+<p>to:</p>
+<div class="highlight"><pre><span></span><code>alice
+</code></pre></div>
+<p>unless a trusted mapping policy guarantees they represent the same person.</p>
+<hr />
+<h1 id="12-87-performance-considerations">12.87 Performance considerations</h1>
+<h2 id="kdc-load">KDC load</h2>
+<p>A user does not need to contact the KDC for every application message.</p>
+<p>Typical pattern:</p>
+<div class="highlight"><pre><span></span><code>Obtain TGT
+→ cache it
+
+Obtain one service ticket
+→ cache it
+
+Reuse ticket or established context
+</code></pre></div>
+<p>Performance depends on:</p>
+<ul>
+<li>Ticket-cache behavior</li>
+<li>Service-ticket lifetime</li>
+<li>Number of distinct SPNs</li>
+<li>KDC location</li>
+<li>DNS</li>
+<li>Cryptographic operations</li>
+<li>Preauthentication method</li>
+</ul>
+<hr />
+<h2 id="ldap-search-load">LDAP search load</h2>
+<p>A single login can perform:</p>
+<div class="highlight"><pre><span></span><code>Service Bind
+User search
+User Bind
+Group search
+Nested-group expansion
+Profile lookup
+Policy lookup
+</code></pre></div>
+<p>At large scale, optimize using:</p>
+<ul>
+<li>Narrow search bases</li>
+<li>Indexed attributes</li>
+<li>Connection pools</li>
+<li>Bounded caches</li>
+<li>Batch group operations</li>
+<li>Avoidance of unnecessary attributes</li>
+<li>Server-side membership mechanisms where appropriate</li>
+</ul>
+<p>Do not cache authentication results as if they were ordinary profile data.</p>
+<hr />
+<h2 id="negative-caching">Negative caching</h2>
+<p>Directory clients may cache:</p>
+<div class="highlight"><pre><span></span><code>Alice not found
+</code></pre></div>
+<p>If Alice is then provisioned:</p>
+<div class="highlight"><pre><span></span><code>Lookup still returns not found until cache expires
+</code></pre></div>
+<p>Negative caching improves outage and typo performance but delays newly created identities.</p>
+<hr />
+<h2 id="ticket-size">Ticket size</h2>
+<p>Kerberos tickets can become large when they contain substantial authorization data.</p>
+<p>Consequences:</p>
+<ul>
+<li>UDP fragmentation</li>
+<li>Fallback to TCP</li>
+<li>Larger HTTP authentication headers</li>
+<li>Proxy header limits</li>
+<li>Application buffer issues</li>
+<li>Increased processing cost</li>
+</ul>
+<p>Large group membership can therefore cause authentication failures that appear unrelated to authorization.</p>
+<hr />
+<h1 id="12-88-exact-data-flow-comparison">12.88 Exact data-flow comparison</h1>
+<h2 id="ldap-password-login">LDAP password login</h2>
+<div class="highlight"><pre><span></span><code>User password
+→ application
+→ protected LDAP Bind
+→ directory verifies credential
+→ application obtains identity and groups
+→ local session
+</code></pre></div>
+<p>The application temporarily handles the user password.</p>
+<hr />
+<h2 id="kerberos-login">Kerberos login</h2>
+<div class="highlight"><pre><span></span><code>User credential
+→ Kerberos client/KDC exchange
+→ TGT
+→ service ticket
+→ service verifies ticket using keytab
+→ local session or security context
+</code></pre></div>
+<p>The target application does not receive the user password.</p>
+<hr />
+<h2 id="oidc-login">OIDC login</h2>
+<div class="highlight"><pre><span></span><code>User credential
+→ identity provider
+→ authorization code
+→ ID Token
+→ application validates token
+→ local session
+</code></pre></div>
+<p>The relying application does not receive the user password.</p>
+<hr />
+<h2 id="mtls-workload-login">mTLS workload login</h2>
+<div class="highlight"><pre><span></span><code>Private-key proof
+→ TLS handshake
+→ certificate identity
+→ application principal
+→ authorization
+</code></pre></div>
+<p>No human password is involved.</p>
+<hr />
+<h1 id="12-89-kerberos-ldap-and-oidc-comparison">12.89 Kerberos, LDAP, and OIDC comparison</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Kerberos</th>
+<th>LDAP Bind</th>
+<th>OpenID Connect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary purpose</td>
+<td>Network authentication and ticketing</td>
+<td>Directory authentication state and access</td>
+<td>Federated application authentication</td>
+</tr>
+<tr>
+<td>User password reaches target app</td>
+<td>No</td>
+<td>Often yes before LDAP Bind</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Credential for later services</td>
+<td>Service ticket</td>
+<td>Usually none from Bind itself</td>
+<td>Access token or local session</td>
+</tr>
+<tr>
+<td>Directory query capability</td>
+<td>No</td>
+<td>Yes</td>
+<td>UserInfo or separate directory</td>
+</tr>
+<tr>
+<td>Strong dependence on time</td>
+<td>High</td>
+<td>TLS and policy dependent</td>
+<td>Token and certificate time checks</td>
+</tr>
+<tr>
+<td>Service identity</td>
+<td>Service principal/keytab</td>
+<td>LDAP server TLS identity and Bind identity</td>
+<td>Issuer/client/audience model</td>
+</tr>
+<tr>
+<td>Common SSO behavior</td>
+<td>Ticket cache reused</td>
+<td>Application-specific</td>
+<td>Identity-provider session reused</td>
+</tr>
+<tr>
+<td>Common machine use</td>
+<td>Keytabs and service tickets</td>
+<td>Service Bind account</td>
+<td>Client credentials/federation</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="12-90-simplified-model-versus-exact-implementation">12.90 Simplified model versus exact implementation</h1>
+<h2 id="simplified-model">Simplified model</h2>
+<div class="highlight"><pre><span></span><code>Kerberos authenticates users.
+LDAP stores users and groups.
+Application checks groups.
+</code></pre></div>
+<h2 id="more-exact-implementation">More exact implementation</h2>
+<div class="highlight"><pre><span></span><code>Client resolves realm and KDC
+→ negotiates preauthentication
+→ derives or accesses long-term key
+→ receives encrypted AS reply and TGT
+→ stores credential in selected cache
+→ constructs exact service principal
+→ requests service ticket
+→ KDC applies principal and delegation policy
+→ service selects keytab entry by principal, kvno, and enctype
+→ verifies ticket and authenticator
+→ GSS/SASL maps authenticated name
+→ application maps realm principal to local subject
+→ directory connection establishes TLS
+→ Bind identity is established
+→ user and group searches run under LDAP ACL
+→ nested membership is expanded
+→ cached attributes are evaluated
+→ application authorization decides access
+→ local operating system enforces process and file permissions
+</code></pre></div>
+<p>The simplified model is suitable for architecture diagrams.</p>
+<p>The exact model is required when:</p>
+<ul>
+<li>Authentication works on one server but not another.</li>
+<li>Host aliases are involved.</li>
+<li>Tickets fail after key rotation.</li>
+<li>Group removal does not revoke access.</li>
+<li>LDAP search succeeds but user Bind fails.</li>
+<li>Cross-realm users map incorrectly.</li>
+<li>Delegation or proxy authentication is used.</li>
+<li>Load balancers hide service instances.</li>
+<li>Directory replicas disagree.</li>
+</ul>
+<hr />
+<h1 id="12-91-questions-kerberos-fundamentals">12.91 Questions: Kerberos Fundamentals</h1>
+<ol>
+<li>Why does Alice receive both a TGT and a client–TGS session key?</li>
+<li>Why is the TGT encrypted for the ticket-granting service rather than for Alice?</li>
+<li>What does Kerberos preauthentication prove before the KDC issues a TGT?</li>
+<li>How does preauthentication reduce offline-guessing exposure compared with an unrestricted AS reply?</li>
+<li>Why can Alice carry a service ticket without being able to modify its identity or expiry?</li>
+<li>What does the service authenticator add beyond the service ticket?</li>
+<li>Why does Kerberos require synchronized clocks?</li>
+<li>How does a replay cache distinguish a repeated authenticator from a new one?</li>
+<li>Why is a credential cache equivalent to an active authentication credential?</li>
+<li>What is the difference between a TGT and a service ticket?</li>
+<li>Why does the service need a keytab but the user normally does not?</li>
+<li>How does a <code>kvno</code> mismatch prevent service authentication?</li>
+<li>Why can <code>kvno</code> succeed while the target application still fails?</li>
+<li>What is the security effect of stealing a service keytab?</li>
+<li>Why should a service principal identify the logical service rather than merely the current backend host?</li>
+<li>How can a DNS alias produce a Kerberos service-principal mismatch?</li>
+<li>Why does mutual Kerberos authentication require a response from the service?</li>
+<li>What application-data risks remain if Kerberos is used only during connection establishment?</li>
+<li>How does a renewable ticket differ from a long initial ticket?</li>
+<li>Why is destroying the local credential cache not equivalent to globally revoking all tickets?</li>
+</ol>
+<hr />
+<h1 id="12-92-questions-gss-api-and-delegation">12.92 Questions: GSS-API and Delegation</h1>
+<ol>
+<li>What problem does GSS-API solve for application developers?</li>
+<li>Why is GSS-API not itself a network identity database?</li>
+<li>What is the difference between a GSS initiator and acceptor?</li>
+<li>Which process needs access to the service keytab in a GSS Kerberos exchange?</li>
+<li>Why must a GSS principal still be mapped to an application-local subject?</li>
+<li>What risk appears if the realm portion is removed before identity mapping?</li>
+<li>How do GSS integrity and confidentiality differ from authentication-only context establishment?</li>
+<li>What security property can channel binding add?</li>
+<li>Why can optional channel-binding enforcement create downgrade ambiguity?</li>
+<li>What does SASL add above GSS-API?</li>
+<li>How can an LDAP SASL GSSAPI failure originate in Kerberos rather than LDAP search policy?</li>
+<li>Why is forwarding a TGT to an untrusted SSH server dangerous?</li>
+<li>How does constrained delegation reduce the authority of an intermediary?</li>
+<li>Which identities should an audit event retain during delegated service access?</li>
+<li>How can long-lived delegated credentials undermine user revocation?</li>
+</ol>
+<hr />
+<h1 id="12-93-questions-ldap-internals">12.93 Questions: LDAP Internals</h1>
+<ol>
+<li>What is the difference between an LDAP Bind and an LDAP Search?</li>
+<li>Why does a successful directory search not prove the searched user’s password?</li>
+<li>Why must empty passwords be rejected before simple Bind?</li>
+<li>What security failure occurs if a client attempts StartTLS but continues after upgrade failure?</li>
+<li>Why is <code>-ZZ</code> generally safer than <code>-Z</code> for password-based diagnostics?</li>
+<li>What does the LDAP search base control?</li>
+<li>How does search scope affect performance and result correctness?</li>
+<li>Why must DN escaping and search-filter escaping use different functions?</li>
+<li>How can LDAP injection alter the structure of a search?</li>
+<li>Why should a user search require exactly one matching result?</li>
+<li>How can an LDAP connection pool accidentally reuse Alice’s Bind identity for another request?</li>
+<li>Why should user-authentication connections and service-search connections often be separated?</li>
+<li>What is the difference between authentication identity and authorization identity in SASL?</li>
+<li>Under what conditions can SASL EXTERNAL map a TLS certificate to an LDAP identity?</li>
+<li>Why can an LDAP ACL permit reading <code>mail</code> while denying <code>employeeNumber</code>?</li>
+<li>How can a user authenticate successfully but receive no application role because of directory ACLs?</li>
+<li>Why can nested groups create both performance and correctness problems?</li>
+<li>How should a group resolver handle membership cycles?</li>
+<li>Why can partial LDAP search results become an authorization vulnerability?</li>
+<li>How can automatic referral following leak credentials or create SSRF?</li>
+</ol>
+<hr />
+<h1 id="12-94-questions-integrated-enterprise-identity">12.94 Questions: Integrated Enterprise Identity</h1>
+<ol>
+<li>How can Kerberos authentication succeed while Linux account creation still fails?</li>
+<li>What does LDAP provide to NSS that Kerberos does not?</li>
+<li>What does Kerberos provide to PAM that a basic LDAP search does not?</li>
+<li>Why might an existing Linux session retain old groups after LDAP membership changes?</li>
+<li>How can a directory cache delay account disablement?</li>
+<li>Why can two directory replicas produce different authorization decisions?</li>
+<li>How does password-change replication create intermittent login failures?</li>
+<li>Why does a duplicate Service Principal Name cause ambiguous service authentication?</li>
+<li>What risks arise when a directory administrator credential is embedded in every application?</li>
+<li>How can large group membership increase Kerberos ticket size?</li>
+<li>Why can oversized Kerberos authentication headers fail at an HTTP reverse proxy?</li>
+<li>What should be checked when authentication works using a server hostname but fails through a load-balancer alias?</li>
+<li>How would you distinguish “user not found,” “password rejected,” “group unreadable,” and “application unauthorized”?</li>
+<li>What caches must be invalidated when Alice is removed from a privileged group?</li>
+<li>Why is a stable realm-qualified principal safer than a bare username for identity mapping?</li>
+<li>Which layer should enforce whether an engineering-realm user may access a finance application?</li>
+<li>How does offline login improve availability while weakening immediate central revocation?</li>
+<li>What evidence would show that a Kerberos key rotation reached the KDC but not every service replica?</li>
+<li>How could a connection bound as a directory service account unexpectedly become anonymous?</li>
+<li>Why must authentication observability record the exact stage rather than only “login failed”?</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Infrastructure Identities and Service-to-Service Authentication</span>
+  <span class="pager-sub">Chapter IV: Authentication &amp; Authorization</span>
+</a>
+          <a class="pager-card next" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Authentication and Authorization Debugging Toolkit</span>
+  <span class="pager-sub">Chapter IV: Authentication &amp; Authorization</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch04-13-authentication-and-authorization-debugging-toolkit.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+  <script type="module">
+    try {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          darkMode: true,
+          background: '#0d0d0d',
+          primaryColor: '#1a1a1a',
+          primaryTextColor: '#f4f4f4',
+          primaryBorderColor: '#454545',
+          lineColor: '#a1a1aa',
+          secondaryColor: '#161616',
+          tertiaryColor: '#121212',
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '14px'
+        }
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+      if (window.ekbEnhanceDiagrams) window.ekbEnhanceDiagrams();
+    } catch (_) {}
+  </script>
+</body>
+</html>

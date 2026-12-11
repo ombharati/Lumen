@@ -1,0 +1,3372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Advanced Authentication and Authorization Internals | Chapter IV: Authentication &amp; Authorization">
+  <title>Advanced Authentication and Authorization Internals | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch04-15-advanced-authentication-and-authorization-internals.html" data-article-title="Advanced Authentication and Authorization Internals" data-chapter-numeral="Chapter IV" data-chapter-title="Authentication &amp; Authorization">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter IV</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch04-15-advanced-authentication-and-authorization-internals.html" aria-current="page">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-4">Chapter IV: Authentication &amp; Authorization</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="15-advanced-authentication-and-authorization-internals">15. Advanced Authentication and Authorization Internals</h1>
+<p>At an advanced level, authentication and authorization are not isolated checks.</p>
+<p>They are transformations of security state across several systems:</p>
+<div class="highlight"><pre><span></span><code>Physical or cryptographic evidence
+→ authenticated principal
+→ local identity
+→ delegated authority
+→ session or credential
+→ authorization context
+→ enforced operation
+→ audit evidence
+</code></pre></div>
+<p>Each transformation can weaken, strengthen, or accidentally change the meaning of the original identity.</p>
+<p>The most important advanced question is:</p>
+<blockquote>
+<p>What exactly is cryptographically or operationally bound to what?</p>
+</blockquote>
+<hr />
+<h1 id="15-1-security-context-as-a-state-machine">15.1 Security context as a state machine</h1>
+<p>Authentication is better modeled as a state machine than as one Boolean field.</p>
+<p>A simplistic model is:</p>
+<div class="highlight"><pre><span></span><code>authenticated = true
+</code></pre></div>
+<p>A more realistic context includes:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"principal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"actor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"finance-web"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"issuer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://identity.example.internal"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"authentication_time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-07-31T11:31:02Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"authentication_methods"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"password"</span><span class="p">,</span><span class="w"> </span><span class="s2">"totp"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"assurance_level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"corporate-mfa"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"device_trust"</span><span class="p">:</span><span class="w"> </span><span class="s2">"managed"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tenant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tenant-42"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"session_generation"</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"delegation_depth"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"impersonation"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A request can move through states such as:</p>
+<div class="mermaid">stateDiagram-v2
+    [*] --&gt; Anonymous
+    Anonymous --&gt; PrimaryAuthenticated: Password or passkey accepted
+    PrimaryAuthenticated --&gt; MFAAuthenticated: Second factor accepted
+    MFAAuthenticated --&gt; SessionEstablished: Session created
+    SessionEstablished --&gt; StepUpRequired: Sensitive action requested
+    StepUpRequired --&gt; HighAssurance: Recent strong authentication
+    SessionEstablished --&gt; Revoked: Logout or administrator revocation
+    HighAssurance --&gt; Revoked
+    SessionEstablished --&gt; Expired: Idle or absolute expiry
+    HighAssurance --&gt; Expired
+    Revoked --&gt; [*]
+    Expired --&gt; [*]</div>
+<p>Authorization policy should use the appropriate state.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>View dashboard:
+  session established
+
+Export all customer records:
+  recent high-assurance authentication
+  managed device
+  approved administrator role
+</code></pre></div>
+<hr />
+<h2 id="authentication-state-must-not-only-increase">Authentication state must not only increase</h2>
+<p>A common mistake is assuming a session can only become stronger.</p>
+<p>It may become weaker because:</p>
+<ul>
+<li>MFA enrollment was removed.</li>
+<li>Device became unmanaged.</li>
+<li>Account was suspended.</li>
+<li>Password was reset.</li>
+<li>Risk increased.</li>
+<li>Session became too old.</li>
+<li>Trusted network condition changed.</li>
+<li>Delegated authority expired.</li>
+<li>Administrator role was removed.</li>
+</ul>
+<p>The state machine needs downward transitions:</p>
+<div class="highlight"><pre><span></span><code>high assurance
+→ ordinary session
+→ restricted session
+→ revoked
+</code></pre></div>
+<hr />
+<h1 id="15-2-authentication-event-versus-continuing-session">15.2 Authentication event versus continuing session</h1>
+<p>An authentication event occurred at a particular time.</p>
+<p>A session represents continued reliance on that event.</p>
+<div class="highlight"><pre><span></span><code>Authentication event:
+  Alice proved password and TOTP at 11:31
+
+Session:
+  Application continues accepting requests until policy says otherwise
+</code></pre></div>
+<p>The session is not repeated authentication.</p>
+<p>It is a cached security conclusion.</p>
+<p>The session’s validity depends on assumptions such as:</p>
+<ul>
+<li>Session credential remains secret.</li>
+<li>Account remains active.</li>
+<li>Authentication age remains acceptable.</li>
+<li>Device state remains acceptable.</li>
+<li>Session record has not been revoked.</li>
+<li>Security policy has not changed incompatibly.</li>
+</ul>
+<hr />
+<h2 id="security-context-freshness">Security-context freshness</h2>
+<p>Different properties can have different freshness requirements.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Possible freshness requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Password authentication</td>
+<td>Within session lifetime</td>
+</tr>
+<tr>
+<td>MFA</td>
+<td>Within 12 hours</td>
+</tr>
+<tr>
+<td>High-risk step-up</td>
+<td>Within 5 minutes</td>
+</tr>
+<tr>
+<td>Group membership</td>
+<td>Within 10 minutes</td>
+</tr>
+<tr>
+<td>Device compliance</td>
+<td>Within 2 minutes</td>
+</tr>
+<tr>
+<td>Account enabled status</td>
+<td>Near-real-time</td>
+</tr>
+<tr>
+<td>Resource ownership</td>
+<td>At transaction time</td>
+</tr>
+</tbody>
+</table></div>
+<p>A single session creation timestamp cannot represent all of these.</p>
+<hr />
+<h1 id="15-3-protocol-composition">15.3 Protocol composition</h1>
+<p>Most production flows compose several protocols.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Browser session
+→ OIDC login
+→ OAuth access token
+→ mTLS workload identity
+→ database role
+</code></pre></div>
+<p>Each protocol authenticates or authorizes a different relationship.</p>
+<div class="mermaid">flowchart LR
+    U[Human User]
+    B[Browser Session]
+    F[Frontend Workload]
+    T[OAuth Token]
+    A[API Workload]
+    D[Database Principal]
+
+    U --&gt;|OIDC authentication| B
+    B --&gt;|Local session cookie| F
+    F --&gt;|OAuth delegation| T
+    F --&gt;|mTLS identity| A
+    A --&gt;|Database authentication| D</div>
+<p>A protocol-composition defect occurs when one layer assumes another layer proved more than it actually did.</p>
+<hr />
+<h2 id="composition-example-trusted-gateway">Composition example: trusted gateway</h2>
+<p>Architecture:</p>
+<div class="highlight"><pre><span></span><code>Client
+→ gateway validates access token
+→ gateway sends request to backend
+</code></pre></div>
+<p>Gateway adds:</p>
+<div class="highlight"><pre><span></span><code><span class="err">X-Authenticated-Subject: u_1048</span>
+<span class="err">X-Authenticated-Tenant: tenant-42</span>
+</code></pre></div>
+<p>The backend can trust these only if:</p>
+<ol>
+<li>The gateway removes client-supplied copies.</li>
+<li>The backend is unreachable except through the gateway.</li>
+<li>Gateway-to-backend transport is authenticated.</li>
+<li>Header format and encoding are unambiguous.</li>
+<li>Gateway policy is compatible with backend assumptions.</li>
+<li>Backend treats missing headers as unauthenticated.</li>
+<li>Multiple gateways use equivalent validation policy.</li>
+</ol>
+<p>Otherwise, identity becomes forgeable at the composition boundary.</p>
+<hr />
+<h1 id="15-4-context-binding">15.4 Context binding</h1>
+<p>A credential is safer when it is bound to a specific context.</p>
+<p>Possible bindings include:</p>
+<ul>
+<li>Issuer</li>
+<li>Audience</li>
+<li>Client</li>
+<li>Redirect URI</li>
+<li>Browser transaction</li>
+<li>TLS channel</li>
+<li>Public key</li>
+<li>Device</li>
+<li>Workload</li>
+<li>Resource</li>
+<li>Tenant</li>
+<li>Request method</li>
+<li>Request URL</li>
+<li>Time window</li>
+</ul>
+<p>A generic bearer credential has fewer bindings.</p>
+<hr />
+<h2 id="binding-examples">Binding examples</h2>
+<h3 id="authorization-code">Authorization code</h3>
+<p>May be bound to:</p>
+<div class="highlight"><pre><span></span><code>client ID
+redirect URI
+PKCE challenge
+short expiry
+single-use state
+</code></pre></div>
+<h3 id="id-token">ID Token</h3>
+<p>May be bound to:</p>
+<div class="highlight"><pre><span></span><code>issuer
+client audience
+authentication request nonce
+time interval
+</code></pre></div>
+<h3 id="access-token">Access token</h3>
+<p>May be bound to:</p>
+<div class="highlight"><pre><span></span><code>issuer
+resource audience
+scope
+subject
+client
+confirmation key
+</code></pre></div>
+<h3 id="saml-assertion">SAML assertion</h3>
+<p>May be bound to:</p>
+<div class="highlight"><pre><span></span><code>issuer
+audience
+recipient
+destination
+request ID
+time interval
+</code></pre></div>
+<h3 id="kerberos-ticket">Kerberos ticket</h3>
+<p>May be bound to:</p>
+<div class="highlight"><pre><span></span><code>client principal
+service principal
+session key
+time
+ticket flags
+</code></pre></div>
+<hr />
+<h1 id="15-5-bearer-credentials">15.5 Bearer credentials</h1>
+<p>A bearer credential works because the presenter possesses it.</p>
+<div class="highlight"><pre><span></span><code>possess credential
+→ may exercise represented authority
+</code></pre></div>
+<p>Examples:</p>
+<ul>
+<li>Session ID</li>
+<li>OAuth bearer token</li>
+<li>API key</li>
+<li>Password-reset token</li>
+<li>SAML bearer assertion</li>
+<li>Some signed cookies</li>
+</ul>
+<p>Security depends heavily on preventing copying.</p>
+<hr />
+<h2 id="bearer-token-theft">Bearer-token theft</h2>
+<p>Suppose an access token is stolen from application logs.</p>
+<p>The attacker may be able to send:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Authorization: Bearer STOLEN_TOKEN</span>
+</code></pre></div>
+<p>The resource server cannot distinguish:</p>
+<div class="highlight"><pre><span></span><code>legitimate client
+from
+attacker holding same bytes
+</code></pre></div>
+<p>unless another binding mechanism exists.</p>
+<hr />
+<h1 id="15-6-proof-of-possession-credentials">15.6 Proof-of-possession credentials</h1>
+<p>A proof-of-possession credential requires both:</p>
+<div class="highlight"><pre><span></span><code>Credential
++
+proof of control of associated key
+</code></pre></div>
+<p>The token may contain or reference a confirmation key.</p>
+<p>Conceptual token:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"iss"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://identity.example.internal"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"sub"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"aud"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reports-api"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reports.read"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cnf"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"jkt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"thumbprint-of-client-public-key"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>For each request, the client proves control of the corresponding private key.</p>
+<p>A copied token alone is insufficient.</p>
+<hr />
+<h2 id="proof-of-possession-flow">Proof-of-possession flow</h2>
+<div class="mermaid">sequenceDiagram
+    participant Client
+    participant AS as Authorization Server
+    participant API as Resource Server
+
+    Client-&gt;&gt;Client: Generate or access key pair
+    Client-&gt;&gt;AS: Request token bound to public key
+    AS--&gt;&gt;Client: Access token containing key confirmation
+    Client-&gt;&gt;Client: Sign request-specific proof
+    Client-&gt;&gt;API: Token + signed proof
+    API-&gt;&gt;API: Validate token
+    API-&gt;&gt;API: Validate proof and key binding
+    API--&gt;&gt;Client: Response</div>
+<hr />
+<h1 id="15-7-request-bound-proofs">15.7 Request-bound proofs</h1>
+<p>A request proof can include:</p>
+<div class="highlight"><pre><span></span><code>HTTP method
+target URL
+issued-at time
+unique proof ID
+access-token hash
+public-key identity
+</code></pre></div>
+<p>This can prevent a proof created for:</p>
+<div class="highlight"><pre><span></span><code>GET https://api.example/reports/71
+</code></pre></div>
+<p>from being reused for:</p>
+<div class="highlight"><pre><span></span><code>DELETE https://api.example/reports/71
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>POST https://payments.example/refund
+</code></pre></div>
+<hr />
+<h2 id="proof-validation">Proof validation</h2>
+<p>The resource server checks:</p>
+<ol>
+<li>Signature is valid.</li>
+<li>Proof public key matches token confirmation data.</li>
+<li>Method matches actual request.</li>
+<li>Target URI matches actual request.</li>
+<li>Proof is recent.</li>
+<li>Proof identifier has not been replayed.</li>
+<li>Token hash matches where required.</li>
+<li>Algorithm is allowed.</li>
+<li>Proxy canonicalization is handled safely.</li>
+</ol>
+<hr />
+<h1 id="15-8-mtls-bound-tokens">15.8 mTLS-bound tokens</h1>
+<p>An authorization server can bind an access token to a client certificate.</p>
+<p>Conceptual token:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"sub"</span><span class="p">:</span><span class="w"> </span><span class="s2">"orders-service"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"aud"</span><span class="p">:</span><span class="w"> </span><span class="s2">"payments-api"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cnf"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"x5t#S256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"certificate-thumbprint"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>At the resource server:</p>
+<div class="highlight"><pre><span></span><code>Presented token certificate thumbprint
+must equal
+authenticated TLS client certificate thumbprint
+</code></pre></div>
+<p>A stolen token cannot be used without the corresponding private key and certificate.</p>
+<hr />
+<h2 id="proxy-complications">Proxy complications</h2>
+<p>If mTLS terminates at a gateway:</p>
+<div class="highlight"><pre><span></span><code>Client
+→ mTLS gateway
+→ backend resource server
+</code></pre></div>
+<p>The backend does not directly see the client certificate.</p>
+<p>The gateway must securely convey:</p>
+<ul>
+<li>Validated certificate identity</li>
+<li>Certificate thumbprint or confirmation value</li>
+<li>Authentication result</li>
+</ul>
+<p>The backend must trust only the authenticated gateway path.</p>
+<p>This moves token-binding enforcement into the gateway or a securely composed gateway-backend protocol.</p>
+<hr />
+<h1 id="15-9-key-confirmation-versus-identity">15.9 Key confirmation versus identity</h1>
+<p>Proof of possession proves:</p>
+<div class="highlight"><pre><span></span><code>Presenter controls private key K
+</code></pre></div>
+<p>The token or certificate determines what K represents.</p>
+<p>A valid request signature alone does not prove:</p>
+<div class="highlight"><pre><span></span><code>K belongs to Alice
+</code></pre></div>
+<p>unless a trusted issuer or registration binds K to Alice.</p>
+<p>This distinction appears in:</p>
+<ul>
+<li>WebAuthn</li>
+<li>TLS certificates</li>
+<li>SSH keys</li>
+<li>DPoP-style request proofs</li>
+<li>Signed API requests</li>
+<li>Device identities</li>
+</ul>
+<hr />
+<h1 id="15-10-explicit-key-confirmation">15.10 Explicit key confirmation</h1>
+<p>Some protocols provide explicit evidence that both peers derived or possess the expected key.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Client and server derive session key
+→ each sends authenticated Finished message
+→ each confirms the other reached the same handshake state
+</code></pre></div>
+<p>Without key confirmation, a party may know a key was intended for a peer without proving the peer actually possesses it.</p>
+<hr />
+<h1 id="15-11-replay-protection-taxonomy">15.11 Replay protection taxonomy</h1>
+<p>Replay protection can use several mechanisms.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Main idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nonce</td>
+<td>Verifier supplies unpredictable challenge</td>
+</tr>
+<tr>
+<td>Timestamp</td>
+<td>Accept only within short time window</td>
+</tr>
+<tr>
+<td>Sequence number</td>
+<td>Require monotonic request order</td>
+</tr>
+<tr>
+<td>Unique identifier cache</td>
+<td>Reject previously used identifier</td>
+</tr>
+<tr>
+<td>Single-use database state</td>
+<td>Mark credential consumed atomically</td>
+</tr>
+<tr>
+<td>Channel binding</td>
+<td>Restrict credential to one secure channel</td>
+</tr>
+<tr>
+<td>Key-bound request proof</td>
+<td>Require fresh request signature</td>
+</tr>
+<tr>
+<td>Idempotency record</td>
+<td>Prevent duplicate business operation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Often several are needed.</p>
+<hr />
+<h2 id="nonce-based-replay-protection">Nonce-based replay protection</h2>
+<div class="mermaid">sequenceDiagram
+    participant V as Verifier
+    participant P as Prover
+
+    V-&gt;&gt;P: Random nonce N
+    P-&gt;&gt;P: Sign N and context
+    P--&gt;&gt;V: Signature
+    V-&gt;&gt;V: Verify signature and nonce</div>
+<p>The nonce should be:</p>
+<ul>
+<li>Unpredictable</li>
+<li>Unique enough</li>
+<li>Bound to protocol context</li>
+<li>Used once or tracked appropriately</li>
+<li>Generated by a secure random source</li>
+</ul>
+<hr />
+<h2 id="timestamp-based-replay-protection">Timestamp-based replay protection</h2>
+<p>Request:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"issued_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-07-31T12:00:00Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"proof-718"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Server accepts only if:</p>
+<div class="highlight"><pre><span></span><code>current time - issued_at
+is within allowed window
+</code></pre></div>
+<p>Timestamp alone does not prevent repeated use during that window.</p>
+<p>Add a unique identifier and replay cache.</p>
+<hr />
+<h2 id="sequence-numbers">Sequence numbers</h2>
+<p>A session may expect:</p>
+<div class="highlight"><pre><span></span><code>1, 2, 3, 4, ...
+</code></pre></div>
+<p>If request 3 appears again:</p>
+<div class="highlight"><pre><span></span><code>reject replay
+</code></pre></div>
+<p>Challenges:</p>
+<ul>
+<li>Concurrent requests</li>
+<li>Packet reordering</li>
+<li>Session resumption</li>
+<li>Failover</li>
+<li>Distributed server state</li>
+<li>Counter persistence</li>
+</ul>
+<hr />
+<h1 id="15-12-replay-cache-engineering">15.12 Replay-cache engineering</h1>
+<p>A replay cache key may include:</p>
+<div class="highlight"><pre><span></span><code>issuer
+subject
+credential ID
+proof ID
+target service
+</code></pre></div>
+<p>Cache retention must cover the acceptance window.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Proof valid for 5 minutes
+→ replay record retained at least 5 minutes plus skew
+</code></pre></div>
+<hr />
+<h2 id="distributed-replay-cache">Distributed replay cache</h2>
+<p>If requests are load-balanced:</p>
+<div class="highlight"><pre><span></span><code>First replay attempt reaches replica A
+Second reaches replica B
+</code></pre></div>
+<p>A replica-local cache may fail to detect reuse.</p>
+<p>Options:</p>
+<ul>
+<li>Shared strongly consistent store</li>
+<li>Deterministic routing</li>
+<li>Regional replay domain</li>
+<li>Cryptographically unique single-use database state</li>
+<li>Short-lived tokens plus risk acceptance</li>
+<li>Protocol-specific replay design</li>
+</ul>
+<hr />
+<h2 id="atomic-consume-operation">Atomic consume operation</h2>
+<p>Single-use token record:</p>
+<div class="highlight"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">reset_tokens</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">used_at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">token_hash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">token_hash</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">used_at</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">expires_at</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">;</span>
+</code></pre></div>
+<p>Then require:</p>
+<div class="highlight"><pre><span></span><code>affected rows = 1
+</code></pre></div>
+<p>Two concurrent requests cannot both successfully consume the same row under appropriate transaction semantics.</p>
+<hr />
+<h1 id="15-13-canonicalization">15.13 Canonicalization</h1>
+<p>Cryptographic signatures operate on bytes.</p>
+<p>Applications operate on structured data.</p>
+<p>A canonicalization process defines which bytes represent the structured message.</p>
+<p>Without a shared canonical representation:</p>
+<div class="highlight"><pre><span></span><code>Signer sees one meaning
+Verifier reconstructs another
+</code></pre></div>
+<hr />
+<h2 id="ambiguous-http-representation">Ambiguous HTTP representation</h2>
+<p>These may be semantically similar or different depending on server handling:</p>
+<div class="highlight"><pre><span></span><code>/reports/71
+/reports/%37%31
+/reports/./71
+/reports//71
+</code></pre></div>
+<p>Query parameters may differ by:</p>
+<ul>
+<li>Order</li>
+<li>Duplicate names</li>
+<li>Encoding</li>
+<li>Case</li>
+<li>Empty values</li>
+<li>Plus-versus-space handling</li>
+</ul>
+<p>A request-signing scheme must define exactly how to canonicalize them.</p>
+<hr />
+<h2 id="duplicate-header-ambiguity">Duplicate header ambiguity</h2>
+<p>Request:</p>
+<div class="highlight"><pre><span></span><code><span class="err">X-Tenant-ID: tenant-42</span>
+<span class="err">X-Tenant-ID: tenant-43</span>
+</code></pre></div>
+<p>Different components may:</p>
+<ul>
+<li>Use first</li>
+<li>Use last</li>
+<li>Join with comma</li>
+<li>Reject</li>
+<li>Pass both</li>
+</ul>
+<p>If the gateway signs one interpretation and the backend uses another, authorization can be bypassed.</p>
+<p>Security-sensitive headers should have unambiguous duplicate-handling rules.</p>
+<hr />
+<h1 id="15-14-parser-differentials">15.14 Parser differentials</h1>
+<p>A parser differential occurs when two components interpret the same bytes differently.</p>
+<p>Examples:</p>
+<ul>
+<li>Gateway and application disagree on path normalization.</li>
+<li>JWT library and application disagree on duplicate JSON keys.</li>
+<li>XML signature validator and business parser select different nodes.</li>
+<li>Proxy and backend disagree on request length.</li>
+<li>URL parser and policy engine normalize hostnames differently.</li>
+<li>LDAP filter escaping differs across layers.</li>
+</ul>
+<p>Attackers exploit the gap between interpretations.</p>
+<hr />
+<h2 id="duplicate-json-keys">Duplicate JSON keys</h2>
+<p>Payload:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Possible parser behavior:</p>
+<ul>
+<li>First value wins</li>
+<li>Last value wins</li>
+<li>Reject duplicate</li>
+<li>Preserve both</li>
+</ul>
+<p>Signed JSON protocols should specify or enforce duplicate-key behavior.</p>
+<p>A secure parser often rejects ambiguous duplicate keys.</p>
+<hr />
+<h1 id="15-15-signed-object-versus-consumed-object">15.15 Signed object versus consumed object</h1>
+<p>The verifier should return the exact validated object.</p>
+<p>Unsafe flow:</p>
+<div class="highlight"><pre><span></span><code>1. Signature library validates one XML node.
+2. Application reparses entire document.
+3. Application selects a different node.
+</code></pre></div>
+<p>Safer flow:</p>
+<div class="highlight"><pre><span></span><code>Signature library validates node
+→ returns validated node
+→ application consumes only returned node
+</code></pre></div>
+<p>This principle applies beyond XML:</p>
+<ul>
+<li>Signed HTTP requests</li>
+<li>JWT envelopes</li>
+<li>Webhook signatures</li>
+<li>Configuration signatures</li>
+<li>Software-update metadata</li>
+</ul>
+<hr />
+<h1 id="15-16-confused-deputy">15.16 Confused deputy</h1>
+<p>A confused deputy is a privileged service tricked into exercising its authority for an unauthorized caller.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Image service can read any cloud object.
+User supplies arbitrary object URL.
+Image service fetches object using service credential.
+</code></pre></div>
+<p>The image service becomes the deputy.</p>
+<hr />
+<h2 id="authentication-is-not-enough">Authentication is not enough</h2>
+<p>The image service knows:</p>
+<div class="highlight"><pre><span></span><code>caller = Alice
+</code></pre></div>
+<p>It still must check:</p>
+<div class="highlight"><pre><span></span><code>May Alice cause the service to read this object?
+</code></pre></div>
+<p>The service’s own cloud authority may be broader than Alice’s authority.</p>
+<hr />
+<h2 id="preventing-confused-deputy-problems">Preventing confused-deputy problems</h2>
+<p>Use:</p>
+<ul>
+<li>Explicit resource authorization</li>
+<li>Audience-bound delegation</li>
+<li>Tenant-bound resource identifiers</li>
+<li>Narrow service credentials</li>
+<li>Token exchange</li>
+<li>Capability attenuation</li>
+<li>Request-origin validation</li>
+<li>Separate credentials for separate callers</li>
+<li>External IDs or anti-confusion values in cross-account systems</li>
+</ul>
+<hr />
+<h1 id="15-17-delegation">15.17 Delegation</h1>
+<p>Delegation means one principal permits another principal to exercise some authority on its behalf.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Alice
+delegates
+reports.read
+to finance-web
+</code></pre></div>
+<p>Delegation should identify:</p>
+<ul>
+<li>Subject</li>
+<li>Actor</li>
+<li>Audience</li>
+<li>Scope</li>
+<li>Resource</li>
+<li>Expiry</li>
+<li>Delegation depth</li>
+<li>Whether further delegation is allowed</li>
+</ul>
+<hr />
+<h2 id="delegation-chain">Delegation chain</h2>
+<div class="highlight"><pre><span></span><code>Alice
+→ finance-web
+→ report-export-service
+→ object-storage-service
+</code></pre></div>
+<p>Each hop should narrow or preserve authority.</p>
+<p>It should not silently expand it.</p>
+<div class="mermaid">flowchart LR
+    U[Alice]
+    F[finance-web]
+    E[report-export-service]
+    O[object-storage-service]
+
+    U --&gt;|reports.export| F
+    F --&gt;|export report 71| E
+    E --&gt;|write object export-918| O</div>
+<hr />
+<h2 id="delegation-monotonicity">Delegation monotonicity</h2>
+<p>A useful invariant is:</p>
+<div class="highlight"><pre><span></span><code>Downstream delegated authority
+must not exceed
+upstream authority
+</code></pre></div>
+<p>Example violation:</p>
+<div class="highlight"><pre><span></span><code>Alice grants report.read
+→ intermediary obtains report.admin
+</code></pre></div>
+<hr />
+<h2 id="delegation-depth">Delegation depth</h2>
+<p>A token may restrict:</p>
+<div class="highlight"><pre><span></span><code>maximum delegation depth = 1
+</code></pre></div>
+<p>This prevents an intermediary from creating an unlimited chain.</p>
+<p>Long chains complicate:</p>
+<ul>
+<li>Audit</li>
+<li>Revocation</li>
+<li>Audience reasoning</li>
+<li>Scope reasoning</li>
+<li>Incident response</li>
+<li>Policy evaluation</li>
+</ul>
+<hr />
+<h1 id="15-18-impersonation">15.18 Impersonation</h1>
+<p>Impersonation is an explicit administrative action where one actor operates as another subject.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Support agent:
+  actor
+
+Customer Alice:
+  effective subject
+</code></pre></div>
+<p>Audit context:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"actor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"support-agent-17"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"subject"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"impersonation"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ticket-9182"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"approved_by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"support-manager-4"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"started_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-07-31T12:15:00Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"expires_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-07-31T12:30:00Z"</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2 id="impersonation-requirements">Impersonation requirements</h2>
+<ul>
+<li>Explicit entry action</li>
+<li>Strong authentication</li>
+<li>Narrow permission</li>
+<li>User-visible indicator</li>
+<li>Short expiry</li>
+<li>Reason or ticket</li>
+<li>Detailed audit</li>
+<li>Restricted sensitive operations</li>
+<li>Explicit exit</li>
+<li>No silent credential export</li>
+</ul>
+<hr />
+<h2 id="impersonation-versus-login-as-user">Impersonation versus login as user</h2>
+<p>Bad design:</p>
+<div class="highlight"><pre><span></span><code>Administrator resets Alice's password
+→ logs in as Alice
+</code></pre></div>
+<p>This destroys accountability.</p>
+<p>Better:</p>
+<div class="highlight"><pre><span></span><code>Administrator remains authenticated as self
+→ assumes controlled impersonation context
+→ actor and subject both preserved
+</code></pre></div>
+<hr />
+<h1 id="15-19-capability-based-authorization">15.19 Capability-based authorization</h1>
+<p>A capability is an unforgeable reference that directly carries authority.</p>
+<p>Conceptual capability:</p>
+<div class="highlight"><pre><span></span><code>Capability:
+  read report 71
+  until 12:30
+</code></pre></div>
+<p>Possession allows the operation.</p>
+<p>The capability may be represented as:</p>
+<ul>
+<li>Random opaque token</li>
+<li>Signed structured token</li>
+<li>Object reference</li>
+<li>File descriptor</li>
+<li>Delegated URL</li>
+<li>Cryptographic authorization object</li>
+</ul>
+<hr />
+<h2 id="identity-based-versus-capability-based-access">Identity-based versus capability-based access</h2>
+<p>Identity-based:</p>
+<div class="highlight"><pre><span></span><code>Who are you?
+What roles do you have?
+Do those roles permit report 71?
+</code></pre></div>
+<p>Capability-based:</p>
+<div class="highlight"><pre><span></span><code>Do you possess a valid capability authorizing report 71?
+</code></pre></div>
+<p>Capability systems can reduce repeated identity-policy lookup.</p>
+<p>They make credential handling and delegation semantics especially important.</p>
+<hr />
+<h1 id="15-20-capability-attenuation">15.20 Capability attenuation</h1>
+<p>Attenuation creates a less-powerful capability from a more-powerful one.</p>
+<p>Original:</p>
+<div class="highlight"><pre><span></span><code>Read all reports
+until 18:00
+</code></pre></div>
+<p>Attenuated:</p>
+<div class="highlight"><pre><span></span><code>Read report 71 only
+until 12:30
+from export-service
+</code></pre></div>
+<p>The holder can reduce authority without obtaining the issuer’s private signing key, depending on capability design.</p>
+<hr />
+<h2 id="attenuation-invariant">Attenuation invariant</h2>
+<div class="highlight"><pre><span></span><code>Derived capability
+cannot grant more authority
+than parent capability
+</code></pre></div>
+<p>Restrictions may include:</p>
+<ul>
+<li>Resource</li>
+<li>Action</li>
+<li>Time</li>
+<li>Network</li>
+<li>Tenant</li>
+<li>Delegation depth</li>
+<li>Maximum amount</li>
+<li>Required third-party approval</li>
+</ul>
+<hr />
+<h1 id="15-21-caveated-credentials">15.21 Caveated credentials</h1>
+<p>A caveat is a condition attached to a credential.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Allow report download
+only if:
+  current time &lt; 12:30
+  report_id = 71
+  caller_service = export-service
+</code></pre></div>
+<p>The verifier evaluates all caveats.</p>
+<p>Adding a caveat makes the credential narrower.</p>
+<hr />
+<h2 id="first-party-caveat">First-party caveat</h2>
+<p>The target service can evaluate it directly.</p>
+<div class="highlight"><pre><span></span><code>time &lt; 12:30
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>tenant = tenant-42
+</code></pre></div>
+<hr />
+<h2 id="third-party-caveat">Third-party caveat</h2>
+<p>Another authority must discharge a condition.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Payment may proceed
+only if
+fraud-service approves
+</code></pre></div>
+<p>The requester obtains a discharge credential from the fraud service.</p>
+<p>The payment service validates both.</p>
+<hr />
+<h1 id="15-22-capability-revocation">15.22 Capability revocation</h1>
+<p>Capabilities are often designed for offline verification.</p>
+<p>Revocation is therefore difficult.</p>
+<p>Approaches:</p>
+<ul>
+<li>Short expiry</li>
+<li>Online revocation check</li>
+<li>Indirection through a revocable reference</li>
+<li>Key rotation</li>
+<li>Capability generation numbers</li>
+<li>Revocation list</li>
+<li>Object version binding</li>
+<li>Root capability invalidation</li>
+</ul>
+<p>Tradeoff:</p>
+<div class="highlight"><pre><span></span><code>More offline independence
+→ harder immediate revocation
+</code></pre></div>
+<hr />
+<h1 id="15-23-pre-signed-urls">15.23 Pre-signed URLs</h1>
+<p>A pre-signed URL is a common capability.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>https://storage.example/object/report-71
+  ?expires=...
+  &amp;signature=...
+</code></pre></div>
+<p>It may authorize one operation on one resource for a limited time.</p>
+<hr />
+<h2 id="security-requirements">Security requirements</h2>
+<ul>
+<li>Exact method binding</li>
+<li>Exact resource binding</li>
+<li>Short expiry</li>
+<li>Canonicalized query and headers</li>
+<li>Signature verification</li>
+<li>Limited permissions</li>
+<li>TLS</li>
+<li>Redacted logs</li>
+<li>No open redirects</li>
+<li>Optional content-length or checksum constraints</li>
+</ul>
+<hr />
+<h2 id="leakage-risk">Leakage risk</h2>
+<p>A pre-signed URL may leak through:</p>
+<ul>
+<li>Browser history</li>
+<li>Referrer</li>
+<li>Proxy logs</li>
+<li>Chat messages</li>
+<li>Analytics</li>
+<li>Screenshots</li>
+</ul>
+<p>Treat it as a bearer credential until expiry.</p>
+<hr />
+<h1 id="15-24-distributed-authorization-graphs">15.24 Distributed authorization graphs</h1>
+<p>Relationship-based systems may store tuples such as:</p>
+<div class="highlight"><pre><span></span><code>document:71#viewer@user:alice
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>folder:finance#viewer@group:analysts
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>group:analysts#member@user:alice
+</code></pre></div>
+<p>Authorization asks:</p>
+<div class="highlight"><pre><span></span><code>Does user:alice have viewer relation to document:71?
+</code></pre></div>
+<hr />
+<h2 id="graph-traversal">Graph traversal</h2>
+<div class="mermaid">flowchart LR
+    A[user:alice]
+    G[group:analysts]
+    F[folder:finance]
+    D[document:71]
+
+    A --&gt;|member| G
+    G --&gt;|viewer| F
+    D --&gt;|parent| F</div>
+<p>A policy may infer:</p>
+<div class="highlight"><pre><span></span><code>member of group
++
+group viewer of parent folder
++
+document inherits viewer from parent
+→ Alice can view document
+</code></pre></div>
+<hr />
+<h1 id="15-25-tuple-semantics">15.25 Tuple semantics</h1>
+<p>A tuple often has:</p>
+<div class="highlight"><pre><span></span><code>object
+relation
+subject
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>object:
+  document:71
+
+relation:
+  viewer
+
+subject:
+  user:alice
+</code></pre></div>
+<p>Subjects can also be subject sets:</p>
+<div class="highlight"><pre><span></span><code>group:analysts#member
+</code></pre></div>
+<p>Meaning:</p>
+<div class="highlight"><pre><span></span><code>Every member of group analysts
+is related through this edge
+</code></pre></div>
+<hr />
+<h1 id="15-26-authorization-schema">15.26 Authorization schema</h1>
+<p>A schema defines how relations compose.</p>
+<p>Conceptual schema:</p>
+<div class="highlight"><pre><span></span><code>document.viewer =
+  direct viewer
+  OR
+  viewer of parent folder
+  OR
+  member of group assigned as viewer
+</code></pre></div>
+<p>A schema change can alter access for millions of objects without changing individual tuples.</p>
+<p>Schema deployment is therefore security-critical.</p>
+<hr />
+<h1 id="15-27-graph-cycles-and-recursion">15.27 Graph cycles and recursion</h1>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>group A includes group B
+group B includes group A
+</code></pre></div>
+<p>The evaluator must avoid infinite recursion.</p>
+<p>Use:</p>
+<ul>
+<li>Visited nodes</li>
+<li>Bounded depth</li>
+<li>Memoization</li>
+<li>Query budgets</li>
+<li>Cycle-safe fixed-point evaluation</li>
+</ul>
+<p>A timeout should not become an allow result.</p>
+<hr />
+<h1 id="15-28-consistency-problem">15.28 Consistency problem</h1>
+<p>Suppose:</p>
+<ol>
+<li>Alice is removed from group <code>finance-admins</code>.</li>
+<li>A permission check immediately follows.</li>
+<li>The check reaches a replica that has not received the removal.</li>
+</ol>
+<p>Result:</p>
+<div class="highlight"><pre><span></span><code>stale allow
+</code></pre></div>
+<p>Authorization systems need an explicit consistency model.</p>
+<hr />
+<h2 id="consistency-choices">Consistency choices</h2>
+<h3 id="eventual-consistency">Eventual consistency</h3>
+<p>Fast and scalable, but recent changes may not appear immediately.</p>
+<h3 id="read-after-write-consistency">Read-after-write consistency</h3>
+<p>The writer can ensure subsequent checks observe its change.</p>
+<h3 id="snapshot-consistency">Snapshot consistency</h3>
+<p>A group of checks uses one logical database revision.</p>
+<h3 id="strong-consistency">Strong consistency</h3>
+<p>Every check observes the latest committed change according to the system’s ordering guarantees.</p>
+<p>Stronger consistency usually costs latency and availability.</p>
+<hr />
+<h1 id="15-29-revision-tokens">15.29 Revision tokens</h1>
+<p>A write can return a revision:</p>
+<div class="highlight"><pre><span></span><code>revision = 918271
+</code></pre></div>
+<p>A later authorization check can require:</p>
+<div class="highlight"><pre><span></span><code>evaluate at revision &gt;= 918271
+</code></pre></div>
+<p>This prevents a stale replica from authorizing based on state older than the security change.</p>
+<hr />
+<h2 id="example">Example</h2>
+<p>Role removal:</p>
+<div class="highlight"><pre><span></span><code>remove alice from finance-admins
+→ revision 918271
+</code></pre></div>
+<p>Sensitive check:</p>
+<div class="highlight"><pre><span></span><code>check payment.approve
+with minimum revision 918271
+</code></pre></div>
+<p>The evaluator:</p>
+<ul>
+<li>Waits for a sufficiently current replica</li>
+<li>Routes to an authoritative replica</li>
+<li>Rejects if freshness cannot be satisfied</li>
+</ul>
+<hr />
+<h1 id="15-30-snapshot-tokens">15.30 Snapshot tokens</h1>
+<p>A list operation may return:</p>
+<div class="highlight"><pre><span></span><code>authorization snapshot = revision 918271
+</code></pre></div>
+<p>Subsequent item checks use the same snapshot.</p>
+<p>This avoids inconsistent pagination such as:</p>
+<div class="highlight"><pre><span></span><code>Page 1 evaluated before group removal
+Page 2 evaluated after group removal
+</code></pre></div>
+<p>Snapshot consistency improves explainability.</p>
+<hr />
+<h1 id="15-31-authorization-filtering">15.31 Authorization filtering</h1>
+<p>Two broad designs exist.</p>
+<h2 id="fetch-then-filter">Fetch then filter</h2>
+<div class="highlight"><pre><span></span><code>Query many resources
+→ call authorization for each
+→ discard denied resources
+</code></pre></div>
+<p>Problems:</p>
+<ul>
+<li>High policy-call count</li>
+<li>Timing leakage</li>
+<li>Pagination errors</li>
+<li>Memory use</li>
+<li>Accidental unfiltered response</li>
+<li>Side effects before filtering</li>
+</ul>
+<hr />
+<h2 id="authorization-aware-query">Authorization-aware query</h2>
+<div class="highlight"><pre><span></span><code>Translate policy constraints
+→ query only authorized resources
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">reports</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">tenant_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">tenant_id</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">owner_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">subject_id</span>
+<span class="w">    </span><span class="k">OR</span><span class="w"> </span><span class="n">department_id</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(:</span><span class="n">allowed_departments</span><span class="p">)</span>
+<span class="w">  </span><span class="p">);</span>
+</code></pre></div>
+<p>Challenges:</p>
+<ul>
+<li>Policy translation correctness</li>
+<li>Dynamic relationships</li>
+<li>Complex conditions</li>
+<li>Database consistency</li>
+<li>Policy versioning</li>
+</ul>
+<hr />
+<h1 id="15-32-check-and-list-consistency">15.32 Check and list consistency</h1>
+<p>An authorization system may expose:</p>
+<div class="highlight"><pre><span></span><code>Check:
+  Can Alice view document 71?
+
+List objects:
+  Which documents can Alice view?
+
+List subjects:
+  Who can view document 71?
+</code></pre></div>
+<p>These operations must share equivalent semantics.</p>
+<p>A defect where <code>Check</code> denies but <code>List objects</code> includes the resource can expose data through search or autocomplete.</p>
+<hr />
+<h1 id="15-33-authorization-result-beyond-boolean">15.33 Authorization result beyond Boolean</h1>
+<p>A decision engine may return:</p>
+<div class="highlight"><pre><span></span><code>allow
+deny
+indeterminate
+not_applicable
+</code></pre></div>
+<h3 id="allow">Allow</h3>
+<p>Policy explicitly permits.</p>
+<h3 id="deny">Deny</h3>
+<p>Policy explicitly rejects.</p>
+<h3 id="indeterminate">Indeterminate</h3>
+<p>Decision could not be computed.</p>
+<p>Examples:</p>
+<ul>
+<li>Missing attribute</li>
+<li>Dependency timeout</li>
+<li>Invalid data type</li>
+<li>Policy error</li>
+</ul>
+<h3 id="not-applicable">Not applicable</h3>
+<p>A policy does not apply to the request.</p>
+<p>The combining layer decides the final outcome.</p>
+<hr />
+<h1 id="15-34-policy-combining">15.34 Policy combining</h1>
+<p>Suppose several policies return:</p>
+<div class="highlight"><pre><span></span><code>Policy A:
+  allow
+
+Policy B:
+  deny
+
+Policy C:
+  not applicable
+</code></pre></div>
+<p>Combining algorithms can include:</p>
+<ul>
+<li>Deny overrides</li>
+<li>Permit overrides</li>
+<li>First applicable</li>
+<li>Only one applicable</li>
+<li>Ordered evaluation</li>
+</ul>
+<p>For sensitive systems, explicit deny often overrides allow.</p>
+<p>But semantics must be defined, not assumed.</p>
+<hr />
+<h2 id="missing-attribute-behavior">Missing attribute behavior</h2>
+<p>Policy:</p>
+<div class="highlight"><pre><span></span><code>allow if device.managed == true
+</code></pre></div>
+<p>Request lacks <code>device.managed</code>.</p>
+<p>Possible outcomes:</p>
+<div class="highlight"><pre><span></span><code>false
+indeterminate
+deny
+use default
+</code></pre></div>
+<p>These are not equivalent.</p>
+<p>A security schema should define required attributes and failure behavior.</p>
+<hr />
+<h1 id="15-35-type-safety-in-policy">15.35 Type safety in policy</h1>
+<p>Unsafe comparison:</p>
+<div class="highlight"><pre><span></span><code>transaction.amount = "10000"
+</code></pre></div>
+<p>Policy expects number:</p>
+<div class="highlight"><pre><span></span><code>transaction.amount &gt; 5000
+</code></pre></div>
+<p>Implicit conversions may differ across engines.</p>
+<p>Authorization input should have:</p>
+<ul>
+<li>Explicit schema</li>
+<li>Validated types</li>
+<li>Bounded values</li>
+<li>Defined missing behavior</li>
+<li>Versioning</li>
+</ul>
+<hr />
+<h1 id="15-36-partial-evaluation">15.36 Partial evaluation</h1>
+<p>A policy may have static and dynamic components.</p>
+<p>Policy:</p>
+<div class="highlight"><pre><span></span><code>allow if:
+  subject.role == "analyst"
+  AND resource.department == subject.department
+  AND request.time within business hours
+</code></pre></div>
+<p>For a known subject, partial evaluation can precompute:</p>
+<div class="highlight"><pre><span></span><code>subject.role == analyst
+subject.department == finance
+</code></pre></div>
+<p>leaving:</p>
+<div class="highlight"><pre><span></span><code>resource.department == finance
+AND request.time within business hours
+</code></pre></div>
+<p>This can be translated into a database query or edge filter.</p>
+<hr />
+<h2 id="partial-evaluation-risk">Partial-evaluation risk</h2>
+<p>If subject state changes:</p>
+<div class="highlight"><pre><span></span><code>Alice removed from analyst role
+</code></pre></div>
+<p>the precomputed result becomes stale.</p>
+<p>Partial results need:</p>
+<ul>
+<li>Subject version</li>
+<li>Policy version</li>
+<li>Expiry</li>
+<li>Invalidation</li>
+<li>Tenant binding</li>
+</ul>
+<hr />
+<h1 id="15-37-policy-decision-provenance">15.37 Policy decision provenance</h1>
+<p>A high-value decision should be explainable through provenance.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allow"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"policy_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reports-18"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"rules"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"tenant-membership"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"department-read"</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"inputs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"subject_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"subject_department"</span><span class="p">:</span><span class="w"> </span><span class="s2">"finance"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"resource_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report-71"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"resource_department"</span><span class="p">:</span><span class="w"> </span><span class="s2">"finance"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"input_versions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"directory_revision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"81721"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"resource_revision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"99281"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Avoid exposing sensitive policy detail to untrusted clients.</p>
+<p>Internal provenance improves:</p>
+<ul>
+<li>Debugging</li>
+<li>Audit</li>
+<li>Dispute resolution</li>
+<li>Policy migration</li>
+<li>Incident analysis</li>
+</ul>
+<hr />
+<h1 id="15-38-trusted-computing-base">15.38 Trusted computing base</h1>
+<p>The Trusted Computing Base, or TCB, includes every component whose compromise can violate the security property.</p>
+<p>For token authentication, the TCB may include:</p>
+<ul>
+<li>Authorization server</li>
+<li>Signing-key storage</li>
+<li>Token library</li>
+<li>Resource-server validation code</li>
+<li>Issuer configuration</li>
+<li>Time source</li>
+<li>Deployment system</li>
+<li>Reverse proxy where relevant</li>
+</ul>
+<p>It is larger than the cryptographic algorithm.</p>
+<hr />
+<h2 id="tcb-minimization">TCB minimization</h2>
+<p>Strategies:</p>
+<ul>
+<li>Centralize complex protocol validation.</li>
+<li>Use small hardened libraries.</li>
+<li>Isolate signing keys.</li>
+<li>Reduce privileged components.</li>
+<li>Remove direct backend access.</li>
+<li>Use narrow service identities.</li>
+<li>Keep policy language deterministic.</li>
+<li>Separate control plane and data plane.</li>
+</ul>
+<p>A smaller TCB is easier to review.</p>
+<hr />
+<h1 id="15-39-control-plane-versus-data-plane">15.39 Control plane versus data plane</h1>
+<h2 id="control-plane">Control plane</h2>
+<p>Configures security state.</p>
+<p>Examples:</p>
+<ul>
+<li>Create user</li>
+<li>Add role</li>
+<li>Register OAuth client</li>
+<li>Rotate key</li>
+<li>Publish policy</li>
+<li>Create ServiceAccount</li>
+<li>Add trust anchor</li>
+</ul>
+<h2 id="data-plane">Data plane</h2>
+<p>Uses configured state to make runtime decisions.</p>
+<p>Examples:</p>
+<ul>
+<li>Validate token</li>
+<li>Resolve session</li>
+<li>Check permission</li>
+<li>Accept mTLS connection</li>
+<li>Read resource</li>
+</ul>
+<div class="mermaid">flowchart TD
+    C[Security Control Plane]
+    P[Published Policy and Trust State]
+    D1[Gateway Data Plane]
+    D2[API Data Plane]
+    D3[Database Enforcement]
+
+    C --&gt; P
+    P --&gt; D1
+    P --&gt; D2
+    P --&gt; D3</div>
+<p>Control-plane compromise can change future decisions across the entire data plane.</p>
+<hr />
+<h1 id="15-40-policy-distribution">15.40 Policy distribution</h1>
+<p>A central policy system may distribute signed policy bundles.</p>
+<p>Flow:</p>
+<div class="highlight"><pre><span></span><code>Policy author
+→ review
+→ policy compiler
+→ signed bundle
+→ distribution
+→ local evaluator
+</code></pre></div>
+<p>Local evaluators verify:</p>
+<ul>
+<li>Bundle signature</li>
+<li>Version</li>
+<li>Environment</li>
+<li>Validity interval</li>
+<li>Schema compatibility</li>
+<li>Rollback protection</li>
+</ul>
+<hr />
+<h2 id="rollback-attack">Rollback attack</h2>
+<p>An attacker replaces policy version 18 with older version 12 where access was broader.</p>
+<p>Defenses:</p>
+<ul>
+<li>Monotonic version</li>
+<li>Signed metadata</li>
+<li>Minimum accepted version</li>
+<li>Deployment ledger</li>
+<li>Expiry</li>
+<li>Control-plane audit</li>
+</ul>
+<p>Cryptographic signature alone does not prove freshness.</p>
+<p>A correctly signed old policy may still be unsafe.</p>
+<hr />
+<h1 id="15-41-trust-agility-and-trust-store-changes">15.41 Trust agility and trust-store changes</h1>
+<p>Adding a trust anchor expands who can authenticate.</p>
+<p>Removing one contracts trust.</p>
+<p>Trust-store changes should be treated like authorization changes.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Add partner CA
+→ every certificate issued under partner CA may become potentially acceptable
+</code></pre></div>
+<p>Application policy must still constrain:</p>
+<ul>
+<li>Expected identities</li>
+<li>Trust domain</li>
+<li>Certificate purpose</li>
+<li>Audience</li>
+<li>Allowed partner resources</li>
+</ul>
+<hr />
+<h1 id="15-42-multi-issuer-systems">15.42 Multi-issuer systems</h1>
+<p>A service may trust multiple issuers.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Corporate IdP
+Partner IdP
+Customer identity platform
+Automation issuer
+</code></pre></div>
+<p>Identity must be namespaced by issuer.</p>
+<p>Unsafe:</p>
+<div class="highlight"><pre><span></span><code>sub = 731
+</code></pre></div>
+<p>Safe conceptual key:</p>
+<div class="highlight"><pre><span></span><code>issuer = partner-a
+subject = 731
+</code></pre></div>
+<hr />
+<h2 id="issuer-specific-policy">Issuer-specific policy</h2>
+<p>A claim should not have universal meaning.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>role=admin
+</code></pre></div>
+<p>from customer issuer must not automatically map to internal administrator.</p>
+<p>Policy:</p>
+<div class="highlight"><pre><span></span><code>Corporate IdP admin claim:
+  may map to internal administrator
+
+Customer IdP admin claim:
+  tenant-local customer administrator only
+</code></pre></div>
+<hr />
+<h1 id="15-43-identity-collision">15.43 Identity collision</h1>
+<p>Two issuers may assert:</p>
+<div class="highlight"><pre><span></span><code>email = alice@example.com
+</code></pre></div>
+<p>They may represent:</p>
+<ul>
+<li>Same human</li>
+<li>Different accounts</li>
+<li>Reassigned address</li>
+<li>Malicious issuer assertion</li>
+<li>Test versus production identity</li>
+</ul>
+<p>Account linking requires explicit assurance.</p>
+<p>Do not merge automatically based only on a mutable shared attribute.</p>
+<hr />
+<h1 id="15-44-account-linking">15.44 Account linking</h1>
+<p>A user may link:</p>
+<div class="highlight"><pre><span></span><code>Corporate identity
+Personal passkey
+Partner identity
+Recovery email
+</code></pre></div>
+<p>The account-link action itself is security-sensitive.</p>
+<p>Safe linking may require:</p>
+<ol>
+<li>Existing account is strongly authenticated.</li>
+<li>New identity is independently authenticated.</li>
+<li>User explicitly confirms linking.</li>
+<li>Conflicting existing mappings are rejected.</li>
+<li>Audit and notification occur.</li>
+<li>High-risk identities require administrator approval.</li>
+</ol>
+<hr />
+<h2 id="account-linking-attack">Account-linking attack</h2>
+<p>Attacker controls weak identity <code>E</code>.</p>
+<p>They convince system to link <code>E</code> to Alice’s account.</p>
+<p>Later:</p>
+<div class="highlight"><pre><span></span><code>Attacker authenticates as E
+→ gains Alice's account
+</code></pre></div>
+<p>The security of the account becomes the security of its weakest linked identity unless policy differentiates them.</p>
+<hr />
+<h1 id="15-45-assurance-aware-account-linking">15.45 Assurance-aware account linking</h1>
+<p>Different identities may grant different capabilities.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Corporate passkey:
+  full account access
+
+Recovery email:
+  recovery initiation only
+
+Partner identity:
+  partner-tenant resources only
+</code></pre></div>
+<p>Linking need not mean every credential is equivalent.</p>
+<hr />
+<h1 id="15-46-identity-lifecycle">15.46 Identity lifecycle</h1>
+<p>An identity moves through lifecycle states:</p>
+<div class="mermaid">stateDiagram-v2
+    [*] --&gt; Requested
+    Requested --&gt; Provisioned
+    Provisioned --&gt; Active
+    Active --&gt; Suspended
+    Suspended --&gt; Active
+    Active --&gt; Disabled
+    Suspended --&gt; Disabled
+    Disabled --&gt; Deprovisioned
+    Deprovisioned --&gt; [*]</div>
+<p>Possible events:</p>
+<ul>
+<li>Hire</li>
+<li>Contractor onboarding</li>
+<li>Role change</li>
+<li>Department transfer</li>
+<li>Leave</li>
+<li>Termination</li>
+<li>Rehire</li>
+<li>Legal hold</li>
+<li>Account merger</li>
+<li>Tenant migration</li>
+</ul>
+<hr />
+<h1 id="15-47-provisioning-versus-authentication">15.47 Provisioning versus authentication</h1>
+<p>Provisioning creates or updates account state.</p>
+<p>Authentication proves control of a credential.</p>
+<div class="highlight"><pre><span></span><code>Provisioned account
+does not mean
+currently authenticated
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Valid external authentication
+does not mean
+local account is provisioned or active
+</code></pre></div>
+<hr />
+<h1 id="15-48-just-in-time-provisioning">15.48 Just-in-time provisioning</h1>
+<p>On first federated login:</p>
+<div class="highlight"><pre><span></span><code>External identity validates
+→ local account absent
+→ create local account
+</code></pre></div>
+<p>JIT provisioning should define:</p>
+<ul>
+<li>Trusted issuer</li>
+<li>Stable identity key</li>
+<li>Tenant mapping</li>
+<li>Default role</li>
+<li>Required attributes</li>
+<li>Duplicate handling</li>
+<li>Deprovisioning process</li>
+<li>Attribute-update policy</li>
+</ul>
+<hr />
+<h2 id="jit-privilege-risk">JIT privilege risk</h2>
+<p>Dangerous mapping:</p>
+<div class="highlight"><pre><span></span><code>external group contains "admin"
+→ create local global administrator
+</code></pre></div>
+<p>Safer:</p>
+<div class="highlight"><pre><span></span><code>issuer-specific external group
+→ explicitly mapped local tenant role
+→ administrator approval for global privilege
+</code></pre></div>
+<hr />
+<h1 id="15-49-automated-provisioning-protocols">15.49 Automated provisioning protocols</h1>
+<p>Directory provisioning systems may create, update, suspend, and delete accounts through standardized or proprietary APIs.</p>
+<p>A typical flow:</p>
+<div class="highlight"><pre><span></span><code>HR system
+→ identity governance
+→ application provisioning API
+→ local account
+</code></pre></div>
+<p>Provisioning credentials are highly privileged.</p>
+<p>They may be able to:</p>
+<ul>
+<li>Create users</li>
+<li>Set attributes</li>
+<li>Assign groups</li>
+<li>Disable accounts</li>
+<li>Delete accounts</li>
+</ul>
+<hr />
+<h2 id="provisioning-authorization">Provisioning authorization</h2>
+<p>The provisioning client should be constrained by:</p>
+<ul>
+<li>Tenant</li>
+<li>Object type</li>
+<li>Allowed attributes</li>
+<li>Role-assignment limits</li>
+<li>Source network</li>
+<li>Client identity</li>
+<li>Change approval</li>
+<li>Rate limits</li>
+</ul>
+<p>Do not give a provisioning integration unrestricted application administration.</p>
+<hr />
+<h1 id="15-50-deprovisioning">15.50 Deprovisioning</h1>
+<p>Deprovisioning must address more than account deletion.</p>
+<p>Possible residual authority:</p>
+<ul>
+<li>Active sessions</li>
+<li>Refresh tokens</li>
+<li>API keys</li>
+<li>SSH keys</li>
+<li>Service credentials</li>
+<li>Group membership</li>
+<li>Shared resources</li>
+<li>Delegated access</li>
+<li>Scheduled jobs</li>
+<li>Personal access tokens</li>
+<li>Recovery methods</li>
+<li>Cached authorization</li>
+<li>Offline credentials</li>
+</ul>
+<p>A complete termination flow should enumerate every credential class.</p>
+<hr />
+<h1 id="15-51-disable-versus-delete">15.51 Disable versus delete</h1>
+<h2 id="disable">Disable</h2>
+<ul>
+<li>Prevent new authentication</li>
+<li>Preserve audit and ownership history</li>
+<li>Allow investigation</li>
+<li>Retain record references</li>
+</ul>
+<h2 id="delete">Delete</h2>
+<ul>
+<li>Remove account data according to retention policy</li>
+<li>May break historical ownership references</li>
+<li>May allow identifier reuse</li>
+<li>May complicate audit</li>
+</ul>
+<p>A common sequence is:</p>
+<div class="highlight"><pre><span></span><code>disable immediately
+→ revoke credentials
+→ transfer ownership
+→ retain for policy period
+→ delete or anonymize later
+</code></pre></div>
+<hr />
+<h1 id="15-52-identifier-reuse">15.52 Identifier reuse</h1>
+<p>Suppose username <code>alice</code> is deleted and later reused.</p>
+<p>Old records may refer to:</p>
+<div class="highlight"><pre><span></span><code>owner = alice
+</code></pre></div>
+<p>The new Alice may inherit old authority.</p>
+<p>Use stable non-reused internal identifiers:</p>
+<div class="highlight"><pre><span></span><code>user_id = u_1048
+</code></pre></div>
+<p>Display names and login names can change independently.</p>
+<hr />
+<h1 id="15-53-group-lifecycle">15.53 Group lifecycle</h1>
+<p>Groups can also be:</p>
+<ul>
+<li>Created</li>
+<li>Nested</li>
+<li>Renamed</li>
+<li>Repurposed</li>
+<li>Deleted</li>
+<li>Recreated</li>
+</ul>
+<p>If authorization stores group names rather than stable IDs, recreating a group with the same name may restore old permissions unexpectedly.</p>
+<hr />
+<h1 id="15-54-role-mining-and-privilege-drift">15.54 Role mining and privilege drift</h1>
+<p>Over time, users accumulate roles.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Alice joins finance
+→ gets finance-reader
+
+Alice becomes manager
+→ gets finance-approver
+
+Alice transfers to legal
+→ gets legal-reader
+
+Old finance roles remain
+</code></pre></div>
+<p>This is privilege drift.</p>
+<p>Controls:</p>
+<ul>
+<li>Birthright roles</li>
+<li>Time-bound assignments</li>
+<li>Periodic access review</li>
+<li>Manager attestation</li>
+<li>Automatic removal on role change</li>
+<li>Separation-of-duties analysis</li>
+<li>Usage-based review</li>
+</ul>
+<hr />
+<h1 id="15-55-access-review">15.55 Access review</h1>
+<p>An access review asks:</p>
+<div class="highlight"><pre><span></span><code>Who has this permission?
+Why do they have it?
+When was it granted?
+When was it last used?
+Should it remain?
+</code></pre></div>
+<p>Review evidence should include:</p>
+<ul>
+<li>Direct assignments</li>
+<li>Inherited roles</li>
+<li>Group paths</li>
+<li>Delegation</li>
+<li>Exceptions</li>
+<li>Expiry</li>
+<li>Owner</li>
+<li>Approval history</li>
+</ul>
+<p>A flat list of effective permissions may be insufficient without provenance.</p>
+<hr />
+<h1 id="15-56-permission-provenance">15.56 Permission provenance</h1>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Alice can approve payments because:
+  Alice is member of finance-managers
+  finance-managers has role payment-approver
+  payment-approver grants payment.approve
+</code></pre></div>
+<p>If access is inappropriate, provenance shows which edge to remove.</p>
+<hr />
+<h1 id="15-57-dormant-credentials">15.57 Dormant credentials</h1>
+<p>A credential that has not been used for a long time may still be valid.</p>
+<p>Examples:</p>
+<ul>
+<li>API key</li>
+<li>SSH key</li>
+<li>Personal access token</li>
+<li>Service password</li>
+<li>Recovery code</li>
+<li>Old mobile session</li>
+</ul>
+<p>Dormant-credential policy may:</p>
+<ul>
+<li>Alert</li>
+<li>Require reauthentication</li>
+<li>Disable</li>
+<li>Rotate</li>
+<li>Delete after review</li>
+</ul>
+<p>Usage data must be interpreted carefully because some legitimate emergency credentials are rarely used.</p>
+<hr />
+<h1 id="15-58-credential-inventory">15.58 Credential inventory</h1>
+<p>A security inventory should answer:</p>
+<div class="highlight"><pre><span></span><code>Which credentials exist?
+Who or what owns them?
+Where are they stored?
+What authority do they carry?
+When do they expire?
+When were they last used?
+How are they revoked?
+</code></pre></div>
+<p>Without inventory, rotation and incident response are incomplete.</p>
+<hr />
+<h1 id="15-59-recovery-as-an-alternate-authentication-protocol">15.59 Recovery as an alternate authentication protocol</h1>
+<p>Password recovery is not merely customer support.</p>
+<p>It is an authentication mechanism.</p>
+<p>Flow:</p>
+<div class="highlight"><pre><span></span><code>Claim account
+→ prove control of recovery channel
+→ establish new credential
+→ regain account
+</code></pre></div>
+<p>The recovery path must provide assurance appropriate to the account.</p>
+<hr />
+<h2 id="recovery-weaknesses">Recovery weaknesses</h2>
+<ul>
+<li>Recycled phone number</li>
+<li>Compromised email</li>
+<li>Social engineering</li>
+<li>Weak support questions</li>
+<li>Public personal data</li>
+<li>Insider override</li>
+<li>Recovery link leakage</li>
+<li>Long-lived reset token</li>
+<li>No notification</li>
+<li>Existing sessions left active</li>
+</ul>
+<p>The strongest login method is ineffective if recovery is much weaker.</p>
+<hr />
+<h1 id="15-60-recovery-token-design">15.60 Recovery-token design</h1>
+<p>A reset token should be:</p>
+<ul>
+<li>High entropy</li>
+<li>Short-lived</li>
+<li>Single-use</li>
+<li>Bound to one account and purpose</li>
+<li>Stored hashed where practical</li>
+<li>Invalidated after use</li>
+<li>Invalidated when superseded</li>
+<li>Protected from logs</li>
+<li>Followed by session review or revocation</li>
+</ul>
+<p>Conceptual record:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"token_hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sha256:..."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"password_reset"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-07-31T12:00:00Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"expires_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-07-31T12:15:00Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"used_at"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr />
+<h1 id="15-61-recovery-race">15.61 Recovery race</h1>
+<p>Two requests present the same reset token.</p>
+<p>The consume operation must be atomic.</p>
+<p>Unsafe:</p>
+<div class="highlight"><pre><span></span><code>Check used_at is null
+→ request A and B both see null
+→ both reset password
+</code></pre></div>
+<p>Safe:</p>
+<div class="highlight"><pre><span></span><code>Atomic conditional update
+→ exactly one request succeeds
+</code></pre></div>
+<hr />
+<h1 id="15-62-mfa-enrollment-security">15.62 MFA enrollment security</h1>
+<p>Adding a new factor increases future authentication authority.</p>
+<p>Enrollment should require:</p>
+<ul>
+<li>Strong existing authentication</li>
+<li>Recent authentication</li>
+<li>User confirmation</li>
+<li>Notification</li>
+<li>Recovery-code regeneration policy</li>
+<li>Duplicate-factor handling</li>
+<li>Device naming</li>
+<li>Administrative audit where appropriate</li>
+</ul>
+<p>An attacker with a stolen session should not be able to silently enroll their own factor.</p>
+<hr />
+<h1 id="15-63-mfa-removal">15.63 MFA removal</h1>
+<p>Removing a factor may be riskier than adding one.</p>
+<p>Safe controls may include:</p>
+<ul>
+<li>Step-up with another factor</li>
+<li>Recovery process</li>
+<li>Delay</li>
+<li>User notification</li>
+<li>Session revocation</li>
+<li>Support approval</li>
+<li>Risk review</li>
+</ul>
+<p>Do not allow a session authenticated only by the factor being removed to remove that factor without additional assurance.</p>
+<hr />
+<h1 id="15-64-passkey-and-webauthn-internals">15.64 Passkey and WebAuthn internals</h1>
+<p>A passkey or WebAuthn credential generally involves:</p>
+<div class="highlight"><pre><span></span><code>Relying party identity
+User account
+Credential ID
+Public key
+Authenticator
+Private key
+Signature counter or other authenticator data
+</code></pre></div>
+<p>The server stores a public key.</p>
+<p>The authenticator protects the private key.</p>
+<hr />
+<h2 id="registration-flow">Registration flow</h2>
+<div class="mermaid">sequenceDiagram
+    actor User
+    participant Browser
+    participant RP as Relying Party
+    participant Auth as Authenticator
+
+    User-&gt;&gt;Browser: Begin passkey registration
+    Browser-&gt;&gt;RP: Request registration options
+    RP--&gt;&gt;Browser: Challenge + RP information + user information
+    Browser-&gt;&gt;Auth: Create credential
+    Auth-&gt;&gt;Auth: Generate key pair
+    Auth--&gt;&gt;Browser: Public key + attestation/authenticator data
+    Browser-&gt;&gt;RP: Registration response
+    RP-&gt;&gt;RP: Validate challenge, origin, RP binding, and data
+    RP-&gt;&gt;RP: Store credential ID and public key</div>
+<hr />
+<h2 id="authentication-flow">Authentication flow</h2>
+<div class="mermaid">sequenceDiagram
+    actor User
+    participant Browser
+    participant RP as Relying Party
+    participant Auth as Authenticator
+
+    User-&gt;&gt;Browser: Begin sign-in
+    Browser-&gt;&gt;RP: Request authentication options
+    RP--&gt;&gt;Browser: Random challenge + RP ID
+    Browser-&gt;&gt;Auth: Request assertion
+    Auth-&gt;&gt;Auth: Verify user presence or user verification
+    Auth--&gt;&gt;Browser: Signed assertion
+    Browser-&gt;&gt;RP: Credential ID + signature + authenticator data
+    RP-&gt;&gt;RP: Validate challenge, origin, RP ID, signature, and policy</div>
+<hr />
+<h1 id="15-65-webauthn-binding-properties">15.65 WebAuthn binding properties</h1>
+<p>The assertion is bound to:</p>
+<ul>
+<li>Relying-party identifier</li>
+<li>Browser origin</li>
+<li>Server-generated challenge</li>
+<li>Credential private key</li>
+<li>Authenticator state</li>
+<li>User presence or verification flags</li>
+<li>Authentication ceremony context</li>
+</ul>
+<p>This resists ordinary credential phishing because a fake origin does not satisfy the legitimate relying-party binding.</p>
+<hr />
+<h2 id="user-presence-versus-user-verification">User presence versus user verification</h2>
+<h3 id="user-presence">User presence</h3>
+<p>The user interacted with the authenticator.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>touch security key
+</code></pre></div>
+<h3 id="user-verification">User verification</h3>
+<p>The authenticator verified the user through:</p>
+<ul>
+<li>PIN</li>
+<li>Biometric</li>
+<li>Device authentication</li>
+<li>Another authenticator-local mechanism</li>
+</ul>
+<p>Policy must decide which is required.</p>
+<hr />
+<h1 id="15-66-discoverable-and-non-discoverable-credentials">15.66 Discoverable and non-discoverable credentials</h1>
+<p>A discoverable credential can be found by the authenticator for the relying party without the server first naming a credential ID.</p>
+<p>This enables username-less experiences.</p>
+<p>A non-discoverable credential generally requires the server or client to provide acceptable credential IDs.</p>
+<p>The relying party must still map the authenticated credential to the correct local account.</p>
+<hr />
+<h1 id="15-67-synced-passkeys">15.67 Synced passkeys</h1>
+<p>A passkey may be synchronized across a user’s trusted devices through a credential provider.</p>
+<p>This changes the threat model:</p>
+<div class="highlight"><pre><span></span><code>Credential is phishing-resistant
+but
+account recovery and synchronization ecosystem become part of credential security
+</code></pre></div>
+<p>Risk analysis should include:</p>
+<ul>
+<li>Device account security</li>
+<li>Cloud account recovery</li>
+<li>Device unlock</li>
+<li>Provider compromise</li>
+<li>Cross-device enrollment</li>
+<li>Enterprise policy</li>
+</ul>
+<hr />
+<h1 id="15-68-attestation">15.68 Attestation</h1>
+<p>Authenticator attestation may provide information about how a credential was created.</p>
+<p>Potential uses:</p>
+<ul>
+<li>Require approved hardware</li>
+<li>Enforce enterprise authenticator policy</li>
+<li>Identify security-key models</li>
+<li>Assess key protection</li>
+</ul>
+<p>Costs:</p>
+<ul>
+<li>Privacy impact</li>
+<li>Metadata management</li>
+<li>Vendor dependence</li>
+<li>Certificate-chain validation</li>
+<li>Model lifecycle</li>
+<li>Attestation-format complexity</li>
+</ul>
+<p>Many consumer applications do not need strict attestation policy.</p>
+<hr />
+<h1 id="15-69-signature-counter-limitations">15.69 Signature counter limitations</h1>
+<p>Some authenticators provide counters intended to help identify cloned credentials.</p>
+<p>A decreasing or duplicated counter may indicate:</p>
+<ul>
+<li>Credential clone</li>
+<li>Authenticator reset</li>
+<li>Synced credential behavior</li>
+<li>Device migration</li>
+<li>Implementation-specific semantics</li>
+</ul>
+<p>Do not treat every counter anomaly as definitive compromise without understanding authenticator behavior.</p>
+<hr />
+<h1 id="15-70-webauthn-challenge-state">15.70 WebAuthn challenge state</h1>
+<p>The server must bind the challenge to:</p>
+<ul>
+<li>Browser transaction</li>
+<li>Intended account or discoverable flow</li>
+<li>Relying-party action</li>
+<li>Expiry</li>
+<li>Expected user-verification policy</li>
+</ul>
+<p>A challenge should be:</p>
+<ul>
+<li>Random</li>
+<li>Short-lived</li>
+<li>Single-use</li>
+<li>Stored or protected against tampering</li>
+</ul>
+<hr />
+<h1 id="15-71-origin-and-relying-party-validation">15.71 Origin and relying-party validation</h1>
+<p>A valid signature from a registered public key is not sufficient if the ceremony occurred for the wrong origin or relying party.</p>
+<p>The server must validate the browser-provided client data and authenticator data according to the expected registration or authentication ceremony.</p>
+<p>This is another example of:</p>
+<div class="highlight"><pre><span></span><code>signature validity
+≠
+complete protocol validity
+</code></pre></div>
+<hr />
+<h1 id="15-72-device-bound-sessions">15.72 Device-bound sessions</h1>
+<p>A session may be tied to a device key.</p>
+<p>Flow:</p>
+<div class="highlight"><pre><span></span><code>Browser or device generates key
+→ session record binds public key
+→ each sensitive request includes signed proof
+</code></pre></div>
+<p>Benefits:</p>
+<ul>
+<li>Copied cookie alone may be insufficient.</li>
+<li>Device continuity can be established.</li>
+<li>High-risk actions can require key proof.</li>
+</ul>
+<p>Challenges:</p>
+<ul>
+<li>Key backup</li>
+<li>Browser support</li>
+<li>Device replacement</li>
+<li>Privacy</li>
+<li>Multi-device sessions</li>
+<li>XSS controlling legitimate signing APIs</li>
+<li>Recovery</li>
+</ul>
+<hr />
+<h1 id="15-73-trusted-execution-and-hardware-backed-identity">15.73 Trusted execution and hardware-backed identity</h1>
+<p>A private key may be protected by:</p>
+<ul>
+<li>TPM</li>
+<li>Secure enclave</li>
+<li>Hardware security module</li>
+<li>Smart card</li>
+<li>Security key</li>
+</ul>
+<p>The key may be non-exportable.</p>
+<p>The device provides signing operations rather than raw key access.</p>
+<hr />
+<h2 id="what-hardware-protection-does-not-prove">What hardware protection does not prove</h2>
+<p>Hardware-backed key possession does not automatically prove:</p>
+<ul>
+<li>Application is uncompromised.</li>
+<li>User intended this exact transaction.</li>
+<li>Display is trustworthy.</li>
+<li>Server authorization is correct.</li>
+<li>Recovery account is secure.</li>
+<li>Malware cannot invoke the signing API.</li>
+</ul>
+<p>Transaction confirmation may need secure display or explicit user interaction.</p>
+<hr />
+<h1 id="15-74-transaction-signing">15.74 Transaction signing</h1>
+<p>A stronger authentication ceremony can bind user approval to transaction data.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Pay:
+  ₹42,000
+
+To:
+  Merchant 781
+
+Currency:
+  INR
+
+Nonce:
+  91ab...
+</code></pre></div>
+<p>The authenticator signs the transaction representation.</p>
+<p>The server verifies that the signed details match the operation executed.</p>
+<hr />
+<h2 id="transaction-signing-pitfalls">Transaction-signing pitfalls</h2>
+<ul>
+<li>Ambiguous data encoding</li>
+<li>Truncated display</li>
+<li>Currency confusion</li>
+<li>Invisible fields</li>
+<li>Server changes data after signing</li>
+<li>Replay of signed transaction</li>
+<li>User signs opaque hash without understanding</li>
+<li>Incorrect locale or decimal handling</li>
+</ul>
+<p>The human-visible representation and signed bytes must correspond.</p>
+<hr />
+<h1 id="15-75-continuous-authentication">15.75 Continuous authentication</h1>
+<p>Continuous authentication reevaluates risk during a session.</p>
+<p>Signals may include:</p>
+<ul>
+<li>Device health</li>
+<li>Network change</li>
+<li>Behavioral anomaly</li>
+<li>Credential compromise event</li>
+<li>Session location</li>
+<li>Browser integrity</li>
+<li>User interaction</li>
+<li>Sensitive action pattern</li>
+</ul>
+<p>Possible outcomes:</p>
+<div class="highlight"><pre><span></span><code>continue
+restrict
+require step-up
+terminate session
+</code></pre></div>
+<hr />
+<h2 id="continuous-authorization">Continuous authorization</h2>
+<p>Authorization may also be reevaluated during long-lived operations.</p>
+<p>Examples:</p>
+<ul>
+<li>Streaming data session</li>
+<li>Database connection</li>
+<li>gRPC channel</li>
+<li>Remote administrative session</li>
+<li>Long-running export</li>
+<li>Message subscription</li>
+</ul>
+<p>A decision at connection start may become stale.</p>
+<hr />
+<h1 id="15-76-long-lived-stream-authorization">15.76 Long-lived stream authorization</h1>
+<p>Suppose Alice subscribes to finance events.</p>
+<p>At 12:00:</p>
+<div class="highlight"><pre><span></span><code>Alice is finance analyst
+→ stream allowed
+</code></pre></div>
+<p>At 12:10:</p>
+<div class="highlight"><pre><span></span><code>Alice removed from finance
+</code></pre></div>
+<p>If the stream remains open indefinitely, access persists.</p>
+<p>Controls:</p>
+<ul>
+<li>Maximum stream lifetime</li>
+<li>Periodic reauthorization</li>
+<li>Revocation event</li>
+<li>Connection termination</li>
+<li>Per-message authorization</li>
+<li>Short-lived subscription credential</li>
+</ul>
+<hr />
+<h1 id="15-77-time-of-check-to-time-of-use">15.77 Time-of-check to time-of-use</h1>
+<p>TOCTOU occurs when authorization is checked and the protected operation happens later against changed state.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>1. Check Alice owns report 71.
+2. Ownership changes.
+3. Delete report 71 based on old check.
+</code></pre></div>
+<hr />
+<h2 id="atomic-authorization">Atomic authorization</h2>
+<p>Where possible, combine check and operation.</p>
+<div class="highlight"><pre><span></span><code><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">reports</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">report_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">report_id</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">owner_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">subject_id</span><span class="p">;</span>
+</code></pre></div>
+<p>Then require:</p>
+<div class="highlight"><pre><span></span><code>affected rows = 1
+</code></pre></div>
+<p>This makes resource state and authorization condition part of one database operation.</p>
+<hr />
+<h2 id="version-bound-operation">Version-bound operation</h2>
+<p>Read resource revision:</p>
+<div class="highlight"><pre><span></span><code>revision = 18
+</code></pre></div>
+<p>Authorize based on revision 18.</p>
+<p>Write:</p>
+<div class="highlight"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">reports</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'archived'</span><span class="p">,</span>
+<span class="w">    </span><span class="n">revision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">revision</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">report_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">report_id</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">revision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">18</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">owner_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">subject_id</span><span class="p">;</span>
+</code></pre></div>
+<p>If state changed, zero rows are updated and the operation is retried or rejected.</p>
+<hr />
+<h1 id="15-78-distributed-toctou">15.78 Distributed TOCTOU</h1>
+<p>Authorization service checks data at revision A.</p>
+<p>Resource service changes data at revision B.</p>
+<p>The final operation must ensure the authorized assumptions remain true.</p>
+<p>Options:</p>
+<ul>
+<li>Include resource version in authorization request.</li>
+<li>Return authorization decision bound to resource version.</li>
+<li>Recheck inside resource transaction.</li>
+<li>Use shared database transaction where possible.</li>
+<li>Use short decision lifetime.</li>
+<li>Reject when resource changed.</li>
+</ul>
+<hr />
+<h1 id="15-79-decision-tokens">15.79 Decision tokens</h1>
+<p>An authorization service may return a signed decision token.</p>
+<p>Conceptual token:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"sub"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"act"</span><span class="p">:</span><span class="w"> </span><span class="s2">"finance-web"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report.download"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"resource"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report-71"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"resource_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allow"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"policy_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reports-18"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"exp"</span><span class="p">:</span><span class="w"> </span><span class="mi">1785499800</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The resource service verifies:</p>
+<ul>
+<li>Decision issuer</li>
+<li>Signature</li>
+<li>Audience</li>
+<li>Action</li>
+<li>Resource</li>
+<li>Resource version</li>
+<li>Subject and actor</li>
+<li>Expiry</li>
+<li>One-time or replay policy</li>
+</ul>
+<hr />
+<h2 id="decision-token-tradeoff">Decision-token tradeoff</h2>
+<p>Benefits:</p>
+<ul>
+<li>Reduced policy-service calls</li>
+<li>Auditable decision artifact</li>
+<li>Explicit policy version</li>
+<li>Offline enforcement</li>
+</ul>
+<p>Risks:</p>
+<ul>
+<li>Stale authorization</li>
+<li>Replay</li>
+<li>Resource-version mismatch</li>
+<li>Token leakage</li>
+<li>Revocation delay</li>
+<li>Complex audience handling</li>
+</ul>
+<hr />
+<h1 id="15-80-formal-reasoning-about-authorization">15.80 Formal reasoning about authorization</h1>
+<p>A policy can be modeled as a function:</p>
+<div class="highlight"><pre><span></span><code>Decision =
+  P(subject, actor, action, resource, context, policy_state)
+</code></pre></div>
+<p>For deterministic evaluation:</p>
+<div class="highlight"><pre><span></span><code>same complete inputs
++
+same policy version
+→ same decision
+</code></pre></div>
+<p>If decisions differ, some hidden input exists:</p>
+<ul>
+<li>Time</li>
+<li>Network lookup</li>
+<li>Randomness</li>
+<li>Mutable global state</li>
+<li>Cache state</li>
+<li>External policy dependency</li>
+</ul>
+<p>Hidden inputs reduce reproducibility.</p>
+<hr />
+<h1 id="15-81-monotonic-and-non-monotonic-policy">15.81 Monotonic and non-monotonic policy</h1>
+<h2 id="monotonic-authorization">Monotonic authorization</h2>
+<p>Adding facts can only add permissions.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Alice is a viewer
+</code></pre></div>
+<p>Adding another unrelated group does not remove viewer permission.</p>
+<h2 id="non-monotonic-authorization">Non-monotonic authorization</h2>
+<p>Adding facts can remove permissions.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Allow if user is employee
+unless user is suspended
+</code></pre></div>
+<p>Adding:</p>
+<div class="highlight"><pre><span></span><code>suspended = true
+</code></pre></div>
+<p>changes allow to deny.</p>
+<p>Explicit denies and risk rules create non-monotonic behavior.</p>
+<p>These systems require careful cache invalidation and evaluation ordering.</p>
+<hr />
+<h1 id="15-82-safety-properties-and-liveness-properties">15.82 Safety properties and liveness properties</h1>
+<h2 id="safety-property">Safety property</h2>
+<p>Something bad never happens.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>No tenant can read another tenant's report.
+</code></pre></div>
+<h2 id="liveness-property">Liveness property</h2>
+<p>Something good eventually happens.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>A newly provisioned employee can eventually sign in.
+</code></pre></div>
+<p>Authentication engineering needs both.</p>
+<p>An always-deny system may satisfy some safety properties but fail liveness completely.</p>
+<hr />
+<h1 id="15-83-formal-protocol-verification">15.83 Formal protocol verification</h1>
+<p>Security protocols can be modeled to analyze properties such as:</p>
+<ul>
+<li>Secrecy</li>
+<li>Authentication</li>
+<li>Freshness</li>
+<li>Replay resistance</li>
+<li>Key agreement</li>
+<li>Forward secrecy</li>
+<li>Unknown-key-share resistance</li>
+<li>Identity binding</li>
+<li>Downgrade resistance</li>
+</ul>
+<p>Tools and methods may include:</p>
+<ul>
+<li>Symbolic protocol models</li>
+<li>State-machine analysis</li>
+<li>Model checking</li>
+<li>Theorem proving</li>
+<li>Protocol fuzzing</li>
+<li>Differential testing</li>
+</ul>
+<p>Formal verification proves properties of a model.</p>
+<p>It does not prove:</p>
+<ul>
+<li>Implementation has no bug.</li>
+<li>Deployment matches model.</li>
+<li>Random number generator is sound.</li>
+<li>Keys are protected.</li>
+<li>Authorization policy is correct.</li>
+<li>User interface prevents deception.</li>
+</ul>
+<hr />
+<h1 id="15-84-unknown-key-share-attack">15.84 Unknown key-share attack</h1>
+<p>In an unknown key-share scenario, two parties establish the same key but disagree about who the peer is.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Alice believes key is shared with Bob.
+Bob believes key is shared with Mallory.
+</code></pre></div>
+<p>Protocol messages must bind identities to key establishment.</p>
+<p>This is why peer identities, audience, server names, and transcript data matter.</p>
+<hr />
+<h1 id="15-85-downgrade-attacks">15.85 Downgrade attacks</h1>
+<p>A downgrade attack causes peers to use a weaker mechanism.</p>
+<p>Examples:</p>
+<ul>
+<li>Strong authentication falls back to password.</li>
+<li>TLS version falls back.</li>
+<li>PKCE <code>S256</code> falls back to weaker behavior.</li>
+<li>MFA requirement is omitted.</li>
+<li>Signed SAML request becomes unsigned.</li>
+<li>Channel binding becomes optional.</li>
+<li>Secure cookie is replaced by insecure session mode.</li>
+</ul>
+<p>Defenses:</p>
+<ul>
+<li>Explicit minimum policy</li>
+<li>Downgrade-detection signals</li>
+<li>No silent fallback</li>
+<li>Version binding</li>
+<li>Secure defaults</li>
+<li>Audit</li>
+</ul>
+<hr />
+<h1 id="15-86-algorithm-confusion">15.86 Algorithm confusion</h1>
+<p>Algorithm confusion occurs when verifier behavior is influenced unsafely by untrusted algorithm declarations.</p>
+<p>Unsafe flow:</p>
+<div class="highlight"><pre><span></span><code>Token says alg=X
+→ verifier automatically uses X
+</code></pre></div>
+<p>Safe flow:</p>
+<div class="highlight"><pre><span></span><code>Application policy allows algorithms {A, B}
+→ token algorithm must be one of them
+→ key type and algorithm must match
+</code></pre></div>
+<p>The token does not define the verifier’s trust policy.</p>
+<hr />
+<h1 id="15-87-cross-protocol-key-reuse">15.87 Cross-protocol key reuse</h1>
+<p>Using one key across protocols can enable confusion.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Same key used for:
+  JWT signing
+  SAML signing
+  arbitrary webhook signing
+</code></pre></div>
+<p>An object valid in one protocol may be transformed or misinterpreted in another.</p>
+<p>Use domain separation:</p>
+<ul>
+<li>Different keys</li>
+<li>Different algorithms where appropriate</li>
+<li>Different signed-message prefixes</li>
+<li>Different audiences and types</li>
+<li>Explicit token type</li>
+</ul>
+<hr />
+<h1 id="15-88-domain-separation">15.88 Domain separation</h1>
+<p>Domain separation ensures the same cryptographic operation has distinct meaning in different contexts.</p>
+<p>Instead of signing:</p>
+<div class="highlight"><pre><span></span><code>message bytes
+</code></pre></div>
+<p>sign:</p>
+<div class="highlight"><pre><span></span><code>"PAYMENT_APPROVAL_V1" || message bytes
+</code></pre></div>
+<p>Another protocol uses:</p>
+<div class="highlight"><pre><span></span><code>"SESSION_TOKEN_V1" || message bytes
+</code></pre></div>
+<p>A signature from one domain cannot be interpreted safely as another without matching prefix and format.</p>
+<hr />
+<h1 id="15-89-forward-secrecy">15.89 Forward secrecy</h1>
+<p>Forward secrecy means compromise of a long-term key does not reveal past session keys for previously recorded traffic, assuming ephemeral key agreement and no endpoint compromise at the time.</p>
+<p>It protects past transport confidentiality.</p>
+<p>It does not retroactively invalidate:</p>
+<ul>
+<li>Signed tokens</li>
+<li>Recorded application data</li>
+<li>Stolen session cookies</li>
+<li>Database records</li>
+<li>Long-term credentials</li>
+</ul>
+<hr />
+<h1 id="15-90-post-compromise-security">15.90 Post-compromise security</h1>
+<p>Post-compromise security asks whether a system can recover future security after a temporary compromise.</p>
+<p>Examples:</p>
+<ul>
+<li>Rotate session keys</li>
+<li>Reauthenticate</li>
+<li>Replace device keys</li>
+<li>Advance ratcheting keys</li>
+<li>Revoke compromised credentials</li>
+<li>Rebuild workload identity</li>
+<li>Reissue trust material</li>
+</ul>
+<p>Some protocols provide stronger automatic recovery properties than ordinary static credential systems.</p>
+<hr />
+<h1 id="15-91-identity-privacy">15.91 Identity privacy</h1>
+<p>Authentication can expose:</p>
+<ul>
+<li>Stable identifiers</li>
+<li>Device identifiers</li>
+<li>Group membership</li>
+<li>Employer</li>
+<li>Authentication methods</li>
+<li>Login timing</li>
+<li>Service usage</li>
+</ul>
+<p>Privacy-preserving designs may use:</p>
+<ul>
+<li>Pairwise identifiers</li>
+<li>Minimal claims</li>
+<li>Selective disclosure</li>
+<li>Pseudonyms</li>
+<li>Anonymous credentials</li>
+<li>Short-lived identifiers</li>
+<li>Local authorization proofs</li>
+</ul>
+<hr />
+<h1 id="15-92-selective-disclosure">15.92 Selective disclosure</h1>
+<p>A relying service may need to know:</p>
+<div class="highlight"><pre><span></span><code>User is over required age
+</code></pre></div>
+<p>without learning:</p>
+<div class="highlight"><pre><span></span><code>Exact date of birth
+</code></pre></div>
+<p>Selective-disclosure systems can prove attributes or predicates while minimizing unrelated data.</p>
+<p>Operational challenges include:</p>
+<ul>
+<li>Revocation</li>
+<li>Issuer trust</li>
+<li>Wallet security</li>
+<li>Correlation</li>
+<li>Device recovery</li>
+<li>Verifier compatibility</li>
+<li>Policy semantics</li>
+</ul>
+<hr />
+<h1 id="15-93-anonymous-credentials">15.93 Anonymous credentials</h1>
+<p>An anonymous credential may allow a holder to prove:</p>
+<div class="highlight"><pre><span></span><code>Member of approved organization
+</code></pre></div>
+<p>without revealing one stable global identity.</p>
+<p>Some designs support:</p>
+<ul>
+<li>Unlinkable presentations</li>
+<li>Selective disclosure</li>
+<li>Predicate proofs</li>
+<li>Limited-use credentials</li>
+</ul>
+<p>They do not remove authorization policy.</p>
+<p>They change which identity information is available to policy.</p>
+<hr />
+<h1 id="15-94-zero-knowledge-proofs">15.94 Zero-knowledge proofs</h1>
+<p>A zero-knowledge proof allows one party to prove a statement without revealing the underlying secret beyond what the statement implies.</p>
+<p>Conceptual example:</p>
+<div class="highlight"><pre><span></span><code>Prove:
+  know a credential signed by trusted issuer
+  and age attribute satisfies threshold
+
+Reveal:
+  threshold result
+
+Do not reveal:
+  full credential or date of birth
+</code></pre></div>
+<p>Practical deployment requires careful protocol and implementation selection.</p>
+<p>Cryptographic proof correctness does not solve:</p>
+<ul>
+<li>Device theft</li>
+<li>Issuer compromise</li>
+<li>Recovery</li>
+<li>User consent</li>
+<li>Policy misuse</li>
+<li>Metadata leakage</li>
+</ul>
+<hr />
+<h1 id="15-95-revocation-in-privacy-preserving-systems">15.95 Revocation in privacy-preserving systems</h1>
+<p>Revocation can undermine privacy if every verification contacts the issuer with a stable credential identifier.</p>
+<p>Alternatives may include:</p>
+<ul>
+<li>Accumulators</li>
+<li>Short-lived credentials</li>
+<li>Privacy-preserving status proofs</li>
+<li>Epoch-based validity</li>
+<li>Downloadable revocation data</li>
+</ul>
+<p>Each design trades:</p>
+<ul>
+<li>Privacy</li>
+<li>verifier complexity</li>
+<li>credential size</li>
+<li>freshness</li>
+<li>availability</li>
+</ul>
+<hr />
+<h1 id="15-96-authorization-as-dataflow-control">15.96 Authorization as dataflow control</h1>
+<p>Traditional authorization controls whether an operation starts.</p>
+<p>Information-flow control asks:</p>
+<div class="highlight"><pre><span></span><code>Where may data flow after access?
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Alice may read confidential report
+but
+report must not be sent to public analytics service
+</code></pre></div>
+<p>This introduces labels such as:</p>
+<div class="highlight"><pre><span></span><code>public
+internal
+confidential
+restricted
+</code></pre></div>
+<hr />
+<h2 id="information-flow-rule">Information-flow rule</h2>
+<p>Conceptual rule:</p>
+<div class="highlight"><pre><span></span><code>Data may flow
+from source label L1
+to destination label L2
+only if policy permits L1 → L2
+</code></pre></div>
+<p>Access control and information-flow control complement each other.</p>
+<hr />
+<h1 id="15-97-taint-propagation">15.97 Taint propagation</h1>
+<p>A system may mark data originating from:</p>
+<div class="highlight"><pre><span></span><code>tenant-42 confidential source
+</code></pre></div>
+<p>Derived output retains or combines labels.</p>
+<p>Challenges:</p>
+<ul>
+<li>Data aggregation</li>
+<li>Label explosion</li>
+<li>Declassification</li>
+<li>Performance</li>
+<li>External integrations</li>
+<li>Human-created copies</li>
+<li>Database and application coordination</li>
+</ul>
+<hr />
+<h1 id="15-98-declassification">15.98 Declassification</h1>
+<p>Declassification intentionally lowers data sensitivity.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Raw customer transactions:
+  restricted
+
+Approved aggregate statistics:
+  public
+</code></pre></div>
+<p>Declassification should require:</p>
+<ul>
+<li>Authorized transformation</li>
+<li>Defined privacy threshold</li>
+<li>Review</li>
+<li>Audit</li>
+<li>Protection against reconstruction</li>
+</ul>
+<hr />
+<h1 id="15-99-non-interference-concept">15.99 Non-interference concept</h1>
+<p>A strong confidentiality property says:</p>
+<div class="highlight"><pre><span></span><code>Changes to secret data
+should not affect
+what an unauthorized observer can see
+</code></pre></div>
+<p>Real systems often leak through:</p>
+<ul>
+<li>Timing</li>
+<li>Error messages</li>
+<li>Resource existence</li>
+<li>Response size</li>
+<li>Cache behavior</li>
+<li>Search counts</li>
+<li>Rate limits</li>
+</ul>
+<p>Perfect non-interference is difficult.</p>
+<p>The concept helps identify side channels.</p>
+<hr />
+<h1 id="15-100-authorization-and-business-invariants">15.100 Authorization and business invariants</h1>
+<p>Some authorization rules cannot be expressed as simple role checks.</p>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>A payment approver cannot approve a payment they created.
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>A refund may not exceed the settled payment.
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>A user may export no more than 10,000 records without secondary approval.
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Two distinct administrators must approve root-key rotation.
+</code></pre></div>
+<p>These are business invariants enforced across state transitions.</p>
+<hr />
+<h1 id="15-101-workflow-authorization">15.101 Workflow authorization</h1>
+<p>A workflow can be modeled as:</p>
+<div class="mermaid">stateDiagram-v2
+    [*] --&gt; Draft
+    Draft --&gt; Submitted: creator submits
+    Submitted --&gt; Approved: independent approver approves
+    Submitted --&gt; Rejected: approver rejects
+    Approved --&gt; Executed: payment service executes
+    Rejected --&gt; [*]
+    Executed --&gt; [*]</div>
+<p>Authorization depends on:</p>
+<ul>
+<li>Current state</li>
+<li>Actor</li>
+<li>Previous actors</li>
+<li>Amount</li>
+<li>Tenant</li>
+<li>Time</li>
+<li>Approval count</li>
+</ul>
+<hr />
+<h1 id="15-102-separation-of-duty-state-check">15.102 Separation-of-duty state check</h1>
+<p>Unsafe:</p>
+<div class="highlight"><pre><span></span><code>User has approver role
+→ allow approval
+</code></pre></div>
+<p>Safer:</p>
+<div class="highlight"><pre><span></span><code>User has approver role
+AND
+user did not create payment
+AND
+payment is submitted
+AND
+no conflicting approval exists
+</code></pre></div>
+<p>Evaluate and update atomically.</p>
+<hr />
+<h1 id="15-103-authorization-inside-transactions">15.103 Authorization inside transactions</h1>
+<p>Pseudocode:</p>
+<div class="highlight"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">payments</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'approved'</span><span class="p">,</span>
+<span class="w">    </span><span class="n">approved_by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">actor_id</span><span class="p">,</span>
+<span class="w">    </span><span class="n">approved_at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">payment_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">payment_id</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'submitted'</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">created_by</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="p">:</span><span class="n">actor_id</span><span class="p">;</span>
+</code></pre></div>
+<p>Then require one affected row.</p>
+<p>Role authorization still occurs before or alongside this query.</p>
+<p>The database condition enforces state-dependent invariants.</p>
+<hr />
+<h1 id="15-104-event-driven-authorization">15.104 Event-driven authorization</h1>
+<p>In asynchronous systems, authorization may occur:</p>
+<ul>
+<li>When command is accepted</li>
+<li>When event is published</li>
+<li>When event is consumed</li>
+<li>When side effect is executed</li>
+</ul>
+<p>A delayed worker must decide whether to use:</p>
+<div class="highlight"><pre><span></span><code>Authority at submission time
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>Authority at execution time
+</code></pre></div>
+<hr />
+<h2 id="submission-time-authority">Submission-time authority</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Alice was allowed to export report at 12:00.
+Job executes at 12:10 after Alice loses role.
+</code></pre></div>
+<p>Should export continue?</p>
+<p>Possible policy:</p>
+<div class="highlight"><pre><span></span><code>Accepted authorization remains valid for this approved job
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>Worker must reauthorize at execution time
+</code></pre></div>
+<p>The decision depends on business semantics.</p>
+<hr />
+<h2 id="authorization-envelope-for-jobs">Authorization envelope for jobs</h2>
+<p>A queued job may include:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"job_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"job-9182"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"actor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"finance-web"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"subject"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u_1048"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report.export"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"resource"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report-71"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"authorized_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-07-31T12:00:00Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"policy_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reports-18"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"authorization_reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"decision-771"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"expires_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-07-31T12:15:00Z"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The worker validates the envelope and applies execution-time policy.</p>
+<hr />
+<h1 id="15-105-exactly-once-authorization-is-difficult">15.105 Exactly-once authorization is difficult</h1>
+<p>Distributed systems rarely provide literal exactly-once execution across all components.</p>
+<p>A job can be:</p>
+<ul>
+<li>Delivered twice</li>
+<li>Retried after timeout</li>
+<li>Executed but acknowledgment lost</li>
+<li>Partially completed</li>
+<li>Replayed by an attacker</li>
+</ul>
+<p>Use:</p>
+<ul>
+<li>Idempotency keys</li>
+<li>Deduplication</li>
+<li>Transactional outbox</li>
+<li>Unique constraints</li>
+<li>State machines</li>
+<li>Replay protection</li>
+</ul>
+<p>Authorization should be checked consistently across retries.</p>
+<hr />
+<h1 id="15-106-transactional-outbox">15.106 Transactional outbox</h1>
+<p>Business transaction:</p>
+<div class="highlight"><pre><span></span><code>Approve payment
++
+publish payment-approved event
+</code></pre></div>
+<p>Unsafe:</p>
+<div class="highlight"><pre><span></span><code>Database commits approval
+event publish fails
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>Event publishes
+database rollback occurs
+</code></pre></div>
+<p>Transactional outbox:</p>
+<ol>
+<li>Update business state.</li>
+<li>Insert event record in same transaction.</li>
+<li>Commit.</li>
+<li>Publisher later sends outbox event.</li>
+<li>Mark event delivered.</li>
+</ol>
+<p>This preserves authorization-related state transition and event consistency.</p>
+<hr />
+<h1 id="15-107-auditing-asynchronous-delegation">15.107 Auditing asynchronous delegation</h1>
+<p>Audit chain:</p>
+<div class="highlight"><pre><span></span><code>Alice requested export
+finance-web authorized request
+export-worker executed job
+storage-service wrote object
+notification-service sent link
+</code></pre></div>
+<p>Record:</p>
+<ul>
+<li>Original subject</li>
+<li>Each actor</li>
+<li>Authorization time</li>
+<li>Execution time</li>
+<li>Policy version</li>
+<li>Resource</li>
+<li>Output</li>
+<li>Credential or decision references</li>
+</ul>
+<hr />
+<h1 id="15-108-policy-as-code">15.108 Policy as code</h1>
+<p>Policy as code places authorization rules in version-controlled, testable artifacts.</p>
+<p>Benefits:</p>
+<ul>
+<li>Review</li>
+<li>Version history</li>
+<li>Automated testing</li>
+<li>Reproducible deployment</li>
+<li>Shadow evaluation</li>
+<li>Rollback</li>
+</ul>
+<p>Risks:</p>
+<ul>
+<li>Policy language complexity</li>
+<li>Hidden data dependencies</li>
+<li>Unsafe defaults</li>
+<li>Schema drift</li>
+<li>Overly broad reusable rules</li>
+<li>Review fatigue</li>
+</ul>
+<hr />
+<h1 id="15-109-policy-schema-evolution">15.109 Policy schema evolution</h1>
+<p>Version 1 input:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"user_role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"analyst"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Version 2 input:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"subject"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"roles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"analyst"</span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>During migration, some callers may send old input.</p>
+<p>The evaluator must:</p>
+<ul>
+<li>Reject unknown schema</li>
+<li>Support explicit versions</li>
+<li>Adapt through a trusted compatibility layer</li>
+<li>Avoid silently treating missing fields as allow</li>
+</ul>
+<hr />
+<h1 id="15-110-policy-linting">15.110 Policy linting</h1>
+<p>Static analysis can detect:</p>
+<ul>
+<li>Unreachable rules</li>
+<li>Always-allow conditions</li>
+<li>Contradictory rules</li>
+<li>Missing default</li>
+<li>Unbounded recursion</li>
+<li>Unknown attributes</li>
+<li>Type mismatches</li>
+<li>Privilege escalation paths</li>
+<li>Shadowed deny rules</li>
+</ul>
+<p>Linting complements tests.</p>
+<p>It does not prove business correctness.</p>
+<hr />
+<h1 id="15-111-policy-differential-testing">15.111 Policy differential testing</h1>
+<p>Run two policy versions over the same recorded input set.</p>
+<p>Output:</p>
+<div class="highlight"><pre><span></span><code>Version 17:
+  allow
+
+Version 18:
+  deny
+</code></pre></div>
+<p>Classify differences:</p>
+<ul>
+<li>Intended restriction</li>
+<li>Intended grant</li>
+<li>Missing attribute</li>
+<li>Regression</li>
+<li>Data-quality issue</li>
+</ul>
+<p>Use sanitized or synthetic input where production identity data is sensitive.</p>
+<hr />
+<h1 id="15-112-formal-authorization-properties">15.112 Formal authorization properties</h1>
+<p>Examples:</p>
+<h2 id="tenant-isolation">Tenant isolation</h2>
+<div class="highlight"><pre><span></span><code>For all users U and resources R:
+if tenant(U) != tenant(R)
+and U lacks explicit cross-tenant permission
+then decision(U, read, R) = deny
+</code></pre></div>
+<h2 id="separation-of-duty">Separation of duty</h2>
+<div class="highlight"><pre><span></span><code>For every payment P:
+creator(P) cannot approve P
+</code></pre></div>
+<h2 id="delegation-attenuation">Delegation attenuation</h2>
+<div class="highlight"><pre><span></span><code>Authority(child_token)
+is a subset of
+Authority(parent_token)
+</code></pre></div>
+<h2 id="revocation-freshness">Revocation freshness</h2>
+<div class="highlight"><pre><span></span><code>After disablement revision V:
+no critical decision at revision &gt;= V may allow subject
+</code></pre></div>
+<p>These properties can drive automated testing.</p>
+<hr />
+<h1 id="15-113-security-proofs-versus-operational-evidence">15.113 Security proofs versus operational evidence</h1>
+<p>A formal proof may establish:</p>
+<div class="highlight"><pre><span></span><code>Protocol resists replay under stated assumptions.
+</code></pre></div>
+<p>Operations must still prove:</p>
+<ul>
+<li>Nonces are generated securely.</li>
+<li>Replay cache is shared correctly.</li>
+<li>Clocks are synchronized.</li>
+<li>Keys are not leaked.</li>
+<li>Proxy does not strip context.</li>
+<li>Libraries enforce the modeled checks.</li>
+<li>Policy configuration is correct.</li>
+</ul>
+<p>Security requires both design reasoning and runtime evidence.</p>
+<hr />
+<h1 id="15-114-advanced-troubleshooting-valid-signature-invalid-context">15.114 Advanced troubleshooting: valid signature, invalid context</h1>
+<p>A signed request may fail because:</p>
+<ul>
+<li>Wrong audience</li>
+<li>Wrong method</li>
+<li>Wrong URL</li>
+<li>Wrong body hash</li>
+<li>Proof expired</li>
+<li>Proof replayed</li>
+<li>Proxy changed path</li>
+<li>Host canonicalization differs</li>
+<li>Key does not match token confirmation</li>
+<li>Signature uses disallowed algorithm</li>
+</ul>
+<p>Debug every binding independently.</p>
+<hr />
+<h1 id="15-115-advanced-troubleshooting-stale-authorization-after-revocation">15.115 Advanced troubleshooting: stale authorization after revocation</h1>
+<p>Trace:</p>
+<div class="highlight"><pre><span></span><code>Source directory revision
+→ provisioning event
+→ identity provider claim cache
+→ application session
+→ token
+→ policy attribute cache
+→ decision cache
+→ long-lived connection
+</code></pre></div>
+<p>The slowest layer defines practical revocation time.</p>
+<p>Measure each propagation step.</p>
+<hr />
+<h1 id="15-116-advanced-troubleshooting-permission-differs-by-api-path">15.116 Advanced troubleshooting: permission differs by API path</h1>
+<p>Possible explanation:</p>
+<div class="highlight"><pre><span></span><code>/reports/71:
+  object-level policy
+
+/export?report=71:
+  role-only policy
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>REST endpoint:
+  gateway enforcement
+
+GraphQL endpoint:
+  direct backend resolver
+</code></pre></div>
+<p>Create an enforcement inventory covering:</p>
+<ul>
+<li>REST</li>
+<li>GraphQL</li>
+<li>WebSocket</li>
+<li>gRPC</li>
+<li>Batch</li>
+<li>Export</li>
+<li>Admin</li>
+<li>Background jobs</li>
+<li>Internal service routes</li>
+</ul>
+<hr />
+<h1 id="15-117-advanced-troubleshooting-policy-says-deny-but-action-occurs">15.117 Advanced troubleshooting: policy says deny but action occurs</h1>
+<p>Possible causes:</p>
+<ul>
+<li>Decision not checked</li>
+<li>Stale cached allow</li>
+<li>Result inverted</li>
+<li>Error converted to allow</li>
+<li>Side effect occurs before policy call</li>
+<li>Another route bypasses enforcement</li>
+<li>Retry executes without rechecking</li>
+<li>Database procedure performs broader action</li>
+<li>Message consumer trusts forged authorization envelope</li>
+</ul>
+<p>Trace the actual side effect and request path.</p>
+<hr />
+<h1 id="15-118-advanced-troubleshooting-proof-of-possession-fails-behind-proxy">15.118 Advanced troubleshooting: proof-of-possession fails behind proxy</h1>
+<p>Potential mismatch:</p>
+<div class="highlight"><pre><span></span><code>Client signs:
+  https://api.example/reports
+
+Backend sees:
+  http://reports-api:8080/reports
+</code></pre></div>
+<p>The proxy changed:</p>
+<ul>
+<li>Scheme</li>
+<li>Host</li>
+<li>Port</li>
+<li>Path</li>
+<li>Encoding</li>
+</ul>
+<p>The architecture needs one canonical external request representation or gateway-side proof validation.</p>
+<p>Do not let untrusted forwarding headers define the signed target.</p>
+<hr />
+<h1 id="15-119-advanced-troubleshooting-intermittent-replay-errors">15.119 Advanced troubleshooting: intermittent replay errors</h1>
+<p>Possible causes:</p>
+<ul>
+<li>Client reuses proof identifier</li>
+<li>Retry reuses signed request</li>
+<li>Two workers share one credential and nonce generator</li>
+<li>Clock jumps backward</li>
+<li>Replay cache replicates inconsistently</li>
+<li>Load balancer duplicates request</li>
+<li>Message broker redelivers</li>
+<li>Request ID generation is not unique</li>
+<li>Virtual-machine snapshot cloned state</li>
+</ul>
+<p>Record:</p>
+<ul>
+<li>Proof ID</li>
+<li>Credential identity</li>
+<li>Timestamp</li>
+<li>Replica</li>
+<li>Request method and target hash</li>
+<li>Retry attempt</li>
+<li>Cache region</li>
+</ul>
+<hr />
+<h1 id="15-120-advanced-troubleshooting-identity-collision-after-migration">15.120 Advanced troubleshooting: identity collision after migration</h1>
+<p>Symptoms:</p>
+<div class="highlight"><pre><span></span><code>Two external accounts map to one local user
+</code></pre></div>
+<p>Possible causes:</p>
+<ul>
+<li>Email-based linking</li>
+<li>Realm stripped</li>
+<li>Issuer omitted</li>
+<li>Case normalization changed</li>
+<li>Old directory identifier reused</li>
+<li>JIT provisioning race</li>
+<li>Migration table duplicate</li>
+</ul>
+<p>Use a uniqueness constraint on stable external identity:</p>
+<div class="highlight"><pre><span></span><code>UNIQUE(external_issuer, external_subject)
+</code></pre></div>
+<p>Account merges should be explicit and audited.</p>
+<hr />
+<h1 id="15-121-advanced-design-checklist">15.121 Advanced design checklist</h1>
+<h2 id="protocol-binding">Protocol binding</h2>
+<ul>
+<li>Issuer is explicit.</li>
+<li>Audience is explicit.</li>
+<li>Token or assertion type is enforced.</li>
+<li>Redirect or recipient is exact.</li>
+<li>Nonce and state are transaction-bound.</li>
+<li>Request proofs bind method and target.</li>
+<li>Canonicalization is defined.</li>
+<li>Duplicate fields are rejected or normalized consistently.</li>
+</ul>
+<h2 id="replay-resistance">Replay resistance</h2>
+<ul>
+<li>Credentials have bounded lifetime.</li>
+<li>Single-use values are consumed atomically.</li>
+<li>Replay caches cover the validity window.</li>
+<li>Distributed replay semantics are defined.</li>
+<li>Retries and idempotency are separated from replay attacks.</li>
+</ul>
+<h2 id="delegation">Delegation</h2>
+<ul>
+<li>Actor and subject are distinct.</li>
+<li>Audience and scope are narrowed.</li>
+<li>Delegation depth is bounded.</li>
+<li>Downstream authority cannot exceed upstream authority.</li>
+<li>Impersonation is explicit and audited.</li>
+</ul>
+<h2 id="distributed-authorization">Distributed authorization</h2>
+<ul>
+<li>Consistency model is documented.</li>
+<li>Revision tokens exist where security changes require freshness.</li>
+<li>Cache keys include tenant, resource, action, and policy version.</li>
+<li>Graph traversal is bounded.</li>
+<li>Check and list APIs share semantics.</li>
+</ul>
+<h2 id="identity-lifecycle">Identity lifecycle</h2>
+<ul>
+<li>Stable IDs are never reused.</li>
+<li>Provisioning and authentication are separate.</li>
+<li>Deprovisioning revokes every credential type.</li>
+<li>Account linking requires strong proof.</li>
+<li>Dormant credentials are inventoried.</li>
+<li>Role drift is reviewed.</li>
+</ul>
+<h2 id="advanced-cryptography">Advanced cryptography</h2>
+<ul>
+<li>Keys are separated by protocol and purpose.</li>
+<li>Algorithms are locally allowlisted.</li>
+<li>Domain separation prevents cross-protocol reuse.</li>
+<li>Hardware-backed claims are not overinterpreted.</li>
+<li>Formal proofs are matched by deployment controls.</li>
+</ul>
+<hr />
+<h1 id="15-122-questions-protocol-binding-and-replay">15.122 Questions: Protocol Binding and Replay</h1>
+<ol>
+<li>What is the difference between a bearer token and a proof-of-possession token?</li>
+<li>Why can a copied proof-of-possession token remain unusable to the thief?</li>
+<li>Which request fields should a request-bound proof cover?</li>
+<li>Why must a proof identifier be cached during its acceptance window?</li>
+<li>How can load balancing defeat a replica-local replay cache?</li>
+<li>Why does a timestamp not prevent replay by itself?</li>
+<li>What does a nonce prove that a timestamp does not?</li>
+<li>Why must a single-use credential be consumed atomically?</li>
+<li>How can URL canonicalization differences break or bypass signed-request validation?</li>
+<li>What risk arises when a gateway and backend disagree about duplicate headers?</li>
+<li>Why should ambiguous duplicate JSON keys be rejected in signed security objects?</li>
+<li>What is the difference between validating a signature and validating the signed protocol?</li>
+<li>How does channel binding restrict credential forwarding?</li>
+<li>Why can mTLS token binding fail when TLS terminates at a proxy?</li>
+<li>What does explicit key confirmation add to key establishment?</li>
+</ol>
+<hr />
+<h1 id="15-123-questions-delegation-impersonation-and-capabilities">15.123 Questions: Delegation, Impersonation, and Capabilities</h1>
+<ol>
+<li>What is the difference between the subject and actor of a delegated request?</li>
+<li>Why must downstream delegated authority be no broader than upstream authority?</li>
+<li>How can unlimited delegation depth complicate incident response?</li>
+<li>What is a confused deputy?</li>
+<li>Why can a service’s own broad cloud role create a confused-deputy vulnerability?</li>
+<li>How does token exchange reduce confused-deputy risk?</li>
+<li>What security properties distinguish controlled impersonation from resetting a user’s password?</li>
+<li>Which fields should appear in an impersonation audit event?</li>
+<li>What is a capability?</li>
+<li>How does capability-based access differ from role lookup?</li>
+<li>What does capability attenuation guarantee?</li>
+<li>What is a first-party caveat?</li>
+<li>What role does a third-party discharge credential play?</li>
+<li>Why are offline-verifiable capabilities difficult to revoke immediately?</li>
+<li>Why should a pre-signed URL be treated as a bearer credential?</li>
+</ol>
+<hr />
+<h1 id="15-124-questions-distributed-authorization">15.124 Questions: Distributed Authorization</h1>
+<ol>
+<li>What does a relationship tuple represent?</li>
+<li>How can group cycles affect graph authorization?</li>
+<li>Why must authorization graph traversal have depth and cost limits?</li>
+<li>What inconsistency occurs when a group removal reaches one replica but not another?</li>
+<li>How does a minimum revision token improve revocation correctness?</li>
+<li>What is snapshot consistency useful for during paginated listing?</li>
+<li>Why can post-filtering resources after pagination produce incorrect results?</li>
+<li>How should <code>Check</code>, <code>List objects</code>, and <code>List subjects</code> semantics remain aligned?</li>
+<li>What is the difference between deny, indeterminate, and not applicable?</li>
+<li>Why must a policy-combining algorithm be explicit?</li>
+<li>How should a missing required device attribute be handled?</li>
+<li>Why should authorization input use an explicit schema?</li>
+<li>What does partial evaluation precompute?</li>
+<li>How can partial evaluation become stale?</li>
+<li>What provenance should accompany a high-value authorization decision?</li>
+</ol>
+<hr />
+<h1 id="15-125-questions-identity-lifecycle">15.125 Questions: Identity Lifecycle</h1>
+<ol>
+<li>Why are provisioning and authentication separate processes?</li>
+<li>How can JIT provisioning create excessive privilege?</li>
+<li>Why should local identity use a stable internal identifier rather than username?</li>
+<li>How can identifier reuse transfer old ownership to a new person?</li>
+<li>What is privilege drift?</li>
+<li>Which events should trigger automatic role removal?</li>
+<li>Why does account disablement require more than blocking new login?</li>
+<li>Which credential types must be considered during deprovisioning?</li>
+<li>Why is deleting an account immediately sometimes worse than disabling it?</li>
+<li>What information should an access review include beyond effective permission?</li>
+<li>How does permission provenance help remove inappropriate access?</li>
+<li>Why are dormant API keys still dangerous?</li>
+<li>What makes password recovery an authentication protocol?</li>
+<li>Why must reset-token consumption be atomic?</li>
+<li>Why can account security become equal to its weakest linked identity?</li>
+<li>How can assurance-aware account linking prevent this?</li>
+<li>Why should MFA removal require stronger controls than an ordinary profile edit?</li>
+<li>What risk arises when an attacker with a stolen session enrolls a new authenticator?</li>
+<li>How can group deletion and recreation restore old authorization unexpectedly?</li>
+<li>What should happen to active sessions after an employee is terminated?</li>
+</ol>
+<hr />
+<h1 id="15-126-questions-passkeys-and-hardware-backed-identity">15.126 Questions: Passkeys and Hardware-Backed Identity</h1>
+<ol>
+<li>Which data does a WebAuthn relying party store?</li>
+<li>What does the authenticator keep secret?</li>
+<li>Why is the server challenge required?</li>
+<li>How does relying-party binding resist phishing?</li>
+<li>What is the difference between user presence and user verification?</li>
+<li>How does a discoverable credential enable username-less authentication?</li>
+<li>What new trust dependencies arise with synchronized passkeys?</li>
+<li>What can authenticator attestation prove?</li>
+<li>Why may strict attestation reduce privacy and interoperability?</li>
+<li>Why is a signature-counter anomaly not always definitive evidence of cloning?</li>
+<li>What must a server validate besides the assertion signature?</li>
+<li>How can a hardware-backed key remain vulnerable to malware invoking its signing API?</li>
+<li>What is transaction signing?</li>
+<li>Why must the user-visible transaction match the signed bytes?</li>
+<li>How can ambiguous currency or decimal formatting undermine transaction signing?</li>
+</ol>
+<hr />
+<h1 id="15-127-questions-formal-and-advanced-security-properties">15.127 Questions: Formal and Advanced Security Properties</h1>
+<ol>
+<li>What is included in the Trusted Computing Base of a JWT-based API?</li>
+<li>How does reducing the TCB improve reviewability?</li>
+<li>What is the difference between the security control plane and data plane?</li>
+<li>Why is a correctly signed old policy still potentially dangerous?</li>
+<li>What is a rollback attack?</li>
+<li>How does domain separation reduce cross-protocol signature reuse?</li>
+<li>What is an unknown key-share attack?</li>
+<li>How do downgrade attacks differ from ordinary implementation bugs?</li>
+<li>What does forward secrecy protect?</li>
+<li>What does it not protect?</li>
+<li>What is the difference between a safety property and a liveness property?</li>
+<li>Why can an always-deny system satisfy safety while being unusable?</li>
+<li>What can formal protocol verification prove?</li>
+<li>Which deployment assumptions remain outside the proof?</li>
+<li>What does delegation monotonicity mean?</li>
+<li>What is a non-monotonic authorization policy?</li>
+<li>Why do explicit-deny rules complicate caching?</li>
+<li>What does non-interference attempt to guarantee?</li>
+<li>Which side channels can violate non-interference?</li>
+<li>How can information-flow controls complement ordinary access checks?</li>
+</ol>
+<hr />
+<h1 id="15-128-questions-workflow-and-asynchronous-authorization">15.128 Questions: Workflow and Asynchronous Authorization</h1>
+<ol>
+<li>Why is a role check insufficient for payment approval?</li>
+<li>How can the database enforce creator-versus-approver separation atomically?</li>
+<li>What is a TOCTOU authorization defect?</li>
+<li>How does resource-version binding reduce distributed TOCTOU risk?</li>
+<li>What information could an authorization decision token contain?</li>
+<li>What are the revocation costs of decision tokens?</li>
+<li>Should a queued job use submission-time or execution-time authority?</li>
+<li>Which business factors determine that choice?</li>
+<li>What should an authorization envelope for a background job record?</li>
+<li>Why is exactly-once processing difficult in distributed systems?</li>
+<li>How does an idempotency key differ from a replay nonce?</li>
+<li>What problem does a transactional outbox solve?</li>
+<li>Which identities belong in an asynchronous audit chain?</li>
+<li>How can a duplicate message cause an authorization-sensitive side effect twice?</li>
+<li>Why should retries reapply consistent authorization semantics?</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch04-14-security-performance-and-reliability-engineering.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Security, Performance, and Reliability Engineering</span>
+  <span class="pager-sub">Chapter IV: Authentication &amp; Authorization</span>
+</a>
+          <a class="pager-card next" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Practical Reference Architectures and Implementation Blueprints</span>
+  <span class="pager-sub">Chapter IV: Authentication &amp; Authorization</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch04-14-security-performance-and-reliability-engineering.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+  <script type="module">
+    try {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          darkMode: true,
+          background: '#0d0d0d',
+          primaryColor: '#1a1a1a',
+          primaryTextColor: '#f4f4f4',
+          primaryBorderColor: '#454545',
+          lineColor: '#a1a1aa',
+          secondaryColor: '#161616',
+          tertiaryColor: '#121212',
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '14px'
+        }
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+      if (window.ekbEnhanceDiagrams) window.ekbEnhanceDiagrams();
+    } catch (_) {}
+  </script>
+</body>
+</html>

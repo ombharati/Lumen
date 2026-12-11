@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Security, Permissions, and Process Isolation | Chapter II: Operating Systems">
+  <title>Security, Permissions, and Process Isolation | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch02-13-security-permissions-and-process-isolation.html" data-article-title="Security, Permissions, and Process Isolation" data-chapter-numeral="Chapter II" data-chapter-title="Operating Systems">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter II</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch02-13-security-permissions-and-process-isolation.html" aria-current="page">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-2">Chapter II: Operating Systems</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="security-permissions-and-process-isolation">Security, Permissions, and Process Isolation</h1>
+<p>An operating system runs software that may be:</p>
+<ul>
+<li>Correct</li>
+<li>Defective</li>
+<li>Poorly designed</li>
+<li>Compromised</li>
+<li>Intentionally malicious</li>
+</ul>
+<p>The OS cannot safely assume that every process will behave properly.</p>
+<p>It therefore applies security rules that answer:</p>
+<ol>
+<li><strong>Who is making this request?</strong></li>
+<li><strong>What resource are they requesting?</strong></li>
+<li><strong>What action do they want to perform?</strong></li>
+<li><strong>Is that action permitted?</strong></li>
+<li><strong>How can damage be contained if something goes wrong?</strong></li>
+</ol>
+<div class="highlight"><pre><span></span><code>Process requests an operation
+            │
+            ▼
+Kernel identifies the process
+            │
+            ▼
+Kernel checks permissions and policy
+       ┌────┴────┐
+       │         │
+    Allowed    Denied
+       │         │
+Perform work   Return error
+</code></pre></div>
+<p>Three foundational ideas are:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Main purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Authentication</strong></td>
+<td>Establish an identity</td>
+</tr>
+<tr>
+<td><strong>Authorization</strong></td>
+<td>Decide what that identity may do</td>
+</tr>
+<tr>
+<td><strong>Isolation</strong></td>
+<td>Limit which resources a process can reach</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="13-1-what-operating-system-security-tries-to-protect">13.1 What Operating-System Security Tries to Protect</h1>
+<p>The OS protects several kinds of resources.</p>
+<h2 id="data">Data</h2>
+<p>Examples:</p>
+<ul>
+<li>Personal documents</li>
+<li>Password databases</li>
+<li>Browser information</li>
+<li>Application settings</li>
+<li>System configuration</li>
+<li>Encryption keys</li>
+</ul>
+<hr />
+<h2 id="processes-and-memory">Processes and memory</h2>
+<p>The OS attempts to prevent one process from freely:</p>
+<ul>
+<li>Reading another process’s private memory</li>
+<li>Modifying another process’s instructions</li>
+<li>Controlling another process</li>
+<li>Inspecting protected kernel memory</li>
+</ul>
+<hr />
+<h2 id="devices">Devices</h2>
+<p>Sensitive devices include:</p>
+<ul>
+<li>Camera</li>
+<li>Microphone</li>
+<li>Keyboard</li>
+<li>Location sensors</li>
+<li>Raw storage</li>
+<li>Network adapters</li>
+</ul>
+<hr />
+<h2 id="system-authority">System authority</h2>
+<p>The OS protects operations such as:</p>
+<ul>
+<li>Installing system software</li>
+<li>Changing user accounts</li>
+<li>Reconfiguring security settings</li>
+<li>Loading privileged drivers</li>
+<li>Shutting down services</li>
+<li>Modifying operating-system files</li>
+</ul>
+<hr />
+<h2 id="availability">Availability</h2>
+<p>Security also includes keeping services usable.</p>
+<p>A process should not be able to consume unlimited:</p>
+<ul>
+<li>CPU time</li>
+<li>Memory</li>
+<li>Storage space</li>
+<li>File descriptors</li>
+<li>Processes</li>
+<li>Network capacity</li>
+</ul>
+<p>Protection against resource exhaustion is part of system security and reliability.</p>
+<hr />
+<h1 id="13-2-security-goals">13.2 Security Goals</h1>
+<p>A common security model uses three broad goals.</p>
+<h2 id="confidentiality">Confidentiality</h2>
+<p>Information should be visible only to authorized users and processes.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Private document
+      │
+      ├── Owner may read
+      └── Unrelated process denied
+</code></pre></div>
+<hr />
+<h2 id="integrity">Integrity</h2>
+<p>Information and system state should be changed only in authorized ways.</p>
+<p>Example:</p>
+<ul>
+<li>A normal application may read an OS library.</li>
+<li>It may not silently replace that library.</li>
+</ul>
+<hr />
+<h2 id="availability_1">Availability</h2>
+<p>Authorized users and applications should be able to access resources when needed.</p>
+<p>Example threats include:</p>
+<ul>
+<li>A process consuming all memory</li>
+<li>A service being permanently locked</li>
+<li>Storage being filled intentionally</li>
+<li>Network requests overwhelming a server</li>
+</ul>
+<hr />
+<h2 id="comparison">Comparison</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Protects against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Confidentiality</td>
+<td>Unauthorized reading</td>
+</tr>
+<tr>
+<td>Integrity</td>
+<td>Unauthorized modification</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Unauthorized disruption</td>
+</tr>
+</tbody>
+</table></div>
+<p>Security mechanisms often protect more than one goal at once.</p>
+<hr />
+<h1 id="13-3-authentication">13.3 Authentication</h1>
+<h2 id="what-it-is">What it is</h2>
+<p><strong>Authentication</strong> is the process of establishing or verifying an identity.</p>
+<p>An identity might represent:</p>
+<ul>
+<li>A human user</li>
+<li>A system service</li>
+<li>An application</li>
+<li>A remote computer</li>
+<li>A device</li>
+</ul>
+<p>Examples of authentication evidence include:</p>
+<ul>
+<li>Password</li>
+<li>Security key</li>
+<li>Biometric measurement</li>
+<li>Cryptographic credential</li>
+<li>Login token</li>
+</ul>
+<hr />
+<h2 id="why-authentication-exists">Why authentication exists</h2>
+<p>The OS cannot apply user-specific permissions without knowing which identity is active.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>Who is requesting report.txt?
+        │
+        ├── Owner
+        ├── Another user
+        └── System service
+</code></pre></div>
+<p>The authorization result may differ for each identity.</p>
+<hr />
+<h2 id="authentication-is-not-authorization">Authentication is not authorization</h2>
+<p>Authentication answers:</p>
+<blockquote>
+<p>Who are you?</p>
+</blockquote>
+<p>Authorization answers:</p>
+<blockquote>
+<p>What are you allowed to do?</p>
+</blockquote>
+<p>A user may authenticate successfully but still lack permission to read a particular file.</p>
+<hr />
+<h1 id="13-4-user-accounts-and-security-identities">13.4 User Accounts and Security Identities</h1>
+<p>An operating system commonly assigns each user account an internal identity.</p>
+<p>This may be represented using:</p>
+<ul>
+<li>A numeric identifier</li>
+<li>A security identifier</li>
+<li>A set of credentials</li>
+<li>Group memberships</li>
+<li>Security tokens</li>
+</ul>
+<p>The visible username is a human-friendly label.</p>
+<div class="highlight"><pre><span></span><code>Visible name: Om
+        │
+        ▼
+Internal OS identity
+        │
+        ▼
+Permissions and ownership checks
+</code></pre></div>
+<p>The kernel relies on internal credentials rather than merely trusting text supplied by applications.</p>
+<hr />
+<h1 id="13-5-process-credentials">13.5 Process Credentials</h1>
+<p>A process runs with a security identity and related credentials.</p>
+<p>These may include:</p>
+<ul>
+<li>User identity</li>
+<li>Group identities</li>
+<li>Privileges</li>
+<li>Security labels</li>
+<li>Sandbox restrictions</li>
+<li>Application identity</li>
+<li>Session information</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Process
+├── Memory space
+├── Threads
+├── Open resources
+└── Security credentials
+</code></pre></div>
+<p>When the process makes a system call, the kernel uses these credentials to evaluate the request.</p>
+<hr />
+<h2 id="why-credentials-belong-to-processes">Why credentials belong to processes</h2>
+<p>The OS needs to know which authority applies to each operation.</p>
+<p>Suppose two processes request the same file:</p>
+<div class="highlight"><pre><span></span><code>Process A credentials → file read allowed
+Process B credentials → file read denied
+</code></pre></div>
+<p>The file path is identical, but the requesting identities differ.</p>
+<hr />
+<h1 id="13-6-authorization">13.6 Authorization</h1>
+<h2 id="what-it-is_1">What it is</h2>
+<p><strong>Authorization</strong> is the decision about whether an identified subject may perform a particular action on a resource.</p>
+<p>The three main parts are:</p>
+<div class="highlight"><pre><span></span><code>Subject → Action → Object
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Subject: Process running as User A
+Action:  Write
+Object:  report.txt
+</code></pre></div>
+<p>The kernel checks whether this combination is allowed.</p>
+<hr />
+<h2 id="why-authorization-exists">Why authorization exists</h2>
+<p>A user or process may need access to some resources but not others.</p>
+<p>For example:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Subject</th>
+<th>Resource</th>
+<th>Action</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document owner</td>
+<td>Own document</td>
+<td>Write</td>
+<td>Allowed</td>
+</tr>
+<tr>
+<td>Other user</td>
+<td>Private document</td>
+<td>Read</td>
+<td>Denied</td>
+</tr>
+<tr>
+<td>Music player</td>
+<td>Audio device</td>
+<td>Output</td>
+<td>Allowed</td>
+</tr>
+<tr>
+<td>Music player</td>
+<td>Raw disk</td>
+<td>Modify</td>
+<td>Denied</td>
+</tr>
+</tbody>
+</table></div>
+<p>Authorization limits authority to appropriate operations.</p>
+<hr />
+<h1 id="13-7-permissions">13.7 Permissions</h1>
+<h2 id="what-they-are">What they are</h2>
+<p><strong>Permissions</strong> are rules describing which actions are allowed on a resource.</p>
+<p>Common actions include:</p>
+<ul>
+<li>Read</li>
+<li>Write</li>
+<li>Execute</li>
+<li>Create</li>
+<li>Delete</li>
+<li>List</li>
+<li>Traverse</li>
+<li>Configure</li>
+<li>Control</li>
+</ul>
+<p>Different resources support different permission types.</p>
+<hr />
+<h2 id="file-permission-example">File permission example</h2>
+<div class="highlight"><pre><span></span><code>File: notes.txt
+
+Owner:
+- Read: yes
+- Write: yes
+
+Other users:
+- Read: no
+- Write: no
+</code></pre></div>
+<hr />
+<h2 id="device-permission-example">Device permission example</h2>
+<div class="highlight"><pre><span></span><code>Application:
+- Camera access: denied
+- Microphone access: allowed
+</code></pre></div>
+<hr />
+<h2 id="process-permission-example">Process permission example</h2>
+<div class="highlight"><pre><span></span><code>Process A:
+- May inspect itself
+- May not inspect protected Process B
+</code></pre></div>
+<p>Permissions are interpreted by the kernel or another trusted system component.</p>
+<hr />
+<h1 id="13-8-ownership">13.8 Ownership</h1>
+<p>Resources commonly have an <strong>owner</strong>.</p>
+<p>Examples:</p>
+<ul>
+<li>A file owned by a user</li>
+<li>A process associated with a user</li>
+<li>A device session controlled by an application</li>
+<li>A shared object owned by a service</li>
+</ul>
+<p>Ownership may grant authority such as:</p>
+<ul>
+<li>Changing permissions</li>
+<li>Reading or writing</li>
+<li>Deleting the resource</li>
+<li>Delegating access</li>
+</ul>
+<p>Ownership rules differ by resource and operating system.</p>
+<hr />
+<h2 id="ownership-is-not-always-complete-control">Ownership is not always complete control</h2>
+<p>A file owner may still be restricted by:</p>
+<ul>
+<li>System-wide policy</li>
+<li>Mandatory security labels</li>
+<li>Read-only storage</li>
+<li>Application sandboxing</li>
+<li>Administrative controls</li>
+<li>File-system capabilities</li>
+</ul>
+<p>Ownership is one input to authorization, not necessarily the only one.</p>
+<hr />
+<h1 id="13-9-groups-and-roles">13.9 Groups and Roles</h1>
+<p>Managing permissions individually for every user can become difficult.</p>
+<p>Operating systems therefore allow identities to be grouped.</p>
+<div class="highlight"><pre><span></span><code>Group: project-team
+├── User A
+├── User B
+└── User C
+</code></pre></div>
+<p>A resource can then grant access to the group.</p>
+<div class="highlight"><pre><span></span><code>Project directory:
+project-team may read and write
+</code></pre></div>
+<hr />
+<h2 id="why-groups-exist">Why groups exist</h2>
+<p>Groups simplify permission management:</p>
+<ul>
+<li>Add a user to the group.</li>
+<li>The user receives the group’s permitted access.</li>
+<li>Remove the user when access is no longer needed.</li>
+</ul>
+<p>Roles serve a similar conceptual purpose by associating authority with responsibilities.</p>
+<hr />
+<h1 id="13-10-access-control-lists">13.10 Access-Control Lists</h1>
+<p>An <strong>access-control list</strong>, or <strong>ACL</strong>, records which identities may perform which actions on a resource.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>File ACL
+├── User A: read, write
+├── User B: read
+├── Backup service: read
+└── Everyone else: no access
+</code></pre></div>
+<p>ACLs provide finer control than simple owner/group/other categories.</p>
+<hr />
+<h2 id="why-acls-exist">Why ACLs exist</h2>
+<p>Real access requirements may be specific.</p>
+<p>For example:</p>
+<ul>
+<li>One user owns a document.</li>
+<li>A colleague may edit it.</li>
+<li>A reviewer may only read it.</li>
+<li>A backup service may copy it.</li>
+<li>Everyone else is denied.</li>
+</ul>
+<p>An ACL can express these different rules.</p>
+<hr />
+<h1 id="13-11-capabilities">13.11 Capabilities</h1>
+<p>A <strong>capability</strong> is an unforgeable reference or token that grants authority to a particular resource or operation.</p>
+<p>A file descriptor can be understood partly as a capability-like reference.</p>
+<div class="highlight"><pre><span></span><code>Process holds descriptor 5
+          │
+          ▼
+Kernel recognizes authority
+to use one already-opened resource
+</code></pre></div>
+<p>The process cannot usually invent an arbitrary descriptor value and gain access. The kernel checks its descriptor table.</p>
+<hr />
+<h2 id="why-capabilities-are-useful">Why capabilities are useful</h2>
+<p>They allow authority to be:</p>
+<ul>
+<li>Narrow</li>
+<li>Specific</li>
+<li>Transferable in controlled ways</li>
+<li>Independent of repeated path lookup</li>
+<li>Revoked by closing or invalidating the reference</li>
+</ul>
+<hr />
+<h2 id="name-versus-capability">Name versus capability</h2>
+<p>A pathname says:</p>
+<blockquote>
+<p>Locate whatever object this name currently refers to.</p>
+</blockquote>
+<p>A stable open descriptor says:</p>
+<blockquote>
+<p>Use this already-authorized object reference.</p>
+</blockquote>
+<p>This can reduce some time-of-check to time-of-use problems.</p>
+<hr />
+<h1 id="13-12-privileges">13.12 Privileges</h1>
+<p>Some sensitive operations require special authority beyond ordinary resource permissions.</p>
+<p>Examples:</p>
+<ul>
+<li>Change system time</li>
+<li>Configure network interfaces</li>
+<li>Load drivers</li>
+<li>Manage user accounts</li>
+<li>Access raw devices</li>
+<li>Inspect unrelated processes</li>
+</ul>
+<p>This authority may be represented as:</p>
+<ul>
+<li>Administrator access</li>
+<li>Root authority</li>
+<li>Specific privileges</li>
+<li>Capabilities</li>
+<li>Entitlements</li>
+<li>Security tokens</li>
+</ul>
+<hr />
+<h2 id="broad-authority-versus-narrow-authority">Broad authority versus narrow authority</h2>
+<p>A broad administrator identity may be allowed to perform many sensitive actions.</p>
+<p>A more restrictive design grants only the exact needed privilege.</p>
+<div class="highlight"><pre><span></span><code>Broad authority:
+May control almost every system resource
+
+Narrow authority:
+May bind one network service
+but may not modify user files
+</code></pre></div>
+<p>Narrow authority reduces the damage possible from compromise.</p>
+<hr />
+<h1 id="13-13-administrator-access-is-not-kernel-mode">13.13 Administrator Access Is Not Kernel Mode</h1>
+<p>This distinction must remain clear.</p>
+<h2 id="administrator-or-root">Administrator or root</h2>
+<p>An operating-system identity with extensive authorization.</p>
+<h2 id="kernel-mode">Kernel mode</h2>
+<p>A CPU privilege level used while executing trusted kernel code.</p>
+<p>An administrator’s application normally runs in user mode.</p>
+<div class="highlight"><pre><span></span><code>Administrator application
+        │ user mode
+        ▼
+System call
+        │
+        ▼
+Kernel checks elevated credentials
+        │ kernel mode
+        ▼
+Kernel performs approved operation
+</code></pre></div>
+<p>The application does not freely execute its own instructions in kernel mode.</p>
+<hr />
+<h1 id="13-14-least-privilege">13.14 Least Privilege</h1>
+<h2 id="what-it-is_2">What it is</h2>
+<p>The <strong>principle of least privilege</strong> says:</p>
+<blockquote>
+<p>A user, process, or component should receive only the authority required to perform its task.</p>
+</blockquote>
+<hr />
+<h2 id="why-it-exists">Why it exists</h2>
+<p>Suppose a music player only needs:</p>
+<ul>
+<li>Read access to selected music files</li>
+<li>Audio output access</li>
+<li>Possibly network access</li>
+</ul>
+<p>It should not automatically receive authority to:</p>
+<ul>
+<li>Modify system files</li>
+<li>Read every private document</li>
+<li>Access the camera</li>
+<li>Manage user accounts</li>
+<li>Load kernel drivers</li>
+</ul>
+<hr />
+<h2 id="problem-it-solves">Problem it solves</h2>
+<p>If the music player contains a vulnerability, limited permissions reduce the attacker’s possible actions.</p>
+<div class="highlight"><pre><span></span><code>Compromised application
+        │
+        ▼
+Can only use granted permissions
+        │
+        ▼
+Damage is limited
+</code></pre></div>
+<p>Least privilege does not prevent every attack, but it reduces impact.</p>
+<hr />
+<h1 id="13-15-privilege-separation">13.15 Privilege Separation</h1>
+<p>A complex application can be divided into components with different authority.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>User interface process
+        │ limited permissions
+        ▼
+Privileged helper
+        │ narrow controlled interface
+        ▼
+Sensitive system operation
+</code></pre></div>
+<p>The large user-facing component remains unprivileged.</p>
+<p>A smaller helper performs only selected privileged work.</p>
+<hr />
+<h2 id="why-privilege-separation-exists">Why privilege separation exists</h2>
+<p>Large programs contain more code and therefore more possible defects.</p>
+<p>By keeping privileged code small:</p>
+<ul>
+<li>Less code can perform sensitive operations.</li>
+<li>Security review becomes easier.</li>
+<li>A defect in the unprivileged component causes less damage.</li>
+<li>The privileged interface can validate requests carefully.</li>
+</ul>
+<hr />
+<h1 id="13-16-process-isolation">13.16 Process Isolation</h1>
+<h2 id="what-it-is_3">What it is</h2>
+<p><strong>Process isolation</strong> is the combination of hardware and OS mechanisms that separates one process’s resources and authority from another’s.</p>
+<p>A process normally has:</p>
+<ul>
+<li>Its own virtual address space</li>
+<li>Its own descriptor table</li>
+<li>Its own credentials</li>
+<li>Its own thread state</li>
+<li>Controlled communication mechanisms</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Process A
+├── Memory A
+├── Descriptors A
+└── Credentials A
+
+Process B
+├── Memory B
+├── Descriptors B
+└── Credentials B
+</code></pre></div>
+<p>The kernel mediates access between them.</p>
+<hr />
+<h2 id="why-process-isolation-exists">Why process isolation exists</h2>
+<p>Applications are not perfectly reliable.</p>
+<p>Without isolation, one application failure could directly corrupt:</p>
+<ul>
+<li>Other applications</li>
+<li>The kernel</li>
+<li>User credentials</li>
+<li>Open documents</li>
+<li>System services</li>
+</ul>
+<p>Isolation contains failures and limits unauthorized access.</p>
+<hr />
+<h1 id="13-17-memory-isolation">13.17 Memory Isolation</h1>
+<p>Each process normally receives separate virtual-memory mappings.</p>
+<div class="highlight"><pre><span></span><code>Process A virtual page 10 → Physical frame 50
+Process B virtual page 10 → Physical frame 91
+</code></pre></div>
+<p>Process A cannot normally use its own virtual address to reach Process B’s frame.</p>
+<p>The MMU enforces the mappings configured by the kernel.</p>
+<hr />
+<h2 id="what-happens-on-an-illegal-access">What happens on an illegal access</h2>
+<ol>
+<li>A process executes a memory instruction.</li>
+<li>The MMU checks its mappings and permissions.</li>
+<li>The access is forbidden.</li>
+<li>The CPU raises an exception.</li>
+<li>The kernel investigates.</li>
+<li>The process may be terminated.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Process attempts forbidden memory access
+                │
+                ▼
+MMU blocks access
+                │
+                ▼
+Kernel receives exception
+                │
+                ▼
+Reject, report, or terminate
+</code></pre></div>
+<p>This is isolation enforced by hardware, not merely a convention.</p>
+<hr />
+<h1 id="13-18-file-and-resource-isolation">13.18 File and Resource Isolation</h1>
+<p>Separate processes also have separate resource tables.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>Process A descriptor 4 → private document
+Process B descriptor 4 → network socket
+</code></pre></div>
+<p>Process B cannot use A’s descriptor merely by supplying the same number.</p>
+<p>The kernel interprets each number in the calling process’s own descriptor table.</p>
+<hr />
+<h2 id="why-this-matters">Why this matters</h2>
+<p>A process should not gain access to another process’s files or connections by guessing small integer identifiers.</p>
+<p>The identifier only works when backed by a valid entry in that process’s kernel-managed table.</p>
+<hr />
+<h1 id="13-19-communication-is-explicit">13.19 Communication Is Explicit</h1>
+<p>Processes generally communicate through OS-approved mechanisms, such as:</p>
+<ul>
+<li>Pipes</li>
+<li>Message queues</li>
+<li>Sockets</li>
+<li>Shared memory</li>
+<li>Signals or events</li>
+<li>Files</li>
+<li>Service interfaces</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Process A
+    │
+    │ approved IPC mechanism
+    ▼
+Kernel or system service
+    │
+    ▼
+Process B
+</code></pre></div>
+<p>The communication channel can carry:</p>
+<ul>
+<li>Data</li>
+<li>Notifications</li>
+<li>Requests</li>
+<li>Resource references</li>
+</ul>
+<p>The OS can apply permissions to the channel.</p>
+<hr />
+<h1 id="13-20-sandboxing">13.20 Sandboxing</h1>
+<h2 id="what-it-is_4">What it is</h2>
+<p>A <strong>sandbox</strong> is a restricted execution environment that limits what an application can access, even if the user running it has broader permissions.</p>
+<p>A sandbox may restrict:</p>
+<ul>
+<li>Files</li>
+<li>Devices</li>
+<li>Network access</li>
+<li>Process creation</li>
+<li>System calls</li>
+<li>Inter-process communication</li>
+<li>Shared resources</li>
+<li>System configuration</li>
+</ul>
+<hr />
+<h2 id="why-sandboxing-exists">Why sandboxing exists</h2>
+<p>A user may legitimately have access to many sensitive resources.</p>
+<p>That does not mean every application should inherit all of that authority.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>User can read:
+- Documents
+- Photos
+- Password manager data
+
+Downloaded game sandbox can read:
+- Its own files
+- User-selected files only
+</code></pre></div>
+<p>Sandboxing separates user authority from application authority.</p>
+<hr />
+<h2 id="mental-model-supervised-workroom">Mental model: supervised workroom</h2>
+<p>A contractor enters a building.</p>
+<p>The contractor is allowed into one workroom containing the necessary tools.</p>
+<p>They cannot freely enter:</p>
+<ul>
+<li>Payroll office</li>
+<li>Security room</li>
+<li>Executive offices</li>
+<li>Server room</li>
+</ul>
+<p>The workroom is a sandbox.</p>
+<hr />
+<h1 id="13-21-application-permissions">13.21 Application Permissions</h1>
+<p>Modern systems may ask users whether an application may access:</p>
+<ul>
+<li>Camera</li>
+<li>Microphone</li>
+<li>Photos</li>
+<li>Contacts</li>
+<li>Location</li>
+<li>Notifications</li>
+<li>Nearby devices</li>
+<li>Local network</li>
+</ul>
+<p>These are application-level authorization decisions.</p>
+<div class="highlight"><pre><span></span><code>Application requests camera
+          │
+          ▼
+OS checks stored policy
+     ┌────┴────┐
+     │         │
+ Allowed    Not decided
+     │         │
+Open device  Ask user
+</code></pre></div>
+<hr />
+<h2 id="permission-prompt-limitations">Permission prompt limitations</h2>
+<p>A prompt is only useful when the user understands:</p>
+<ul>
+<li>Which application is asking</li>
+<li>Which resource is involved</li>
+<li>Why it is needed</li>
+<li>Whether access is temporary or ongoing</li>
+</ul>
+<p>Users may approve excessive permissions without understanding the consequences.</p>
+<p>Permission prompts are one defense, not a complete security system.</p>
+<hr />
+<h1 id="13-22-mandatory-and-discretionary-access-control">13.22 Mandatory and Discretionary Access Control</h1>
+<p>Two broad access-control styles are useful conceptually.</p>
+<h2 id="discretionary-access-control">Discretionary access control</h2>
+<p>A resource owner can decide who receives access.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Document owner grants a colleague read permission.
+</code></pre></div>
+<hr />
+<h2 id="mandatory-access-control">Mandatory access control</h2>
+<p>System-wide policy or security labels impose restrictions that ordinary owners cannot freely override.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>A confidential file may only be read
+by processes with a matching security label.
+</code></pre></div>
+<hr />
+<h2 id="why-mandatory-controls-exist">Why mandatory controls exist</h2>
+<p>An owner may make a mistake or a compromised application may act with the owner’s authority.</p>
+<p>Mandatory controls establish additional boundaries.</p>
+<p>Real operating systems may combine several security models.</p>
+<hr />
+<h1 id="13-23-security-labels">13.23 Security Labels</h1>
+<p>A system may assign labels to:</p>
+<ul>
+<li>Processes</li>
+<li>Files</li>
+<li>Devices</li>
+<li>Communication channels</li>
+</ul>
+<p>A policy compares the process label with the resource label.</p>
+<div class="highlight"><pre><span></span><code>Process label: restricted-app
+File label: system-secret
+Policy result: deny access
+</code></pre></div>
+<p>Labels can express rules that are not captured by simple user ownership.</p>
+<hr />
+<h1 id="13-24-executable-permissions">13.24 Executable Permissions</h1>
+<p>Operating systems distinguish between:</p>
+<ul>
+<li>Reading a file’s data</li>
+<li>Modifying the file</li>
+<li>Executing it as a program</li>
+</ul>
+<p>A file may be readable but not executable.</p>
+<div class="highlight"><pre><span></span><code>File permissions:
+Read:    yes
+Write:   no
+Execute: no
+</code></pre></div>
+<hr />
+<h2 id="why-execution-is-separate">Why execution is separate</h2>
+<p>Executing a file causes the CPU to treat its contents as program instructions.</p>
+<p>That can have greater security impact than merely reading it.</p>
+<p>The OS may also apply rules involving:</p>
+<ul>
+<li>File origin</li>
+<li>Digital signatures</li>
+<li>Application trust</li>
+<li>Sandboxing</li>
+<li>User confirmation</li>
+<li>Security policy</li>
+</ul>
+<hr />
+<h1 id="13-25-code-signing-conceptual-introduction">13.25 Code Signing: Conceptual Introduction</h1>
+<p>A <strong>digital signature</strong> can provide evidence that software was signed by a particular publisher and has not been altered since signing.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Software package
+      │
+      ▼
+Cryptographic verification
+      │
+      ├── Signature valid
+      └── Signature invalid
+</code></pre></div>
+<hr />
+<h2 id="what-code-signing-can-help-establish">What code signing can help establish</h2>
+<ul>
+<li>Who signed the software</li>
+<li>Whether signed contents changed</li>
+<li>Whether the signer is trusted by policy</li>
+</ul>
+<hr />
+<h2 id="what-it-does-not-prove">What it does not prove</h2>
+<p>A valid signature does not guarantee that software:</p>
+<ul>
+<li>Has no bugs</li>
+<li>Is not malicious</li>
+<li>Uses permissions responsibly</li>
+<li>Cannot later be compromised</li>
+</ul>
+<p>It establishes identity and integrity evidence, not perfect safety.</p>
+<hr />
+<h1 id="13-26-secure-boot-and-trusted-startup-preview">13.26 Secure Boot and Trusted Startup: Preview</h1>
+<p>During startup, the system may verify software before allowing it to control the machine.</p>
+<p>A simplified chain is:</p>
+<div class="highlight"><pre><span></span><code>Firmware verifies boot component
+          │
+          ▼
+Boot component verifies kernel
+          │
+          ▼
+Kernel verifies selected drivers or modules
+</code></pre></div>
+<p>This creates a <strong>chain of trust</strong>.</p>
+<p>The full boot process appears later.</p>
+<hr />
+<h1 id="13-27-resource-limits">13.27 Resource Limits</h1>
+<p>Isolation includes limiting resource consumption.</p>
+<p>A process may have limits on:</p>
+<ul>
+<li>Memory</li>
+<li>CPU time</li>
+<li>Number of threads</li>
+<li>Number of open files</li>
+<li>Storage usage</li>
+<li>Network bandwidth</li>
+<li>Process creation</li>
+<li>Device access</li>
+</ul>
+<hr />
+<h2 id="why-resource-limits-exist">Why resource limits exist</h2>
+<p>Without limits, one process could accidentally or intentionally exhaust system capacity.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Process creates threads continuously
+        │
+        ▼
+Kernel records and stacks consumed
+        │
+        ▼
+Other applications cannot create threads
+</code></pre></div>
+<p>Resource limits protect availability.</p>
+<hr />
+<h1 id="13-28-cpu-isolation-and-scheduling">13.28 CPU Isolation and Scheduling</h1>
+<p>The scheduler prevents one ordinary process from permanently controlling a CPU core.</p>
+<p>A timer interrupt allows the kernel to regain control.</p>
+<div class="highlight"><pre><span></span><code>Process runs
+    │
+    │ timer interrupt
+    ▼
+Kernel scheduler
+    │
+    ▼
+Another process may run
+</code></pre></div>
+<p>Priorities and quotas can further control CPU access.</p>
+<hr />
+<h1 id="13-29-memory-limits">13.29 Memory Limits</h1>
+<p>A process may be restricted from consuming excessive memory.</p>
+<p>When it exceeds a limit, possible outcomes include:</p>
+<ul>
+<li>Allocation failure</li>
+<li>Throttling</li>
+<li>Process termination</li>
+<li>Application-specific error</li>
+</ul>
+<p>Memory limits are commonly used in:</p>
+<ul>
+<li>Sandboxes</li>
+<li>Containers</li>
+<li>Service hosting</li>
+<li>Multi-user systems</li>
+</ul>
+<hr />
+<h1 id="13-30-storage-quotas">13.30 Storage Quotas</h1>
+<p>A <strong>storage quota</strong> limits how much persistent storage an identity or process group may consume.</p>
+<div class="highlight"><pre><span></span><code>User quota: 10 GB
+Used:       9.8 GB
+New write:  500 MB
+Result:     may fail
+</code></pre></div>
+<p>Quotas prevent one user from filling shared storage.</p>
+<hr />
+<h1 id="13-31-process-creation-limits">13.31 Process Creation Limits</h1>
+<p>A malicious or defective program might repeatedly create new processes.</p>
+<div class="highlight"><pre><span></span><code>Process creates 2 children
+Each child creates 2 more
+Growth continues rapidly
+</code></pre></div>
+<p>This can exhaust:</p>
+<ul>
+<li>Process identifiers</li>
+<li>Memory</li>
+<li>Scheduler capacity</li>
+<li>Kernel records</li>
+<li>File descriptors</li>
+</ul>
+<p>The OS can impose process or task limits.</p>
+<hr />
+<h1 id="13-32-network-isolation">13.32 Network Isolation</h1>
+<p>Processes may be restricted in their network access.</p>
+<p>Possible policies include:</p>
+<ul>
+<li>No network access</li>
+<li>Local connections only</li>
+<li>Access only to selected destinations</li>
+<li>Incoming connections denied</li>
+<li>Specific ports permitted</li>
+<li>Traffic filtered by a firewall</li>
+</ul>
+<p>Network isolation reduces communication with untrusted or sensitive systems.</p>
+<hr />
+<h1 id="13-33-firewalls">13.33 Firewalls</h1>
+<p>A <strong>firewall</strong> applies rules to network traffic.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Network packet
+      │
+      ▼
+Firewall rules
+  ┌───┴────┐
+  │        │
+Allow     Block
+</code></pre></div>
+<p>Rules may consider:</p>
+<ul>
+<li>Source</li>
+<li>Destination</li>
+<li>Protocol</li>
+<li>Port</li>
+<li>Connection state</li>
+<li>Application identity</li>
+<li>Network interface</li>
+</ul>
+<p>A firewall controls traffic. It does not automatically make allowed applications secure.</p>
+<hr />
+<h1 id="13-34-process-inspection-and-debugging-permissions">13.34 Process Inspection and Debugging Permissions</h1>
+<p>Debugging often requires powerful access, such as:</p>
+<ul>
+<li>Reading another process’s memory</li>
+<li>Pausing its threads</li>
+<li>Changing execution state</li>
+<li>Inspecting registers</li>
+<li>Modifying memory</li>
+</ul>
+<p>These capabilities can expose secrets or take control of the process.</p>
+<p>The OS therefore restricts debugging access.</p>
+<div class="highlight"><pre><span></span><code>Debugger requests target process access
+             │
+             ▼
+Kernel checks identity and policy
+        ┌────┴────┐
+        │         │
+     Allowed    Denied
+</code></pre></div>
+<hr />
+<h1 id="13-35-inter-process-communication-permissions">13.35 Inter-Process Communication Permissions</h1>
+<p>Communication channels can expose sensitive actions.</p>
+<p>Suppose a privileged service accepts messages from applications.</p>
+<p>The service must check:</p>
+<ul>
+<li>Who sent the request?</li>
+<li>Is the requested action allowed?</li>
+<li>Are the arguments valid?</li>
+<li>Does the resource belong to the sender?</li>
+<li>Can the response reveal private data?</li>
+</ul>
+<p>A secure channel alone does not make every request authorized.</p>
+<hr />
+<h1 id="13-36-the-confused-deputy-problem">13.36 The Confused Deputy Problem</h1>
+<p>A <strong>confused deputy</strong> occurs when a privileged component is tricked into using its authority on behalf of an unauthorized requester.</p>
+<hr />
+<h2 id="example">Example</h2>
+<p>A service can read protected files for legitimate system purposes.</p>
+<p>A malicious process sends:</p>
+<blockquote>
+<p>Please read this protected file and return its contents.</p>
+</blockquote>
+<p>If the service checks only its own permission, the operation succeeds.</p>
+<p>The service had authority, but it used that authority for the wrong requester.</p>
+<hr />
+<h2 id="mental-model">Mental model</h2>
+<div class="highlight"><pre><span></span><code>Unprivileged requester
+        │ deceptive request
+        ▼
+Privileged service
+        │ uses its own authority
+        ▼
+Protected resource exposed
+</code></pre></div>
+<hr />
+<h2 id="prevention-principles">Prevention principles</h2>
+<p>The service should validate:</p>
+<ul>
+<li>Requester identity</li>
+<li>Requester authority</li>
+<li>Exact requested resource</li>
+<li>Purpose and scope</li>
+<li>Whether authority was explicitly delegated</li>
+</ul>
+<p>Privileges should not be applied blindly.</p>
+<hr />
+<h1 id="13-37-environment-and-inherited-resources">13.37 Environment and Inherited Resources</h1>
+<p>When a process starts, it may inherit information and resources from its parent.</p>
+<p>Examples include:</p>
+<ul>
+<li>Open descriptors</li>
+<li>Environment settings</li>
+<li>Current directory</li>
+<li>Security context</li>
+<li>Communication channels</li>
+</ul>
+<p>Inheritance can be useful, but it can accidentally grant authority.</p>
+<div class="highlight"><pre><span></span><code>Parent owns sensitive descriptor
+          │
+          │ process creation
+          ▼
+Child inherits descriptor unintentionally
+</code></pre></div>
+<p>The child may now access a resource it was not meant to use.</p>
+<p>Secure process creation requires controlling what is inherited.</p>
+<hr />
+<h1 id="13-38-secrets-in-process-memory">13.38 Secrets in Process Memory</h1>
+<p>Applications may hold sensitive information in memory:</p>
+<ul>
+<li>Passwords</li>
+<li>Authentication tokens</li>
+<li>Encryption keys</li>
+<li>Private messages</li>
+<li>Personal data</li>
+</ul>
+<p>Process isolation helps prevent unrelated processes from reading this memory.</p>
+<p>However, secrets may still be exposed through:</p>
+<ul>
+<li>Application bugs</li>
+<li>Debugging access</li>
+<li>Crash reports</li>
+<li>Swap or paging storage</li>
+<li>Core dumps</li>
+<li>Logs</li>
+<li>Excessive permissions</li>
+<li>Kernel vulnerabilities</li>
+</ul>
+<p>Security requires managing the entire data lifetime.</p>
+<hr />
+<h1 id="13-39-secure-deletion-is-difficult">13.39 Secure Deletion Is Difficult</h1>
+<p>Deleting a file usually removes its name and allows storage blocks to be reused.</p>
+<p>It does not necessarily guarantee immediate physical erasure.</p>
+<p>Reasons include:</p>
+<ul>
+<li>File-system caching</li>
+<li>Journals</li>
+<li>Snapshots</li>
+<li>Backups</li>
+<li>Storage-controller behavior</li>
+<li>Copy-on-write file systems</li>
+<li>Wear-leveling in SSDs</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Delete file
+    │
+    ▼
+Directory entry removed
+    │
+    ▼
+Storage marked reusable
+</code></pre></div>
+<p>This is not always the same as:</p>
+<div class="highlight"><pre><span></span><code>Every physical copy immediately destroyed
+</code></pre></div>
+<p>Encryption and key management are often more reliable foundations for protecting deleted sensitive data.</p>
+<hr />
+<h1 id="13-40-encryption-conceptual-introduction">13.40 Encryption: Conceptual Introduction</h1>
+<p><strong>Encryption</strong> transforms readable information into a form that requires a secret key to interpret.</p>
+<div class="highlight"><pre><span></span><code>Readable data
+     │ encryption with key
+     ▼
+Unreadable encrypted data
+     │ decryption with key
+     ▼
+Readable data
+</code></pre></div>
+<p>Operating systems may support encryption for:</p>
+<ul>
+<li>Entire storage devices</li>
+<li>User directories</li>
+<li>Individual files</li>
+<li>Network traffic</li>
+<li>Credentials</li>
+</ul>
+<hr />
+<h2 id="what-encryption-protects">What encryption protects</h2>
+<p>Encryption can protect confidentiality when:</p>
+<ul>
+<li>A storage device is stolen</li>
+<li>Network traffic is intercepted</li>
+<li>Backups are accessed without authorization</li>
+</ul>
+<hr />
+<h2 id="what-encryption-does-not-automatically-protect">What encryption does not automatically protect</h2>
+<p>If an authorized process has access to the decryption key and is compromised, it may still read the data.</p>
+<p>Encryption does not replace:</p>
+<ul>
+<li>Process isolation</li>
+<li>Permission checks</li>
+<li>Secure applications</li>
+<li>Authentication</li>
+</ul>
+<hr />
+<h1 id="13-41-trusted-computing-base">13.41 Trusted Computing Base</h1>
+<p>The <strong>trusted computing base</strong>, or <strong>TCB</strong>, is the set of components whose correct behavior is necessary for system security.</p>
+<p>It may include:</p>
+<ul>
+<li>CPU protection mechanisms</li>
+<li>Kernel</li>
+<li>Security-critical drivers</li>
+<li>Authentication services</li>
+<li>Permission databases</li>
+<li>Cryptographic key services</li>
+<li>Trusted firmware</li>
+</ul>
+<hr />
+<h2 id="why-the-tcb-matters">Why the TCB matters</h2>
+<p>If a security-critical component is compromised, it may bypass protections applied elsewhere.</p>
+<p>A smaller TCB is generally easier to:</p>
+<ul>
+<li>Review</li>
+<li>Test</li>
+<li>Verify</li>
+<li>Protect</li>
+</ul>
+<p>This is one reason privilege separation is valuable.</p>
+<hr />
+<h1 id="13-42-attack-surface">13.42 Attack Surface</h1>
+<p>The <strong>attack surface</strong> is the collection of interfaces through which an attacker might interact with or influence a system.</p>
+<p>Examples include:</p>
+<ul>
+<li>System calls</li>
+<li>Network services</li>
+<li>File parsers</li>
+<li>Device drivers</li>
+<li>Login interfaces</li>
+<li>Browser content</li>
+<li>Inter-process messages</li>
+<li>Removable devices</li>
+</ul>
+<hr />
+<h2 id="why-reducing-attack-surface-helps">Why reducing attack surface helps</h2>
+<p>Every exposed interface may contain defects.</p>
+<p>Reducing unnecessary interfaces lowers the number of possible entry points.</p>
+<div class="highlight"><pre><span></span><code>Large exposed interface
+├── Feature A
+├── Feature B
+├── Feature C
+└── Feature D
+
+Disable unused features
+        │
+        ▼
+Smaller attack surface
+</code></pre></div>
+<hr />
+<h1 id="13-43-security-boundaries">13.43 Security Boundaries</h1>
+<p>A <strong>security boundary</strong> separates components with different trust or authority.</p>
+<p>Examples include:</p>
+<ul>
+<li>User mode versus kernel mode</li>
+<li>One process versus another</li>
+<li>Sandbox versus host system</li>
+<li>User account versus administrator account</li>
+<li>Local machine versus network</li>
+<li>Virtual machine versus hypervisor</li>
+</ul>
+<p>A boundary is meaningful only if it is enforced.</p>
+<hr />
+<h2 id="boundary-enforcement-may-involve">Boundary enforcement may involve</h2>
+<ul>
+<li>CPU privilege levels</li>
+<li>Page-table permissions</li>
+<li>Kernel authorization checks</li>
+<li>Cryptographic verification</li>
+<li>Network filtering</li>
+<li>Resource limits</li>
+<li>Device access controls</li>
+</ul>
+<hr />
+<h1 id="13-44-defense-in-depth">13.44 Defense in Depth</h1>
+<p><strong>Defense in depth</strong> means using several independent protections rather than relying on one mechanism.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Untrusted application
+      │
+      ├── Runs in user mode
+      ├── Has separate address space
+      ├── Has limited file permissions
+      ├── Runs in a sandbox
+      ├── Has no camera access
+      └── Has restricted network access
+</code></pre></div>
+<p>If one layer fails, another may still limit damage.</p>
+<hr />
+<h2 id="why-one-defense-is-insufficient">Why one defense is insufficient</h2>
+<p>A memory-isolated process could still delete every file it is authorized to modify.</p>
+<p>A sandboxed process could still exploit a kernel bug.</p>
+<p>An encrypted disk does not stop an authorized malicious application after login.</p>
+<p>Security mechanisms address different threats.</p>
+<hr />
+<h1 id="13-45-step-by-step-reading-a-protected-file">13.45 Step-by-Step: Reading a Protected File</h1>
+<p>Suppose a process attempts to read:</p>
+<div class="highlight"><pre><span></span><code>Private/financial-records.txt
+</code></pre></div>
+<h2 id="step-1-application-prepares-the-request">Step 1: Application prepares the request</h2>
+<p>It supplies a pathname and requests read access.</p>
+<p><strong>Component:</strong> Application
+<strong>Mode:</strong> User mode</p>
+<hr />
+<h2 id="step-2-open-system-call-enters-the-kernel">Step 2: Open system call enters the kernel</h2>
+<p>The CPU switches into kernel mode through a controlled entry point.</p>
+<hr />
+<h2 id="step-3-kernel-identifies-the-process">Step 3: Kernel identifies the process</h2>
+<p>The kernel obtains the process’s credentials:</p>
+<ul>
+<li>User identity</li>
+<li>Groups</li>
+<li>Privileges</li>
+<li>Sandbox state</li>
+<li>Security labels</li>
+</ul>
+<hr />
+<h2 id="step-4-kernel-resolves-the-path">Step 4: Kernel resolves the path</h2>
+<p>It traverses each directory component.</p>
+<p>Directory traversal permissions may be checked along the way.</p>
+<hr />
+<h2 id="step-5-kernel-finds-the-file-metadata">Step 5: Kernel finds the file metadata</h2>
+<p>The file system provides:</p>
+<ul>
+<li>Owner</li>
+<li>Permission entries</li>
+<li>ACLs</li>
+<li>Security labels</li>
+<li>File type</li>
+</ul>
+<hr />
+<h2 id="step-6-authorization-policy-is-evaluated">Step 6: Authorization policy is evaluated</h2>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Subject:
+Calling process credentials
+
+Action:
+Read
+
+Object:
+financial-records.txt
+</code></pre></div>
+<hr />
+<h2 id="step-7a-access-is-allowed">Step 7A: Access is allowed</h2>
+<p>The kernel creates open-file state and returns a descriptor.</p>
+<p>The process may then request file data.</p>
+<hr />
+<h2 id="step-7b-access-is-denied">Step 7B: Access is denied</h2>
+<p>The kernel does not create a usable descriptor.</p>
+<p>It returns an error such as permission denied.</p>
+<div class="highlight"><pre><span></span><code>Open request
+     │
+     ▼
+Permission check
+  ┌──┴───┐
+  │      │
+Allow   Deny
+  │      │
+Return  Return
+handle  error
+</code></pre></div>
+<p>The application cannot bypass the result by directly controlling the storage device because raw device access is also protected.</p>
+<hr />
+<h1 id="13-46-step-by-step-application-requests-camera-access">13.46 Step-by-Step: Application Requests Camera Access</h1>
+<p>Suppose a video-chat application wants to use the camera.</p>
+<h2 id="stage-1-application-requests-camera-service">Stage 1: Application requests camera service</h2>
+<p>The request enters an OS device or media interface.</p>
+<hr />
+<h2 id="stage-2-os-identifies-the-application">Stage 2: OS identifies the application</h2>
+<p>The system may consider:</p>
+<ul>
+<li>Application identity</li>
+<li>User identity</li>
+<li>Sandbox</li>
+<li>Stored permission state</li>
+<li>Whether the application is active</li>
+<li>Enterprise or system policy</li>
+</ul>
+<hr />
+<h2 id="stage-3-permission-is-checked">Stage 3: Permission is checked</h2>
+<p>Possible states:</p>
+<div class="highlight"><pre><span></span><code>Allowed
+Denied
+Not yet decided
+Restricted by policy
+</code></pre></div>
+<hr />
+<h2 id="stage-4-user-may-be-asked">Stage 4: User may be asked</h2>
+<p>If policy allows user choice, the OS presents a permission decision.</p>
+<hr />
+<h2 id="stage-5a-permission-granted">Stage 5A: Permission granted</h2>
+<p>The OS creates a controlled camera session.</p>
+<p>The application does not receive unrestricted controller access.</p>
+<div class="highlight"><pre><span></span><code>Application
+    │
+    ▼
+Camera service or kernel interface
+    │
+    ▼
+Camera driver
+    │
+    ▼
+Camera hardware
+</code></pre></div>
+<hr />
+<h2 id="stage-5b-permission-denied">Stage 5B: Permission denied</h2>
+<p>The application receives an error or unavailable result.</p>
+<hr />
+<h2 id="stage-6-os-may-show-an-indicator">Stage 6: OS may show an indicator</h2>
+<p>Some systems indicate that the camera is active.</p>
+<p>This improves transparency but does not replace permission enforcement.</p>
+<hr />
+<h2 id="stage-7-session-ends">Stage 7: Session ends</h2>
+<p>When the application closes the camera or terminates, the OS releases access and device resources.</p>
+<hr />
+<h1 id="13-47-step-by-step-a-process-attempts-to-read-another-process-s-memory">13.47 Step-by-Step: A Process Attempts to Read Another Process’s Memory</h1>
+<p>Suppose Process A tries to read Process B’s private data using an arbitrary address.</p>
+<h2 id="step-1-process-a-executes-a-memory-read-instruction">Step 1: Process A executes a memory-read instruction</h2>
+<p>The address is interpreted within Process A’s virtual address space.</p>
+<hr />
+<h2 id="step-2-mmu-uses-process-a-s-page-tables">Step 2: MMU uses Process A’s page tables</h2>
+<p>It does not automatically use Process B’s mappings.</p>
+<hr />
+<h2 id="step-3-address-is-either-unmapped-or-refers-to-a-s-own-memory">Step 3: Address is either unmapped or refers to A’s own memory</h2>
+<p>Process B’s private physical frames are not reachable through ordinary A mappings.</p>
+<hr />
+<h2 id="step-4-invalid-access-causes-an-exception">Step 4: Invalid access causes an exception</h2>
+<p>The CPU enters the kernel.</p>
+<hr />
+<h2 id="step-5-kernel-rejects-the-access">Step 5: Kernel rejects the access</h2>
+<p>Process A may receive a fatal memory error.</p>
+<div class="highlight"><pre><span></span><code>Process A virtual address
+            │
+            ▼
+Process A page table
+            │
+            ✕ no mapping to Process B private frame
+</code></pre></div>
+<hr />
+<h2 id="special-debugging-case">Special debugging case</h2>
+<p>A debugger may request controlled access to another process.</p>
+<p>The kernel then checks explicit debugging permissions before providing that access.</p>
+<p>The exception is authorized through an OS interface, not achieved through arbitrary memory reads.</p>
+<hr />
+<h1 id="13-48-step-by-step-starting-an-application-with-reduced-privileges">13.48 Step-by-Step: Starting an Application With Reduced Privileges</h1>
+<p>Suppose the OS launches an untrusted document viewer in a sandbox.</p>
+<h2 id="stage-1-program-is-selected">Stage 1: Program is selected</h2>
+<p>The system identifies the executable and requested document.</p>
+<hr />
+<h2 id="stage-2-security-policy-is-assembled">Stage 2: Security policy is assembled</h2>
+<p>The OS determines allowed resources:</p>
+<ul>
+<li>Read selected document</li>
+<li>Use display</li>
+<li>Receive user input</li>
+<li>No unrestricted file access</li>
+<li>No raw-device access</li>
+<li>Limited network access</li>
+</ul>
+<hr />
+<h2 id="stage-3-process-is-created">Stage 3: Process is created</h2>
+<p>The kernel creates:</p>
+<ul>
+<li>Virtual address space</li>
+<li>Descriptor table</li>
+<li>Threads</li>
+<li>Credentials</li>
+<li>Sandbox restrictions</li>
+</ul>
+<hr />
+<h2 id="stage-4-only-approved-resources-are-provided">Stage 4: Only approved resources are provided</h2>
+<p>The process may receive:</p>
+<ul>
+<li>A descriptor for the selected document</li>
+<li>A graphics connection</li>
+<li>A restricted communication channel</li>
+</ul>
+<p>It may not receive access to the user’s entire home directory.</p>
+<hr />
+<h2 id="stage-5-application-executes-in-user-mode">Stage 5: Application executes in user mode</h2>
+<p>The CPU and MMU enforce memory isolation.</p>
+<p>The kernel checks system calls against the sandbox policy.</p>
+<hr />
+<h2 id="stage-6-application-is-compromised">Stage 6: Application is compromised</h2>
+<p>Suppose the document exploits a viewer defect.</p>
+<p>The attacker gains control of the viewer process.</p>
+<hr />
+<h2 id="stage-7-sandbox-limits-authority">Stage 7: Sandbox limits authority</h2>
+<p>The compromised process may still be restricted from:</p>
+<ul>
+<li>Reading unrelated files</li>
+<li>Starting arbitrary privileged processes</li>
+<li>Accessing the camera</li>
+<li>Changing system settings</li>
+<li>Reading other process memory</li>
+</ul>
+<p>The exploit is serious, but the containment reduces damage.</p>
+<hr />
+<h1 id="13-49-step-by-step-what-happens-when-a-program-crashes">13.49 Step-by-Step: What Happens When a Program Crashes</h1>
+<p>Security and isolation affect crash handling.</p>
+<h2 id="stage-1-process-performs-an-invalid-operation">Stage 1: Process performs an invalid operation</h2>
+<p>Examples:</p>
+<ul>
+<li>Illegal memory access</li>
+<li>Invalid instruction</li>
+<li>Failed security assertion</li>
+</ul>
+<hr />
+<h2 id="stage-2-hardware-or-kernel-detects-the-failure">Stage 2: Hardware or kernel detects the failure</h2>
+<p>Control enters the kernel.</p>
+<hr />
+<h2 id="stage-3-kernel-identifies-the-faulting-process">Stage 3: Kernel identifies the faulting process</h2>
+<p>The error is associated with one process and thread.</p>
+<hr />
+<h2 id="stage-4-kernel-prevents-continued-unsafe-execution">Stage 4: Kernel prevents continued unsafe execution</h2>
+<p>The faulting thread or process is stopped.</p>
+<hr />
+<h2 id="stage-5-process-resources-are-reclaimed">Stage 5: Process resources are reclaimed</h2>
+<p>The OS releases:</p>
+<ul>
+<li>Virtual memory</li>
+<li>Descriptors</li>
+<li>Device sessions</li>
+<li>Kernel records</li>
+<li>IPC references</li>
+</ul>
+<hr />
+<h2 id="stage-6-other-processes-remain-isolated">Stage 6: Other processes remain isolated</h2>
+<p>Their address spaces and resource tables remain separate.</p>
+<hr />
+<h2 id="stage-7-diagnostic-data-may-be-recorded">Stage 7: Diagnostic data may be recorded</h2>
+<p>Security policy may limit which memory appears in crash reports because process memory can contain secrets.</p>
+<hr />
+<h2 id="stage-8-external-effects-may-remain">Stage 8: External effects may remain</h2>
+<p>The OS cannot automatically undo:</p>
+<ul>
+<li>A partially saved file</li>
+<li>A network request already sent</li>
+<li>A database operation already committed</li>
+<li>Data already exposed</li>
+</ul>
+<p>Process isolation limits direct corruption but does not reverse every external action.</p>
+<hr />
+<h1 id="13-50-security-checks-occur-at-several-layers">13.50 Security Checks Occur at Several Layers</h1>
+<p>A request may pass through several checks.</p>
+<p>Example: accessing a cloud-synchronized document.</p>
+<div class="highlight"><pre><span></span><code>Application sandbox check
+          │
+          ▼
+OS file permission check
+          │
+          ▼
+File-system encryption access
+          │
+          ▼
+Cloud service authentication
+          │
+          ▼
+Remote authorization policy
+</code></pre></div>
+<p>Passing one layer does not guarantee passing all layers.</p>
+<p>Each layer protects a different boundary.</p>
+<hr />
+<h1 id="13-51-what-can-go-wrong">13.51 What Can Go Wrong?</h1>
+<h2 id="excessive-permissions">Excessive permissions</h2>
+<p>An application receives more authority than it needs.</p>
+<p>If compromised, the attacker gains that excess authority.</p>
+<hr />
+<h2 id="incorrect-permission-checks">Incorrect permission checks</h2>
+<p>A service checks the wrong identity, wrong resource, or wrong operation.</p>
+<p>Possible result:</p>
+<ul>
+<li>Unauthorized data access</li>
+<li>Unauthorized modification</li>
+<li>Privilege escalation</li>
+</ul>
+<hr />
+<h2 id="missing-check-on-one-path">Missing check on one path</h2>
+<p>Most request paths verify permission, but one unusual path forgets.</p>
+<p>Attackers search for inconsistent enforcement.</p>
+<hr />
+<h2 id="check-performed-too-early">Check performed too early</h2>
+<p>A resource changes between authorization and use.</p>
+<p>This can create a TOCTOU race.</p>
+<hr />
+<h2 id="confused-deputy">Confused deputy</h2>
+<p>A privileged service uses its authority for an unauthorized requester.</p>
+<hr />
+<h2 id="inherited-descriptor-leak">Inherited descriptor leak</h2>
+<p>A child process receives a sensitive open resource accidentally.</p>
+<hr />
+<h2 id="weak-sandbox-policy">Weak sandbox policy</h2>
+<p>The sandbox permits enough access for an attacker to escape meaningful containment without technically escaping the sandbox.</p>
+<hr />
+<h2 id="sandbox-escape">Sandbox escape</h2>
+<p>A vulnerability in the kernel, system service, or sandbox mechanism allows the process to gain authority outside its restrictions.</p>
+<hr />
+<h2 id="kernel-vulnerability">Kernel vulnerability</h2>
+<p>A user-mode process tricks the kernel into:</p>
+<ul>
+<li>Reading or writing unsafe memory</li>
+<li>Granting additional privilege</li>
+<li>Bypassing permissions</li>
+<li>Crashing the system</li>
+</ul>
+<p>Because the kernel is part of the TCB, kernel defects can cross major security boundaries.</p>
+<hr />
+<h2 id="vulnerable-driver">Vulnerable driver</h2>
+<p>A privileged driver mishandles device input or application requests.</p>
+<p>Possible consequences include:</p>
+<ul>
+<li>Kernel compromise</li>
+<li>Arbitrary memory access</li>
+<li>System crash</li>
+<li>Device misuse</li>
+</ul>
+<hr />
+<h2 id="resource-exhaustion">Resource exhaustion</h2>
+<p>A process consumes excessive:</p>
+<ul>
+<li>Memory</li>
+<li>CPU</li>
+<li>Storage</li>
+<li>Threads</li>
+<li>Descriptors</li>
+<li>Network connections</li>
+</ul>
+<p>Even without reading protected data, it can damage availability.</p>
+<hr />
+<h2 id="permission-fatigue">Permission fatigue</h2>
+<p>Users receive too many prompts and approve them without careful review.</p>
+<p>Prompts lose their value.</p>
+<hr />
+<h2 id="stale-authorization">Stale authorization</h2>
+<p>A process retains access after its role or permission should have been removed.</p>
+<p>Open capabilities and long-lived sessions may need revocation.</p>
+<hr />
+<h2 id="secret-leakage">Secret leakage</h2>
+<p>Sensitive data appears in:</p>
+<ul>
+<li>Logs</li>
+<li>Temporary files</li>
+<li>Crash dumps</li>
+<li>Swap</li>
+<li>Clipboard</li>
+<li>Shared memory</li>
+<li>Error messages</li>
+</ul>
+<hr />
+<h2 id="incorrect-cleanup">Incorrect cleanup</h2>
+<p>A process exits, but a shared service retains its credentials, files, or device session longer than intended.</p>
+<hr />
+<h1 id="13-52-common-misconceptions">13.52 Common Misconceptions</h1>
+<h2 id="misconception-authentication-and-authorization-are-the-same">Misconception: “Authentication and authorization are the same”</h2>
+<p>Authentication establishes identity.</p>
+<p>Authorization decides permitted actions.</p>
+<hr />
+<h2 id="misconception-administrator-programs-run-in-kernel-mode">Misconception: “Administrator programs run in kernel mode”</h2>
+<p>Administrator applications normally run in user mode.</p>
+<p>The kernel performs privileged operations after checking their credentials.</p>
+<hr />
+<h2 id="misconception-user-mode-means-a-process-is-harmless">Misconception: “User mode means a process is harmless”</h2>
+<p>A user-mode process can still:</p>
+<ul>
+<li>Delete accessible files</li>
+<li>Steal data it is permitted to read</li>
+<li>Send data over the network</li>
+<li>Consume resources</li>
+<li>Exploit a kernel vulnerability</li>
+</ul>
+<p>User mode limits authority; it does not guarantee safety.</p>
+<hr />
+<h2 id="misconception-process-isolation-means-processes-cannot-communicate">Misconception: “Process isolation means processes cannot communicate”</h2>
+<p>They can communicate through explicit OS-approved mechanisms.</p>
+<p>Isolation prevents unrestricted access, not all communication.</p>
+<hr />
+<h2 id="misconception-file-permissions-protect-against-every-application-running-as-the-same-user">Misconception: “File permissions protect against every application running as the same user”</h2>
+<p>If several applications inherit the user’s full file authority, they may all access the same files.</p>
+<p>Sandboxing and application-specific permissions provide additional separation.</p>
+<hr />
+<h2 id="misconception-a-permission-prompt-guarantees-informed-consent">Misconception: “A permission prompt guarantees informed consent”</h2>
+<p>Users may misunderstand, approve automatically, or lack enough context.</p>
+<p>Prompts must be combined with safe defaults and least privilege.</p>
+<hr />
+<h2 id="misconception-a-valid-digital-signature-means-software-is-safe">Misconception: “A valid digital signature means software is safe”</h2>
+<p>It proves evidence about signer identity and integrity, not defect-free or non-malicious behavior.</p>
+<hr />
+<h2 id="misconception-encryption-replaces-permissions">Misconception: “Encryption replaces permissions”</h2>
+<p>Encryption protects data without the key.</p>
+<p>Once an authorized process has decrypted access, permissions and isolation still matter.</p>
+<hr />
+<h2 id="misconception-deleting-a-file-securely-destroys-every-copy">Misconception: “Deleting a file securely destroys every copy”</h2>
+<p>Copies may remain in:</p>
+<ul>
+<li>Backups</li>
+<li>Journals</li>
+<li>Snapshots</li>
+<li>Storage-controller remapping</li>
+<li>Caches</li>
+</ul>
+<p>Ordinary deletion mostly removes names and frees logical storage.</p>
+<hr />
+<h2 id="misconception-one-strong-security-boundary-is-enough">Misconception: “One strong security boundary is enough”</h2>
+<p>Security uses defense in depth because any single mechanism may fail.</p>
+<hr />
+<h2 id="misconception-a-sandbox-prevents-all-damage">Misconception: “A sandbox prevents all damage”</h2>
+<p>A sandbox only limits actions covered by its policy and enforcement.</p>
+<p>A sandboxed process can still damage resources it is allowed to access.</p>
+<hr />
+<h2 id="misconception-a-process-cannot-affect-another-process-because-their-memory-is-isolated">Misconception: “A process cannot affect another process because their memory is isolated”</h2>
+<p>Processes may still interact through:</p>
+<ul>
+<li>Files</li>
+<li>Services</li>
+<li>Shared memory</li>
+<li>Network connections</li>
+<li>Signals</li>
+<li>Device resources</li>
+</ul>
+<p>Memory isolation is one boundary among several.</p>
+<hr />
+<h1 id="13-53-real-world-analogy-hotel-security">13.53 Real-World Analogy: Hotel Security</h1>
+<p>Imagine a hotel.</p>
+<h2 id="authentication">Authentication</h2>
+<p>A guest shows identification at reception.</p>
+<h2 id="authorization">Authorization</h2>
+<p>Reception decides which room and facilities the guest may use.</p>
+<h2 id="room-key">Room key</h2>
+<p>A capability granting access to one room.</p>
+<h2 id="process-isolation">Process isolation</h2>
+<p>Each guest has a separate locked room.</p>
+<h2 id="kernel">Kernel</h2>
+<p>Hotel security and management enforce access rules.</p>
+<h2 id="administrator">Administrator</h2>
+<p>A hotel manager with broad authority.</p>
+<h2 id="kernel-mode_1">Kernel mode</h2>
+<p>The secure building-control system, not merely the manager’s identity.</p>
+<h2 id="sandbox">Sandbox</h2>
+<p>A conference visitor may access only:</p>
+<ul>
+<li>Conference hall</li>
+<li>Assigned restroom</li>
+<li>Reception area</li>
+</ul>
+<h2 id="least-privilege">Least privilege</h2>
+<p>A cleaning contractor receives access only to assigned rooms during a limited period.</p>
+<h2 id="privilege-separation">Privilege separation</h2>
+<p>Reception staff handle guest requests, while a smaller security team controls master keys.</p>
+<h2 id="resource-limits">Resource limits</h2>
+<p>Each guest may book only a limited number of rooms or services.</p>
+<h2 id="defense-in-depth">Defense in depth</h2>
+<p>The hotel uses:</p>
+<ul>
+<li>Identity checks</li>
+<li>Key cards</li>
+<li>Security cameras</li>
+<li>Locked service areas</li>
+<li>Staff procedures</li>
+</ul>
+<p>No single control is trusted alone.</p>
+<hr />
+<h1 id="13-54-connection-to-earlier-concepts">13.54 Connection to Earlier Concepts</h1>
+<h2 id="connection-to-hardware">Connection to hardware</h2>
+<p>The CPU enforces privilege levels.</p>
+<p>The MMU enforces memory-access permissions.</p>
+<hr />
+<h2 id="connection-to-the-kernel">Connection to the kernel</h2>
+<p>The kernel:</p>
+<ul>
+<li>Stores process credentials</li>
+<li>Checks permissions</li>
+<li>Manages resource tables</li>
+<li>Enforces sandbox rules</li>
+<li>Controls devices</li>
+<li>Handles violations</li>
+</ul>
+<hr />
+<h2 id="connection-to-user-and-kernel-mode">Connection to user and kernel mode</h2>
+<p>User-mode restrictions prevent ordinary applications from directly changing security rules.</p>
+<p>Kernel mode gives trusted code the authority to enforce them.</p>
+<hr />
+<h2 id="connection-to-processes">Connection to processes</h2>
+<p>Processes provide:</p>
+<ul>
+<li>Memory isolation</li>
+<li>Resource ownership</li>
+<li>Credential boundaries</li>
+<li>Independent failure containment</li>
+</ul>
+<hr />
+<h2 id="connection-to-system-calls">Connection to system calls</h2>
+<p>Every protected operation is requested through a controlled system interface.</p>
+<p>The kernel checks the request before acting.</p>
+<hr />
+<h2 id="connection-to-virtual-memory">Connection to virtual memory</h2>
+<p>Page-table permissions prevent one process from freely accessing another process or the kernel.</p>
+<hr />
+<h2 id="connection-to-files">Connection to files</h2>
+<p>File ownership, ACLs, groups, and security labels govern file operations.</p>
+<hr />
+<h2 id="connection-to-i-o">Connection to I/O</h2>
+<p>Device permissions protect:</p>
+<ul>
+<li>Cameras</li>
+<li>Microphones</li>
+<li>Storage</li>
+<li>Input hardware</li>
+<li>Network interfaces</li>
+</ul>
+<hr />
+<h2 id="connection-to-concurrency">Connection to concurrency</h2>
+<p>Security checks must remain correct under concurrent changes.</p>
+<p>TOCTOU races can invalidate a permission check between validation and use.</p>
+<hr />
+<h2 id="connection-to-crashes">Connection to crashes</h2>
+<p>Isolation allows the OS to terminate one faulty process while preserving other processes and kernel state.</p>
+<hr />
+<h1 id="13-55-simplified-model-versus-technical-reality">13.55 Simplified Model Versus Technical Reality</h1>
+<h2 id="simplified-mental-model">Simplified mental model</h2>
+<div class="highlight"><pre><span></span><code>Identity:
+Who is making the request?
+
+Permission:
+May they perform this action?
+
+Isolation:
+What can the process reach?
+
+Least privilege:
+Give it only what it needs.
+</code></pre></div>
+<p>This is the model to retain.</p>
+<hr />
+<h2 id="more-exact-reality">More exact reality</h2>
+<p>Modern operating systems may combine:</p>
+<ul>
+<li>User and group permissions</li>
+<li>Access-control lists</li>
+<li>Security labels</li>
+<li>Application identities</li>
+<li>Digital signatures</li>
+<li>Sandboxes</li>
+<li>Capabilities</li>
+<li>Privileges</li>
+<li>Mandatory policy</li>
+<li>Device entitlements</li>
+<li>Firewall rules</li>
+<li>Resource quotas</li>
+<li>Namespace isolation</li>
+<li>Cryptographic protection</li>
+<li>Audit systems</li>
+</ul>
+<p>Authorization may occur in:</p>
+<ul>
+<li>Kernel code</li>
+<li>User-space services</li>
+<li>File systems</li>
+<li>Database servers</li>
+<li>Remote services</li>
+<li>Hardware security modules</li>
+</ul>
+<p>Security is not one isolated subsystem.</p>
+<p>It is a set of boundaries and policies applied throughout the system.</p>
+<p>The central principle remains:</p>
+<blockquote>
+<p>The OS identifies each process, checks every protected request against policy, and limits the process’s memory, resources, devices, and authority.</p>
+</blockquote>
+<hr />
+<h1 id="13-56-core-mental-models">13.56 Core Mental Models</h1>
+<h2 id="authorization-model">Authorization model</h2>
+<div class="highlight"><pre><span></span><code>Subject
+Process credentials
+      │
+      ▼
+Requests action
+      │
+      ▼
+Object
+File, device, process, service
+      │
+      ▼
+Policy check
+  ┌───┴────┐
+  │        │
+Allow     Deny
+</code></pre></div>
+<hr />
+<h2 id="process-isolation-model">Process-isolation model</h2>
+<div class="highlight"><pre><span></span><code>Process A                      Process B
+┌──────────────────┐          ┌──────────────────┐
+│ Memory A         │          │ Memory B         │
+│ Descriptors A    │          │ Descriptors B    │
+│ Credentials A    │          │ Credentials B    │
+└──────────────────┘          └──────────────────┘
+          │                            │
+          └──────── Kernel ────────────┘
+                 mediates access
+</code></pre></div>
+<hr />
+<h2 id="least-privilege-model">Least-privilege model</h2>
+<div class="highlight"><pre><span></span><code>Task requires:
+- Read one document
+- Display output
+
+Granted:
+- Read that document
+- Use display
+
+Not granted:
+- Read all files
+- Use camera
+- Modify system settings
+</code></pre></div>
+<hr />
+<h2 id="defense-in-depth-model">Defense-in-depth model</h2>
+<div class="highlight"><pre><span></span><code>Untrusted input
+      │
+      ▼
+Application validation
+      │
+      ▼
+Process sandbox
+      │
+      ▼
+Kernel permission check
+      │
+      ▼
+Memory isolation
+      │
+      ▼
+Resource limits
+</code></pre></div>
+<hr />
+<h2 id="final-distinctions">Final distinctions</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Essential meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Authentication</strong></td>
+<td>Establish identity</td>
+</tr>
+<tr>
+<td><strong>Authorization</strong></td>
+<td>Decide permitted actions</td>
+</tr>
+<tr>
+<td><strong>Permission</strong></td>
+<td>Rule allowing or denying an action</td>
+</tr>
+<tr>
+<td><strong>Credential</strong></td>
+<td>Security information associated with an identity or process</td>
+</tr>
+<tr>
+<td><strong>Privilege</strong></td>
+<td>Special authority for sensitive operations</td>
+</tr>
+<tr>
+<td><strong>Isolation</strong></td>
+<td>Prevent unrestricted access between components</td>
+</tr>
+<tr>
+<td><strong>Sandbox</strong></td>
+<td>Restricted process environment</td>
+</tr>
+<tr>
+<td><strong>Least privilege</strong></td>
+<td>Grant only required authority</td>
+</tr>
+<tr>
+<td><strong>Capability</strong></td>
+<td>Controlled reference granting specific authority</td>
+</tr>
+<tr>
+<td><strong>Confidentiality</strong></td>
+<td>Prevent unauthorized reading</td>
+</tr>
+<tr>
+<td><strong>Integrity</strong></td>
+<td>Prevent unauthorized modification</td>
+</tr>
+<tr>
+<td><strong>Availability</strong></td>
+<td>Preserve usable access to resources</td>
+</tr>
+<tr>
+<td><strong>Trusted computing base</strong></td>
+<td>Components whose correctness security depends on</td>
+</tr>
+<tr>
+<td><strong>Defense in depth</strong></td>
+<td>Use multiple independent protections</td>
+</tr>
+</tbody>
+</table></div>
+<p>The next section explains <strong>virtual machines and containers</strong>—two different ways to create isolated execution environments above the operating-system and hardware layers.</p>
+<h1 id="learning-check">Learning Check</h1>
+<p>Do not look for answers yet.</p>
+<h2 id="conceptual-questions">Conceptual questions</h2>
+<ol>
+<li>What is the difference between authentication, authorization, and process isolation?</li>
+<li>Why is an administrator identity different from kernel mode?</li>
+<li>What does the principle of least privilege require?</li>
+</ol>
+<h2 id="cause-and-effect-questions">Cause-and-effect questions</h2>
+<ol start="4">
+<li>Why can sandboxing an application reduce the damage of a successful application exploit?</li>
+<li>Why can accidentally inheriting an open file descriptor give a child process unintended authority?</li>
+</ol>
+<h2 id="misconception-question">Misconception question</h2>
+<ol start="6">
+<li>A student says, “Because two processes have separate virtual address spaces, they cannot affect each other in any way.” What is wrong with this statement?</li>
+</ol>
+<h2 id="scenario-based-question">Scenario-based question</h2>
+<ol start="7">
+<li>A document viewer opens an untrusted file and is later compromised through a parsing defect. Explain how user mode, virtual-memory isolation, file permissions, sandbox restrictions, device permissions, resource limits, and kernel authorization checks can contain the damage.</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch02-12-race-conditions-and-deadlocks.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Race Conditions and Deadlocks</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+          <a class="pager-card next" href="ch02-14-virtual-machines-and-containers.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Virtual Machines and Containers</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch02-12-race-conditions-and-deadlocks.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch02-14-virtual-machines-and-containers.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

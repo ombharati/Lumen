@@ -1,0 +1,2767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration | Chapter III: Computer Networking">
+  <title>Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html" data-article-title="Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration" data-chapter-numeral="Chapter III" data-chapter-title="Computer Networking">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter III</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html" aria-current="page">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-3">Chapter III: Computer Networking</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="part-5-ipv6-addressing-neighbor-discovery-and-automatic-configuration">Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</h1>
+<h1 id="50-why-ipv6-exists">50. Why IPv6 Exists</h1>
+<h2 id="50-1-the-ipv4-scaling-problem">50.1 The IPv4 scaling problem</h2>
+<p>IPv4 uses 32-bit addresses:</p>
+<div class="highlight"><pre><span></span><code>2³² = 4,294,967,296 addresses
+</code></pre></div>
+<p>That total includes many addresses unavailable for ordinary public host assignment.</p>
+<p>The growth of:</p>
+<ul>
+<li>Personal computers</li>
+<li>Mobile devices</li>
+<li>Cloud infrastructure</li>
+<li>Embedded systems</li>
+<li>Virtual machines</li>
+<li>Internet-connected services</li>
+</ul>
+<p>made globally unique IPv4 addresses increasingly scarce.</p>
+<p>Address translation allows many private hosts to share fewer public IPv4 addresses, but it introduces additional state and complexity.</p>
+<p>IPv6 was designed with a much larger address space and a revised network-layer protocol.</p>
+<hr />
+<h2 id="50-2-what-ipv6-is">50.2 What IPv6 is</h2>
+<p>IPv6 is the current-generation Internet Protocol using 128-bit addresses.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::25
+</code></pre></div>
+<p>IPv6 performs the same broad network-layer role as IPv4:</p>
+<ul>
+<li>Logical addressing</li>
+<li>Packet delivery across networks</li>
+<li>Routing</li>
+<li>Packet-lifetime control</li>
+<li>Identification of upper-layer protocols</li>
+</ul>
+<p>It is not merely IPv4 with longer addresses.</p>
+<p>IPv6 also changes mechanisms such as:</p>
+<ul>
+<li>Header structure</li>
+<li>Fragmentation behavior</li>
+<li>Address configuration</li>
+<li>Neighbor discovery</li>
+<li>Broadcast usage</li>
+<li>Error reporting</li>
+</ul>
+<hr />
+<h2 id="50-3-address-space-size">50.3 Address-space size</h2>
+<p>IPv6 has:</p>
+<div class="highlight"><pre><span></span><code>2¹²⁸
+</code></pre></div>
+<p>possible address values.</p>
+<p>Written approximately:</p>
+<div class="highlight"><pre><span></span><code>340 undecillion addresses
+</code></pre></div>
+<p>The practical purpose is not to assign every possible address.</p>
+<p>The large space allows hierarchical allocation and very large local prefixes without relying on extreme address conservation.</p>
+<hr />
+<h2 id="50-4-ipv4-and-ipv6-can-coexist">50.4 IPv4 and IPv6 can coexist</h2>
+<p>A host may operate both protocols simultaneously.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>eth0
+├── IPv4: 192.0.2.10/24
+├── IPv6 link-local: fe80::5054:ff:fe12:3456/64
+└── IPv6 global: 2001:db8:1234:10::10/64
+</code></pre></div>
+<p>This is called <strong>dual stack</strong>.</p>
+<p>When an application resolves a hostname, DNS may return:</p>
+<ul>
+<li>An IPv4 address</li>
+<li>An IPv6 address</li>
+<li>Both</li>
+</ul>
+<p>The operating system and application then choose an appropriate connection path.</p>
+<p>IPv4 and IPv6 do not automatically share the same:</p>
+<ul>
+<li>Addresses</li>
+<li>Routes</li>
+<li>Neighbor tables</li>
+<li>Default gateways</li>
+<li>Packet headers</li>
+<li>Diagnostic protocols</li>
+</ul>
+<p>They are separate network-layer protocols.</p>
+<hr />
+<h2 id="questions">Questions</h2>
+<ol>
+<li>Why is address translation not equivalent to increasing the IPv4 address space?</li>
+<li>What network-layer responsibilities do IPv4 and IPv6 share?</li>
+<li>Why does dual stack require separate routes and neighbor information?</li>
+<li>Can a host have working IPv4 while its IPv6 connectivity is broken?</li>
+<li>Why is IPv6 more than an addressing-format change?</li>
+</ol>
+<hr />
+<h1 id="51-ipv6-address-representation">51. IPv6 Address Representation</h1>
+<h2 id="51-1-full-representation">51.1 Full representation</h2>
+<p>An IPv6 address contains 128 bits.</p>
+<p>It is written as eight groups of four hexadecimal digits:</p>
+<div class="highlight"><pre><span></span><code>2001:0db8:1234:5678:0000:0000:abcd:0010
+</code></pre></div>
+<p>Each group represents 16 bits:</p>
+<div class="highlight"><pre><span></span><code>8 groups × 16 bits = 128 bits
+</code></pre></div>
+<p>Each hexadecimal digit represents four bits.</p>
+<div class="highlight"><pre><span></span><code>4 hexadecimal digits × 4 bits = 16 bits per group
+</code></pre></div>
+<hr />
+<h2 id="51-2-removing-leading-zeros">51.2 Removing leading zeros</h2>
+<p>Leading zeros inside each group may be omitted.</p>
+<p>Full:</p>
+<div class="highlight"><pre><span></span><code>2001:0db8:1234:5678:0000:0000:abcd:0010
+</code></pre></div>
+<p>Shortened:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:5678:0:0:abcd:10
+</code></pre></div>
+<p>The following represent the same address:</p>
+<div class="highlight"><pre><span></span><code>0db8 = db8
+0000 = 0
+0010 = 10
+</code></pre></div>
+<p>Zeros in the middle or end of a nonzero group cannot simply be removed.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>1200 ≠ 12
+</code></pre></div>
+<hr />
+<h2 id="51-3-double-colon-compression">51.3 Double-colon compression</h2>
+<p>One contiguous sequence of zero-valued groups may be replaced with <code>::</code>.</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:5678:0:0:abcd:10
+</code></pre></div>
+<p>becomes:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:5678::abcd:10
+</code></pre></div>
+<p>The <code>::</code> represents enough zero groups to restore the address to eight groups.</p>
+<hr />
+<h2 id="51-4-double-colon-may-appear-only-once">51.4 Double colon may appear only once</h2>
+<p>This is valid:</p>
+<div class="highlight"><pre><span></span><code>2001:db8::10
+</code></pre></div>
+<p>This is ambiguous and invalid:</p>
+<div class="highlight"><pre><span></span><code>2001::db8::10
+</code></pre></div>
+<p>With two compressed regions, there would be no way to determine how many zero groups belong to each <code>::</code>.</p>
+<hr />
+<h2 id="51-5-expanding-an-address">51.5 Expanding an address</h2>
+<p>Given:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:20::5
+</code></pre></div>
+<p>Visible groups:</p>
+<div class="highlight"><pre><span></span><code>2001
+db8
+20
+5
+</code></pre></div>
+<p>Four groups are present.</p>
+<p>An IPv6 address needs eight groups, so <code>::</code> represents four zero groups:</p>
+<div class="highlight"><pre><span></span><code>2001:0db8:0020:0000:0000:0000:0000:0005
+</code></pre></div>
+<hr />
+<h2 id="51-6-the-unspecified-address">51.6 The unspecified address</h2>
+<p>Full form:</p>
+<div class="highlight"><pre><span></span><code>0000:0000:0000:0000:0000:0000:0000:0000
+</code></pre></div>
+<p>Compressed form:</p>
+<div class="highlight"><pre><span></span><code>::
+</code></pre></div>
+<p>This is the IPv6 unspecified address.</p>
+<p>It plays a role similar to IPv4 <code>0.0.0.0</code> in certain contexts.</p>
+<p>A host may use it as a source address before normal IPv6 configuration is complete.</p>
+<hr />
+<h2 id="51-7-loopback-address">51.7 Loopback address</h2>
+<p>Full form:</p>
+<div class="highlight"><pre><span></span><code>0000:0000:0000:0000:0000:0000:0000:0001
+</code></pre></div>
+<p>Compressed form:</p>
+<div class="highlight"><pre><span></span><code>::1
+</code></pre></div>
+<p>It identifies the local host.</p>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>IPv4 loopback: 127.0.0.1
+IPv6 loopback: ::1
+</code></pre></div>
+<hr />
+<h2 id="51-8-writing-an-ipv6-address-with-a-port">51.8 Writing an IPv6 address with a port</h2>
+<p>IPv6 addresses contain colons, while transport endpoints also use a colon before a port.</p>
+<p>Therefore, IPv6 addresses are enclosed in brackets when combined with a port.</p>
+<div class="highlight"><pre><span></span><code>[2001:db8::20]:443
+</code></pre></div>
+<p>Without brackets:</p>
+<div class="highlight"><pre><span></span><code>2001:db8::20:443
+</code></pre></div>
+<p>it is unclear whether <code>443</code> is part of the address or a port.</p>
+<p>URLs use the bracketed form:</p>
+<div class="highlight"><pre><span></span><code>https://[2001:db8::20]/
+</code></pre></div>
+<hr />
+<h2 id="questions_1">Questions</h2>
+<ol>
+<li>Why can <code>::</code> appear only once in an IPv6 address?</li>
+<li>Expand <code>2001:db8:1::25</code> to eight four-digit groups.</li>
+<li>Why are square brackets required around an IPv6 address in a URL containing a port?</li>
+<li>Are <code>2001:db8::1</code> and <code>2001:0db8:0:0:0:0:0:1</code> equivalent?</li>
+<li>Why can leading zeros be removed while trailing zeros inside a group cannot?</li>
+</ol>
+<hr />
+<h1 id="52-ipv6-prefixes">52. IPv6 Prefixes</h1>
+<h2 id="52-1-prefix-notation">52.1 Prefix notation</h2>
+<p>IPv6 uses CIDR-style prefix lengths.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::25/64
+</code></pre></div>
+<p>The <code>/64</code> means:</p>
+<div class="highlight"><pre><span></span><code>First 64 bits:  network prefix
+Last 64 bits:   interface identifier portion
+</code></pre></div>
+<p>The containing network is:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::/64
+</code></pre></div>
+<hr />
+<h2 id="52-2-why-64-is-common">52.2 Why <code>/64</code> is common</h2>
+<p>A <code>/64</code> is the standard subnet size for many ordinary IPv6 local networks.</p>
+<p>It divides the address into:</p>
+<div class="highlight"><pre><span></span><code>64-bit network prefix
+64-bit interface identifier
+</code></pre></div>
+<p>Several IPv6 mechanisms, particularly Stateless Address Autoconfiguration, are designed around <code>/64</code> prefixes.</p>
+<p>This does not mean every IPv6 route must be <code>/64</code>.</p>
+<p>Other prefix lengths appear in:</p>
+<ul>
+<li>Routing tables</li>
+<li>Point-to-point links</li>
+<li>Provider allocations</li>
+<li>Host routes</li>
+<li>Loopback-style addresses</li>
+</ul>
+<p>But <code>/64</code> is the normal expectation for many end-host LANs.</p>
+<hr />
+<h2 id="52-3-hexadecimal-boundary-calculation">52.3 Hexadecimal boundary calculation</h2>
+<p>Because each hexadecimal digit represents four bits, prefixes divisible by four align cleanly with hexadecimal digits.</p>
+<p>Examples:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Prefix</th>
+<th style="text-align: right;">Fixed hexadecimal digits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><code>/32</code></td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>/48</code></td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>/56</code></td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>/64</code></td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>/128</code></td>
+<td style="text-align: right;">32</td>
+</tr>
+</tbody>
+</table></div>
+<p>An IPv6 address has 32 hexadecimal digits in total.</p>
+<hr />
+<h2 id="52-4-64-example">52.4 <code>/64</code> example</h2>
+<p>Address:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10:abcd:ef01:2345:6789/64
+</code></pre></div>
+<p>Network portion:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10
+</code></pre></div>
+<p>Interface portion:</p>
+<div class="highlight"><pre><span></span><code>abcd:ef01:2345:6789
+</code></pre></div>
+<p>Network prefix:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::/64
+</code></pre></div>
+<hr />
+<h2 id="52-5-non-hexadecimal-boundary-example">52.5 Non-hexadecimal boundary example</h2>
+<p>Consider:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:12a5::1/60
+</code></pre></div>
+<p>A <code>/60</code> fixes 15 hexadecimal digits because:</p>
+<div class="highlight"><pre><span></span><code>60 ÷ 4 = 15
+</code></pre></div>
+<p>Expand the relevant beginning:</p>
+<div class="highlight"><pre><span></span><code>2001:0db8:1234:12a5
+</code></pre></div>
+<p>The first 15 hexadecimal digits are:</p>
+<div class="highlight"><pre><span></span><code>20010db8123412a
+</code></pre></div>
+<p>The final nibble of the fourth group belongs to the host portion.</p>
+<p>Therefore, the network is:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:12a0::/60
+</code></pre></div>
+<p>That <code>/60</code> contains sixteen <code>/64</code> networks:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:12a0::/64
+through
+2001:db8:1234:12af::/64
+</code></pre></div>
+<hr />
+<h2 id="52-6-host-route">52.6 Host route</h2>
+<p>A <code>/128</code> identifies one exact IPv6 address.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>2001:db8::25/128
+</code></pre></div>
+<p>It can appear as:</p>
+<ul>
+<li>A host-specific route</li>
+<li>A logical interface address</li>
+<li>An exact policy match</li>
+</ul>
+<hr />
+<h2 id="52-7-ipv6-has-no-subnet-broadcast-address">52.7 IPv6 has no subnet broadcast address</h2>
+<p>IPv4 commonly reserves the highest address of a subnet as a broadcast address.</p>
+<p>IPv6 does not use subnet broadcast addresses.</p>
+<p>Instead, IPv6 uses multicast groups for communication with multiple nodes.</p>
+<p>Therefore, an IPv6 <code>/64</code> does not reserve:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10:ffff:ffff:ffff:ffff
+</code></pre></div>
+<p>as a subnet broadcast address.</p>
+<p>IPv6 address-count reasoning should not mechanically copy IPv4's “network address plus broadcast address” model.</p>
+<hr />
+<h2 id="questions_2">Questions</h2>
+<ol>
+<li>Why is <code>/64</code> common for IPv6 host networks?</li>
+<li>What network contains <code>2001:db8:abcd:25::99/64</code>?</li>
+<li>Why is there no IPv6 equivalent of an IPv4 subnet broadcast address?</li>
+<li>How many <code>/64</code> networks fit inside a <code>/60</code>?</li>
+<li>What does an IPv6 <code>/128</code> identify?</li>
+<li>Why are prefixes divisible by four easier to calculate in hexadecimal?</li>
+</ol>
+<hr />
+<h1 id="53-major-ipv6-address-types">53. Major IPv6 Address Types</h1>
+<h2 id="53-1-global-unicast">53.1 Global unicast</h2>
+<p>Global unicast addresses are intended for routed communication beyond the local link.</p>
+<p>A commonly used global unicast range is broadly associated with:</p>
+<div class="highlight"><pre><span></span><code>2000::/3
+</code></pre></div>
+<p>Example documentation address:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::25
+</code></pre></div>
+<p><code>2001:db8::/32</code> is reserved for documentation.</p>
+<p>A global unicast address is conceptually similar to a public IPv4 address, but actual reachability still depends on:</p>
+<ul>
+<li>Routing</li>
+<li>Interface state</li>
+<li>Remote host state</li>
+<li>Application availability</li>
+<li>Network policy</li>
+</ul>
+<p>The word “global” does not guarantee that every Internet host can reach it.</p>
+<hr />
+<h2 id="53-2-link-local-addresses">53.2 Link-local addresses</h2>
+<p>IPv6 link-local addresses use:</p>
+<div class="highlight"><pre><span></span><code>fe80::/10
+</code></pre></div>
+<p>Hosts commonly use link-local addresses for communication on the current link.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>fe80::5054:ff:fe12:3456
+</code></pre></div>
+<p>Link-local addresses are important for:</p>
+<ul>
+<li>Neighbor Discovery</li>
+<li>Router Discovery</li>
+<li>Default-router communication</li>
+<li>Local-link control traffic</li>
+<li>Operation before global addressing is available</li>
+</ul>
+<p>IPv6 interfaces normally create a link-local address automatically when IPv6 is enabled.</p>
+<hr />
+<h2 id="53-3-why-link-local-addresses-require-an-interface">53.3 Why link-local addresses require an interface</h2>
+<p>The same link-local address could theoretically exist on multiple interfaces because its scope is only one link.</p>
+<p>A host with two interfaces may need to know:</p>
+<div class="highlight"><pre><span></span><code>Which fe80::1?
+</code></pre></div>
+<p>Therefore, tools often require a zone or interface identifier.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span>fe80::1%eth0
+</code></pre></div>
+<p>Here:</p>
+<div class="highlight"><pre><span></span><code>%eth0
+</code></pre></div>
+<p>specifies the interface scope.</p>
+<p>The exact syntax varies by operating system and command.</p>
+<hr />
+<h2 id="53-4-unique-local-addresses">53.4 Unique local addresses</h2>
+<p>Unique local addresses use:</p>
+<div class="highlight"><pre><span></span><code>fc00::/7
+</code></pre></div>
+<p>In ordinary deployments, locally assigned unique local prefixes commonly begin with:</p>
+<div class="highlight"><pre><span></span><code>fd
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>fd12:3456:789a:1::20
+</code></pre></div>
+<p>They are intended for private internal communication and are not normally routed on the public Internet.</p>
+<p>They are conceptually similar to private IPv4 ranges, but the addressing and allocation model differs.</p>
+<p>A unique local address is not automatically:</p>
+<ul>
+<li>Encrypted</li>
+<li>Authenticated</li>
+<li>Protected from local access</li>
+<li>Secure</li>
+</ul>
+<hr />
+<h2 id="53-5-loopback">53.5 Loopback</h2>
+<div class="highlight"><pre><span></span><code>::1/128
+</code></pre></div>
+<p>Used for communication within the current host.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span>::1
+</code></pre></div>
+<p>This tests the local IPv6 stack, not the physical network.</p>
+<hr />
+<h2 id="53-6-unspecified-address">53.6 Unspecified address</h2>
+<div class="highlight"><pre><span></span><code>::/128
+</code></pre></div>
+<p>Used when a normal source address is not yet available or in wildcard configuration contexts.</p>
+<p>It must not be treated as a normal remote destination.</p>
+<hr />
+<h2 id="53-7-multicast-addresses">53.7 Multicast addresses</h2>
+<p>IPv6 multicast addresses begin with:</p>
+<div class="highlight"><pre><span></span><code>ff00::/8
+</code></pre></div>
+<p>Multicast sends traffic to a group of interested interfaces.</p>
+<p>Important examples include:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Address</th>
+<th>General purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ff02::1</code></td>
+<td>All IPv6 nodes on the local link</td>
+</tr>
+<tr>
+<td><code>ff02::2</code></td>
+<td>All IPv6 routers on the local link</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>2</code> in <code>ff02</code> indicates link-local scope.</p>
+<p>Routers do not forward link-local multicast beyond the link.</p>
+<hr />
+<h2 id="53-8-no-broadcast">53.8 No broadcast</h2>
+<p>IPv6 does not define a broadcast address.</p>
+<p>Tasks that use broadcast in IPv4 are typically handled using multicast in IPv6.</p>
+<p>Examples:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>IPv4 mechanism</th>
+<th>IPv6 approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ARP broadcast</td>
+<td>Neighbor Discovery multicast</td>
+</tr>
+<tr>
+<td>Router-related broadcast discovery</td>
+<td>Router Discovery multicast</td>
+</tr>
+<tr>
+<td>Broadcast to all local hosts</td>
+<td>All-nodes multicast where appropriate</td>
+</tr>
+</tbody>
+</table></div>
+<p>This limits delivery to a relevant group rather than automatically targeting every node for every function.</p>
+<hr />
+<h2 id="53-9-anycast">53.9 Anycast</h2>
+<p>Anycast uses the same unicast address on multiple interfaces or systems.</p>
+<p>Routing delivers a packet toward one available instance according to the routing topology.</p>
+<p>Simplified mental model:</p>
+<div class="highlight"><pre><span></span><code>Same service address
+├── Server A in location A
+├── Server B in location B
+└── Server C in location C
+
+Routing selects one reachable instance
+</code></pre></div>
+<p>At the packet format level, an anycast address appears like a unicast address.</p>
+<p>Anycast behavior comes from how the address is assigned and routed.</p>
+<p>Detailed global anycast deployment is beyond the requested scope.</p>
+<hr />
+<h2 id="53-10-address-type-summary">53.10 Address-type summary</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Example</th>
+<th>Scope or purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global unicast</td>
+<td><code>2001:db8::20</code></td>
+<td>Routed communication</td>
+</tr>
+<tr>
+<td>Link-local</td>
+<td><code>fe80::20</code></td>
+<td>Current link</td>
+</tr>
+<tr>
+<td>Unique local</td>
+<td><code>fd12:3456::20</code></td>
+<td>Private routed networks</td>
+</tr>
+<tr>
+<td>Loopback</td>
+<td><code>::1</code></td>
+<td>Current host</td>
+</tr>
+<tr>
+<td>Unspecified</td>
+<td><code>::</code></td>
+<td>No specific address</td>
+</tr>
+<tr>
+<td>Multicast</td>
+<td><code>ff02::1</code></td>
+<td>Group communication</td>
+</tr>
+<tr>
+<td>Anycast</td>
+<td>Ordinary unicast format</td>
+<td>One of multiple routed instances</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="questions_3">Questions</h2>
+<ol>
+<li>Why can a host use its link-local address before obtaining a global IPv6 address?</li>
+<li>Why must a link-local destination sometimes include an interface name?</li>
+<li>How does multicast replace some IPv4 broadcast functions?</li>
+<li>Why is a unique local address not equivalent to encryption?</li>
+<li>How does an anycast address differ operationally from a normal unicast address?</li>
+<li>Which address would you use to test only the local IPv6 stack?</li>
+<li>Why does a global unicast address not guarantee global reachability?</li>
+</ol>
+<hr />
+<h1 id="54-the-ipv6-base-header">54. The IPv6 Base Header</h1>
+<h2 id="54-1-simplified-structure">54.1 Simplified structure</h2>
+<p>The IPv6 base header has a fixed size of 40 bytes.</p>
+<div class="highlight"><pre><span></span><code>+---------------------------------------------------------------+
+| Version | Traffic Class | Flow Label                          |
++---------------------------------------------------------------+
+| Payload Length        | Next Header     | Hop Limit           |
++---------------------------------------------------------------+
+| Source IPv6 Address                                         |
+|                                                               |
++---------------------------------------------------------------+
+| Destination IPv6 Address                                    |
+|                                                               |
++---------------------------------------------------------------+
+</code></pre></div>
+<p>Unlike the basic IPv4 header, the IPv6 base header does not contain:</p>
+<ul>
+<li>Header-length field</li>
+<li>Header checksum</li>
+<li>Fragment offset</li>
+<li>Fragmentation flags</li>
+<li>Header options directly inside the base header</li>
+</ul>
+<p>Optional functions are generally represented using extension headers.</p>
+<hr />
+<h2 id="54-2-version">54.2 Version</h2>
+<div class="highlight"><pre><span></span><code>Version = 6
+</code></pre></div>
+<p>This identifies the packet as IPv6.</p>
+<hr />
+<h2 id="54-3-payload-length">54.3 Payload Length</h2>
+<p>The payload-length field describes the number of bytes following the 40-byte base header.</p>
+<p>That payload can contain:</p>
+<ul>
+<li>A transport segment</li>
+<li>An ICMPv6 message</li>
+<li>One or more extension headers followed by another protocol</li>
+</ul>
+<hr />
+<h2 id="54-4-next-header">54.4 Next Header</h2>
+<p>The Next Header field identifies what follows the current header.</p>
+<p>It may identify:</p>
+<ul>
+<li>TCP</li>
+<li>UDP</li>
+<li>ICMPv6</li>
+<li>An IPv6 extension header</li>
+</ul>
+<p>Common protocol numbers include:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><code>6</code></td>
+<td>TCP</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>17</code></td>
+<td>UDP</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>58</code></td>
+<td>ICMPv6</td>
+</tr>
+</tbody>
+</table></div>
+<p>If an extension header is present, its own Next Header field identifies the following header.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>IPv6 base header
+Next Header = Fragment Header
+        │
+        ▼
+Fragment extension header
+Next Header = TCP
+        │
+        ▼
+TCP segment
+</code></pre></div>
+<hr />
+<h2 id="54-5-hop-limit">54.5 Hop Limit</h2>
+<p>The IPv6 Hop Limit serves the same broad function as IPv4 TTL.</p>
+<p>Each router decreases it by one.</p>
+<p>If it reaches zero:</p>
+<ol>
+<li>The packet is discarded.</li>
+<li>The router may send an ICMPv6 Time Exceeded message.</li>
+</ol>
+<p>The name “Hop Limit” more accurately describes actual forwarding behavior.</p>
+<hr />
+<h2 id="54-6-source-and-destination-addresses">54.6 Source and destination addresses</h2>
+<p>Each is 128 bits.</p>
+<p>During ordinary routing, they generally remain end-to-end.</p>
+<p>As with IPv4, specific translation or tunnelling mechanisms can change how addresses appear, but ordinary forwarding preserves them.</p>
+<hr />
+<h2 id="54-7-no-ipv6-header-checksum">54.7 No IPv6 header checksum</h2>
+<p>IPv6 removes the network-layer header checksum found in IPv4.</p>
+<p>Reasons include reducing repeated router processing and relying on error detection available elsewhere, such as:</p>
+<ul>
+<li>Link-layer frame checks</li>
+<li>TCP checksum</li>
+<li>UDP checksum</li>
+<li>ICMPv6 checksum</li>
+</ul>
+<p>This does not mean IPv6 lacks all integrity checking.</p>
+<p>It means the base IPv6 header does not carry its own checksum.</p>
+<hr />
+<h2 id="54-8-fixed-base-header-length">54.8 Fixed base-header length</h2>
+<p>IPv4 uses the IHL field because its main header can vary in size.</p>
+<p>IPv6 moves optional information into extension headers, allowing the base header to remain 40 bytes.</p>
+<p>This simplifies basic header parsing.</p>
+<p>Extension-header processing can still introduce complexity.</p>
+<hr />
+<h2 id="54-9-basic-ipv4-versus-ipv6-header-comparison">54.9 Basic IPv4 versus IPv6 header comparison</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>IPv4</th>
+<th>IPv6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Address size</td>
+<td>32 bits</td>
+<td>128 bits</td>
+</tr>
+<tr>
+<td>Minimum/base header</td>
+<td>20 bytes</td>
+<td>40 bytes</td>
+</tr>
+<tr>
+<td>Header length</td>
+<td>Variable</td>
+<td>Fixed base header</td>
+</tr>
+<tr>
+<td>Header checksum</td>
+<td>Present</td>
+<td>Absent</td>
+</tr>
+<tr>
+<td>Lifetime field</td>
+<td>TTL</td>
+<td>Hop Limit</td>
+</tr>
+<tr>
+<td>Protocol identifier</td>
+<td>Protocol</td>
+<td>Next Header</td>
+</tr>
+<tr>
+<td>Router fragmentation fields</td>
+<td>Base header</td>
+<td>Fragment extension header</td>
+</tr>
+<tr>
+<td>Options</td>
+<td>In IPv4 header</td>
+<td>Extension headers</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="questions_4">Questions</h2>
+<ol>
+<li>Why does IPv6 not require an Internet Header Length field in its base header?</li>
+<li>What is the relationship between IPv4 TTL and IPv6 Hop Limit?</li>
+<li>How can the IPv6 Next Header field identify both a transport protocol and an extension header?</li>
+<li>Why must transport protocols still perform integrity checks when IPv6 lacks a header checksum?</li>
+<li>What processing advantage comes from a fixed-size base header?</li>
+<li>Why should “IPv6 has no checksum” be considered an inaccurate statement?</li>
+</ol>
+<hr />
+<h1 id="55-ipv6-fragmentation-and-path-mtu">55. IPv6 Fragmentation and Path MTU</h1>
+<h2 id="55-1-router-behavior-differs-from-ipv4">55.1 Router behavior differs from IPv4</h2>
+<p>IPv6 routers do not fragment packets while forwarding them.</p>
+<p>If a packet is too large for the outgoing link:</p>
+<ol>
+<li>The router drops it.</li>
+<li>The router sends an ICMPv6 Packet Too Big message.</li>
+<li>The sender reduces the packet size.</li>
+<li>The sender may fragment future data if necessary.</li>
+</ol>
+<p>Fragmentation is performed by the source, not by intermediate routers.</p>
+<hr />
+<h2 id="55-2-fragment-extension-header">55.2 Fragment extension header</h2>
+<p>When an IPv6 source fragments a packet, it includes a Fragment extension header.</p>
+<p>This carries information such as:</p>
+<ul>
+<li>Fragment offset</li>
+<li>More-fragments indication</li>
+<li>Identification value</li>
+</ul>
+<p>The destination reassembles fragments.</p>
+<hr />
+<h2 id="55-3-why-icmpv6-is-important">55.3 Why ICMPv6 is important</h2>
+<p>Path MTU Discovery is fundamental to IPv6 operation.</p>
+<p>ICMPv6 Packet Too Big messages allow the source to learn that a smaller packet is required.</p>
+<p>Blocking these messages can cause:</p>
+<ul>
+<li>Small packets to work</li>
+<li>Large transfers to stall</li>
+<li>Connections to begin but fail during data transfer</li>
+<li>Persistent retransmissions</li>
+</ul>
+<hr />
+<h2 id="55-4-minimum-ipv6-link-mtu">55.4 Minimum IPv6 link MTU</h2>
+<p>IPv6 requires links to support an MTU of at least 1280 bytes at the IPv6 layer or provide appropriate adaptation below IPv6.</p>
+<p>This does not mean every path MTU is exactly 1280.</p>
+<p>A common Ethernet IPv6 MTU remains:</p>
+<div class="highlight"><pre><span></span><code>1500 bytes
+</code></pre></div>
+<hr />
+<h2 id="55-5-tcp-data-with-ipv6-over-ethernet">55.5 TCP data with IPv6 over Ethernet</h2>
+<p>For a 1500-byte link MTU:</p>
+<div class="highlight"><pre><span></span><code>IPv6 base header: 40 bytes
+TCP minimum header: 20 bytes
+</code></pre></div>
+<p>Maximum TCP payload without additional headers:</p>
+<div class="highlight"><pre><span></span><code>1500 - 40 - 20 = 1440 bytes
+</code></pre></div>
+<p>Compare minimum-header cases:</p>
+<div class="highlight"><pre><span></span><code>IPv4 TCP payload: 1500 - 20 - 20 = 1460 bytes
+IPv6 TCP payload: 1500 - 40 - 20 = 1440 bytes
+</code></pre></div>
+<p>TCP normally accounts for this through negotiated segment-size behavior.</p>
+<hr />
+<h2 id="questions_5">Questions</h2>
+<ol>
+<li>Who performs fragmentation in IPv6?</li>
+<li>What must a router do when an IPv6 packet exceeds the outgoing MTU?</li>
+<li>Why is ICMPv6 Packet Too Big necessary for reliable large transfers?</li>
+<li>With a 1500-byte MTU and an 80-byte combined IPv6 extension-header and TCP-header size, how much application data fits?</li>
+<li>Why can small IPv6 probes work while large application transfers fail?</li>
+</ol>
+<hr />
+<h1 id="56-icmpv6">56. ICMPv6</h1>
+<h2 id="56-1-what-icmpv6-is">56.1 What ICMPv6 is</h2>
+<p>ICMPv6 is the Internet Control Message Protocol for IPv6.</p>
+<p>It performs diagnostic and error-reporting roles similar to ICMP for IPv4.</p>
+<p>It also supports essential IPv6 control mechanisms, including:</p>
+<ul>
+<li>Neighbor Discovery</li>
+<li>Router Discovery</li>
+<li>Address-resolution functions</li>
+<li>Duplicate Address Detection</li>
+<li>Path MTU Discovery</li>
+</ul>
+<p>The IPv6 Next Header value for ICMPv6 is:</p>
+<div class="highlight"><pre><span></span><code>58
+</code></pre></div>
+<hr />
+<h2 id="56-2-important-icmpv6-message-categories">56.2 Important ICMPv6 message categories</h2>
+<h3 id="error-messages">Error messages</h3>
+<p>Examples:</p>
+<ul>
+<li>Destination Unreachable</li>
+<li>Packet Too Big</li>
+<li>Time Exceeded</li>
+<li>Parameter Problem</li>
+</ul>
+<h3 id="informational-and-neighbor-discovery-messages">Informational and Neighbor Discovery messages</h3>
+<p>Examples:</p>
+<ul>
+<li>Echo Request</li>
+<li>Echo Reply</li>
+<li>Router Solicitation</li>
+<li>Router Advertisement</li>
+<li>Neighbor Solicitation</li>
+<li>Neighbor Advertisement</li>
+<li>Redirect</li>
+</ul>
+<hr />
+<h2 id="56-3-icmpv6-is-more-foundational-than-ping">56.3 ICMPv6 is more foundational than ping</h2>
+<p>Suppressing all ICMPv6 does more than disable diagnostic Echo Requests.</p>
+<p>It can disrupt:</p>
+<ul>
+<li>Address resolution</li>
+<li>Default-router discovery</li>
+<li>Automatic configuration</li>
+<li>Duplicate-address detection</li>
+<li>Path MTU operation</li>
+</ul>
+<p>Therefore, the statement:</p>
+<blockquote>
+<p>ICMPv6 is optional diagnostic traffic</p>
+</blockquote>
+<p>is incorrect.</p>
+<p>Many IPv6 functions depend directly on it.</p>
+<hr />
+<h1 id="57-neighbor-discovery-protocol">57. Neighbor Discovery Protocol</h1>
+<h2 id="57-1-what-neighbor-discovery-is">57.1 What Neighbor Discovery is</h2>
+<p>Neighbor Discovery Protocol, or NDP, is a collection of IPv6 mechanisms carried through ICMPv6.</p>
+<p>It handles functions including:</p>
+<ul>
+<li>Mapping IPv6 addresses to link-layer addresses</li>
+<li>Discovering routers</li>
+<li>Learning network prefixes</li>
+<li>Detecting duplicate addresses</li>
+<li>Tracking neighbor reachability</li>
+<li>Receiving certain redirect information</li>
+</ul>
+<p>NDP replaces and expands on several IPv4 mechanisms.</p>
+<hr />
+<h2 id="57-2-ipv4-versus-ipv6-comparison">57.2 IPv4 versus IPv6 comparison</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>IPv4</th>
+<th>IPv6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Address-to-MAC resolution</td>
+<td>ARP</td>
+<td>Neighbor Solicitation/Advertisement</td>
+</tr>
+<tr>
+<td>Default-router discovery</td>
+<td>Often DHCP/manual</td>
+<td>Router Solicitation/Advertisement</td>
+</tr>
+<tr>
+<td>Prefix discovery</td>
+<td>DHCP/manual</td>
+<td>Router Advertisement</td>
+</tr>
+<tr>
+<td>Duplicate-address check</td>
+<td>ARP-based mechanisms</td>
+<td>Duplicate Address Detection</td>
+</tr>
+<tr>
+<td>Error reporting</td>
+<td>ICMP</td>
+<td>ICMPv6</td>
+</tr>
+<tr>
+<td>Local discovery delivery</td>
+<td>Broadcast often used</td>
+<td>Multicast used</td>
+</tr>
+</tbody>
+</table></div>
+<p>NDP is not simply “ARP for IPv6.”</p>
+<p>Address resolution is only one of its responsibilities.</p>
+<hr />
+<h2 id="57-3-neighbor-solicitation">57.3 Neighbor Solicitation</h2>
+<p>A Neighbor Solicitation asks about an IPv6 neighbor or checks whether a neighbor remains reachable.</p>
+<p>Conceptual question:</p>
+<div class="highlight"><pre><span></span><code>Who owns 2001:db8:1234:10::25?
+</code></pre></div>
+<p>The message is generally sent to a multicast address associated with the target rather than to every host.</p>
+<hr />
+<h2 id="57-4-neighbor-advertisement">57.4 Neighbor Advertisement</h2>
+<p>A Neighbor Advertisement responds with information about the target.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::25 is at MAC 52:54:00:12:34:25
+</code></pre></div>
+<p>It may also be sent without a preceding solicitation to announce a change.</p>
+<hr />
+<h2 id="57-5-solicited-node-multicast">57.5 Solicited-node multicast</h2>
+<p>Each unicast or anycast IPv6 address is associated with a solicited-node multicast address.</p>
+<p>Solicited-node multicast uses:</p>
+<div class="highlight"><pre><span></span><code>ff02::1:ff00:0/104
+</code></pre></div>
+<p>The final 24 bits come from the target IPv6 address.</p>
+<p>Example target:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::12:3456
+</code></pre></div>
+<p>Final 24 bits:</p>
+<div class="highlight"><pre><span></span><code>12:3456
+</code></pre></div>
+<p>Solicited-node multicast address:</p>
+<div class="highlight"><pre><span></span><code>ff02::1:ff12:3456
+</code></pre></div>
+<p>Only nodes listening for addresses with those final 24 bits need to process the request.</p>
+<p>This is more selective than an Ethernet broadcast received by every IPv4 host.</p>
+<hr />
+<h2 id="57-6-address-resolution-sequence">57.6 Address-resolution sequence</h2>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Client IPv6:      2001:db8:1234:10::10
+Destination IPv6: 2001:db8:1234:10::25
+</code></pre></div>
+<p>They are on the same <code>/64</code>.</p>
+<h3 id="step-1-route-lookup">Step 1: Route lookup</h3>
+<p>The client's routing table identifies the destination as directly connected.</p>
+<h3 id="step-2-neighbor-cache-lookup">Step 2: Neighbor-cache lookup</h3>
+<p>The kernel checks whether it knows the destination's MAC address.</p>
+<h3 id="step-3-neighbor-solicitation">Step 3: Neighbor Solicitation</h3>
+<p>If no usable entry exists, the client sends an ICMPv6 Neighbor Solicitation to the target's solicited-node multicast address.</p>
+<h3 id="step-4-link-layer-multicast-delivery">Step 4: Link-layer multicast delivery</h3>
+<p>The Ethernet frame uses a multicast destination MAC derived for the IPv6 multicast destination.</p>
+<h3 id="step-5-neighbor-advertisement">Step 5: Neighbor Advertisement</h3>
+<p>The target replies with an ICMPv6 Neighbor Advertisement containing link-layer information.</p>
+<h3 id="step-6-cache-update">Step 6: Cache update</h3>
+<p>The client stores the IPv6-to-MAC mapping.</p>
+<h3 id="step-7-data-transmission">Step 7: Data transmission</h3>
+<p>The client sends the IPv6 packet in an Ethernet frame addressed to the target's MAC.</p>
+<hr />
+<h2 id="57-7-sequence-diagram">57.7 Sequence diagram</h2>
+<div class="mermaid">sequenceDiagram
+    participant C as Client
+    participant SW as Ethernet Switch
+    participant T as Target
+
+    C-&gt;&gt;SW: Neighbor Solicitation to solicited-node multicast
+    SW-&gt;&gt;T: Forward multicast frame
+    T--&gt;&gt;SW: Neighbor Advertisement with target MAC
+    SW--&gt;&gt;C: Forward advertisement
+    C-&gt;&gt;C: Store IPv6-to-MAC mapping
+    C-&gt;&gt;T: Unicast frame containing IPv6 packet</div>
+<hr />
+<h2 id="57-8-remote-ipv6-destination">57.8 Remote IPv6 destination</h2>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Client prefix: 2001:db8:1234:10::/64
+Destination:   2001:db8:9999:20::25
+Router:        fe80::1
+</code></pre></div>
+<p>The destination is not directly connected.</p>
+<p>The client does not resolve the remote server's MAC address.</p>
+<p>It resolves the local router's link-local address:</p>
+<div class="highlight"><pre><span></span><code>fe80::1 → router MAC
+</code></pre></div>
+<p>Frame and packet addresses differ:</p>
+<div class="highlight"><pre><span></span><code>Ethernet destination: router MAC
+IPv6 destination:     remote server IPv6 address
+</code></pre></div>
+<p>The same next-hop principle used in IPv4 still applies.</p>
+<hr />
+<h2 id="questions_6">Questions</h2>
+<ol>
+<li>Why is NDP broader than ARP?</li>
+<li>Why does a host resolve the router's link-local address when sending to a remote IPv6 destination?</li>
+<li>How does solicited-node multicast reduce unnecessary processing compared with broadcast?</li>
+<li>Which table stores IPv6-to-MAC mappings on a Linux host?</li>
+<li>Why does Neighbor Solicitation occur only after route selection?</li>
+<li>What address remains the IPv6 destination inside a frame addressed to the router's MAC?</li>
+</ol>
+<hr />
+<h1 id="58-neighbor-unreachability-detection">58. Neighbor Unreachability Detection</h1>
+<h2 id="58-1-why-address-resolution-is-insufficient">58.1 Why address resolution is insufficient</h2>
+<p>Learning a neighbor's MAC address once does not prove the neighbor remains reachable.</p>
+<p>A device can:</p>
+<ul>
+<li>Disconnect</li>
+<li>Move</li>
+<li>Change interfaces</li>
+<li>Stop responding</li>
+<li>Become unreachable through the current link</li>
+</ul>
+<p>IPv6 Neighbor Discovery includes Neighbor Unreachability Detection.</p>
+<p>It tracks whether a cached neighbor appears reachable.</p>
+<hr />
+<h2 id="58-2-reachability-evidence">58.2 Reachability evidence</h2>
+<p>A host may infer reachability from evidence such as:</p>
+<ul>
+<li>A recent Neighbor Advertisement</li>
+<li>Upper-layer confirmation that communication succeeded</li>
+<li>Active Neighbor Solicitation probes</li>
+</ul>
+<p>Exact implementation behavior varies.</p>
+<hr />
+<h2 id="58-3-common-neighbor-states-on-linux">58.3 Common neighbor states on Linux</h2>
+<p><code>ip neighbor</code> may show states including:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>General meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INCOMPLETE</code></td>
+<td>Resolution started but no answer received</td>
+</tr>
+<tr>
+<td><code>REACHABLE</code></td>
+<td>Neighbor recently confirmed</td>
+</tr>
+<tr>
+<td><code>STALE</code></td>
+<td>Entry exists but confirmation is old</td>
+</tr>
+<tr>
+<td><code>DELAY</code></td>
+<td>Waiting before active probing</td>
+</tr>
+<tr>
+<td><code>PROBE</code></td>
+<td>Actively testing reachability</td>
+</tr>
+<tr>
+<td><code>FAILED</code></td>
+<td>Resolution or reachability checks failed</td>
+</tr>
+<tr>
+<td><code>PERMANENT</code></td>
+<td>Static entry that does not expire normally</td>
+</tr>
+</tbody>
+</table></div>
+<p>These states can appear for both IPv4 and IPv6 neighbors in Linux.</p>
+<p>A <code>STALE</code> entry does not mean communication is broken.</p>
+<p>It means the kernel may need to confirm reachability when the entry is next used.</p>
+<hr />
+<h2 id="questions_7">Questions</h2>
+<ol>
+<li>Why is a cached MAC address not permanent proof of reachability?</li>
+<li>What is the difference between <code>STALE</code> and <code>FAILED</code>?</li>
+<li>How can transport-layer communication provide evidence that a neighbor is reachable?</li>
+<li>Why should a stale neighbor entry not immediately be deleted during troubleshooting?</li>
+<li>What failure would produce a persistent <code>INCOMPLETE</code> state?</li>
+</ol>
+<hr />
+<h1 id="59-router-discovery">59. Router Discovery</h1>
+<h2 id="59-1-why-ipv6-hosts-need-router-discovery">59.1 Why IPv6 hosts need Router Discovery</h2>
+<p>An IPv6 host needs to learn:</p>
+<ul>
+<li>Whether routers are present</li>
+<li>Which router may be used as a default</li>
+<li>Which prefixes exist on the link</li>
+<li>Whether automatic addressing is available</li>
+<li>Whether another configuration service should be used</li>
+</ul>
+<p>IPv6 Router Discovery uses ICMPv6 messages.</p>
+<hr />
+<h2 id="59-2-router-solicitation">59.2 Router Solicitation</h2>
+<p>A host may send a Router Solicitation after joining a link.</p>
+<p>It asks available routers to advertise configuration promptly.</p>
+<p>Router Solicitation messages are sent to the link-local all-routers multicast group:</p>
+<div class="highlight"><pre><span></span><code>ff02::2
+</code></pre></div>
+<p>This means:</p>
+<blockquote>
+<p>All IPv6 routers on this local link.</p>
+</blockquote>
+<hr />
+<h2 id="59-3-router-advertisement">59.3 Router Advertisement</h2>
+<p>A router periodically sends Router Advertisements and may respond to solicitations.</p>
+<p>A Router Advertisement can contain:</p>
+<ul>
+<li>Router lifetime</li>
+<li>Network prefixes</li>
+<li>Prefix lifetimes</li>
+<li>On-link indication</li>
+<li>Autonomous-address-configuration indication</li>
+<li>MTU</li>
+<li>Information indicating whether DHCPv6 may be used</li>
+<li>Other parameters</li>
+</ul>
+<p>The router commonly sends advertisements from its link-local address.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Router source: fe80::1
+Advertised prefix: 2001:db8:1234:10::/64
+</code></pre></div>
+<hr />
+<h2 id="59-4-router-lifetime">59.4 Router lifetime</h2>
+<p>A Router Advertisement can indicate how long the sender should be considered a default router.</p>
+<p>A router can advertise a prefix without necessarily acting as a default router.</p>
+<p>Therefore:</p>
+<div class="highlight"><pre><span></span><code>Prefix advertisement ≠ guaranteed default route
+</code></pre></div>
+<p>The host processes individual Router Advertisement fields to build its state.</p>
+<hr />
+<h2 id="59-5-prefix-information">59.5 Prefix Information</h2>
+<p>A Prefix Information option can tell the host that:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::/64
+</code></pre></div>
+<p>is available on the link.</p>
+<p>Important conceptual flags include:</p>
+<ul>
+<li><strong>On-link:</strong> destinations in the prefix can be treated as directly reachable.</li>
+<li><strong>Autonomous:</strong> the prefix may be used for Stateless Address Autoconfiguration.</li>
+</ul>
+<p>These are related but not identical.</p>
+<p>A prefix could be advertised for one purpose without every possible flag being set.</p>
+<hr />
+<h2 id="59-6-router-discovery-sequence">59.6 Router Discovery sequence</h2>
+<div class="mermaid">sequenceDiagram
+    participant H as Host
+    participant N as Local IPv6 Link
+    participant R as Router fe80::1
+
+    H-&gt;&gt;N: Router Solicitation to ff02::2
+    N-&gt;&gt;R: Deliver solicitation
+    R--&gt;&gt;H: Router Advertisement
+    H-&gt;&gt;H: Learn router lifetime
+    H-&gt;&gt;H: Learn prefix and MTU
+    H-&gt;&gt;H: Create address if allowed
+    H-&gt;&gt;H: Install default route if applicable</div>
+<hr />
+<h2 id="59-7-resulting-route-state">59.7 Resulting route state</h2>
+<p>A host may install routes conceptually similar to:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::/64 dev eth0
+default via fe80::1 dev eth0
+</code></pre></div>
+<p>Notice that the default gateway is link-local.</p>
+<p>This is normal in IPv6.</p>
+<p>The interface is necessary to identify which link contains <code>fe80::1</code>.</p>
+<hr />
+<h2 id="questions_8">Questions</h2>
+<ol>
+<li>Why does an IPv6 default gateway commonly use a link-local address?</li>
+<li>Which multicast group receives Router Solicitations?</li>
+<li>How can a router advertise a prefix without being selected as a default router?</li>
+<li>Why are on-link and autonomous-configuration flags separate?</li>
+<li>What active kernel state can result from a Router Advertisement?</li>
+<li>Why is the interface required in a route using <code>fe80::1</code> as its next hop?</li>
+</ol>
+<hr />
+<h1 id="60-stateless-address-autoconfiguration">60. Stateless Address Autoconfiguration</h1>
+<h2 id="60-1-what-slaac-is">60.1 What SLAAC is</h2>
+<p>SLAAC stands for <strong>Stateless Address Autoconfiguration</strong>.</p>
+<p>It allows an IPv6 host to create an address from information advertised by a router without requiring the router to assign each address individually.</p>
+<p>Simplified:</p>
+<div class="highlight"><pre><span></span><code>Advertised prefix:
+2001:db8:1234:10::/64
+
+Host-generated interface portion:
+abcd:1234:5678:90ef
+
+Resulting address:
+2001:db8:1234:10:abcd:1234:5678:90ef
+</code></pre></div>
+<hr />
+<h2 id="60-2-why-it-is-called-stateless">60.2 Why it is called stateless</h2>
+<p>The router can advertise the prefix without maintaining a per-client address lease database.</p>
+<p>The host generates its own interface identifier.</p>
+<p>“Stateless” does not mean the host stores no state.</p>
+<p>The host still maintains:</p>
+<ul>
+<li>Address lifetimes</li>
+<li>Prefix information</li>
+<li>Router information</li>
+<li>Neighbor state</li>
+<li>Duplicate-address-detection state</li>
+</ul>
+<p>It means address allocation does not require a central server to track every assigned address in the same way DHCP leasing does.</p>
+<hr />
+<h2 id="60-3-slaac-address-creation-flow">60.3 SLAAC address creation flow</h2>
+<p>Assume the router advertises:</p>
+<div class="highlight"><pre><span></span><code>Prefix: 2001:db8:1234:10::/64
+Autonomous configuration: enabled
+</code></pre></div>
+<p>The host:</p>
+<ol>
+<li>Receives the Router Advertisement.</li>
+<li>Validates relevant information.</li>
+<li>Extracts the <code>/64</code> prefix.</li>
+<li>Generates an interface identifier.</li>
+<li>Combines prefix and identifier.</li>
+<li>Marks the new address tentative.</li>
+<li>Performs Duplicate Address Detection.</li>
+<li>Uses the address if no duplicate is detected.</li>
+<li>Tracks preferred and valid lifetimes.</li>
+</ol>
+<hr />
+<h2 id="60-4-interface-identifier-generation">60.4 Interface-identifier generation</h2>
+<p>Older explanations often state that the interface identifier is always derived directly from the MAC address.</p>
+<p>That is not universally accurate for modern systems.</p>
+<p>Hosts may generate interface identifiers using:</p>
+<ul>
+<li>Stable privacy-preserving algorithms</li>
+<li>Temporary randomized values</li>
+<li>Manually configured values</li>
+<li>Modified EUI-64-derived values</li>
+<li>Implementation-specific mechanisms</li>
+</ul>
+<p>Modern operating systems frequently avoid exposing a direct long-term MAC-derived identifier for ordinary outbound communication.</p>
+<hr />
+<h2 id="60-5-preferred-and-valid-lifetimes">60.5 Preferred and valid lifetimes</h2>
+<p>An autoconfigured address may have:</p>
+<ul>
+<li><strong>Preferred lifetime:</strong> period during which it is preferred for new communication</li>
+<li><strong>Valid lifetime:</strong> period during which it may remain assigned and usable</li>
+</ul>
+<p>When the preferred lifetime expires:</p>
+<div class="highlight"><pre><span></span><code>Address becomes deprecated
+</code></pre></div>
+<p>A deprecated address may remain valid for existing communication but is generally not preferred for new connections.</p>
+<p>When the valid lifetime expires:</p>
+<div class="highlight"><pre><span></span><code>Address is removed
+</code></pre></div>
+<hr />
+<h2 id="60-6-temporary-addresses">60.6 Temporary addresses</h2>
+<p>A host may maintain:</p>
+<ul>
+<li>A stable address</li>
+<li>One or more temporary addresses</li>
+</ul>
+<p>Temporary addresses can be used as source addresses for outbound communication to reduce long-term correlation based on a stable interface identifier.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Stable address:
+2001:db8:1234:10:8f2a:42ff:fe11:2200
+
+Temporary address:
+2001:db8:1234:10:7c31:908a:2fb4:7712
+</code></pre></div>
+<p>The exact policy differs by operating system.</p>
+<hr />
+<h2 id="60-7-slaac-does-not-necessarily-supply-dns">60.7 SLAAC does not necessarily supply DNS</h2>
+<p>Basic SLAAC creates an address and learns routing information from Router Advertisements.</p>
+<p>DNS configuration may be learned through:</p>
+<ul>
+<li>Router Advertisement options supported by the system</li>
+<li>DHCPv6</li>
+<li>Static configuration</li>
+<li>A local resolver mechanism</li>
+</ul>
+<p>Therefore:</p>
+<div class="highlight"><pre><span></span><code>Working SLAAC address ≠ guaranteed DNS configuration
+</code></pre></div>
+<hr />
+<h2 id="questions_9">Questions</h2>
+<ol>
+<li>Why is SLAAC considered stateless even though the host stores address state?</li>
+<li>Why do modern systems often avoid using a directly MAC-derived interface identifier?</li>
+<li>What happens when an address's preferred lifetime expires but its valid lifetime remains?</li>
+<li>Which steps occur before a newly generated SLAAC address becomes fully usable?</li>
+<li>Why can a host have IPv6 reachability by address while name resolution fails?</li>
+<li>How can one interface hold both stable and temporary IPv6 addresses?</li>
+</ol>
+<hr />
+<h1 id="61-duplicate-address-detection">61. Duplicate Address Detection</h1>
+<h2 id="61-1-what-dad-is">61.1 What DAD is</h2>
+<p>Duplicate Address Detection, or DAD, checks whether another node is already using a proposed IPv6 address on the link.</p>
+<p>A new address is initially marked <strong>tentative</strong>.</p>
+<p>The host must not use it as a normal assigned address until the check succeeds.</p>
+<hr />
+<h2 id="61-2-why-dad-exists">61.2 Why DAD exists</h2>
+<p>Duplicate addresses cause ambiguous delivery.</p>
+<p>If two hosts use the same IPv6 address:</p>
+<ul>
+<li>Neighbor mappings may change unpredictably</li>
+<li>Replies may reach the wrong host</li>
+<li>Existing connections may fail</li>
+<li>Reachability may become intermittent</li>
+</ul>
+<p>DAD attempts to detect this before normal use.</p>
+<hr />
+<h2 id="61-3-simplified-dad-flow">61.3 Simplified DAD flow</h2>
+<p>Suppose the host wants to use:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::25
+</code></pre></div>
+<p>It sends a Neighbor Solicitation asking whether that address is already in use.</p>
+<p>Because the address is not yet assigned, the solicitation uses the unspecified source address:</p>
+<div class="highlight"><pre><span></span><code>Source IPv6: ::
+Target IPv6: 2001:db8:1234:10::25
+</code></pre></div>
+<p>If another node claims the address, it responds.</p>
+<p>If no conflicting response is observed after the required process, the host can make the address usable.</p>
+<hr />
+<h2 id="61-4-dad-sequence">61.4 DAD sequence</h2>
+<div class="mermaid">sequenceDiagram
+    participant H as Configuring Host
+    participant N as Local Link
+    participant O as Existing Owner, if any
+
+    H-&gt;&gt;N: Neighbor Solicitation from :: for tentative address
+
+    alt Address already exists
+        O--&gt;&gt;H: Neighbor Advertisement claiming address
+        H-&gt;&gt;H: Mark duplicate; do not use address
+    else No conflicting response
+        H-&gt;&gt;H: Mark address usable
+    end</div>
+<hr />
+<h2 id="61-5-dad-limitations">61.5 DAD limitations</h2>
+<p>DAD reduces duplicate-address risk, but it is not absolute proof of uniqueness forever.</p>
+<p>A conflict may appear later because:</p>
+<ul>
+<li>A disconnected device reconnects</li>
+<li>Another system is misconfigured</li>
+<li>Packet loss hides the DAD exchange</li>
+<li>Network segments are later joined</li>
+<li>Software ignores normal behavior</li>
+</ul>
+<hr />
+<h2 id="questions_10">Questions</h2>
+<ol>
+<li>Why is the proposed address marked tentative during DAD?</li>
+<li>Why does a DAD Neighbor Solicitation use <code>::</code> as its source?</li>
+<li>What should the host do when another node claims its tentative address?</li>
+<li>Why can duplicate addresses still occur after successful DAD?</li>
+<li>How would failed DAD appear in interface state or system logs?</li>
+</ol>
+<hr />
+<h1 id="62-dhcpv6">62. DHCPv6</h1>
+<h2 id="62-1-what-dhcpv6-is">62.1 What DHCPv6 is</h2>
+<p>DHCPv6 provides configuration to IPv6 hosts.</p>
+<p>It is related to DHCPv4 but is not merely the same packet format with larger addresses.</p>
+<p>DHCPv6 can operate in different roles:</p>
+<ul>
+<li>Assign IPv6 addresses</li>
+<li>Supply additional configuration without assigning addresses</li>
+<li>Provide DNS-related information</li>
+<li>Supply other network parameters</li>
+</ul>
+<hr />
+<h2 id="62-2-dhcpv6-ports">62.2 DHCPv6 ports</h2>
+<p>DHCPv6 uses UDP:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th style="text-align: right;">UDP port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client</td>
+<td style="text-align: right;">546</td>
+</tr>
+<tr>
+<td>Server or relay</td>
+<td style="text-align: right;">547</td>
+</tr>
+</tbody>
+</table></div>
+<p>This differs from DHCPv4 ports 67 and 68.</p>
+<hr />
+<h2 id="62-3-multicast-discovery">62.3 Multicast discovery</h2>
+<p>A DHCPv6 client can send messages to a multicast group for DHCPv6 servers and relays rather than using IPv4-style limited broadcast.</p>
+<p>A client already has a link-local IPv6 address available for local communication.</p>
+<p>This is an important architectural difference from DHCPv4.</p>
+<hr />
+<h2 id="62-4-slaac-and-dhcpv6-are-not-mutually-exclusive">62.4 SLAAC and DHCPv6 are not mutually exclusive</h2>
+<p>An IPv6 host may receive configuration through combinations such as:</p>
+<h3 id="slaac-only">SLAAC only</h3>
+<ul>
+<li>Address from advertised prefix</li>
+<li>Default route from Router Advertisement</li>
+<li>Possibly DNS information from Router Advertisement</li>
+</ul>
+<h3 id="slaac-plus-stateless-dhcpv6">SLAAC plus stateless DHCPv6</h3>
+<ul>
+<li>Address from SLAAC</li>
+<li>Default route from Router Advertisement</li>
+<li>Additional options from DHCPv6</li>
+</ul>
+<h3 id="stateful-dhcpv6">Stateful DHCPv6</h3>
+<ul>
+<li>Address supplied through DHCPv6</li>
+<li>Additional options supplied through DHCPv6</li>
+<li>Default route still typically learned through Router Advertisement</li>
+</ul>
+<p>That final point is important:</p>
+<blockquote>
+<p>DHCPv6 normally does not replace Router Advertisement as the ordinary source of the IPv6 default route.</p>
+</blockquote>
+<hr />
+<h2 id="62-5-router-advertisement-control-flags">62.5 Router Advertisement control flags</h2>
+<p>Router Advertisements can indicate that hosts should use DHCPv6 for:</p>
+<ul>
+<li>Managed address configuration</li>
+<li>Other configuration information</li>
+</ul>
+<p>The exact client response depends on:</p>
+<ul>
+<li>Operating-system implementation</li>
+<li>Network-manager policy</li>
+<li>Router Advertisement flags</li>
+<li>Available DHCPv6 service</li>
+</ul>
+<hr />
+<h2 id="62-6-simplified-stateful-dhcpv6-flow">62.6 Simplified stateful DHCPv6 flow</h2>
+<p>A simplified exchange uses messages such as:</p>
+<div class="highlight"><pre><span></span><code>Solicit
+Advertise
+Request
+Reply
+</code></pre></div>
+<p>Conceptually:</p>
+<div class="mermaid">sequenceDiagram
+    participant C as DHCPv6 Client
+    participant R as Local Network / Relay
+    participant S as DHCPv6 Server
+
+    C-&gt;&gt;R: Solicit
+    R-&gt;&gt;S: Deliver or relay Solicit
+    S--&gt;&gt;C: Advertise configuration
+    C-&gt;&gt;S: Request selected configuration
+    S--&gt;&gt;C: Reply with address and options</div>
+<p>Actual relayed communication adds relay-specific messages and fields.</p>
+<hr />
+<h2 id="62-7-dhcpv4-versus-dhcpv6">62.7 DHCPv4 versus DHCPv6</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>DHCPv4</th>
+<th>DHCPv6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client port</td>
+<td>UDP 68</td>
+<td>UDP 546</td>
+</tr>
+<tr>
+<td>Server port</td>
+<td>UDP 67</td>
+<td>UDP 547</td>
+</tr>
+<tr>
+<td>Initial client addressing</td>
+<td>May use <code>0.0.0.0</code></td>
+<td>Uses IPv6 link-local capability</td>
+</tr>
+<tr>
+<td>Local discovery</td>
+<td>Broadcast</td>
+<td>Multicast</td>
+</tr>
+<tr>
+<td>Default gateway</td>
+<td>Common DHCP option</td>
+<td>Normally Router Advertisement</td>
+</tr>
+<tr>
+<td>Can assign addresses</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Can provide options only</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Separate protocol format</td>
+<td>—</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="questions_11">Questions</h2>
+<ol>
+<li>Why can a DHCPv6 client use a link-local source address during discovery?</li>
+<li>Why does DHCPv6 not normally supply the default IPv6 route?</li>
+<li>How can SLAAC and DHCPv6 operate together?</li>
+<li>Which UDP ports belong to DHCPv6?</li>
+<li>What configuration might stateless DHCPv6 provide when SLAAC supplies the address?</li>
+<li>Why should DHCPv4 troubleshooting assumptions not be copied directly to DHCPv6?</li>
+</ol>
+<hr />
+<h1 id="63-ipv6-address-and-route-selection">63. IPv6 Address and Route Selection</h1>
+<h2 id="63-1-multiple-addresses-are-normal">63.1 Multiple addresses are normal</h2>
+<p>An IPv6 interface often has several addresses:</p>
+<div class="highlight"><pre><span></span><code>eth0
+├── fe80::5054:ff:fe12:3456/64
+├── 2001:db8:1234:10::20/64
+└── 2001:db8:1234:10:7c31:908a:2fb4:7712/64
+</code></pre></div>
+<p>These may include:</p>
+<ul>
+<li>Link-local address</li>
+<li>Stable global address</li>
+<li>Temporary global address</li>
+<li>Unique local address</li>
+<li>Deprecated address</li>
+</ul>
+<p>The kernel must choose an appropriate source address for each destination.</p>
+<hr />
+<h2 id="63-2-source-address-selection">63.2 Source-address selection</h2>
+<p>Factors can include:</p>
+<ul>
+<li>Destination scope</li>
+<li>Source scope</li>
+<li>Prefix similarity</li>
+<li>Address state</li>
+<li>Temporary-address preference</li>
+<li>Route</li>
+<li>Operating-system policy</li>
+</ul>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Destination: fe80::1
+</code></pre></div>
+<p>A link-local source is appropriate.</p>
+<p>For:</p>
+<div class="highlight"><pre><span></span><code>Destination: 2001:db8:9999::25
+</code></pre></div>
+<p>a global source address may be selected.</p>
+<hr />
+<h2 id="63-3-destination-choice-with-dual-stack">63.3 Destination choice with dual stack</h2>
+<p>DNS may return:</p>
+<div class="highlight"><pre><span></span><code>AAAA: 2001:db8:9999::25
+A:    203.0.113.25
+</code></pre></div>
+<p>The application can potentially use either IPv6 or IPv4.</p>
+<p>Modern systems commonly use connection-selection behavior designed to:</p>
+<ul>
+<li>Prefer suitable IPv6 when it works</li>
+<li>Avoid long delays when one protocol path is broken</li>
+<li>Try alternatives with controlled timing</li>
+</ul>
+<p>Exact algorithms and timing differ by application and operating system.</p>
+<p>Do not assume that receiving an IPv6 DNS record guarantees the application will use IPv6 successfully.</p>
+<hr />
+<h2 id="63-4-route-lookup-still-comes-first">63.4 Route lookup still comes first</h2>
+<p>For an IPv6 destination, the kernel searches the IPv6 routing table.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::/64 dev eth0
+default via fe80::1 dev eth0
+</code></pre></div>
+<p>Destination:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:9999::25
+</code></pre></div>
+<p>does not match the connected <code>/64</code>, so the default route is selected.</p>
+<p>The next-hop MAC is resolved for:</p>
+<div class="highlight"><pre><span></span><code>fe80::1
+</code></pre></div>
+<hr />
+<h1 id="64-practical-ipv6-commands-on-linux">64. Practical IPv6 Commands on Linux</h1>
+<h2 id="64-1-display-ipv6-addresses">64.1 Display IPv6 addresses</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>address<span class="w"> </span>show
+</code></pre></div>
+<p>Short form:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>addr
+</code></pre></div>
+<h3 id="what-it-does">What it does</h3>
+<p>Displays IPv6 addresses assigned to interfaces.</p>
+<h3 id="why-it-is-useful">Why it is useful</h3>
+<p>It shows:</p>
+<ul>
+<li>Link-local addresses</li>
+<li>Global or unique-local addresses</li>
+<li>Prefix lengths</li>
+<li>Address lifetimes</li>
+<li>Tentative or deprecated state</li>
+<li>Temporary-address indicators</li>
+</ul>
+<hr />
+<h2 id="64-2-compact-address-view">64.2 Compact address view</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>-6<span class="w"> </span>address
+</code></pre></div>
+<p>Example conceptual output:</p>
+<div class="highlight"><pre><span></span><code>lo      UNKNOWN  ::1/128
+eth0    UP       fe80::5054:ff:fe12:3456/64
+                 2001:db8:1234:10::20/64
+</code></pre></div>
+<p>This is useful for a quick inventory but may omit detailed lifetime information.</p>
+<hr />
+<h2 id="64-3-inspect-one-interface-in-detail">64.3 Inspect one interface in detail</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>address<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>eth0
+</code></pre></div>
+<p>Possible flags or labels include:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>General meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope link</code></td>
+<td>Link-local scope</td>
+</tr>
+<tr>
+<td><code>scope global</code></td>
+<td>Broader routed scope</td>
+</tr>
+<tr>
+<td><code>dynamic</code></td>
+<td>Dynamically configured</td>
+</tr>
+<tr>
+<td><code>temporary</code></td>
+<td>Temporary address</td>
+</tr>
+<tr>
+<td><code>tentative</code></td>
+<td>Duplicate Address Detection incomplete</td>
+</tr>
+<tr>
+<td><code>deprecated</code></td>
+<td>Not preferred for new communication</td>
+</tr>
+<tr>
+<td><code>valid_lft</code></td>
+<td>Remaining valid lifetime</td>
+</tr>
+<tr>
+<td><code>preferred_lft</code></td>
+<td>Remaining preferred lifetime</td>
+</tr>
+</tbody>
+</table></div>
+<p>Exact output depends on the kernel and configuration manager.</p>
+<hr />
+<h2 id="64-4-display-ipv6-routes">64.4 Display IPv6 routes</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>show
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::/64 dev eth0 proto ra
+fe80::/64 dev eth0 proto kernel
+default via fe80::1 dev eth0 proto ra
+</code></pre></div>
+<h3 id="interpretation">Interpretation</h3>
+<div class="highlight"><pre><span></span><code>proto ra
+</code></pre></div>
+<p>indicates that the route was learned through Router Advertisement.</p>
+<div class="highlight"><pre><span></span><code>fe80::/64 dev eth0
+</code></pre></div>
+<p>represents link-local communication on that interface.</p>
+<div class="highlight"><pre><span></span><code>default via fe80::1 dev eth0
+</code></pre></div>
+<p>uses the router's link-local address as the next hop.</p>
+<hr />
+<h2 id="64-5-ask-the-kernel-for-route-selection">64.5 Ask the kernel for route selection</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">2001</span>:db8:9999::25
+</code></pre></div>
+<p>Conceptual output:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:9999::25 via fe80::1 dev eth0 src 2001:db8:1234:10::20
+</code></pre></div>
+<p>This identifies:</p>
+<ul>
+<li>Destination</li>
+<li>Next hop</li>
+<li>Interface</li>
+<li>Selected source address</li>
+</ul>
+<p>This is useful when the interface has several IPv6 addresses.</p>
+<hr />
+<h2 id="64-6-display-ipv6-neighbors">64.6 Display IPv6 neighbors</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>neighbor<span class="w"> </span>show
+</code></pre></div>
+<p>Short form:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>neigh
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>fe80::1 dev eth0 lladdr 52:54:00:aa:bb:01 router REACHABLE
+2001:db8:1234:10::25 dev eth0 lladdr 52:54:00:12:34:25 STALE
+</code></pre></div>
+<h3 id="important-fields">Important fields</h3>
+<div class="highlight"><pre><span></span><code>lladdr
+</code></pre></div>
+<p>Link-layer address.</p>
+<div class="highlight"><pre><span></span><code>router
+</code></pre></div>
+<p>Entry is recognized as a router.</p>
+<div class="highlight"><pre><span></span><code>REACHABLE / STALE / FAILED
+</code></pre></div>
+<p>Neighbor reachability state.</p>
+<hr />
+<h2 id="64-7-test-ipv6-loopback">64.7 Test IPv6 loopback</h2>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span>::1
+</code></pre></div>
+<h3 id="what-it-does_1">What it does</h3>
+<p>Sends IPv6 ICMP Echo Requests through loopback.</p>
+<h3 id="what-success-proves">What success proves</h3>
+<p>It provides evidence that:</p>
+<ul>
+<li>The local IPv6 stack is enabled</li>
+<li>ICMPv6 loopback processing works</li>
+</ul>
+<p>It does not test:</p>
+<ul>
+<li>Ethernet</li>
+<li>Wi-Fi</li>
+<li>Router Discovery</li>
+<li>External routing</li>
+<li>DNS</li>
+</ul>
+<hr />
+<h2 id="64-8-test-a-link-local-router">64.8 Test a link-local router</h2>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span>fe80::1%eth0
+</code></pre></div>
+<h3 id="why-eth0-is-required">Why <code>%eth0</code> is required</h3>
+<p><code>fe80::1</code> has link-local scope.</p>
+<p>The interface identifies which link should be used.</p>
+<h3 id="what-it-tests">What it tests</h3>
+<p>It provides evidence about:</p>
+<ul>
+<li>Local IPv6 link operation</li>
+<li>Neighbor Discovery</li>
+<li>Router reachability</li>
+<li>ICMPv6 Echo behavior</li>
+</ul>
+<p>A router may choose not to answer Echo Requests, so failure is not absolute proof of link failure.</p>
+<hr />
+<h2 id="64-9-test-a-global-address">64.9 Test a global address</h2>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">2001</span>:db8:9999::25
+</code></pre></div>
+<p>The address shown is a documentation example and should be replaced with an authorized real destination.</p>
+<p>This tests IPv6 specifically.</p>
+<p>Using plain <code>ping</code> may select IPv4 or IPv6 depending on the hostname and implementation, so <code>-6</code> removes ambiguity.</p>
+<hr />
+<h2 id="64-10-capture-icmpv6">64.10 Capture ICMPv6</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>eth0<span class="w"> </span>icmp6
+</code></pre></div>
+<p>Some implementations accept:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>eth0<span class="w"> </span>icmp6
+</code></pre></div>
+<p>as the standard filter name.</p>
+<h3 id="what-it-captures">What it captures</h3>
+<p>Potentially:</p>
+<ul>
+<li>Echo Requests and Replies</li>
+<li>Router Solicitations</li>
+<li>Router Advertisements</li>
+<li>Neighbor Solicitations</li>
+<li>Neighbor Advertisements</li>
+<li>Packet Too Big messages</li>
+<li>Time Exceeded messages</li>
+</ul>
+<h3 id="safety">Safety</h3>
+<p>ICMPv6 captures reveal addressing and local topology. Capture only where authorized.</p>
+<hr />
+<h2 id="64-11-capture-neighbor-discovery-only">64.11 Capture Neighbor Discovery only</h2>
+<p>A practical filter can select major NDP ICMPv6 types:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'icmp6 and (ip6[40] == 133 or ip6[40] == 134 or ip6[40] == 135 or ip6[40] == 136)'</span>
+</code></pre></div>
+<p>Type values:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th>Message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">133</td>
+<td>Router Solicitation</td>
+</tr>
+<tr>
+<td style="text-align: right;">134</td>
+<td>Router Advertisement</td>
+</tr>
+<tr>
+<td style="text-align: right;">135</td>
+<td>Neighbor Solicitation</td>
+</tr>
+<tr>
+<td style="text-align: right;">136</td>
+<td>Neighbor Advertisement</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="important-caution">Important caution</h3>
+<p>This filter assumes the ICMPv6 header immediately follows the 40-byte IPv6 base header.</p>
+<p>IPv6 extension headers can make that assumption invalid.</p>
+<p>For ordinary local Neighbor Discovery packets, the filter is often useful, but it is not a universal parser for every IPv6 packet layout.</p>
+<p>A broader and safer starting capture is:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span>icmp6
+</code></pre></div>
+<p>Then inspect the decoded message types.</p>
+<hr />
+<h2 id="64-12-capture-dhcpv6">64.12 Capture DHCPv6</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>eth0<span class="w"> </span><span class="s1">'udp port 546 or udp port 547'</span>
+</code></pre></div>
+<h3 id="what-it-does_2">What it does</h3>
+<p>Captures DHCPv6 client and server traffic.</p>
+<h3 id="why-it-is-useful_1">Why it is useful</h3>
+<p>It can reveal:</p>
+<ul>
+<li>Solicit</li>
+<li>Advertise</li>
+<li>Request</li>
+<li>Reply</li>
+<li>Relay traffic visible on the interface</li>
+</ul>
+<hr />
+<h2 id="64-13-display-resolver-state">64.13 Display resolver state</h2>
+<div class="highlight"><pre><span></span><code>resolvectl<span class="w"> </span>status
+</code></pre></div>
+<p>Inspect whether IPv6 DNS-server addresses are configured.</p>
+<p>Remember:</p>
+<ul>
+<li>The DNS server itself may use IPv4</li>
+<li>The queried records may contain IPv6 addresses</li>
+<li>Transport to the DNS server and returned record type are separate issues</li>
+</ul>
+<p>A host can ask an IPv4-reached DNS server for an IPv6 <code>AAAA</code> record.</p>
+<hr />
+<h1 id="65-practical-ipv6-observation-walkthrough">65. Practical IPv6 Observation Walkthrough</h1>
+<h2 id="objective">Objective</h2>
+<p>Observe how a host learns a router, configures an address, and resolves a neighbor.</p>
+<hr />
+<h2 id="step-1-inspect-current-state">Step 1: Inspect current state</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>-6<span class="w"> </span>address
+ip<span class="w"> </span>-6<span class="w"> </span>route
+ip<span class="w"> </span>-6<span class="w"> </span>neighbor
+</code></pre></div>
+<p>Record:</p>
+<ul>
+<li>Link-local address</li>
+<li>Global address, if present</li>
+<li>Default router</li>
+<li>Neighbor state</li>
+</ul>
+<hr />
+<h2 id="step-2-capture-icmpv6">Step 2: Capture ICMPv6</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span>icmp6
+</code></pre></div>
+<p>Possible messages include:</p>
+<div class="highlight"><pre><span></span><code>router solicitation
+router advertisement
+neighbor solicitation
+neighbor advertisement
+</code></pre></div>
+<hr />
+<h2 id="step-3-observe-router-advertisement-information">Step 3: Observe Router Advertisement information</h2>
+<p>Look for:</p>
+<ul>
+<li>Router source link-local address</li>
+<li>Advertised prefix</li>
+<li>Router lifetime</li>
+<li>Prefix lifetime</li>
+<li>MTU</li>
+<li>Configuration flags</li>
+</ul>
+<p>Exact <code>tcpdump</code> decoding varies.</p>
+<hr />
+<h2 id="step-4-compare-packet-data-with-interface-state">Step 4: Compare packet data with interface state</h2>
+<p>If the router advertises:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::/64
+</code></pre></div>
+<p>check:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>address<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>eth0
+</code></pre></div>
+<p>A dynamically created address may appear within that prefix.</p>
+<hr />
+<h2 id="step-5-compare-packet-data-with-route-state">Step 5: Compare packet data with route state</h2>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>route
+</code></pre></div>
+<p>Look for:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::/64 dev eth0
+default via fe80::1 dev eth0
+</code></pre></div>
+<p>The exact route entries depend on Router Advertisement flags and local policy.</p>
+<hr />
+<h2 id="step-6-trigger-neighbor-resolution">Step 6: Trigger neighbor resolution</h2>
+<p>For a known local IPv6 destination:</p>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2001</span>:db8:1234:10::25
+</code></pre></div>
+<p>Then inspect:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>neighbor<span class="w"> </span>show
+</code></pre></div>
+<p>The capture may show:</p>
+<ol>
+<li>Neighbor Solicitation</li>
+<li>Neighbor Advertisement</li>
+<li>Echo Request</li>
+<li>Echo Reply</li>
+</ol>
+<hr />
+<h2 id="step-7-correlate-all-layers">Step 7: Correlate all layers</h2>
+<div class="highlight"><pre><span></span><code>Router Advertisement
+        │
+        ├── Prefix → IPv6 interface address
+        ├── Router lifetime → default route
+        └── MTU → interface/path behavior
+
+Route lookup
+        │
+        └── Local destination selected
+
+Neighbor Solicitation/Advertisement
+        │
+        └── IPv6 address mapped to MAC address
+
+Ethernet frame
+        │
+        └── Carries IPv6 Echo Request
+</code></pre></div>
+<hr />
+<h1 id="66-ipv6-failure-scenarios">66. IPv6 Failure Scenarios</h1>
+<h2 id="66-1-link-local-address-only">66.1 Link-local address only</h2>
+<p>Observation:</p>
+<div class="highlight"><pre><span></span><code>eth0:
+fe80::5054:ff:fe12:3456/64
+</code></pre></div>
+<p>No global or unique-local address appears.</p>
+<p>Possible causes:</p>
+<ul>
+<li>No Router Advertisement received</li>
+<li>Router advertises no usable prefix</li>
+<li>SLAAC disabled</li>
+<li>Interface configuration prevents automatic addressing</li>
+<li>Router Discovery traffic is not reaching the host</li>
+<li>Network intentionally provides only link-local communication</li>
+<li>Stateful DHCPv6 is expected but unavailable</li>
+</ul>
+<p>The link-local address itself is normal.</p>
+<p>The absence of a broader-scope address may indicate missing configuration.</p>
+<hr />
+<h2 id="66-2-global-address-but-no-default-route">66.2 Global address but no default route</h2>
+<p>Observation:</p>
+<div class="highlight"><pre><span></span><code>Address:
+2001:db8:1234:10::20/64
+
+Routes:
+2001:db8:1234:10::/64 dev eth0
+No default route
+</code></pre></div>
+<p>Result:</p>
+<ul>
+<li>Local <code>/64</code> communication may work</li>
+<li>Remote IPv6 destinations fail</li>
+</ul>
+<p>Possible causes:</p>
+<ul>
+<li>Router Advertisement has zero router lifetime</li>
+<li>Default-router information expired</li>
+<li>Router Advertisement was only partially applied</li>
+<li>Static address was configured without a route</li>
+<li>Network intentionally provides no routed IPv6 access</li>
+</ul>
+<hr />
+<h2 id="66-3-default-route-exists-but-router-neighbor-fails">66.3 Default route exists but router neighbor fails</h2>
+<p>Route:</p>
+<div class="highlight"><pre><span></span><code>default via fe80::1 dev eth0
+</code></pre></div>
+<p>Neighbor table:</p>
+<div class="highlight"><pre><span></span><code>fe80::1 dev eth0 INCOMPLETE
+</code></pre></div>
+<p>Interpretation:</p>
+<ul>
+<li>Logical route exists</li>
+<li>Local router's link-layer address cannot be resolved</li>
+<li>Packet cannot reach the next hop</li>
+</ul>
+<p>Investigate:</p>
+<ul>
+<li>Link state</li>
+<li>Correct interface</li>
+<li>NDP exchange</li>
+<li>Router availability</li>
+<li>Local multicast delivery</li>
+</ul>
+<hr />
+<h2 id="66-4-tentative-address-never-becomes-usable">66.4 Tentative address never becomes usable</h2>
+<p>Observation:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::20/64 tentative
+</code></pre></div>
+<p>Possible causes:</p>
+<ul>
+<li>Duplicate Address Detection still running</li>
+<li>Conflicting address detected</li>
+<li>NDP communication failure</li>
+<li>Interface or network-manager problem</li>
+</ul>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>address<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>eth0
+sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span>icmp6
+</code></pre></div>
+<p>Look for DAD Neighbor Solicitation and conflicting advertisements.</p>
+<hr />
+<h2 id="66-5-address-becomes-deprecated">66.5 Address becomes deprecated</h2>
+<p>Observation:</p>
+<div class="highlight"><pre><span></span><code>deprecated
+preferred_lft 0sec
+valid_lft 1200sec
+</code></pre></div>
+<p>Interpretation:</p>
+<ul>
+<li>Address is still valid temporarily</li>
+<li>It is not preferred for new connections</li>
+<li>Existing communication may continue</li>
+<li>Another address may be selected for new traffic</li>
+</ul>
+<p>This can occur when a prefix is being withdrawn or renumbered.</p>
+<hr />
+<h2 id="66-6-ipv6-dns-record-exists-but-path-fails">66.6 IPv6 DNS record exists but path fails</h2>
+<p>DNS returns:</p>
+<div class="highlight"><pre><span></span><code>AAAA 2001:db8:9999::25
+</code></pre></div>
+<p>but the host has:</p>
+<ul>
+<li>No global IPv6 address</li>
+<li>No IPv6 default route</li>
+<li>Broken upstream IPv6 routing</li>
+</ul>
+<p>An application may initially attempt IPv6 and then fall back to IPv4, depending on its connection-selection behavior.</p>
+<p>Symptoms can include:</p>
+<ul>
+<li>Delayed connection</li>
+<li>Intermittent application behavior</li>
+<li>IPv4 tests succeeding</li>
+<li>Explicit IPv6 tests failing</li>
+</ul>
+<hr />
+<h2 id="66-7-small-packets-work-large-transfers-fail">66.7 Small packets work, large transfers fail</h2>
+<p>Possible causes:</p>
+<ul>
+<li>ICMPv6 Packet Too Big messages are not reaching the source</li>
+<li>Tunnel MTU is incorrect</li>
+<li>Path MTU is lower than expected</li>
+<li>Source does not adapt correctly</li>
+</ul>
+<p>Investigate with:</p>
+<div class="highlight"><pre><span></span><code>tracepath6<span class="w"> </span><span class="m">2001</span>:db8:9999::25
+</code></pre></div>
+<p>or, on systems where <code>tracepath</code> accepts IPv6 directly:</p>
+<div class="highlight"><pre><span></span><code>tracepath<span class="w"> </span>-6<span class="w"> </span><span class="m">2001</span>:db8:9999::25
+</code></pre></div>
+<p>Tool names and flags vary by distribution.</p>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>tracepath<span class="w"> </span>--help
+</code></pre></div>
+<p>Packet capture:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span>icmp6
+</code></pre></div>
+<p>Look for Packet Too Big messages.</p>
+<hr />
+<h2 id="66-8-ipv4-works-ipv6-fails">66.8 IPv4 works, IPv6 fails</h2>
+<p>Treat the protocols separately.</p>
+<p>Check IPv6-specific state:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>address
+ip<span class="w"> </span>-6<span class="w"> </span>route
+ip<span class="w"> </span>-6<span class="w"> </span>neighbor
+ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span>::1
+ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span>fe80::1%eth0
+</code></pre></div>
+<p>Do not assume IPv4 success proves:</p>
+<ul>
+<li>Router Advertisement works</li>
+<li>IPv6 route exists</li>
+<li>NDP works</li>
+<li>Upstream IPv6 routing works</li>
+<li>IPv6 DNS selection is healthy</li>
+</ul>
+<hr />
+<h1 id="67-ipv6-troubleshooting-workflow">67. IPv6 Troubleshooting Workflow</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>A hostname resolves to IPv4 and IPv6, but connections are slow or inconsistent.
+</code></pre></div>
+<h2 id="step-1-inspect-both-address-families">Step 1: Inspect both address families</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>address
+</code></pre></div>
+<p>Determine whether the host has:</p>
+<ul>
+<li>Valid IPv4 address</li>
+<li>IPv6 link-local address</li>
+<li>IPv6 global or unique-local address</li>
+</ul>
+<hr />
+<h2 id="step-2-inspect-ipv6-route-selection">Step 2: Inspect IPv6 route selection</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>route
+ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">2001</span>:db8:9999::25
+</code></pre></div>
+<p>Check:</p>
+<ul>
+<li>Default route</li>
+<li>Next-hop interface</li>
+<li>Source address</li>
+<li>More-specific routes</li>
+</ul>
+<hr />
+<h2 id="step-3-test-loopback">Step 3: Test loopback</h2>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span>::1
+</code></pre></div>
+<p>Failure suggests a local IPv6-stack or configuration issue.</p>
+<hr />
+<h2 id="step-4-test-local-router">Step 4: Test local router</h2>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span>fe80::1%eth0
+</code></pre></div>
+<p>Use the actual router and interface.</p>
+<p>If this fails, inspect NDP rather than immediately blaming remote routing.</p>
+<hr />
+<h2 id="step-5-check-neighbor-state">Step 5: Check neighbor state</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-6<span class="w"> </span>neighbor
+</code></pre></div>
+<p>Look for the default router.</p>
+<div class="highlight"><pre><span></span><code>REACHABLE or STALE
+</code></pre></div>
+<p>is generally more promising than:</p>
+<div class="highlight"><pre><span></span><code>INCOMPLETE or FAILED
+</code></pre></div>
+<hr />
+<h2 id="step-6-capture-icmpv6">Step 6: Capture ICMPv6</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span>icmp6
+</code></pre></div>
+<p>Look for:</p>
+<ul>
+<li>Router Advertisements</li>
+<li>Neighbor Solicitations and Advertisements</li>
+<li>Destination Unreachable</li>
+<li>Packet Too Big</li>
+<li>Time Exceeded</li>
+</ul>
+<hr />
+<h2 id="step-7-test-remote-ipv6-directly">Step 7: Test remote IPv6 directly</h2>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">2001</span>:db8:9999::25
+</code></pre></div>
+<p>Ping failure is not conclusive, but explicit ICMPv6 errors can be valuable.</p>
+<hr />
+<h2 id="step-8-compare-with-explicit-ipv4">Step 8: Compare with explicit IPv4</h2>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-4<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">203</span>.0.113.25
+</code></pre></div>
+<p>This distinguishes address-family behavior.</p>
+<hr />
+<h2 id="step-9-inspect-name-resolution-results">Step 9: Inspect name-resolution results</h2>
+<p>On systems with <code>getent</code>:</p>
+<div class="highlight"><pre><span></span><code>getent<span class="w"> </span>ahosts<span class="w"> </span>www.example.com
+</code></pre></div>
+<h3 id="what-it-does_3">What it does</h3>
+<p>Uses the system's name-service configuration to retrieve addresses.</p>
+<h3 id="why-it-is-useful_2">Why it is useful</h3>
+<p>It can show whether the hostname has:</p>
+<ul>
+<li>IPv4 addresses</li>
+<li>IPv6 addresses</li>
+<li>Multiple possible endpoints</li>
+</ul>
+<p>Exact output and ordering vary.</p>
+<p>DNS-specific tools and record types are covered later.</p>
+<hr />
+<h2 id="step-10-distinguish-resolution-from-connection-selection">Step 10: Distinguish resolution from connection selection</h2>
+<p>Possible sequence:</p>
+<div class="highlight"><pre><span></span><code>DNS returns IPv6 and IPv4
+        │
+        ▼
+Application tries IPv6
+        │
+        ├── IPv6 succeeds quickly → use IPv6
+        │
+        └── IPv6 path is impaired
+                │
+                ▼
+        Application tries IPv4
+</code></pre></div>
+<p>A slow connection may result from a partially broken IPv6 path even though IPv4 eventually succeeds.</p>
+<hr />
+<h1 id="68-ipv4-and-ipv6-data-flow-comparison">68. IPv4 and IPv6 Data-Flow Comparison</h1>
+<h2 id="68-1-local-ipv4-delivery">68.1 Local IPv4 delivery</h2>
+<div class="highlight"><pre><span></span><code>1. Route lookup
+2. Destination classified as local
+3. ARP request broadcast if needed
+4. ARP reply supplies MAC address
+5. IPv4 packet sent in Ethernet frame
+</code></pre></div>
+<hr />
+<h2 id="68-2-local-ipv6-delivery">68.2 Local IPv6 delivery</h2>
+<div class="highlight"><pre><span></span><code>1. IPv6 route lookup
+2. Destination classified as on-link
+3. Neighbor Solicitation sent to solicited-node multicast
+4. Neighbor Advertisement supplies MAC address
+5. IPv6 packet sent in Ethernet frame
+</code></pre></div>
+<hr />
+<h2 id="68-3-remote-ipv4-delivery">68.3 Remote IPv4 delivery</h2>
+<div class="highlight"><pre><span></span><code>1. IPv4 route lookup
+2. Default or specific route selected
+3. Gateway IPv4 address resolved through ARP
+4. Frame addressed to gateway MAC
+5. IPv4 packet retains final destination IP
+</code></pre></div>
+<hr />
+<h2 id="68-4-remote-ipv6-delivery">68.4 Remote IPv6 delivery</h2>
+<div class="highlight"><pre><span></span><code>1. IPv6 route lookup
+2. Default or specific route selected
+3. Router link-local IPv6 address resolved through NDP
+4. Frame addressed to router MAC
+5. IPv6 packet retains final destination IPv6 address
+</code></pre></div>
+<hr />
+<h2 id="68-5-automatic-configuration-comparison">68.5 Automatic configuration comparison</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>IPv4 common mechanism</th>
+<th>IPv6 common mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local-link address resolution</td>
+<td>ARP</td>
+<td>NDP</td>
+</tr>
+<tr>
+<td>Prefix configuration</td>
+<td>DHCP/manual</td>
+<td>Router Advertisement, SLAAC, DHCPv6/manual</td>
+</tr>
+<tr>
+<td>Default router</td>
+<td>DHCP/manual</td>
+<td>Router Advertisement</td>
+</tr>
+<tr>
+<td>DNS configuration</td>
+<td>DHCP/manual</td>
+<td>Router Advertisement option, DHCPv6, manual</td>
+</tr>
+<tr>
+<td>Duplicate check</td>
+<td>ARP-related techniques</td>
+<td>DAD</td>
+</tr>
+<tr>
+<td>Local control addressing</td>
+<td>May begin with <code>0.0.0.0</code></td>
+<td>Link-local address available</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="69-website-example-over-ipv6">69. Website Example over IPv6</h1>
+<p>Assume the client opens:</p>
+<div class="highlight"><pre><span></span><code>https://www.example.com/
+</code></pre></div>
+<p>Configuration:</p>
+<div class="highlight"><pre><span></span><code>Client link-local:
+fe80::5054:ff:fe12:3456
+
+Client global:
+2001:db8:1234:10::20/64
+
+Default router:
+fe80::1
+
+DNS server:
+2001:db8:1234:10::53
+
+Web server:
+2001:db8:9999:20::80
+
+Service:
+TCP port 443
+</code></pre></div>
+<h2 id="stage-1-router-advertisement-establishes-configuration">Stage 1: Router Advertisement establishes configuration</h2>
+<p>The client receives:</p>
+<div class="highlight"><pre><span></span><code>Prefix:         2001:db8:1234:10::/64
+Default router: fe80::1
+</code></pre></div>
+<p>It creates and validates:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::20
+</code></pre></div>
+<hr />
+<h2 id="stage-2-dns-server-route-lookup">Stage 2: DNS-server route lookup</h2>
+<p>DNS server:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::53
+</code></pre></div>
+<p>belongs to the client's local <code>/64</code>.</p>
+<p>The kernel selects direct delivery.</p>
+<hr />
+<h2 id="stage-3-dns-server-neighbor-resolution">Stage 3: DNS-server neighbor resolution</h2>
+<p>The client sends a Neighbor Solicitation for:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::53
+</code></pre></div>
+<p>The DNS server replies with its MAC address.</p>
+<p>The client sends the DNS query in an Ethernet frame addressed directly to the DNS server.</p>
+<hr />
+<h2 id="stage-4-dns-returns-an-ipv6-server-address">Stage 4: DNS returns an IPv6 server address</h2>
+<p>Conceptual answer:</p>
+<div class="highlight"><pre><span></span><code>www.example.com → 2001:db8:9999:20::80
+</code></pre></div>
+<hr />
+<h2 id="stage-5-web-server-route-lookup">Stage 5: Web-server route lookup</h2>
+<p>The server address is outside:</p>
+<div class="highlight"><pre><span></span><code>2001:db8:1234:10::/64
+</code></pre></div>
+<p>The default route is selected:</p>
+<div class="highlight"><pre><span></span><code>default via fe80::1 dev eth0
+</code></pre></div>
+<hr />
+<h2 id="stage-6-router-neighbor-resolution">Stage 6: Router neighbor resolution</h2>
+<p>The client checks:</p>
+<div class="highlight"><pre><span></span><code>fe80::1 → router MAC
+</code></pre></div>
+<p>If missing, it performs Neighbor Discovery.</p>
+<hr />
+<h2 id="stage-7-first-transport-packet-is-transmitted">Stage 7: First transport packet is transmitted</h2>
+<div class="highlight"><pre><span></span><code>Ethernet source:
+client MAC
+
+Ethernet destination:
+router MAC
+
+IPv6 source:
+2001:db8:1234:10::20
+
+IPv6 destination:
+2001:db8:9999:20::80
+
+Next Header:
+TCP
+
+TCP destination port:
+443
+</code></pre></div>
+<hr />
+<h2 id="stage-8-routers-forward-the-ipv6-packet">Stage 8: Routers forward the IPv6 packet</h2>
+<p>Each router:</p>
+<ol>
+<li>Receives a link-layer frame.</li>
+<li>Extracts the IPv6 packet.</li>
+<li>Decreases Hop Limit.</li>
+<li>Performs longest-prefix route lookup.</li>
+<li>Creates new link-layer encapsulation.</li>
+<li>Sends the packet to the next hop.</li>
+</ol>
+<p>Intermediate routers do not perform IPv6 fragmentation.</p>
+<hr />
+<h2 id="stage-9-destination-receives-the-packet">Stage 9: Destination receives the packet</h2>
+<p>The server kernel:</p>
+<ol>
+<li>Validates the IPv6 packet.</li>
+<li>Reads Next Header <code>TCP</code>.</li>
+<li>Passes the segment to TCP.</li>
+<li>Identifies the listening socket for port <code>443</code>.</li>
+<li>Continues the connection process.</li>
+</ol>
+<hr />
+<h2 id="questions_12">Questions</h2>
+<ol>
+<li>Which address does the client resolve at the link layer before sending to the remote web server?</li>
+<li>Why is the default gateway's link-local address sufficient?</li>
+<li>Which fields change at each IPv6 router?</li>
+<li>Which fields remain end-to-end during ordinary forwarding?</li>
+<li>Why does the DNS server's MAC address differ from the router's MAC address in this example?</li>
+<li>At what stage does TCP port <code>443</code> become relevant?</li>
+<li>What happens if the server path requires a smaller MTU than the initial packets use?</li>
+</ol>
+<hr />
+<h1 id="70-common-ipv6-misconceptions">70. Common IPv6 Misconceptions</h1>
+<h2 id="misconception-1-ipv6-eliminates-routers">Misconception 1: IPv6 eliminates routers</h2>
+<p>IPv6 still uses routing between networks.</p>
+<p>Its larger address space does not remove the need for:</p>
+<ul>
+<li>Prefixes</li>
+<li>Routing tables</li>
+<li>Default routes</li>
+<li>Next hops</li>
+</ul>
+<hr />
+<h2 id="misconception-2-every-ipv6-address-is-publicly-reachable">Misconception 2: Every IPv6 address is publicly reachable</h2>
+<p>IPv6 includes:</p>
+<ul>
+<li>Link-local addresses</li>
+<li>Unique local addresses</li>
+<li>Loopback</li>
+<li>Multicast</li>
+<li>Global unicast</li>
+</ul>
+<p>Even a global address requires working routes and services.</p>
+<hr />
+<h2 id="misconception-3-link-local-addresses-indicate-a-configuration-failure">Misconception 3: Link-local addresses indicate a configuration failure</h2>
+<p>An IPv6 link-local address is normal and essential.</p>
+<p>A host may also need a global or unique-local address for routed communication.</p>
+<hr />
+<h2 id="misconception-4-ndp-is-only-ipv6-arp">Misconception 4: NDP is only IPv6 ARP</h2>
+<p>NDP also performs:</p>
+<ul>
+<li>Router Discovery</li>
+<li>Prefix discovery</li>
+<li>Duplicate Address Detection</li>
+<li>Reachability tracking</li>
+</ul>
+<hr />
+<h2 id="misconception-5-dhcpv6-always-provides-the-default-gateway">Misconception 5: DHCPv6 always provides the default gateway</h2>
+<p>The default IPv6 router is normally learned from Router Advertisements.</p>
+<hr />
+<h2 id="misconception-6-ipv6-does-not-use-icmp">Misconception 6: IPv6 does not use ICMP</h2>
+<p>IPv6 uses ICMPv6 extensively.</p>
+<p>Several fundamental IPv6 mechanisms depend on it.</p>
+<hr />
+<h2 id="misconception-7-ipv6-routers-fragment-oversized-packets">Misconception 7: IPv6 routers fragment oversized packets</h2>
+<p>Intermediate IPv6 routers do not fragment packets.</p>
+<p>They send Packet Too Big errors so the source can adjust.</p>
+<hr />
+<h2 id="misconception-8-ipv6-has-no-private-addressing">Misconception 8: IPv6 has no private addressing</h2>
+<p>Unique local addresses provide private routed addressing, although their design differs from IPv4 private ranges.</p>
+<hr />
+<h2 id="misconception-9-one-interface-has-one-ipv6-address">Misconception 9: One interface has one IPv6 address</h2>
+<p>Multiple IPv6 addresses per interface are normal.</p>
+<hr />
+<h2 id="misconception-10-a-aaaa-dns-record-proves-ipv6-connectivity">Misconception 10: A <code>AAAA</code> DNS record proves IPv6 connectivity</h2>
+<p>A DNS record provides an address.</p>
+<p>It does not establish:</p>
+<ul>
+<li>Local IPv6 configuration</li>
+<li>Default route</li>
+<li>Neighbor reachability</li>
+<li>End-to-end routing</li>
+<li>Application availability</li>
+</ul>
+<hr />
+<h1 id="71-security-and-performance-considerations-at-this-level">71. Security and Performance Considerations at This Level</h1>
+<h2 id="71-1-local-control-messages-affect-configuration">71.1 Local control messages affect configuration</h2>
+<p>Router Advertisements and Neighbor Discovery influence:</p>
+<ul>
+<li>Default routes</li>
+<li>Prefixes</li>
+<li>Neighbor mappings</li>
+<li>Address configuration</li>
+</ul>
+<p>Unexpected local messages can therefore cause incorrect behavior.</p>
+<p>Detailed controls and attack prevention belong to advanced network security and are outside this scope.</p>
+<p>For troubleshooting, inspect:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span>icmp6
+</code></pre></div>
+<p>and compare the observed router and prefixes with the intended configuration.</p>
+<hr />
+<h2 id="71-2-temporary-addresses-and-privacy">71.2 Temporary addresses and privacy</h2>
+<p>Temporary source addresses can reduce long-term tracking based on a stable interface identifier.</p>
+<p>They do not make traffic anonymous.</p>
+<p>Other identifiers can still correlate activity, including:</p>
+<ul>
+<li>Application accounts</li>
+<li>Cookies</li>
+<li>TLS sessions</li>
+<li>DNS behavior</li>
+<li>Network prefix</li>
+<li>Browser characteristics</li>
+</ul>
+<hr />
+<h2 id="71-3-larger-addresses-increase-header-size">71.3 Larger addresses increase header size</h2>
+<p>The IPv6 base header is 40 bytes compared with a minimum 20-byte IPv4 header.</p>
+<p>For small packets, this increases proportional overhead.</p>
+<p>For large transfers, the difference is relatively small compared with total payload size.</p>
+<hr />
+<h2 id="71-4-multicast-processing">71.4 Multicast processing</h2>
+<p>IPv6 replaces broadcast with multicast for many local functions.</p>
+<p>Multicast is more selective, but excessive or misconfigured multicast can still consume:</p>
+<ul>
+<li>Link capacity</li>
+<li>Host processing</li>
+<li>Switch resources</li>
+</ul>
+<hr />
+<h2 id="71-5-path-mtu-reliability">71.5 Path MTU reliability</h2>
+<p>Because IPv6 routers do not fragment traffic, correct Packet Too Big signaling and source adaptation are important.</p>
+<p>Packet-size-dependent failures should trigger inspection of ICMPv6 and path MTU behavior.</p>
+<hr />
+<h1 id="72-recall-and-diagnostic-questions">72. Recall and Diagnostic Questions</h1>
+<ol>
+<li>Expand and then recompress:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>2001:db8:5::12
+</code></pre></div>
+<ol start="2">
+<li>Determine the <code>/64</code> network containing:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>2001:db8:abcd:25:1234:5678:9abc:def0
+</code></pre></div>
+<ol start="3">
+<li>
+<p>Why does IPv6 use solicited-node multicast instead of ARP broadcast?</p>
+</li>
+<li>
+<p>Trace local IPv6 delivery from a socket write to an Ethernet frame.</p>
+</li>
+<li>
+<p>Trace remote IPv6 delivery when the default gateway is <code>fe80::1</code>.</p>
+</li>
+<li>
+<p>Which ICMPv6 messages establish:</p>
+</li>
+</ol>
+<ul>
+<li>Router presence</li>
+<li>Prefix information</li>
+<li>Neighbor MAC mapping</li>
+<li>Duplicate-address detection</li>
+<li>Path MTU correction</li>
+</ul>
+<ol start="7">
+<li>
+<p>A host has a global IPv6 address but no default route. Which communication should still be possible?</p>
+</li>
+<li>
+<p>A host has only a link-local address. Which tests distinguish normal local IPv6 operation from missing routed configuration?</p>
+</li>
+<li>
+<p>Why can <code>fe80::1</code> require <code>%eth0</code> in a command?</p>
+</li>
+<li>
+<p>What is the difference between:</p>
+<ul>
+<li>Link-local address</li>
+<li>Unique local address</li>
+<li>Global unicast address</li>
+</ul>
+</li>
+<li>
+<p>Why does DHCPv6 not make Router Advertisements unnecessary?</p>
+</li>
+<li>
+<p>A host shows:</p>
+<div class="highlight"><pre><span></span><code>fe80::1 dev eth0 INCOMPLETE
+</code></pre></div>
+<p>What part of the data flow has failed?</p>
+</li>
+<li>
+<p>Why can a deprecated address remain assigned?</p>
+</li>
+<li>
+<p>How can one interface have both stable and temporary global addresses?</p>
+</li>
+<li>
+<p>Why can an application appear slow when IPv6 is partially broken but IPv4 works?</p>
+</li>
+<li>
+<p>What happens when an IPv6 router receives a packet larger than the outgoing MTU?</p>
+</li>
+<li>
+<p>Why is blocking all ICMPv6 more disruptive than merely disabling ping?</p>
+</li>
+<li>
+<p>Compare every layer involved in:</p>
+<ul>
+<li>IPv4 ARP resolution</li>
+<li>IPv6 Neighbor Discovery</li>
+</ul>
+</li>
+<li>
+<p>Which IPv6 header identifies TCP, UDP, ICMPv6, or an extension header?</p>
+</li>
+<li>
+<p>Why does IPv6 not contain a network-layer header checksum?</p>
+</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch03-04-automatic-network-configuration-with-dhcp.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Part 4 — Automatic Network Configuration with DHCP</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+          <a class="pager-card next" href="ch03-06-transport-layer-ports-udp-and-tcp.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Part 6 — Transport Layer, Ports, UDP, and TCP</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch03-04-automatic-network-configuration-with-dhcp.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch03-06-transport-layer-ports-udp-and-tcp.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+  <script type="module">
+    try {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          darkMode: true,
+          background: '#0d0d0d',
+          primaryColor: '#1a1a1a',
+          primaryTextColor: '#f4f4f4',
+          primaryBorderColor: '#454545',
+          lineColor: '#a1a1aa',
+          secondaryColor: '#161616',
+          tertiaryColor: '#121212',
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '14px'
+        }
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+      if (window.ekbEnhanceDiagrams) window.ekbEnhanceDiagrams();
+    } catch (_) {}
+  </script>
+</body>
+</html>

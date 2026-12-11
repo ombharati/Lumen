@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="File Formats | Chapter V: Database Internals">
+  <title>File Formats | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch05-03-file-formats.html" data-article-title="File Formats" data-chapter-numeral="Chapter V" data-chapter-title="Database Internals">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter V</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch05-03-file-formats.html" aria-current="page">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-5">Chapter V: Database Internals</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="chapter-3-file-formats">Chapter 3: File Formats</h1>
+<h2 id="1-why-file-formats-matter">1. Why File Formats Matter</h2>
+<h3 id="core-idea">Core idea</h3>
+<p>An on-disk data structure is not only an algorithm. It also needs a precise binary layout that defines:</p>
+<ul>
+<li>Where data is stored</li>
+<li>How records are addressed</li>
+<li>How bytes are interpreted</li>
+<li>How free space is managed</li>
+<li>How the format evolves safely</li>
+</ul>
+<p>Disk access requires explicit file offsets and conversion between bytes and in-memory objects. </p>
+<h3 id="mental-model">Mental model</h3>
+<p>A file format is a contract between the writer and reader:</p>
+<div class="highlight"><pre><span></span><code>Writer:
+object → bytes at known positions
+
+Reader:
+bytes at known positions → object
+</code></pre></div>
+<p>Both sides must agree on:</p>
+<ul>
+<li>Field order</li>
+<li>Field size</li>
+<li>Byte order</li>
+<li>Record boundaries</li>
+<li>Page boundaries</li>
+<li>Version</li>
+<li>Validation rules</li>
+</ul>
+<h3 id="memory-vs-disk">Memory vs disk</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>In memory</th>
+<th>On disk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allocation handled by runtime or OS</td>
+<td>Layout must be explicitly designed</td>
+</tr>
+<tr>
+<td>Pointers directly reference objects</td>
+<td>References are offsets or page IDs</td>
+</tr>
+<tr>
+<td>Variable-size allocation is convenient</td>
+<td>Free-space management is manual</td>
+</tr>
+<tr>
+<td>Fragmentation is often abstracted away</td>
+<td>Fragmentation must be handled</td>
+</tr>
+<tr>
+<td>Representation can be runtime-specific</td>
+<td>Representation must survive restarts</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="cause-and-effect">Cause and effect</h3>
+<div class="highlight"><pre><span></span><code>Poor layout
+   ↓
+More offset calculations
+More I/O
+More fragmentation
+Harder upgrades
+   ↓
+Lower performance and reliability
+</code></pre></div>
+<h3 id="common-mistakes">Common mistakes</h3>
+<ul>
+<li>Treating a B-Tree algorithm as a complete B-Tree implementation.</li>
+<li>Writing runtime memory structures directly to disk.</li>
+<li>Assuming pointers remain valid after process restart.</li>
+<li>Ignoring fragmentation and reclaimed space.</li>
+<li>Designing a format that is easy to write but difficult to decode.</li>
+</ul>
+<h3 id="quick-example">Quick example</h3>
+<p>An in-memory record may contain:</p>
+<div class="highlight"><pre><span></span><code>{name_pointer, name_length, age}
+</code></pre></div>
+<p>The pointer is meaningless after restart. The file must instead store something stable, such as:</p>
+<div class="highlight"><pre><span></span><code>{name_offset, name_length, age}
+</code></pre></div>
+<h3 id="recall-questions">Recall questions</h3>
+<ol>
+<li>Why cannot ordinary memory pointers be persisted directly?</li>
+<li>Which responsibilities are hidden in memory but explicit in a file format?</li>
+<li>How can a poor layout increase both read and update costs?</li>
+<li>Why is a correct B-Tree algorithm insufficient for an on-disk implementation?</li>
+</ol>
+<hr />
+<h2 id="2-binary-encoding">2. Binary Encoding</h2>
+<h3 id="core-idea_1">Core idea</h3>
+<p>Persistent data must be converted into a compact, unambiguous byte sequence.</p>
+<div class="highlight"><pre><span></span><code>Object
+  ──serialize──▶ bytes
+  ◀─deserialize─
+</code></pre></div>
+<p>A binary format begins with primitive values and combines them into larger records, cells and pages. </p>
+<h3 id="requirements">Requirements</h3>
+<p>A useful binary representation should be:</p>
+<ul>
+<li>Compact</li>
+<li>Fast to encode</li>
+<li>Fast to decode</li>
+<li>Deterministic</li>
+<li>Portable where required</li>
+<li>Sufficiently self-describing to recover boundaries</li>
+</ul>
+<h3 id="rule">Rule</h3>
+<p>A reader must have enough information to answer:</p>
+<div class="highlight"><pre><span></span><code>What type begins here?
+How many bytes belong to it?
+How should those bytes be interpreted?
+Where does the next value begin?
+</code></pre></div>
+<h3 id="common-mistakes_1">Common mistakes</h3>
+<ul>
+<li>Omitting length information for variable-sized values.</li>
+<li>Depending on language-specific object layout.</li>
+<li>Assuming all platforms represent primitive values identically.</li>
+<li>Failing to validate that enough bytes remain before decoding.</li>
+</ul>
+<h3 id="recall-questions_1">Recall questions</h3>
+<ol>
+<li>What information is required to decode a byte sequence unambiguously?</li>
+<li>Why should persistent formats not depend directly on runtime object layout?</li>
+<li>How does compactness trade off against ease of decoding?</li>
+</ol>
+<hr />
+<h2 id="3-primitive-types-and-endianness">3. Primitive Types and Endianness</h2>
+<h3 id="fixed-size-primitives">Fixed-size primitives</h3>
+<p>Typical primitive sizes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th style="text-align: right;">Typical size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Byte</td>
+<td style="text-align: right;">1 byte</td>
+</tr>
+<tr>
+<td>Short</td>
+<td style="text-align: right;">2 bytes</td>
+</tr>
+<tr>
+<td>Integer</td>
+<td style="text-align: right;">4 bytes</td>
+</tr>
+<tr>
+<td>Long</td>
+<td style="text-align: right;">8 bytes</td>
+</tr>
+<tr>
+<td>Float</td>
+<td style="text-align: right;">4 bytes</td>
+</tr>
+<tr>
+<td>Double</td>
+<td style="text-align: right;">8 bytes</td>
+</tr>
+</tbody>
+</table></div>
+<p>These primitives form the building blocks for larger structures. </p>
+<h2 id="endianness">Endianness</h2>
+<h3 id="core-idea_2">Core idea</h3>
+<p>Endianness determines the order in which bytes of a multibyte value are stored.</p>
+<p>For the hexadecimal value:</p>
+<div class="highlight"><pre><span></span><code>0xAABBCCDD
+</code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Stored bytes from lowest address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Big-endian</td>
+<td><code>AA BB CC DD</code></td>
+</tr>
+<tr>
+<td>Little-endian</td>
+<td><code>DD CC BB AA</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="mental-model_1">Mental model</h3>
+<ul>
+<li><strong>Big-endian:</strong> most significant part first.</li>
+<li><strong>Little-endian:</strong> least significant part first.</li>
+</ul>
+<h3 id="rule_1">Rule</h3>
+<p>Encoding and decoding must use the same byte order.</p>
+<div class="highlight"><pre><span></span><code>Different byte order
+   ↓
+Same bytes interpreted as a different number
+</code></pre></div>
+<h3 id="portability">Portability</h3>
+<p>A format can:</p>
+<ol>
+<li>Define one fixed byte order for every platform.</li>
+<li>Store byte-order metadata.</li>
+<li>Detect the host architecture and transform bytes when necessary.</li>
+</ol>
+<h3 id="common-mistakes_2">Common mistakes</h3>
+<ul>
+<li>Using the machine’s native byte order without documenting it.</li>
+<li>Assuming network and storage byte order match host byte order.</li>
+<li>Reversing bytes twice.</li>
+<li>Treating endianness as relevant only to networking.</li>
+</ul>
+<h3 id="quick-example_1">Quick example</h3>
+<p>Bytes:</p>
+<div class="highlight"><pre><span></span><code>01 00
+</code></pre></div>
+<p>Interpretation:</p>
+<ul>
+<li>Little-endian 16-bit integer → <code>1</code></li>
+<li>Big-endian 16-bit integer → <code>256</code></li>
+</ul>
+<h3 id="recall-questions_2">Recall questions</h3>
+<ol>
+<li>Why can the same two bytes represent different integers?</li>
+<li>How can a file format remain portable across architectures?</li>
+<li>What should happen when the stored and host byte orders differ?</li>
+<li>Why does endianness affect only multibyte values?</li>
+</ol>
+<hr />
+<h2 id="4-floating-point-representation">4. Floating-Point Representation</h2>
+<h3 id="core-idea_3">Core idea</h3>
+<p>Floating-point values are usually encoded using:</p>
+<ul>
+<li>Sign</li>
+<li>Exponent</li>
+<li>Fraction or significand</li>
+</ul>
+<p>A 32-bit single-precision float commonly uses:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th style="text-align: right;">Bits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sign</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Exponent</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Fraction</td>
+<td style="text-align: right;">23</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="mental-model_2">Mental model</h3>
+<p>Floating point stores a value in a form resembling scientific notation:</p>
+<div class="highlight"><pre><span></span><code>sign × fraction × base^exponent
+</code></pre></div>
+<h3 id="important-fact">Important fact</h3>
+<p>Many decimal values do not have exact binary floating-point representations.</p>
+<div class="highlight"><pre><span></span><code>Decimal input
+   ↓
+Nearest representable binary value
+   ↓
+Possible rounding error
+</code></pre></div>
+<h3 id="common-mistakes_3">Common mistakes</h3>
+<ul>
+<li>Assuming every decimal fraction is represented exactly.</li>
+<li>Comparing floating-point values using exact equality without considering rounding.</li>
+<li>Treating a floating-point binary format as an arbitrary sequence of numeric bytes.</li>
+<li>Changing representation between writer and reader.</li>
+</ul>
+<h3 id="quick-example_2">Quick example</h3>
+<p>A decimal such as <code>0.1</code> may be stored as a nearby binary approximation rather than exactly <code>0.1</code>.</p>
+<h3 id="recall-questions_3">Recall questions</h3>
+<ol>
+<li>Why can a decoded floating-point value differ slightly from its original decimal form?</li>
+<li>What roles do the sign, exponent and fraction play?</li>
+<li>Why must the reader know the exact floating-point standard used?</li>
+</ol>
+<hr />
+<h2 id="5-variable-size-data">5. Variable-Size Data</h2>
+<h3 id="core-idea_4">Core idea</h3>
+<p>Fixed-size values reveal their boundaries from their type. Variable-sized values need explicit boundary information.</p>
+<h2 id="length-prefixed-encoding">Length-prefixed encoding</h2>
+<div class="highlight"><pre><span></span><code>[length][data bytes]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>String {
+    size: uint16
+    data: byte[size]
+}
+</code></pre></div>
+<p>This is commonly called a length-prefixed or Pascal-style string. </p>
+<h3 id="advantages">Advantages</h3>
+<ul>
+<li>Length available in constant time</li>
+<li>Embedded zero bytes are possible</li>
+<li>Reader knows exactly how many bytes to consume</li>
+<li>Next field can be located directly</li>
+</ul>
+<h2 id="null-terminated-encoding">Null-terminated encoding</h2>
+<div class="highlight"><pre><span></span><code>[data bytes][terminator]
+</code></pre></div>
+<p>The reader scans until it finds the terminator.</p>
+<h3 id="trade-off">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Length-prefixed</th>
+<th>Null-terminated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Constant-time length lookup</td>
+<td>Requires scanning</td>
+</tr>
+<tr>
+<td>Length field adds overhead</td>
+<td>Terminator adds overhead</td>
+</tr>
+<tr>
+<td>Can contain zero bytes</td>
+<td>Terminator may need escaping or restrictions</td>
+</tr>
+<tr>
+<td>Corrupt length can misdirect parser</td>
+<td>Missing terminator can overrun boundaries</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="offset-and-length-encoding">Offset-and-length encoding</h3>
+<p>For records containing several variable fields, a fixed header can store:</p>
+<div class="highlight"><pre><span></span><code>field offset + field length
+</code></pre></div>
+<p>This allows direct access to any field without decoding every preceding field.</p>
+<h3 id="cause-and-effect_1">Cause and effect</h3>
+<div class="highlight"><pre><span></span><code>Store only lengths
+   → compact header
+   → later fields require summing earlier lengths
+
+Store offsets + lengths
+   → larger header
+   → direct field access
+</code></pre></div>
+<h3 id="common-mistakes_4">Common mistakes</h3>
+<ul>
+<li>Trusting a stored length without checking page boundaries.</li>
+<li>Using too small a length type for possible values.</li>
+<li>Calculating later-field offsets repeatedly.</li>
+<li>Failing to define string character encoding separately from byte length.</li>
+<li>Assuming character count equals byte count.</li>
+</ul>
+<h3 id="quick-example_3">Quick example</h3>
+<div class="highlight"><pre><span></span><code>Header:
+first_name_length = 3
+last_name_length  = 5
+
+Payload:
+"TomSmith"
+</code></pre></div>
+<p>The first three bytes form <code>Tom</code>; the next five form <code>Smith</code>.</p>
+<h3 id="recall-questions_4">Recall questions</h3>
+<ol>
+<li>Why does a variable-sized field require additional metadata?</li>
+<li>When are offsets preferable to lengths alone?</li>
+<li>How can a corrupt length field affect subsequent decoding?</li>
+<li>Why are byte length and character length not always equal?</li>
+</ol>
+<hr />
+<h2 id="6-struct-layout-and-padding">6. Struct Layout and Padding</h2>
+<h3 id="core-idea_5">Core idea</h3>
+<p>Combining primitives resembles creating a low-level structure:</p>
+<div class="highlight"><pre><span></span><code>Record {
+    integer
+    short
+    byte
+}
+</code></pre></div>
+<p>However, compiler-generated in-memory layouts may contain padding inserted for alignment.</p>
+<h3 id="rule_2">Rule</h3>
+<p>Do not assume that:</p>
+<div class="highlight"><pre><span></span><code>sizeof(runtime struct)
+=
+sum of declared field sizes
+</code></pre></div>
+<p>Padding can vary by:</p>
+<ul>
+<li>Compiler</li>
+<li>Architecture</li>
+<li>Alignment rules</li>
+<li>Packing configuration</li>
+</ul>
+<p>The book warns that architecture-dependent padding can invalidate assumptions about byte offsets. </p>
+<h3 id="safe-approaches">Safe approaches</h3>
+<ul>
+<li>Encode each field explicitly.</li>
+<li>Define exact offsets in the format specification.</li>
+<li>Use standard serialization routines.</li>
+<li>Avoid writing raw runtime structures directly.</li>
+<li>Test representation across supported platforms.</li>
+</ul>
+<h3 id="common-mistake">Common mistake</h3>
+<div class="highlight"><pre><span></span><code><span class="n">write</span><span class="p">(</span><span class="n">file</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">record</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">record</span><span class="p">));</span>
+</code></pre></div>
+<p>This can persist:</p>
+<ul>
+<li>Padding bytes</li>
+<li>Native endianness</li>
+<li>Architecture-specific field alignment</li>
+<li>Pointer values</li>
+</ul>
+<h3 id="recall-questions_5">Recall questions</h3>
+<ol>
+<li>Why can two compilers lay out the same logical structure differently?</li>
+<li>What problems arise when raw structs are written directly to disk?</li>
+<li>How does explicit field encoding improve portability?</li>
+</ol>
+<hr />
+<h2 id="7-bit-packing-booleans-enums-and-flags">7. Bit Packing: Booleans, Enums and Flags</h2>
+<h2 id="booleans">Booleans</h2>
+<h3 id="core-idea_6">Core idea</h3>
+<p>A boolean needs only one bit, although simple encodings often use one byte.</p>
+<p>Packing eight booleans into one byte reduces space:</p>
+<div class="highlight"><pre><span></span><code>bit 7 6 5 4 3 2 1 0
+    1 0 1 1 0 0 1 0
+</code></pre></div>
+<h2 id="enums">Enums</h2>
+<p>Enums encode one value from a predefined set:</p>
+<div class="highlight"><pre><span></span><code>ROOT     = 0
+INTERNAL = 1
+LEAF     = 2
+</code></pre></div>
+<h3 id="rule_3">Rule</h3>
+<p>Enums represent <strong>mutually exclusive alternatives</strong>.</p>
+<p>Only one node type applies at a time.</p>
+<h2 id="flags">Flags</h2>
+<p>Flags encode independent boolean properties:</p>
+<div class="highlight"><pre><span></span><code>IS_LEAF             = 0000 0001
+VARIABLE_SIZE_VALUE = 0000 0010
+HAS_OVERFLOW        = 0000 0100
+</code></pre></div>
+<p>Several flags can be enabled simultaneously.</p>
+<h3 id="mental-model_3">Mental model</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Enum</th>
+<th>Flags</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Choose one option</td>
+<td>Toggle several independent options</td>
+</tr>
+<tr>
+<td>One value</td>
+<td>Bit set</td>
+</tr>
+<tr>
+<td><code>ROOT</code> or <code>LEAF</code></td>
+<td><code>LEAF</code> and <code>HAS_OVERFLOW</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="bit-operations">Bit operations</h3>
+<div class="highlight"><pre><span></span><code>Set flag:    flags |= MASK
+Clear flag:  flags &amp;= ~MASK
+Test flag:   (flags &amp; MASK) != 0
+</code></pre></div>
+<p>Each mask normally uses a power of two so that exactly one bit is set. </p>
+<h3 id="trade-off_1">Trade-off</h3>
+<p>Bit packing:</p>
+<ul>
+<li>Reduces representation size</li>
+<li>Improves density</li>
+<li>Requires masks and bitwise operations</li>
+<li>Makes debugging less immediately readable</li>
+<li>Limits the number of flags to available bits</li>
+</ul>
+<h3 id="common-mistakes_5">Common mistakes</h3>
+<ul>
+<li>Assigning overlapping masks.</li>
+<li>Using flags for mutually exclusive states without validation.</li>
+<li>Testing equality instead of masking:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Wrong: flags == HAS_OVERFLOW
+Right: flags &amp; HAS_OVERFLOW != 0
+</code></pre></div>
+<ul>
+<li>Reusing a bit for a different meaning in a later format version.</li>
+</ul>
+<h3 id="recall-questions_6">Recall questions</h3>
+<ol>
+<li>Why must flag masks normally be powers of two?</li>
+<li>How do enums differ conceptually from flags?</li>
+<li>Why can direct equality fail when testing a flag?</li>
+<li>What compatibility problem occurs if an existing bit changes meaning?</li>
+</ol>
+<hr />
+<h2 id="8-general-file-organisation">8. General File Organisation</h2>
+<h3 id="core-idea_7">Core idea</h3>
+<p>A database file commonly consists of:</p>
+<div class="highlight"><pre><span></span><code>[fixed header][page][page][page]...[optional trailer]
+</code></pre></div>
+<p>The header or trailer stores metadata needed to:</p>
+<ul>
+<li>Identify the file</li>
+<li>Decode pages</li>
+<li>Find sections</li>
+<li>Check format version</li>
+<li>Locate lookup tables</li>
+<li>Validate integrity</li>
+</ul>
+<h3 id="fixed-size-pages">Fixed-size pages</h3>
+<p>Many mutable storage structures divide files into equally sized pages.</p>
+<p>Benefits:</p>
+<ul>
+<li>Simple address calculation</li>
+<li>Predictable I/O</li>
+<li>Straightforward caching</li>
+<li>Easier allocation and reuse</li>
+<li>Direct mapping from page ID to file offset</li>
+</ul>
+<div class="highlight"><pre><span></span><code>page_offset = header_size + page_id × page_size
+</code></pre></div>
+<h3 id="append-only-formats">Append-only formats</h3>
+<p>Append-only structures also commonly buffer records into pages:</p>
+<div class="highlight"><pre><span></span><code>Accumulate records in memory
+   ↓
+Page becomes full
+   ↓
+Flush complete page
+</code></pre></div>
+<h3 id="fixed-schema">Fixed schema</h3>
+<p>A fixed schema defines:</p>
+<ul>
+<li>Field count</li>
+<li>Field order</li>
+<li>Field types</li>
+</ul>
+<p>This avoids repeatedly storing field names.</p>
+<div class="highlight"><pre><span></span><code>Schema says field #2 is birth_date
+</code></pre></div>
+<p>The record only needs to store the value, not the string <code>"birth_date"</code>.</p>
+<h3 id="trade-off_2">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fixed schema</th>
+<th>Self-describing records</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smaller records</td>
+<td>Easier independent interpretation</td>
+</tr>
+<tr>
+<td>Faster positional access</td>
+<td>More metadata per record</td>
+</tr>
+<tr>
+<td>Schema required to decode</td>
+<td>More flexible evolution</td>
+</tr>
+<tr>
+<td>Less repetition</td>
+<td>Greater storage overhead</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hierarchical-composition">Hierarchical composition</h3>
+<p>Formats are commonly built in layers:</p>
+<div class="highlight"><pre><span></span><code>Primitive values
+   ↓
+Fields
+   ↓
+Cells
+   ↓
+Pages
+   ↓
+Sections
+   ↓
+Regions
+   ↓
+File
+</code></pre></div>
+<h3 id="common-mistakes_6">Common mistakes</h3>
+<ul>
+<li>Repeating schema information in every fixed-schema record.</li>
+<li>Choosing page size without considering storage and workload.</li>
+<li>Making file sections impossible to locate without scanning.</li>
+<li>Storing critical decoding metadata only in a variable format.</li>
+<li>Assuming one page size is optimal for all workloads.</li>
+</ul>
+<h3 id="recall-questions_7">Recall questions</h3>
+<ol>
+<li>How do fixed-size pages simplify addressing?</li>
+<li>Why does a fixed schema reduce storage overhead?</li>
+<li>What metadata belongs in a file header?</li>
+<li>When might a self-describing format be preferable despite its overhead?</li>
+</ol>
+<hr />
+<h2 id="9-page-structure">9. Page Structure</h2>
+<h3 id="core-idea_8">Core idea</h3>
+<p>Database files are partitioned into pages, often around 4–16 KiB, although exact sizes vary.</p>
+<p>A B-Tree page may contain:</p>
+<ul>
+<li>Leaf key-value records</li>
+<li>Internal separator keys</li>
+<li>Child page references</li>
+<li>Page metadata</li>
+<li>Free space</li>
+</ul>
+<h3 id="simple-fixed-record-page">Simple fixed-record page</h3>
+<p>A simple layout can concatenate fixed-size entries:</p>
+<div class="highlight"><pre><span></span><code>[pointer][key][value][pointer][key][value]...
+</code></pre></div>
+<h3 id="advantages_1">Advantages</h3>
+<ul>
+<li>Easy offset calculation</li>
+<li>Simple implementation</li>
+<li>Efficient when every entry has the same size</li>
+</ul>
+<h3 id="limitations">Limitations</h3>
+<ul>
+<li>Inserting in the middle requires shifting later entries.</li>
+<li>Variable-sized records are difficult to manage.</li>
+<li>Deletion can leave unusable gaps.</li>
+<li>Relocation can invalidate external references.</li>
+</ul>
+<h3 id="cause-and-effect_2">Cause and effect</h3>
+<div class="highlight"><pre><span></span><code>Variable record sizes
+   ↓
+Uneven holes after delete/update
+   ↓
+Internal fragmentation
+   ↓
+Need indirection or compaction
+</code></pre></div>
+<h3 id="common-mistakes_7">Common mistakes</h3>
+<ul>
+<li>Using a fixed-entry layout for highly variable records.</li>
+<li>Ignoring the cost of shifting entries during sorted insertion.</li>
+<li>Assuming total free bytes means a sufficiently large contiguous region exists.</li>
+<li>Exposing direct physical record offsets outside a page.</li>
+</ul>
+<h3 id="recall-questions_8">Recall questions</h3>
+<ol>
+<li>Why does middle insertion require relocation in a packed fixed-record page?</li>
+<li>How can a page have enough total free space but still reject a record?</li>
+<li>Why do variable-sized records complicate space reuse?</li>
+</ol>
+<hr />
+<h2 id="10-internal-fragmentation">10. Internal Fragmentation</h2>
+<h3 id="core-idea_9">Core idea</h3>
+<p>Deleting or replacing variable-sized records creates holes of different sizes.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Free segments: 20 B, 35 B, 10 B
+New record:    50 B
+</code></pre></div>
+<p>Total free space is 65 B, but no single 50 B segment exists.</p>
+<h3 id="fixed-segment-alternative">Fixed-segment alternative</h3>
+<p>A page could be divided into equal-sized slots, such as 64 bytes.</p>
+<p>This simplifies allocation but causes wasted space:</p>
+<div class="highlight"><pre><span></span><code>record size = 50 B
+slot size   = 64 B
+waste       = 14 B
+</code></pre></div>
+<p>For record size <code>n</code> and segment size <code>s</code>:</p>
+<div class="highlight"><pre><span></span><code>waste = s - (n mod s)
+</code></pre></div>
+<p>when <code>n</code> is not a multiple of <code>s</code>.</p>
+<h3 id="trade-off_3">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Variable segments</th>
+<th>Fixed segments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Better packing</td>
+<td>Simpler allocation</td>
+</tr>
+<tr>
+<td>External fragmentation</td>
+<td>Internal slot waste</td>
+</tr>
+<tr>
+<td>Harder reuse</td>
+<td>Predictable addressing</td>
+</tr>
+<tr>
+<td>Needs size tracking</td>
+<td>May require chained slots</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="design-goal">Design goal</h3>
+<p>A useful page format should:</p>
+<ul>
+<li>Store variable-sized records efficiently</li>
+<li>Reclaim deleted space</li>
+<li>Keep stable logical references</li>
+<li>Allow physical relocation within a page</li>
+</ul>
+<h3 id="recall-questions_9">Recall questions</h3>
+<ol>
+<li>What is the difference between total free space and contiguous free space?</li>
+<li>Why do fixed-size slots waste space?</li>
+<li>Which fragmentation problem arises with variable-size allocation?</li>
+<li>What page abstraction allows records to move without changing external references?</li>
+</ol>
+<hr />
+<h2 id="11-slotted-pages">11. Slotted Pages</h2>
+<h3 id="core-idea_10">Core idea</h3>
+<p>A slotted page separates:</p>
+<ol>
+<li>Logical record references</li>
+<li>Physical record locations</li>
+</ol>
+<p>Typical layout:</p>
+<div class="highlight"><pre><span></span><code>┌──────────────────────────────────────┐
+│ Header                               │
+├──────────────▶                       │
+│ Slot directory      Free space       │
+│                                      │
+│                  ◀──────────── Cells │
+└──────────────────────────────────────┘
+</code></pre></div>
+<ul>
+<li>Slot entries grow from one side.</li>
+<li>Cells grow from the opposite side.</li>
+<li>Free space remains between them.</li>
+</ul>
+<p>The diagram on PDF page 73 shows the header and pointer area at the top and variable-sized cells stored separately within the page. </p>
+<h3 id="mental-model_4">Mental model</h3>
+<p>A slot is a stable apartment number; the cell is the tenant’s current physical location.</p>
+<p>The tenant may move within the building, but external users still refer to the apartment number.</p>
+<h3 id="slot-entry">Slot entry</h3>
+<p>A slot commonly stores:</p>
+<ul>
+<li>Cell offset</li>
+<li>Possibly cell length</li>
+<li>Status information</li>
+</ul>
+<p>External references use:</p>
+<div class="highlight"><pre><span></span><code>(page ID, slot ID)
+</code></pre></div>
+<p>rather than:</p>
+<div class="highlight"><pre><span></span><code>absolute cell byte offset
+</code></pre></div>
+<h3 id="benefits">Benefits</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Slotted-page solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variable records</td>
+<td>Cells can have different sizes</td>
+</tr>
+<tr>
+<td>Stable references</td>
+<td>Slot ID remains stable</td>
+</tr>
+<tr>
+<td>Reordering</td>
+<td>Sort slots, not cell bodies</td>
+</tr>
+<tr>
+<td>Deletion</td>
+<td>Remove or invalidate slot</td>
+</tr>
+<tr>
+<td>Compaction</td>
+<td>Move cells and update offsets</td>
+</tr>
+<tr>
+<td>Low overhead</td>
+<td>Small slot directory</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="cause-and-effect_3">Cause and effect</h3>
+<div class="highlight"><pre><span></span><code>Indirection through slot
+   ↓
+Cell can move within page
+   ↓
+Compaction does not change external record ID
+</code></pre></div>
+<h3 id="common-mistakes_8">Common mistakes</h3>
+<ul>
+<li>Treating a slot ID as a physical byte offset.</li>
+<li>Forgetting to update the slot after moving a cell.</li>
+<li>Compacting a page while external users reference raw cell locations.</li>
+<li>Assuming slot order must equal physical cell order.</li>
+</ul>
+<h3 id="quick-example_4">Quick example</h3>
+<p>Before compaction:</p>
+<div class="highlight"><pre><span></span><code>Slot 4 → offset 800
+</code></pre></div>
+<p>After moving the cell:</p>
+<div class="highlight"><pre><span></span><code>Slot 4 → offset 500
+</code></pre></div>
+<p>External reference <code>(page 12, slot 4)</code> remains unchanged.</p>
+<h3 id="recall-questions_10">Recall questions</h3>
+<ol>
+<li>How does slot indirection make page compaction safe?</li>
+<li>Why can logical order differ from physical order?</li>
+<li>Which information must change when a cell moves?</li>
+<li>Why are page-local slot IDs preferable to exposed byte offsets?</li>
+</ol>
+<hr />
+<h2 id="12-cell-layout">12. Cell Layout</h2>
+<h3 id="core-idea_11">Core idea</h3>
+<p>A cell is the smallest independently addressed record within a page.</p>
+<p>Two common cell types are:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cell type</th>
+<th>Contains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key cell</td>
+<td>Separator key + child page ID</td>
+</tr>
+<tr>
+<td>Key-value cell</td>
+<td>Key + associated data record</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="key-cell">Key cell</h2>
+<p>Example layout:</p>
+<div class="highlight"><pre><span></span><code>[key_size][child_page_id][key bytes]
+</code></pre></div>
+<p>Purpose:</p>
+<ul>
+<li>Used in internal B-Tree pages</li>
+<li>Routes searches to a child page</li>
+</ul>
+<h2 id="key-value-cell">Key-value cell</h2>
+<p>Example layout:</p>
+<div class="highlight"><pre><span></span><code>[flags][key_size][value_size][key bytes][value bytes]
+</code></pre></div>
+<p>Purpose:</p>
+<ul>
+<li>Used in leaf pages</li>
+<li>Stores the actual record or value</li>
+</ul>
+<h3 id="page-level-metadata">Page-level metadata</h3>
+<p>When every cell on a page shares properties, store those properties once in the page header.</p>
+<p>Examples:</p>
+<ul>
+<li>All cells are key-only</li>
+<li>All values are fixed-size</li>
+<li>All keys use the same encoding</li>
+</ul>
+<h3 id="relationship">Relationship</h3>
+<div class="highlight"><pre><span></span><code>More page-level metadata
+   → less repeated cell metadata
+   → smaller cells
+
+But:
+   → stronger uniformity assumptions
+   → less per-cell flexibility
+</code></pre></div>
+<h3 id="field-ordering">Field ordering</h3>
+<p>Fixed-size fields are commonly placed first:</p>
+<div class="highlight"><pre><span></span><code>[fixed header][variable key][variable value]
+</code></pre></div>
+<p>This makes header offsets statically known.</p>
+<h3 id="common-mistakes_9">Common mistakes</h3>
+<ul>
+<li>Repeating cell-type metadata when the entire page has one type.</li>
+<li>Mixing fixed- and variable-sized cells without describing the distinction.</li>
+<li>Placing variable-sized data before fields needed to locate it.</li>
+<li>Failing to check that calculated boundaries remain inside the cell.</li>
+<li>Confusing child page IDs with page-local cell offsets.</li>
+</ul>
+<h3 id="recall-questions_11">Recall questions</h3>
+<ol>
+<li>Why are fixed-size metadata fields commonly stored before variable data?</li>
+<li>How does page-level metadata reduce cell size?</li>
+<li>What distinguishes an internal-page cell from a leaf-page cell?</li>
+<li>Why should cell boundaries be validated before reading key or value bytes?</li>
+</ol>
+<hr />
+<h2 id="13-page-ids-vs-cell-offsets">13. Page IDs vs Cell Offsets</h2>
+<h3 id="core-idea_12">Core idea</h3>
+<p>References use different coordinate systems at different levels.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Scope</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page ID</td>
+<td>File or database</td>
+<td>Identifies a page</td>
+</tr>
+<tr>
+<td>Cell offset</td>
+<td>One page</td>
+<td>Locates bytes inside that page</td>
+</tr>
+<tr>
+<td>Slot ID</td>
+<td>One page</td>
+<td>Logical identifier mapped to cell offset</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="page-address">Page address</h3>
+<p>With fixed-size pages:</p>
+<div class="highlight"><pre><span></span><code>file offset = page table lookup
+</code></pre></div>
+<p>or, in simpler layouts:</p>
+<div class="highlight"><pre><span></span><code>file offset = base + page_id × page_size
+</code></pre></div>
+<h3 id="cell-address">Cell address</h3>
+<div class="highlight"><pre><span></span><code>cell address = page start + cell offset
+</code></pre></div>
+<p>Because cell offsets are page-local, they can often use smaller integer types.</p>
+<h3 id="mental-model_5">Mental model</h3>
+<ul>
+<li>Page ID: building number.</li>
+<li>Slot ID: apartment number.</li>
+<li>Cell offset: physical room position inside the building.</li>
+</ul>
+<h3 id="common-mistakes_10">Common mistakes</h3>
+<ul>
+<li>Treating page IDs as raw file offsets.</li>
+<li>Using unnecessarily large integers for page-local offsets.</li>
+<li>Adding a cell offset to the beginning of the file instead of the page.</li>
+<li>Persisting an in-memory cache address as a page reference.</li>
+</ul>
+<h3 id="recall-questions_12">Recall questions</h3>
+<ol>
+<li>Why can a cell offset use fewer bits than a file-wide offset?</li>
+<li>What translation occurs between page ID and physical file position?</li>
+<li>Which reference should remain stable when a cell is moved during compaction?</li>
+</ol>
+<hr />
+<h2 id="14-variable-sized-cells">14. Variable-Sized Cells</h2>
+<h3 id="core-idea_13">Core idea</h3>
+<p>A variable-sized cell needs enough fixed metadata to divide its payload into fields.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>[key_size][value_size][key bytes][value bytes]
+</code></pre></div>
+<p>Decoding:</p>
+<div class="highlight"><pre><span></span><code>key_start   = header_end
+key_end     = key_start + key_size
+value_start = key_end
+value_end   = value_start + value_size
+</code></pre></div>
+<p>An alternative stores total cell size and derives one field size through subtraction. </p>
+<h3 id="rule_4">Rule</h3>
+<p>The representation must contain enough independent information to reconstruct every boundary.</p>
+<h3 id="safety-checks">Safety checks</h3>
+<p>Before decoding:</p>
+<div class="highlight"><pre><span></span><code>key_size ≥ 0
+value_size ≥ 0
+header + key_size + value_size ≤ cell boundary
+cell boundary ≤ page boundary
+</code></pre></div>
+<h3 id="trade-off_4">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Store every length</th>
+<th>Derive some lengths</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simpler decoding</td>
+<td>Smaller header</td>
+</tr>
+<tr>
+<td>More metadata</td>
+<td>More arithmetic</td>
+</tr>
+<tr>
+<td>Easier validation</td>
+<td>Greater dependence between fields</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_11">Common mistakes</h3>
+<ul>
+<li>Allowing size arithmetic to overflow.</li>
+<li>Trusting total size without validating component sizes.</li>
+<li>Reading beyond the cell or page boundary.</li>
+<li>Forgetting that malformed length metadata can corrupt subsequent parsing.</li>
+</ul>
+<h3 id="recall-questions_13">Recall questions</h3>
+<ol>
+<li>What minimum metadata is required to separate a key and value?</li>
+<li>When can one size be derived rather than stored?</li>
+<li>Which checks prevent a corrupted size from causing an out-of-bounds read?</li>
+</ol>
+<hr />
+<h2 id="15-logical-order-vs-physical-order">15. Logical Order vs Physical Order</h2>
+<h3 id="core-idea_14">Core idea</h3>
+<p>Slotted pages allow cells to be physically stored in insertion order while slots preserve sorted key order.</p>
+<p>Example insertion order:</p>
+<div class="highlight"><pre><span></span><code>Tom, Leslie, Ron
+</code></pre></div>
+<p>Physical cell order:</p>
+<div class="highlight"><pre><span></span><code>Tom | Leslie | Ron
+</code></pre></div>
+<p>Logical slot order:</p>
+<div class="highlight"><pre><span></span><code>Leslie → Ron → Tom
+</code></pre></div>
+<h3 id="how-insertion-works">How insertion works</h3>
+<ol>
+<li>Append the new cell to available physical space.</li>
+<li>Find its sorted position using its key.</li>
+<li>Insert a slot pointer at that logical position.</li>
+<li>Shift only slot entries, not full records.</li>
+</ol>
+<h3 id="cause-and-effect_4">Cause and effect</h3>
+<div class="highlight"><pre><span></span><code>Move small offsets instead of large records
+   ↓
+Cheaper sorted insertion
+   ↓
+Physical order can remain append-oriented
+</code></pre></div>
+<h3 id="why-it-matters">Why it matters</h3>
+<p>A cell might contain kilobytes, while its offset may require only a few bytes.</p>
+<p>Moving ten offsets is much cheaper than moving ten records.</p>
+<h3 id="trade-off_5">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sorted physical cells</th>
+<th>Sorted slot directory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sequential physical key order</td>
+<td>Cheap cell append</td>
+</tr>
+<tr>
+<td>Expensive middle insertions</td>
+<td>Extra indirection</td>
+</tr>
+<tr>
+<td>Less pointer lookup</td>
+<td>Physical fragmentation possible</td>
+</tr>
+<tr>
+<td>Compaction may be simpler</td>
+<td>Slot maintenance required</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_12">Common mistakes</h3>
+<ul>
+<li>Assuming binary search requires physical cell order.</li>
+<li>Relocating every cell during each sorted insertion.</li>
+<li>Forgetting to shift slot entries after inserting a pointer.</li>
+<li>Treating insertion order as key order.</li>
+</ul>
+<h3 id="recall-questions_14">Recall questions</h3>
+<ol>
+<li>How can binary search work when cells are physically unordered?</li>
+<li>Why is shifting offsets cheaper than shifting records?</li>
+<li>Which order does a range scan observe: physical cell order or slot order?</li>
+<li>What additional indirection cost does this design introduce?</li>
+</ol>
+<hr />
+<h2 id="16-deletion-and-free-space-tracking">16. Deletion and Free-Space Tracking</h2>
+<h3 id="core-idea_15">Core idea</h3>
+<p>Deleting a record does not necessarily move surrounding cells immediately.</p>
+<p>Instead:</p>
+<ol>
+<li>Mark the cell or slot as deleted.</li>
+<li>Record the freed segment.</li>
+<li>Reuse it for a future compatible cell.</li>
+<li>Defragment later when necessary.</li>
+</ol>
+<h3 id="availability-list">Availability list</h3>
+<p>An availability list stores:</p>
+<div class="highlight"><pre><span></span><code>(free offset, free length)
+</code></pre></div>
+<p>for each reusable segment.</p>
+<p>SQLite calls such segments <strong>freeblocks</strong> and tracks related metadata in the page header. </p>
+<h3 id="mental-model_6">Mental model</h3>
+<p>Deletion creates vacant rooms of different sizes. The allocator must find a room large enough for the next tenant.</p>
+<h3 id="first-fit">First fit</h3>
+<p>Choose the first sufficiently large segment.</p>
+<p><strong>Benefits</strong></p>
+<ul>
+<li>Fast search</li>
+<li>Simple implementation</li>
+</ul>
+<p><strong>Cost</strong></p>
+<ul>
+<li>Can leave small unusable remainders</li>
+</ul>
+<h3 id="best-fit">Best fit</h3>
+<p>Choose the segment that leaves the smallest remainder.</p>
+<p><strong>Benefits</strong></p>
+<ul>
+<li>Attempts to reduce leftover waste</li>
+</ul>
+<p><strong>Costs</strong></p>
+<ul>
+<li>More search work</li>
+<li>Can create many tiny fragments</li>
+<li>Does not guarantee optimal future allocation</li>
+</ul>
+<h3 id="common-mistakes_13">Common mistakes</h3>
+<ul>
+<li>Assuming best fit always minimises long-term fragmentation.</li>
+<li>Reusing a segment without checking the new record’s size.</li>
+<li>Counting deleted bytes as one contiguous area.</li>
+<li>Forgetting to remove reused segments from the availability list.</li>
+<li>Allowing overlapping free segments.</li>
+</ul>
+<h3 id="recall-questions_15">Recall questions</h3>
+<ol>
+<li>Why can first fit create unusable leftovers?</li>
+<li>Why can best fit still cause fragmentation?</li>
+<li>What information must an availability-list entry contain?</li>
+<li>How can stale free-space metadata corrupt live records?</li>
+</ol>
+<hr />
+<h2 id="17-defragmentation-and-overflow">17. Defragmentation and Overflow</h2>
+<h3 id="defragmentation">Defragmentation</h3>
+<p>When enough total free space exists but it is fragmented:</p>
+<div class="highlight"><pre><span></span><code>Read live cells
+   ↓
+Pack them together
+   ↓
+Update slot offsets
+   ↓
+Create one larger free region
+</code></pre></div>
+<p>Slot IDs remain stable while physical offsets change.</p>
+<h3 id="overflow-page">Overflow page</h3>
+<p>If the record still does not fit after defragmentation, the system may allocate an overflow page.</p>
+<div class="highlight"><pre><span></span><code>Main cell
+   ↓
+Pointer to overflow page(s)
+   ↓
+Remaining value bytes
+</code></pre></div>
+<h3 id="decision-sequence">Decision sequence</h3>
+<div class="highlight"><pre><span></span><code>Can record fit in contiguous free space?
+    ├─ Yes → insert
+    └─ No
+        ↓
+Is total free space sufficient?
+    ├─ Yes → defragment, then insert
+    └─ No → use overflow page or split page
+</code></pre></div>
+<h3 id="trade-offs">Trade-offs</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Defragmentation</th>
+<th>Overflow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preserves locality</td>
+<td>Avoids rewriting entire page immediately</td>
+</tr>
+<tr>
+<td>Costs page rewrite</td>
+<td>Adds pointer traversal</td>
+</tr>
+<tr>
+<td>Consolidates free space</td>
+<td>Can increase read amplification</td>
+</tr>
+<tr>
+<td>Updates many slot offsets</td>
+<td>Requires overflow lifecycle management</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="key-value-separation">Key-value separation</h3>
+<p>Some systems store leaf keys separately from large values.</p>
+<p>Benefits:</p>
+<ul>
+<li>More keys fit together</li>
+<li>Better lookup locality</li>
+<li>Key search loads fewer value bytes</li>
+</ul>
+<p>Cost:</p>
+<ul>
+<li>Additional pointer or index required to locate values</li>
+</ul>
+<h3 id="common-mistakes_14">Common mistakes</h3>
+<ul>
+<li>Allocating overflow pages before checking whether compaction is sufficient.</li>
+<li>Exposing physical offsets that become invalid after defragmentation.</li>
+<li>Ignoring overflow-page cleanup when a value is deleted.</li>
+<li>Storing large values inline when it severely reduces key density.</li>
+<li>Assuming total free space equals immediately usable space.</li>
+</ul>
+<h3 id="recall-questions_16">Recall questions</h3>
+<ol>
+<li>Why do stable slot IDs make defragmentation practical?</li>
+<li>When should an overflow page be considered?</li>
+<li>How can separating keys and values improve search locality?</li>
+<li>What new read cost is introduced by overflow pages?</li>
+</ol>
+<hr />
+<h2 id="18-file-format-versioning">18. File-Format Versioning</h2>
+<h3 id="core-idea_16">Core idea</h3>
+<p>A storage engine may need to read files written by several software versions.</p>
+<div class="highlight"><pre><span></span><code>New software
+   ↓
+Detect file version
+   ↓
+Select matching decoder
+   ↓
+Read legacy or current representation
+</code></pre></div>
+<h3 id="version-location-options">Version location options</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Example benefit</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filename prefix</td>
+<td>Detect without opening file</td>
+<td>Naming becomes part of protocol</td>
+</tr>
+<tr>
+<td>Separate version file</td>
+<td>Simple global version</td>
+<td>Must stay consistent with data files</td>
+</tr>
+<tr>
+<td>File header</td>
+<td>Version travels with file</td>
+<td>Header prefix must remain readable</td>
+</tr>
+<tr>
+<td>Magic number</td>
+<td>Identifies kind or format</td>
+<td>Must reserve stable values</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="stable-bootstrap-problem">Stable bootstrap problem</h3>
+<p>To read the version field, the reader must already know how that portion is encoded.</p>
+<p>Therefore, some initial header region must have a stable format across versions.</p>
+<h3 id="backward-compatibility">Backward compatibility</h3>
+<p>Possible strategies:</p>
+<ul>
+<li>Continue reading old formats.</li>
+<li>Upgrade files in place.</li>
+<li>Rewrite files into a new format.</li>
+<li>Support old and new readers temporarily.</li>
+<li>Reject unsupported versions clearly.</li>
+</ul>
+<h3 id="rule_5">Rule</h3>
+<p>Adding a field is not automatically compatible.</p>
+<p>Compatibility depends on whether old readers can:</p>
+<ul>
+<li>Skip unknown fields</li>
+<li>Determine record length</li>
+<li>Recognise new flags</li>
+<li>Preserve unknown data</li>
+<li>Decode changed semantics</li>
+</ul>
+<h3 id="common-mistakes_15">Common mistakes</h3>
+<ul>
+<li>Changing the layout of the version field itself.</li>
+<li>Reusing an old version identifier.</li>
+<li>Assuming software version equals file-format version.</li>
+<li>Removing legacy readers before all files are upgraded.</li>
+<li>Silently interpreting an unknown version as the current one.</li>
+</ul>
+<h3 id="quick-example_5">Quick example</h3>
+<p>A header begins with:</p>
+<div class="highlight"><pre><span></span><code>[MAGIC][FORMAT_VERSION][PAGE_SIZE]
+</code></pre></div>
+<p>The first fields retain a stable representation, allowing the reader to choose the correct decoder for the rest.</p>
+<h3 id="recall-questions_17">Recall questions</h3>
+<ol>
+<li>Why must the version-discovery region remain stable?</li>
+<li>What are the operational risks of an in-place format upgrade?</li>
+<li>Why should software and file-format versions be independent?</li>
+<li>How can length-prefixed fields help forward compatibility?</li>
+</ol>
+<hr />
+<h2 id="19-checksums-and-corruption-detection">19. Checksums and Corruption Detection</h2>
+<h3 id="core-idea_17">Core idea</h3>
+<p>A checksum stores a compact summary of data so accidental changes can be detected later.</p>
+<p>Write path:</p>
+<div class="highlight"><pre><span></span><code>data
+   ↓ compute checksum
+[data][checksum]
+</code></pre></div>
+<p>Read path:</p>
+<div class="highlight"><pre><span></span><code>read data + stored checksum
+   ↓
+recompute checksum
+   ↓
+compare
+</code></pre></div>
+<p>Mismatch means the bytes are not the same as when written. </p>
+<h3 id="page-checksums">Page checksums</h3>
+<p>Checksums are often computed per page rather than for the whole file.</p>
+<p>Benefits:</p>
+<ul>
+<li>Validate only the page being read</li>
+<li>Isolate corruption</li>
+<li>Avoid reading the entire file</li>
+<li>Identify the damaged region</li>
+<li>Allow unaffected pages to remain usable</li>
+</ul>
+<h3 id="checksums-vs-crcs-vs-cryptographic-hashes">Checksums vs CRCs vs cryptographic hashes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Primary purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basic checksum</td>
+<td>Detect simple accidental corruption</td>
+</tr>
+<tr>
+<td>CRC</td>
+<td>Detect structured and burst errors</td>
+</tr>
+<tr>
+<td>Noncryptographic hash</td>
+<td>Fast accidental-change detection</td>
+</tr>
+<tr>
+<td>Cryptographic hash/MAC</td>
+<td>Resist intentional manipulation</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="important-exception">Important exception</h3>
+<p>A CRC or ordinary checksum does <strong>not</strong> prove that data was not intentionally modified.</p>
+<p>An attacker can often modify both:</p>
+<ul>
+<li>Data</li>
+<li>Corresponding noncryptographic checksum</li>
+</ul>
+<h3 id="cause-and-effect_5">Cause and effect</h3>
+<div class="highlight"><pre><span></span><code>No integrity check
+   ↓
+Corrupted bytes may be interpreted as valid metadata
+   ↓
+Bad offsets, sizes or keys propagate damage
+</code></pre></div>
+<h3 id="limits">Limits</h3>
+<p>A valid checksum means only:</p>
+<ul>
+<li>The checked bytes match the stored summary with high probability.</li>
+</ul>
+<p>It does not prove:</p>
+<ul>
+<li>The writer generated logically correct data.</li>
+<li>The latest version was written.</li>
+<li>The page belongs at the correct file location.</li>
+<li>The data was not maliciously altered, unless a security mechanism is used.</li>
+</ul>
+<h3 id="common-mistakes_16">Common mistakes</h3>
+<ul>
+<li>Using CRC as an authentication mechanism.</li>
+<li>Checksumming only payload while leaving critical metadata unchecked.</li>
+<li>Failing to specify whether the checksum field itself is excluded.</li>
+<li>Ignoring checksum mismatches and continuing to decode.</li>
+<li>Assuming a checksum detects logical application errors.</li>
+<li>Computing one whole-file checksum when pages are accessed independently.</li>
+</ul>
+<h3 id="quick-example_6">Quick example</h3>
+<p>A corrupted <code>value_size</code> changes from <code>100</code> to <code>10,000</code>.</p>
+<p>Without a checksum, the reader may attempt to read outside the cell. With a page checksum, the corruption can be detected before interpreting the field.</p>
+<h3 id="recall-questions_18">Recall questions</h3>
+<ol>
+<li>Why are page-level checksums useful for database files?</li>
+<li>What does a valid checksum fail to guarantee?</li>
+<li>Why should CRC not be used to detect malicious tampering?</li>
+<li>Which parts of a page should normally be protected by integrity checks?</li>
+<li>At what point should checksum verification occur relative to decoding?</li>
+</ol>
+<hr />
+<h2 id="20-file-format-design-summary">20. File-Format Design Summary</h2>
+<h3 id="core-mental-model">Core mental model</h3>
+<p>A durable page is a small, self-contained binary system:</p>
+<div class="highlight"><pre><span></span><code>Page
+├── Stable header
+│   ├── Type/version
+│   ├── Counts
+│   ├── Free-space boundaries
+│   └── Checksum
+├── Slot directory
+│   └── Logical ordering and cell references
+├── Free space
+└── Variable-size cells
+    ├── Size metadata
+    ├── Keys
+    └── Values or child references
+</code></pre></div>
+<h3 id="key-relationships">Key relationships</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Design decision</th>
+<th>Benefit</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed-size pages</td>
+<td>Simple addressing and caching</td>
+<td>Large records need overflow</td>
+</tr>
+<tr>
+<td>Length prefixes</td>
+<td>Clear boundaries</td>
+<td>Metadata overhead</td>
+</tr>
+<tr>
+<td>Bit packing</td>
+<td>Compact representation</td>
+<td>More decoding complexity</td>
+</tr>
+<tr>
+<td>Slot indirection</td>
+<td>Stable IDs and easy compaction</td>
+<td>Extra lookup</td>
+</tr>
+<tr>
+<td>Logical slot order</td>
+<td>Cheap physical append</td>
+<td>Physical and logical order differ</td>
+</tr>
+<tr>
+<td>Free-space list</td>
+<td>Reuse deleted regions</td>
+<td>Fragmentation management</td>
+</tr>
+<tr>
+<td>Defragmentation</td>
+<td>Recovers contiguous space</td>
+<td>Page rewrite</td>
+</tr>
+<tr>
+<td>Version metadata</td>
+<td>Supports evolution</td>
+<td>Multiple readers or migration logic</td>
+</tr>
+<tr>
+<td>Page checksums</td>
+<td>Local corruption detection</td>
+<td>CPU and storage overhead</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="rules-to-retain">Rules to retain</h3>
+<ul>
+<li>Define byte order explicitly.</li>
+<li>Never depend on raw runtime structure layout.</li>
+<li>Variable-sized fields need boundaries.</li>
+<li>Page IDs and cell offsets operate at different scopes.</li>
+<li>Slotted pages separate logical identity from physical location.</li>
+<li>Sorted slots allow unordered physical cells.</li>
+<li>Total free space is not the same as contiguous free space.</li>
+<li>Format version must be discoverable before decoding the variable portion.</li>
+<li>Checksums detect accidental corruption, not malicious modification.</li>
+<li>Validate lengths, offsets and checksums before trusting page contents.</li>
+</ul>
+<h3 id="applied-recall-questions">Applied recall questions</h3>
+<ol>
+<li>Design a cell containing a variable-sized key and two variable-sized values. Which fields belong in its fixed header?</li>
+<li>A page reports 500 free bytes but cannot insert a 300-byte record. What is the likely cause and next action?</li>
+<li>How can records remain externally addressable after page compaction?</li>
+<li>When would sorting slot offsets be better than physically sorting cells?</li>
+<li>A new file-format version adds a flag. What compatibility checks are needed before assigning it a bit?</li>
+<li>Why might key-value separation improve B-Tree fanout?</li>
+<li>A checksum passes, but a page contains semantically invalid keys. How is that possible?</li>
+<li>How would you distinguish page corruption from reading the wrong file offset?</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch05-02-b-tree-basics.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">B-Tree Basics</span>
+  <span class="pager-sub">Chapter V: Database Internals</span>
+</a>
+          <a class="pager-card next" href="ch05-04-implementing-b-trees.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Implementing B-Trees</span>
+  <span class="pager-sub">Chapter V: Database Internals</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch05-02-b-tree-basics.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch05-04-implementing-b-trees.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

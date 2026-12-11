@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="The Boot Process | Chapter II: Operating Systems">
+  <title>The Boot Process | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch02-15-the-boot-process.html" data-article-title="The Boot Process" data-chapter-numeral="Chapter II" data-chapter-title="Operating Systems">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter II</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch02-15-the-boot-process.html" aria-current="page">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-2">Chapter II: Operating Systems</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="the-boot-process">The Boot Process</h1>
+<p>When a computer is powered on, RAM does not yet contain a running operating-system kernel.</p>
+<p>The machine must progress through a carefully ordered startup sequence:</p>
+<div class="highlight"><pre><span></span><code>Power on
+   │
+   ▼
+Firmware starts
+   │
+   ▼
+Hardware is initialized
+   │
+   ▼
+Boot program is located
+   │
+   ▼
+Operating-system kernel is loaded
+   │
+   ▼
+Kernel initializes the system
+   │
+   ▼
+System services start
+   │
+   ▼
+Login or desktop appears
+</code></pre></div>
+<p>This sequence is called the <strong>boot process</strong>.</p>
+<p>The word “boot” comes from the idea of <strong>bootstrapping</strong>: starting a complex system using a much smaller initial mechanism.</p>
+<hr />
+<h1 id="15-1-why-booting-is-necessary">15.1 Why Booting Is Necessary</h1>
+<p>A stored operating system is passive data.</p>
+<p>Before startup:</p>
+<ul>
+<li>The kernel exists on storage.</li>
+<li>Device drivers exist on storage.</li>
+<li>System services exist on storage.</li>
+<li>Applications exist on storage.</li>
+</ul>
+<p>But the CPU can execute only instructions available through a valid execution path.</p>
+<p>The system therefore needs a small, trusted starting point that can find and load the larger operating system.</p>
+<div class="highlight"><pre><span></span><code>Stored kernel
+    │
+    │ cannot execute itself automatically
+    ▼
+Firmware and bootloader
+    │
+    ▼
+Kernel placed into memory and started
+</code></pre></div>
+<hr />
+<h2 id="the-fundamental-startup-problem">The fundamental startup problem</h2>
+<p>To read the kernel from storage, software needs to know how to access storage.</p>
+<p>But the normal storage driver is often part of the operating system that has not started yet.</p>
+<p>This creates a dependency:</p>
+<div class="highlight"><pre><span></span><code>Need OS to use hardware fully
+Need hardware access to load OS
+</code></pre></div>
+<p>Booting solves this by using layers:</p>
+<ol>
+<li>Firmware provides minimal initial hardware support.</li>
+<li>A bootloader performs enough work to load the kernel.</li>
+<li>The kernel initializes full device-management systems.</li>
+<li>System services create the normal user environment.</li>
+</ol>
+<hr />
+<h1 id="15-2-mental-model-opening-a-theater">15.2 Mental Model: Opening a Theater</h1>
+<p>Imagine a large theater before a performance.</p>
+<p>The audience, actors, lighting systems, ticketing systems, and stage crew are not initially active.</p>
+<p>A small startup team arrives first.</p>
+<ol>
+<li>Building power is enabled.</li>
+<li>Safety systems are checked.</li>
+<li>Essential lights are turned on.</li>
+<li>The stage manager is called.</li>
+<li>The stage manager organizes the full crew.</li>
+<li>Ticket desks and doors open.</li>
+<li>The audience enters.</li>
+<li>The performance begins.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Theater</th>
+<th>Computer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Building power</td>
+<td>Electrical power</td>
+</tr>
+<tr>
+<td>Initial safety controller</td>
+<td>Firmware</td>
+</tr>
+<tr>
+<td>Startup checklist</td>
+<td>Hardware initialization</td>
+</tr>
+<tr>
+<td>Stage manager</td>
+<td>Bootloader and kernel</td>
+</tr>
+<tr>
+<td>Full crew</td>
+<td>Drivers and system services</td>
+</tr>
+<tr>
+<td>Ticket desk</td>
+<td>Login system</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>User applications</td>
+</tr>
+</tbody>
+</table></div>
+<p>No single component performs the entire startup.</p>
+<p>Each stage prepares the conditions required by the next.</p>
+<hr />
+<h1 id="15-3-main-boot-components">15.3 Main Boot Components</h1>
+<p>The foundational boot sequence involves:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Main responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Firmware</strong></td>
+<td>Begins execution and initializes enough hardware to continue</td>
+</tr>
+<tr>
+<td><strong>Boot manager or bootloader</strong></td>
+<td>Selects and loads an operating system</td>
+</tr>
+<tr>
+<td><strong>Kernel</strong></td>
+<td>Takes control of CPU, memory, devices, and processes</td>
+</tr>
+<tr>
+<td><strong>Early user-space environment</strong></td>
+<td>Helps prepare the real system storage when needed</td>
+</tr>
+<tr>
+<td><strong>Initial system process</strong></td>
+<td>Starts services and establishes the user environment</td>
+</tr>
+<tr>
+<td><strong>System services</strong></td>
+<td>Provide networking, logging, graphics, login, and other functions</td>
+</tr>
+<tr>
+<td><strong>Login or session manager</strong></td>
+<td>Authenticates the user and starts a session</td>
+</tr>
+<tr>
+<td><strong>User applications</strong></td>
+<td>Run after the operating-system environment is ready</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="15-4-power-on-and-cpu-reset">15.4 Power-On and CPU Reset</h1>
+<h2 id="what-happens-first">What happens first</h2>
+<p>When power becomes stable, the CPU enters a predefined reset state.</p>
+<p>It does not begin by searching the entire storage device for an operating system.</p>
+<p>Instead, the hardware defines a known starting instruction location.</p>
+<div class="highlight"><pre><span></span><code>Power becomes stable
+        │
+        ▼
+CPU enters reset state
+        │
+        ▼
+CPU begins at predefined address
+        │
+        ▼
+Firmware instructions execute
+</code></pre></div>
+<hr />
+<h2 id="why-a-predefined-location-exists">Why a predefined location exists</h2>
+<p>The CPU needs an unambiguous first instruction.</p>
+<p>At this stage:</p>
+<ul>
+<li>No process exists.</li>
+<li>No scheduler exists.</li>
+<li>No virtual memory exists in its normal OS form.</li>
+<li>No file system has been mounted.</li>
+<li>No user application is running.</li>
+</ul>
+<p>The initial instructions therefore come from firmware accessible through hardware-defined mechanisms.</p>
+<hr />
+<h1 id="15-5-what-is-firmware">15.5 What Is Firmware?</h1>
+<h2 id="what-it-is">What it is</h2>
+<p><strong>Firmware</strong> is low-level software stored in nonvolatile memory associated with the computer or a device.</p>
+<p>System firmware begins the machine’s startup.</p>
+<p>Common firmware environments include:</p>
+<ul>
+<li>Traditional BIOS-style firmware</li>
+<li>UEFI-style firmware</li>
+</ul>
+<p>Individual devices may also contain their own firmware.</p>
+<hr />
+<h2 id="why-firmware-exists">Why firmware exists</h2>
+<p>Firmware provides enough initial control to:</p>
+<ul>
+<li>Begin CPU execution</li>
+<li>Initialize essential hardware</li>
+<li>Discover devices</li>
+<li>Perform basic checks</li>
+<li>Find a bootable operating system</li>
+<li>Start the next boot stage</li>
+</ul>
+<p>Firmware operates before the normal OS kernel is active.</p>
+<hr />
+<h2 id="firmware-is-software-not-hardware">Firmware is software, not hardware</h2>
+<p>Firmware is stored and executed as code, but it is closely tied to hardware.</p>
+<div class="highlight"><pre><span></span><code>Hardware
+   │
+   ▼
+Firmware controls early initialization
+   │
+   ▼
+Operating system later assumes control
+</code></pre></div>
+<hr />
+<h1 id="15-6-bios-and-uefi">15.6 BIOS and UEFI</h1>
+<p>Two important firmware models are commonly discussed.</p>
+<h2 id="bios-style-firmware">BIOS-style firmware</h2>
+<p>Traditional BIOS systems generally:</p>
+<ul>
+<li>Perform initial hardware setup</li>
+<li>Select a boot device</li>
+<li>Read a small initial boot region</li>
+<li>Transfer execution to that code</li>
+</ul>
+<p>This model was designed under older hardware constraints.</p>
+<hr />
+<h2 id="uefi-style-firmware">UEFI-style firmware</h2>
+<p>UEFI provides a richer firmware environment.</p>
+<p>It may support:</p>
+<ul>
+<li>Structured boot entries</li>
+<li>File-system access to a firmware-readable system partition</li>
+<li>Larger disks</li>
+<li>Graphical configuration</li>
+<li>Secure Boot</li>
+<li>Network booting</li>
+<li>Firmware applications</li>
+<li>More standardized boot management</li>
+</ul>
+<hr />
+<h2 id="simplified-comparison">Simplified comparison</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>BIOS-style startup</th>
+<th>UEFI-style startup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loads initial code from a small boot region</td>
+<td>Can load a boot application from a file-system partition</td>
+</tr>
+<tr>
+<td>More constrained early environment</td>
+<td>Richer firmware services</td>
+</tr>
+<tr>
+<td>Older boot model</td>
+<td>Modern common boot model</td>
+</tr>
+<tr>
+<td>Often tied to legacy disk structures</td>
+<td>Uses structured boot entries and firmware-readable files</td>
+</tr>
+</tbody>
+</table></div>
+<p>The precise behavior depends on the machine and configuration.</p>
+<hr />
+<h1 id="15-7-power-on-self-test-and-hardware-initialization">15.7 Power-On Self-Test and Hardware Initialization</h1>
+<p>Firmware performs early hardware checks and configuration.</p>
+<p>This is often described as a <strong>power-on self-test</strong>, or <strong>POST</strong>.</p>
+<p>Possible checks include:</p>
+<ul>
+<li>CPU initialization</li>
+<li>Basic memory detection</li>
+<li>Firmware integrity</li>
+<li>Keyboard or basic input availability</li>
+<li>Graphics initialization</li>
+<li>Storage-controller discovery</li>
+<li>Hardware configuration validation</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Firmware begins
+      │
+      ▼
+Initialize essential hardware
+      │
+      ▼
+Perform basic checks
+      │
+  ┌───┴────┐
+  │        │
+Pass      Serious failure
+  │        │
+Continue  Report or stop
+</code></pre></div>
+<hr />
+<h2 id="what-post-does-not-mean">What POST does not mean</h2>
+<p>It does not necessarily perform an exhaustive test of every RAM location or every device component.</p>
+<p>A complete hardware test could take a long time.</p>
+<p>POST usually performs enough checking to determine whether startup can continue.</p>
+<hr />
+<h1 id="15-8-early-memory-initialization">15.8 Early Memory Initialization</h1>
+<p>The firmware must make usable RAM available before larger software can be loaded.</p>
+<p>Conceptually:</p>
+<ol>
+<li>Memory hardware is detected.</li>
+<li>Memory-controller settings are established.</li>
+<li>Basic tests are performed.</li>
+<li>Usable memory regions are recorded.</li>
+<li>Firmware and later boot software begin using RAM.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>RAM hardware detected
+        │
+        ▼
+Memory controller configured
+        │
+        ▼
+Usable RAM becomes available
+</code></pre></div>
+<p>At this stage, the OS has not yet built per-process virtual address spaces.</p>
+<hr />
+<h1 id="15-9-device-discovery-during-firmware-startup">15.9 Device Discovery During Firmware Startup</h1>
+<p>Firmware detects enough devices to continue booting.</p>
+<p>Examples may include:</p>
+<ul>
+<li>Storage controllers</li>
+<li>Internal drives</li>
+<li>USB devices</li>
+<li>Network boot interfaces</li>
+<li>Graphics hardware</li>
+<li>Keyboard</li>
+<li>Trusted security hardware</li>
+</ul>
+<p>Firmware may not fully initialize every advanced device feature.</p>
+<p>Its goal is to provide enough functionality to locate and start the operating system.</p>
+<p>The kernel later performs more complete device initialization using its drivers.</p>
+<hr />
+<h1 id="15-10-choosing-a-boot-source">15.10 Choosing a Boot Source</h1>
+<p>The firmware must decide where to find boot software.</p>
+<p>Possible boot sources include:</p>
+<ul>
+<li>Internal SSD</li>
+<li>Another storage drive</li>
+<li>Removable USB device</li>
+<li>Network server</li>
+<li>Optical media</li>
+<li>Recovery partition</li>
+<li>Firmware recovery environment</li>
+</ul>
+<hr />
+<h2 id="boot-order">Boot order</h2>
+<p>Firmware settings may define an order such as:</p>
+<div class="highlight"><pre><span></span><code>1. Internal SSD
+2. USB storage
+3. Network boot
+</code></pre></div>
+<p>The firmware checks for an acceptable boot target.</p>
+<hr />
+<h2 id="uefi-boot-entries">UEFI boot entries</h2>
+<p>In a UEFI-style system, firmware may store named entries such as:</p>
+<div class="highlight"><pre><span></span><code>Primary operating system
+Recovery environment
+External boot device
+Network installer
+</code></pre></div>
+<p>A boot manager can also present a selection menu.</p>
+<hr />
+<h1 id="15-11-what-is-a-bootloader">15.11 What Is a Bootloader?</h1>
+<h2 id="what-it-is_1">What it is</h2>
+<p>A <strong>bootloader</strong> is a program whose main task is to load and start an operating-system kernel.</p>
+<p>It may also:</p>
+<ul>
+<li>Display an OS selection menu</li>
+<li>Load kernel configuration</li>
+<li>Load an early file-system image</li>
+<li>Pass hardware information</li>
+<li>Pass startup parameters</li>
+<li>Support recovery modes</li>
+<li>Verify signatures</li>
+<li>Load different kernel versions</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Firmware
+    │
+    ▼
+Bootloader
+    │
+    ├── Select kernel
+    ├── Load kernel into RAM
+    ├── Load startup data
+    └── Transfer control
+</code></pre></div>
+<hr />
+<h2 id="why-a-bootloader-exists">Why a bootloader exists</h2>
+<p>Firmware understands how to start boot software, but it may not understand every operating system’s kernel format or startup requirements.</p>
+<p>The bootloader bridges this gap.</p>
+<hr />
+<h2 id="bootloader-mental-model">Bootloader mental model</h2>
+<p>The firmware is like a receptionist who can find the stage manager.</p>
+<p>The bootloader is the stage manager’s assistant who prepares:</p>
+<ul>
+<li>The correct script</li>
+<li>The stage layout</li>
+<li>The equipment list</li>
+<li>Startup instructions</li>
+</ul>
+<p>Then the operating-system kernel takes over.</p>
+<hr />
+<h1 id="15-12-multi-stage-bootloading">15.12 Multi-Stage Bootloading</h1>
+<p>Some systems use more than one bootloader stage.</p>
+<p>A small initial stage may be limited by storage or firmware constraints.</p>
+<p>It then loads a larger, more capable stage.</p>
+<div class="highlight"><pre><span></span><code>Firmware
+   │
+   ▼
+Small boot stage
+   │
+   ▼
+Larger bootloader
+   │
+   ▼
+Kernel
+</code></pre></div>
+<p>The later stage may understand:</p>
+<ul>
+<li>File systems</li>
+<li>Configuration files</li>
+<li>Multiple operating systems</li>
+<li>Encryption</li>
+<li>Recovery options</li>
+<li>Graphical menus</li>
+</ul>
+<p>Modern firmware can sometimes load the main boot application directly, reducing the need for tiny legacy stages.</p>
+<hr />
+<h1 id="15-13-selecting-an-operating-system-or-kernel">15.13 Selecting an Operating System or Kernel</h1>
+<p>A machine may contain:</p>
+<ul>
+<li>Several operating systems</li>
+<li>Several kernel versions</li>
+<li>Recovery environments</li>
+<li>Diagnostic tools</li>
+</ul>
+<p>The bootloader may choose automatically or ask the user.</p>
+<div class="highlight"><pre><span></span><code>Boot menu
+├── Main OS
+├── Previous kernel
+├── Recovery mode
+└── Diagnostic environment
+</code></pre></div>
+<p>A previous kernel can be valuable when a new kernel or driver prevents normal startup.</p>
+<hr />
+<h1 id="15-14-loading-the-kernel-into-memory">15.14 Loading the Kernel Into Memory</h1>
+<p>Once selected, the bootloader locates the kernel image on storage.</p>
+<p>It then:</p>
+<ol>
+<li>Reads the kernel data.</li>
+<li>Places it into appropriate RAM.</li>
+<li>Loads related startup data.</li>
+<li>Prepares parameters.</li>
+<li>Transfers CPU control to the kernel entry point.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Kernel image on storage
+          │
+          ▼
+Bootloader reads it
+          │
+          ▼
+Kernel placed in RAM
+          │
+          ▼
+CPU jumps to kernel entry
+</code></pre></div>
+<p>At the moment of transfer, the bootloader stops being the main controlling program.</p>
+<p>The kernel begins taking responsibility for the machine.</p>
+<hr />
+<h1 id="15-15-kernel-compression">15.15 Kernel Compression</h1>
+<p>Kernel images may be stored in compressed form to reduce storage size and loading time.</p>
+<p>Startup may include:</p>
+<div class="highlight"><pre><span></span><code>Compressed kernel image
+         │
+         ▼
+Bootloader or kernel startup code
+         │
+         ▼
+Kernel decompressed into memory
+         │
+         ▼
+Kernel execution continues
+</code></pre></div>
+<p>Compression is a storage format detail. The executing kernel must ultimately have usable instructions and data in memory.</p>
+<hr />
+<h1 id="15-16-information-passed-to-the-kernel">15.16 Information Passed to the Kernel</h1>
+<p>The kernel needs information about the machine and boot configuration.</p>
+<p>The bootloader or firmware may provide:</p>
+<ul>
+<li>Memory layout</li>
+<li>Startup parameters</li>
+<li>Selected root storage</li>
+<li>Firmware tables</li>
+<li>Display information</li>
+<li>Hardware descriptions</li>
+<li>Early file-system image location</li>
+<li>Security state</li>
+<li>Command-line options</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Bootloader
+   │
+   ├── Kernel image
+   ├── Hardware information
+   ├── Startup parameters
+   └── Early file-system data
+   ▼
+Kernel
+</code></pre></div>
+<p>The exact format depends on the operating system and firmware environment.</p>
+<hr />
+<h1 id="15-17-secure-boot">15.17 Secure Boot</h1>
+<h2 id="what-it-is_2">What it is</h2>
+<p><strong>Secure Boot</strong> is a mechanism that verifies selected boot components before allowing them to execute.</p>
+<p>A simplified chain is:</p>
+<div class="highlight"><pre><span></span><code>Firmware trusts selected keys
+          │
+          ▼
+Firmware verifies bootloader
+          │
+          ▼
+Bootloader verifies kernel
+          │
+          ▼
+Kernel verifies selected modules or drivers
+</code></pre></div>
+<hr />
+<h2 id="why-secure-boot-exists">Why Secure Boot exists</h2>
+<p>An attacker who modifies early startup software may gain control before normal security systems are active.</p>
+<p>Such malicious startup software could:</p>
+<ul>
+<li>Hide from the OS</li>
+<li>Bypass login protections</li>
+<li>Read secrets</li>
+<li>Modify the kernel</li>
+<li>Persist across restarts</li>
+</ul>
+<p>Verification helps detect unauthorized changes.</p>
+<hr />
+<h2 id="what-secure-boot-does-not-prove">What Secure Boot does not prove</h2>
+<p>A valid signature does not prove that software:</p>
+<ul>
+<li>Contains no bugs</li>
+<li>Is harmless</li>
+<li>Uses secure configuration</li>
+<li>Cannot be exploited later</li>
+</ul>
+<p>It establishes that the software is approved under a trust policy and has not been altered after signing.</p>
+<hr />
+<h1 id="15-18-kernel-entry">15.18 Kernel Entry</h1>
+<p>When the bootloader transfers control, the kernel begins executing in a privileged CPU mode.</p>
+<p>At this stage, the kernel must build the environment that later applications rely on.</p>
+<p>Early kernel work may include:</p>
+<ul>
+<li>Establishing its own memory mappings</li>
+<li>Initializing CPU state</li>
+<li>Configuring exception handlers</li>
+<li>Configuring interrupt handling</li>
+<li>Detecting processors</li>
+<li>Starting memory management</li>
+<li>Initializing timers</li>
+<li>Preparing the scheduler</li>
+<li>Initializing essential drivers</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Bootloader hands off
+        │
+        ▼
+Kernel early initialization
+        │
+        ├── CPU
+        ├── Memory
+        ├── Interrupts
+        ├── Timers
+        └── Drivers
+</code></pre></div>
+<hr />
+<h1 id="15-19-kernel-memory-initialization">15.19 Kernel Memory Initialization</h1>
+<p>The kernel receives information about available physical memory.</p>
+<p>It must determine which regions are:</p>
+<ul>
+<li>Usable RAM</li>
+<li>Occupied by firmware</li>
+<li>Occupied by the kernel</li>
+<li>Reserved for devices</li>
+<li>Needed for boot data</li>
+<li>Unsafe or unavailable</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Physical address space
+├── Firmware-reserved region
+├── Kernel image
+├── Usable RAM
+├── Device-related region
+└── Additional reserved areas
+</code></pre></div>
+<p>The kernel then establishes its physical-memory management structures.</p>
+<hr />
+<h2 id="kernel-memory-tasks">Kernel memory tasks</h2>
+<p>The kernel may initialize:</p>
+<ul>
+<li>Free-frame tracking</li>
+<li>Page tables</li>
+<li>Kernel heap</li>
+<li>Memory zones or pools</li>
+<li>Page caches</li>
+<li>Protection permissions</li>
+<li>Per-CPU memory structures</li>
+</ul>
+<p>Only after these foundations exist can normal process memory be managed safely.</p>
+<hr />
+<h1 id="15-20-establishing-virtual-memory">15.20 Establishing Virtual Memory</h1>
+<p>Early startup code may operate with limited or temporary mappings.</p>
+<p>The kernel replaces or expands these with its full virtual-memory design.</p>
+<p>It configures:</p>
+<ul>
+<li>Kernel virtual addresses</li>
+<li>Kernel code permissions</li>
+<li>Kernel data permissions</li>
+<li>Device mappings</li>
+<li>Page-table structures</li>
+<li>Protection against user access</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Early temporary mappings
+          │
+          ▼
+Kernel constructs full mappings
+          │
+          ▼
+Normal virtual-memory system active
+</code></pre></div>
+<p>At this stage, ordinary user processes still may not exist.</p>
+<hr />
+<h1 id="15-21-exception-and-interrupt-initialization">15.21 Exception and Interrupt Initialization</h1>
+<p>The kernel configures CPU structures that determine where control transfers when events occur.</p>
+<p>Examples:</p>
+<ul>
+<li>Invalid instruction</li>
+<li>Page fault</li>
+<li>Division error</li>
+<li>Timer interrupt</li>
+<li>Device interrupt</li>
+<li>System-call entry</li>
+</ul>
+<div class="highlight"><pre><span></span><code>CPU event
+   │
+   ▼
+Kernel-configured handler table
+   │
+   ▼
+Appropriate kernel handler
+</code></pre></div>
+<p>Without valid handlers, the kernel could not safely respond to errors or devices.</p>
+<hr />
+<h1 id="15-22-timer-initialization">15.22 Timer Initialization</h1>
+<p>The kernel configures timers for:</p>
+<ul>
+<li>Timekeeping</li>
+<li>Scheduling</li>
+<li>Thread sleep</li>
+<li>Timeouts</li>
+<li>Periodic maintenance</li>
+</ul>
+<p>The timer is essential because it allows the kernel to regain control from running software.</p>
+<div class="highlight"><pre><span></span><code>Kernel configures timer
+          │
+          ▼
+Thread later runs
+          │
+          ▼
+Timer interrupt
+          │
+          ▼
+Scheduler may run
+</code></pre></div>
+<hr />
+<h1 id="15-23-scheduler-initialization">15.23 Scheduler Initialization</h1>
+<p>Before ordinary processes can run, the kernel prepares scheduling structures.</p>
+<p>It may initialize:</p>
+<ul>
+<li>Ready queues</li>
+<li>Per-CPU scheduler state</li>
+<li>Priority systems</li>
+<li>Idle threads</li>
+<li>Timing and accounting</li>
+<li>CPU-affinity information</li>
+</ul>
+<hr />
+<h2 id="idle-thread">Idle thread</h2>
+<p>Each CPU core needs something safe to execute when no ordinary thread is ready.</p>
+<p>The kernel uses an idle thread or idle loop.</p>
+<div class="highlight"><pre><span></span><code>Ready thread exists?
+   ┌────┴────┐
+   │         │
+  Yes        No
+   │         │
+Run thread  Run idle activity
+</code></pre></div>
+<p>Idle activity may allow the CPU to enter a low-power state until an interrupt occurs.</p>
+<hr />
+<h1 id="15-24-multiprocessor-startup">15.24 Multiprocessor Startup</h1>
+<p>A computer may contain several CPU cores.</p>
+<p>Often one processor begins the earliest startup work.</p>
+<p>The kernel then starts the additional processors.</p>
+<div class="highlight"><pre><span></span><code>Primary CPU starts kernel
+          │
+          ▼
+Kernel initializes shared state
+          │
+          ▼
+Additional CPUs are started
+          │
+          ▼
+Each CPU enters scheduler control
+</code></pre></div>
+<p>The kernel must prepare per-CPU:</p>
+<ul>
+<li>Stacks</li>
+<li>Scheduler state</li>
+<li>Interrupt state</li>
+<li>Memory-management information</li>
+<li>Local timers</li>
+</ul>
+<p>Only after initialization can those cores execute ordinary threads.</p>
+<hr />
+<h1 id="15-25-driver-initialization">15.25 Driver Initialization</h1>
+<p>The kernel must detect and initialize devices.</p>
+<p>Examples include:</p>
+<ul>
+<li>Storage controllers</li>
+<li>Network adapters</li>
+<li>USB controllers</li>
+<li>Input devices</li>
+<li>Graphics hardware</li>
+<li>Audio hardware</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Kernel discovers device
+        │
+        ▼
+Select matching driver
+        │
+        ▼
+Driver initializes controller
+        │
+        ▼
+Device registered with OS
+</code></pre></div>
+<hr />
+<h2 id="built-in-drivers-versus-loadable-drivers">Built-in drivers versus loadable drivers</h2>
+<p>Some essential drivers may be built directly into the kernel.</p>
+<p>Others may be loaded later as modules or separate driver components.</p>
+<p>A storage driver needed to access the operating system’s main file system must be available early enough.</p>
+<hr />
+<h1 id="15-26-the-early-user-space-image">15.26 The Early User-Space Image</h1>
+<p>Sometimes the kernel cannot immediately mount the real root file system.</p>
+<p>It may first use a small temporary file-system image loaded into RAM.</p>
+<p>This is commonly called an:</p>
+<ul>
+<li>Initial RAM file system</li>
+<li>Initial RAM disk</li>
+<li>Early user-space environment</li>
+</ul>
+<p>Exact terminology differs.</p>
+<hr />
+<h2 id="why-it-exists">Why it exists</h2>
+<p>The real root file system may require:</p>
+<ul>
+<li>A storage driver</li>
+<li>A file-system driver</li>
+<li>Disk decryption</li>
+<li>RAID assembly</li>
+<li>Logical-volume activation</li>
+<li>Network configuration</li>
+<li>Device discovery</li>
+</ul>
+<p>The temporary environment contains enough tools and drivers to perform this preparation.</p>
+<hr />
+<h2 id="flow">Flow</h2>
+<div class="highlight"><pre><span></span><code>Kernel starts
+    │
+    ▼
+Temporary RAM-based file system
+    │
+    ├── Load needed drivers
+    ├── Unlock encrypted storage
+    ├── Assemble storage volumes
+    └── Locate real root file system
+    │
+    ▼
+Switch to real root file system
+</code></pre></div>
+<hr />
+<h1 id="15-27-step-by-step-encrypted-system-storage">15.27 Step-by-Step: Encrypted System Storage</h1>
+<p>Suppose the main operating-system storage is encrypted.</p>
+<h2 id="step-1-firmware-starts-the-bootloader">Step 1: Firmware starts the bootloader</h2>
+<p>The bootloader and early kernel components are available from a boot-accessible location.</p>
+<hr />
+<h2 id="step-2-kernel-loads-early-user-space-environment">Step 2: Kernel loads early user-space environment</h2>
+<p>The main encrypted data is not yet readable.</p>
+<hr />
+<h2 id="step-3-early-environment-identifies-encrypted-storage">Step 3: Early environment identifies encrypted storage</h2>
+<p>It loads necessary:</p>
+<ul>
+<li>Storage drivers</li>
+<li>Encryption support</li>
+<li>Keyboard or secure-input support</li>
+</ul>
+<hr />
+<h2 id="step-4-key-material-is-obtained">Step 4: Key material is obtained</h2>
+<p>Possible sources include:</p>
+<ul>
+<li>User-entered password</li>
+<li>Trusted security hardware</li>
+<li>Recovery key</li>
+<li>Enterprise key service</li>
+</ul>
+<hr />
+<h2 id="step-5-storage-is-unlocked">Step 5: Storage is unlocked</h2>
+<p>The kernel creates a logical decrypted view.</p>
+<div class="highlight"><pre><span></span><code>Encrypted physical storage
+          │
+          ▼
+Decryption layer
+          │
+          ▼
+Readable logical volume
+</code></pre></div>
+<hr />
+<h2 id="step-6-real-root-file-system-is-mounted">Step 6: Real root file system is mounted</h2>
+<p>The operating system can now access its normal files.</p>
+<hr />
+<h2 id="step-7-startup-continues">Step 7: Startup continues</h2>
+<p>The temporary early environment hands control to the normal system initialization process.</p>
+<hr />
+<h1 id="15-28-mounting-the-root-file-system">15.28 Mounting the Root File System</h1>
+<p>The <strong>root file system</strong> is the primary file-system hierarchy from which the running OS accesses system files.</p>
+<p>Before it is mounted, paths such as:</p>
+<div class="highlight"><pre><span></span><code>/system
+/configuration
+/applications
+/users
+</code></pre></div>
+<p>do not yet refer to the normal persistent system hierarchy.</p>
+<hr />
+<h2 id="step-by-step">Step-by-step</h2>
+<ol>
+<li>Kernel identifies the root storage device or logical volume.</li>
+<li>Required file-system driver is available.</li>
+<li>Kernel reads file-system metadata.</li>
+<li>File-system consistency is checked as required.</li>
+<li>Root file system is mounted.</li>
+<li>Normal system files become accessible.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Storage device
+     │
+     ▼
+File-system driver
+     │
+     ▼
+Root file system mounted
+     │
+     ▼
+System files available
+</code></pre></div>
+<hr />
+<h1 id="15-29-kernel-versus-user-space-startup">15.29 Kernel Versus User-Space Startup</h1>
+<p>The kernel does not directly perform every high-level startup task.</p>
+<p>Once the kernel has established core mechanisms, it starts the first user-space process or system initialization process.</p>
+<div class="highlight"><pre><span></span><code>Kernel initialization
+        │
+        ▼
+First user-space process
+        │
+        ▼
+System services
+        │
+        ▼
+Login and applications
+</code></pre></div>
+<p>This marks an important transition:</p>
+<ul>
+<li>Kernel mechanisms are active.</li>
+<li>User-space policy and services begin.</li>
+</ul>
+<hr />
+<h1 id="15-30-the-initial-user-space-process">15.30 The Initial User-Space Process</h1>
+<p>The first user-space process has a special role.</p>
+<p>It commonly:</p>
+<ul>
+<li>Starts system services</li>
+<li>Reaps terminated child processes</li>
+<li>Establishes startup targets or run states</li>
+<li>Mounts additional file systems</li>
+<li>Starts login services</li>
+<li>Starts graphical services</li>
+<li>Coordinates shutdown and restart</li>
+</ul>
+<p>Different operating systems use different initialization systems and process names.</p>
+<p>The general role is stable.</p>
+<hr />
+<h2 id="process-hierarchy">Process hierarchy</h2>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Kernel
+  │ creates
+  ▼
+Initial system process
+  ├── Logging service
+  ├── Network service
+  ├── Device service
+  ├── Login service
+  └── Graphical environment
+</code></pre></div>
+<p>Many later processes descend directly or indirectly from this initial process.</p>
+<hr />
+<h1 id="15-31-starting-system-services">15.31 Starting System Services</h1>
+<p>A <strong>system service</strong> is a long-running process that provides functionality to the rest of the system.</p>
+<p>Examples include:</p>
+<ul>
+<li>Logging</li>
+<li>Networking</li>
+<li>Time synchronization</li>
+<li>Device discovery</li>
+<li>Printing</li>
+<li>Audio</li>
+<li>Graphical login</li>
+<li>User-account management</li>
+<li>Background updates</li>
+<li>Remote access</li>
+</ul>
+<hr />
+<h2 id="service-dependencies">Service dependencies</h2>
+<p>Services may need to start in a particular order.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Storage available
+      │
+      ▼
+Configuration loaded
+      │
+      ▼
+Network service starts
+      │
+      ▼
+Remote service starts
+</code></pre></div>
+<p>A service manager may represent these dependencies explicitly.</p>
+<hr />
+<h2 id="parallel-startup">Parallel startup</h2>
+<p>Independent services can start concurrently.</p>
+<div class="highlight"><pre><span></span><code>After root file system is ready:
+
+├── Start logging
+├── Start device management
+├── Start networking
+└── Start graphical services
+</code></pre></div>
+<p>This can reduce boot time.</p>
+<p>Dependencies must still be respected.</p>
+<hr />
+<h1 id="15-32-device-management-after-kernel-startup">15.32 Device Management After Kernel Startup</h1>
+<p>Some device initialization continues in user space.</p>
+<p>A system device manager may:</p>
+<ul>
+<li>React to newly detected devices</li>
+<li>Load additional drivers</li>
+<li>Create device-access interfaces</li>
+<li>Apply permissions</li>
+<li>Run configuration helpers</li>
+<li>Notify applications</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Kernel reports device
+        │
+        ▼
+Device-management service
+        │
+        ├── Apply policy
+        ├── Load support
+        ├── Set permissions
+        └── Notify system
+</code></pre></div>
+<p>Not every device must be fully initialized before the first user-space process starts.</p>
+<hr />
+<h1 id="15-33-network-startup">15.33 Network Startup</h1>
+<p>Network initialization may involve:</p>
+<ol>
+<li>Driver initializes the network adapter.</li>
+<li>Network interface is created.</li>
+<li>Security and firewall rules are applied.</li>
+<li>An address is configured.</li>
+<li>Routes are established.</li>
+<li>Name-resolution services start.</li>
+<li>Network-dependent services begin.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Network hardware
+       │
+       ▼
+Driver
+       │
+       ▼
+Interface configuration
+       │
+       ▼
+Address and routes
+       │
+       ▼
+Network services available
+</code></pre></div>
+<p>Network startup may continue after the login screen appears.</p>
+<hr />
+<h1 id="15-34-logging-during-boot">15.34 Logging During Boot</h1>
+<p>Logging records startup events such as:</p>
+<ul>
+<li>Driver initialization</li>
+<li>File-system mounting</li>
+<li>Service startup</li>
+<li>Errors</li>
+<li>Timeouts</li>
+<li>Hardware discovery</li>
+<li>Security verification</li>
+</ul>
+<p>Boot logs are useful when a system fails to start normally.</p>
+<hr />
+<h2 id="early-logging-problem">Early logging problem</h2>
+<p>At the earliest stages:</p>
+<ul>
+<li>The normal file system may not be mounted.</li>
+<li>The normal logging service may not exist.</li>
+<li>Display output may be limited.</li>
+</ul>
+<p>Early messages may therefore be stored in:</p>
+<ul>
+<li>Kernel memory buffers</li>
+<li>Firmware logs</li>
+<li>A serial interface</li>
+<li>A simple screen console</li>
+</ul>
+<p>Later, the logging service can collect and preserve them.</p>
+<hr />
+<h1 id="15-35-login-system">15.35 Login System</h1>
+<p>Once core services are available, the system can accept user authentication.</p>
+<p>A login system may:</p>
+<ol>
+<li>Display a prompt or login screen.</li>
+<li>Collect credentials.</li>
+<li>Authenticate the user.</li>
+<li>Load account policy.</li>
+<li>Create a user session.</li>
+<li>Start the user’s initial processes.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Login request
+     │
+     ▼
+Authentication
+     │
+  ┌──┴───┐
+  │      │
+Pass    Fail
+  │      │
+Create  Deny or retry
+session
+</code></pre></div>
+<hr />
+<h1 id="15-36-starting-a-user-session">15.36 Starting a User Session</h1>
+<p>After successful authentication, the OS creates a user session.</p>
+<p>It may establish:</p>
+<ul>
+<li>User credentials</li>
+<li>Environment settings</li>
+<li>Home directory</li>
+<li>Desktop or shell</li>
+<li>Session communication channels</li>
+<li>Display access</li>
+<li>Audio access</li>
+<li>User-specific services</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Authenticated identity
+          │
+          ▼
+Session manager
+          │
+          ├── Shell or desktop
+          ├── User services
+          ├── Notification service
+          └── Startup applications
+</code></pre></div>
+<hr />
+<h1 id="15-37-graphical-startup">15.37 Graphical Startup</h1>
+<p>A graphical environment may require several layers:</p>
+<div class="highlight"><pre><span></span><code>Graphics hardware
+      │
+      ▼
+Graphics driver
+      │
+      ▼
+Display or window system
+      │
+      ▼
+Login manager
+      │
+      ▼
+Desktop environment
+      │
+      ▼
+Applications
+</code></pre></div>
+<p>The desktop is not the kernel.</p>
+<p>It is a collection of user-space processes using kernel-provided mechanisms.</p>
+<hr />
+<h1 id="15-38-step-by-step-full-cold-boot">15.38 Step-by-Step: Full Cold Boot</h1>
+<p>A <strong>cold boot</strong> begins from a powered-off state.</p>
+<h2 id="stage-1-power-is-applied">Stage 1: Power is applied</h2>
+<p>The power system stabilizes voltage and releases the CPU from reset.</p>
+<p><strong>Primary component:</strong> Hardware</p>
+<hr />
+<h2 id="stage-2-cpu-begins-firmware-execution">Stage 2: CPU begins firmware execution</h2>
+<p>The processor starts at a hardware-defined location.</p>
+<p><strong>Primary component:</strong> CPU and firmware</p>
+<hr />
+<h2 id="stage-3-firmware-initializes-essential-hardware">Stage 3: Firmware initializes essential hardware</h2>
+<p>It prepares:</p>
+<ul>
+<li>CPU state</li>
+<li>Basic memory access</li>
+<li>Required controllers</li>
+<li>Basic display or console</li>
+<li>Boot-device discovery</li>
+</ul>
+<p><strong>Primary component:</strong> Firmware</p>
+<hr />
+<h2 id="stage-4-firmware-performs-basic-checks">Stage 4: Firmware performs basic checks</h2>
+<p>Serious failures may produce:</p>
+<ul>
+<li>Error messages</li>
+<li>Indicator lights</li>
+<li>Sound codes</li>
+<li>Recovery mode</li>
+<li>Halt</li>
+</ul>
+<hr />
+<h2 id="stage-5-firmware-selects-a-boot-target">Stage 5: Firmware selects a boot target</h2>
+<p>It follows configured boot policy.</p>
+<p><strong>Primary component:</strong> Firmware boot manager</p>
+<hr />
+<h2 id="stage-6-bootloader-starts">Stage 6: Bootloader starts</h2>
+<p>The firmware loads or executes the chosen boot application.</p>
+<p><strong>Primary component:</strong> Bootloader</p>
+<hr />
+<h2 id="stage-7-bootloader-selects-kernel-and-options">Stage 7: Bootloader selects kernel and options</h2>
+<p>It may choose:</p>
+<ul>
+<li>Normal startup</li>
+<li>Previous kernel</li>
+<li>Recovery mode</li>
+<li>Alternative OS</li>
+</ul>
+<hr />
+<h2 id="stage-8-bootloader-loads-kernel-into-ram">Stage 8: Bootloader loads kernel into RAM</h2>
+<p>It may also load:</p>
+<ul>
+<li>Early file-system image</li>
+<li>Hardware information</li>
+<li>Startup parameters</li>
+</ul>
+<hr />
+<h2 id="stage-9-bootloader-transfers-cpu-control">Stage 9: Bootloader transfers CPU control</h2>
+<p>The kernel begins privileged execution.</p>
+<hr />
+<h2 id="stage-10-kernel-establishes-memory-management">Stage 10: Kernel establishes memory management</h2>
+<p>It identifies physical RAM, builds page tables, and initializes allocators.</p>
+<p><strong>Primary component:</strong> Kernel memory manager</p>
+<hr />
+<h2 id="stage-11-kernel-initializes-interrupts-and-exceptions">Stage 11: Kernel initializes interrupts and exceptions</h2>
+<p>It configures handlers for:</p>
+<ul>
+<li>Page faults</li>
+<li>Timer interrupts</li>
+<li>Device interrupts</li>
+<li>System calls</li>
+<li>Processor exceptions</li>
+</ul>
+<hr />
+<h2 id="stage-12-kernel-initializes-scheduling">Stage 12: Kernel initializes scheduling</h2>
+<p>It creates idle threads, scheduler queues, and CPU-management structures.</p>
+<hr />
+<h2 id="stage-13-additional-cpu-cores-start">Stage 13: Additional CPU cores start</h2>
+<p>The kernel brings other processors under scheduler control.</p>
+<hr />
+<h2 id="stage-14-essential-drivers-initialize">Stage 14: Essential drivers initialize</h2>
+<p>Storage, console, and other required devices become usable.</p>
+<hr />
+<h2 id="stage-15-early-user-space-environment-runs-if-needed">Stage 15: Early user-space environment runs if needed</h2>
+<p>It may:</p>
+<ul>
+<li>Load drivers</li>
+<li>Unlock storage</li>
+<li>Assemble volumes</li>
+<li>Find the root file system</li>
+</ul>
+<hr />
+<h2 id="stage-16-root-file-system-is-mounted">Stage 16: Root file system is mounted</h2>
+<p>Normal operating-system files become available.</p>
+<hr />
+<h2 id="stage-17-initial-system-process-starts">Stage 17: Initial system process starts</h2>
+<p>The kernel creates the first normal user-space process.</p>
+<hr />
+<h2 id="stage-18-system-services-start">Stage 18: System services start</h2>
+<p>Examples:</p>
+<ul>
+<li>Logging</li>
+<li>Device management</li>
+<li>Networking</li>
+<li>Time services</li>
+<li>Graphics</li>
+<li>Login</li>
+</ul>
+<hr />
+<h2 id="stage-19-login-becomes-available">Stage 19: Login becomes available</h2>
+<p>The user authenticates.</p>
+<hr />
+<h2 id="stage-20-user-session-starts">Stage 20: User session starts</h2>
+<p>The shell, desktop, and startup applications begin.</p>
+<hr />
+<h2 id="complete-cold-boot-timeline">Complete cold-boot timeline</h2>
+<div class="highlight"><pre><span></span><code>Time ─────────────────────────────────────────────────────▶
+
+Hardware:
+Power and reset
+     │
+
+Firmware:
+     [Initialize hardware][Select boot target]
+                              │
+
+Bootloader:
+                              [Load kernel]
+                                         │
+
+Kernel:
+                                         [Memory][CPU][Drivers][Scheduler]
+                                                             │
+
+Early user space:
+                                                             [Prepare root]
+                                                                      │
+
+System services:
+                                                                      [Start]
+                                                                             │
+
+User session:
+                                                                             [Login][Desktop]
+</code></pre></div>
+<hr />
+<h1 id="15-39-warm-boot-and-restart">15.39 Warm Boot and Restart</h1>
+<p>A <strong>warm boot</strong> or restart occurs without removing all electrical power.</p>
+<p>The operating system first attempts an orderly shutdown.</p>
+<div class="highlight"><pre><span></span><code>Restart requested
+       │
+       ▼
+Stop user applications
+       │
+       ▼
+Stop services
+       │
+       ▼
+Flush file-system data
+       │
+       ▼
+Ask hardware to reset
+       │
+       ▼
+Firmware starts again
+</code></pre></div>
+<p>Some hardware initialization may differ from a cold boot.</p>
+<p>The precise behavior depends on firmware and device state.</p>
+<hr />
+<h1 id="15-40-shutdown-is-the-reverse-coordination-problem">15.40 Shutdown Is the Reverse Coordination Problem</h1>
+<p>A safe shutdown must stop components in an orderly sequence.</p>
+<p>Possible steps include:</p>
+<ol>
+<li>Notify user applications.</li>
+<li>Stop new sessions.</li>
+<li>Stop system services.</li>
+<li>Complete or cancel I/O.</li>
+<li>Flush dirty file-system data.</li>
+<li>Unmount file systems.</li>
+<li>Stop devices.</li>
+<li>Terminate remaining processes.</li>
+<li>Request firmware power-off or reset.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Applications stop
+      │
+      ▼
+Services stop
+      │
+      ▼
+Storage is synchronized
+      │
+      ▼
+File systems unmount
+      │
+      ▼
+Hardware powers off
+</code></pre></div>
+<p>Removing power without these steps can lose buffered data or damage file-system consistency.</p>
+<hr />
+<h1 id="15-41-sleep-hibernation-and-booting">15.41 Sleep, Hibernation, and Booting</h1>
+<p>These are different startup paths.</p>
+<h2 id="sleep-or-suspend">Sleep or suspend</h2>
+<p>The system preserves active state in RAM while most hardware enters a low-power mode.</p>
+<div class="highlight"><pre><span></span><code>Running system
+      │
+      ▼
+RAM remains powered
+      │
+      ▼
+Most devices sleep
+      │
+      ▼
+Resume quickly
+</code></pre></div>
+<p>If RAM loses power, unsaved state may be lost.</p>
+<hr />
+<h2 id="hibernation">Hibernation</h2>
+<p>The system saves memory and device state to persistent storage, then powers down.</p>
+<div class="highlight"><pre><span></span><code>RAM state
+   │
+   ▼
+Saved to storage
+   │
+   ▼
+Power off
+   │
+   ▼
+Later restore saved state
+</code></pre></div>
+<p>Resume may bypass some ordinary fresh-start initialization.</p>
+<hr />
+<h2 id="fresh-boot">Fresh boot</h2>
+<p>Processes and kernel state are constructed anew rather than restored from an earlier running image.</p>
+<hr />
+<h2 id="comparison">Comparison</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th style="text-align: right;">RAM remains powered?</th>
+<th style="text-align: right;">State saved to storage?</th>
+<th style="text-align: right;">Fresh kernel startup?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sleep</td>
+<td style="text-align: right;">Usually yes</td>
+<td style="text-align: right;">Not necessarily</td>
+<td style="text-align: right;">No</td>
+</tr>
+<tr>
+<td>Hibernation</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">Restore path</td>
+</tr>
+<tr>
+<td>Shutdown and boot</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">Only normal files</td>
+<td style="text-align: right;">Yes</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="15-42-recovery-mode">15.42 Recovery Mode</h1>
+<p>A recovery environment provides limited tools when normal startup fails.</p>
+<p>It may allow:</p>
+<ul>
+<li>File-system repair</li>
+<li>Password recovery</li>
+<li>Bootloader repair</li>
+<li>Driver removal</li>
+<li>System restoration</li>
+<li>Log inspection</li>
+<li>Backup recovery</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Normal boot fails
+       │
+       ▼
+Recovery environment
+       │
+       ├── Diagnose
+       ├── Repair
+       └── Restore
+</code></pre></div>
+<p>Recovery software should be protected because it can perform sensitive system operations.</p>
+<hr />
+<h1 id="15-43-boot-failure-firmware-stage">15.43 Boot Failure: Firmware Stage</h1>
+<p>Failures before the bootloader may involve:</p>
+<ul>
+<li>Faulty RAM</li>
+<li>CPU initialization problem</li>
+<li>Firmware corruption</li>
+<li>Power instability</li>
+<li>Missing boot device</li>
+<li>Hardware configuration problem</li>
+</ul>
+<p>Symptoms may include:</p>
+<ul>
+<li>No display</li>
+<li>Firmware error screen</li>
+<li>Sound or light codes</li>
+<li>Repeated restart</li>
+<li>Boot-device-not-found message</li>
+</ul>
+<p>At this stage, the OS kernel has not started, so OS logs may not exist.</p>
+<hr />
+<h1 id="15-44-boot-failure-bootloader-stage">15.44 Boot Failure: Bootloader Stage</h1>
+<p>Possible causes include:</p>
+<ul>
+<li>Missing bootloader</li>
+<li>Damaged boot configuration</li>
+<li>Incorrect boot entry</li>
+<li>Corrupted system partition</li>
+<li>Signature verification failure</li>
+<li>Missing kernel file</li>
+<li>Unsupported file system</li>
+</ul>
+<p>Symptoms may include:</p>
+<ul>
+<li>Boot menu error</li>
+<li>Recovery prompt</li>
+<li>Kernel-not-found message</li>
+<li>Return to firmware</li>
+</ul>
+<hr />
+<h1 id="15-45-boot-failure-kernel-stage">15.45 Boot Failure: Kernel Stage</h1>
+<p>Possible causes include:</p>
+<ul>
+<li>Incompatible driver</li>
+<li>Kernel corruption</li>
+<li>Unsupported hardware</li>
+<li>Invalid memory mapping</li>
+<li>Failure mounting root storage</li>
+<li>Kernel exception</li>
+<li>Damaged early startup image</li>
+</ul>
+<p>Symptoms may include:</p>
+<ul>
+<li>Kernel panic or stop screen</li>
+<li>Frozen startup</li>
+<li>Repeated restart</li>
+<li>Detailed diagnostic text</li>
+<li>Failure before login services appear</li>
+</ul>
+<hr />
+<h1 id="15-46-boot-failure-user-space-stage">15.46 Boot Failure: User-Space Stage</h1>
+<p>The kernel may start successfully, but normal services fail.</p>
+<p>Possible causes include:</p>
+<ul>
+<li>Corrupted configuration</li>
+<li>Failed file-system mount</li>
+<li>Broken login service</li>
+<li>Graphics-service failure</li>
+<li>Network dependency timeout</li>
+<li>Full storage</li>
+<li>Incorrect permissions</li>
+</ul>
+<p>Symptoms may include:</p>
+<ul>
+<li>Text console but no desktop</li>
+<li>Desktop without networking</li>
+<li>Login loop</li>
+<li>Service failure messages</li>
+<li>Emergency maintenance shell</li>
+</ul>
+<p>This demonstrates that “the OS booted” can mean different stages completed.</p>
+<hr />
+<h1 id="15-47-kernel-panic-or-fatal-kernel-error">15.47 Kernel Panic or Fatal Kernel Error</h1>
+<p>A <strong>kernel panic</strong> or equivalent fatal kernel stop occurs when the kernel detects that safe continuation is not possible.</p>
+<p>Possible causes include:</p>
+<ul>
+<li>Critical kernel defect</li>
+<li>Corrupted kernel memory</li>
+<li>Unrecoverable driver failure</li>
+<li>Essential file-system failure</li>
+<li>Serious hardware error</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Critical kernel failure
+          │
+          ▼
+Safe continuation impossible
+          │
+          ▼
+Stop, report, or restart
+</code></pre></div>
+<p>Because the kernel manages all processes and hardware, a fatal kernel failure affects the whole system.</p>
+<hr />
+<h1 id="15-48-service-startup-timeouts">15.48 Service Startup Timeouts</h1>
+<p>A service may depend on:</p>
+<ul>
+<li>Network connection</li>
+<li>Storage volume</li>
+<li>Security service</li>
+<li>Another process</li>
+<li>Device availability</li>
+</ul>
+<p>If a dependency never becomes ready, startup may stall.</p>
+<p>Service managers often use:</p>
+<ul>
+<li>Dependency graphs</li>
+<li>Timeouts</li>
+<li>Retries</li>
+<li>Failure policies</li>
+<li>Parallel startup</li>
+</ul>
+<p>A timeout may allow booting to continue in a reduced state.</p>
+<hr />
+<h1 id="15-49-boot-performance">15.49 Boot Performance</h1>
+<p>Boot time is affected by:</p>
+<ul>
+<li>Firmware initialization</li>
+<li>Storage speed</li>
+<li>Number of drivers</li>
+<li>Service dependencies</li>
+<li>File-system checks</li>
+<li>Network waits</li>
+<li>Encryption setup</li>
+<li>Application startup</li>
+<li>Hardware discovery</li>
+</ul>
+<hr />
+<h2 id="techniques-that-may-improve-startup">Techniques that may improve startup</h2>
+<ul>
+<li>Start independent services in parallel.</li>
+<li>Delay nonessential services.</li>
+<li>Cache hardware information.</li>
+<li>Use faster storage.</li>
+<li>Avoid unnecessary startup applications.</li>
+<li>Resume from sleep or hibernation.</li>
+<li>Reduce long dependency timeouts.</li>
+</ul>
+<p>Faster startup must not bypass required security or consistency checks.</p>
+<hr />
+<h1 id="15-50-measured-boot">15.50 Measured Boot</h1>
+<p>Secure Boot asks:</p>
+<blockquote>
+<p>Is this component approved before execution?</p>
+</blockquote>
+<p>A related idea, <strong>measured boot</strong>, records cryptographic measurements of startup components.</p>
+<div class="highlight"><pre><span></span><code>Firmware component measured
+          │
+          ▼
+Bootloader measured
+          │
+          ▼
+Kernel measured
+          │
+          ▼
+Measurements stored securely
+</code></pre></div>
+<p>Another trusted system can later inspect these measurements to evaluate the startup state.</p>
+<p>Verification and measurement are related but distinct.</p>
+<hr />
+<h1 id="15-51-chain-of-trust">15.51 Chain of Trust</h1>
+<p>A chain of trust begins with a small component trusted by design.</p>
+<p>Each stage verifies the next.</p>
+<div class="highlight"><pre><span></span><code>Trusted firmware key
+         │ verifies
+         ▼
+Bootloader
+         │ verifies
+         ▼
+Kernel
+         │ verifies
+         ▼
+Drivers or system components
+</code></pre></div>
+<p>If one stage loads unverified privileged code, the chain may be weakened.</p>
+<p>The chain is only as trustworthy as:</p>
+<ul>
+<li>Its initial trust anchor</li>
+<li>Key management</li>
+<li>Verification policy</li>
+<li>Implementation correctness</li>
+</ul>
+<hr />
+<h1 id="15-52-firmware-updates">15.52 Firmware Updates</h1>
+<p>Firmware itself may contain defects or security vulnerabilities.</p>
+<p>Updating firmware can correct:</p>
+<ul>
+<li>Hardware compatibility</li>
+<li>Security problems</li>
+<li>Stability defects</li>
+<li>Device initialization issues</li>
+</ul>
+<p>However, firmware updates are sensitive because a failed or malicious update can prevent startup.</p>
+<p>Systems may use:</p>
+<ul>
+<li>Signature verification</li>
+<li>Recovery firmware</li>
+<li>Redundant copies</li>
+<li>Protected update modes</li>
+</ul>
+<hr />
+<h1 id="15-53-what-can-go-wrong">15.53 What Can Go Wrong?</h1>
+<h2 id="no-bootable-device">No bootable device</h2>
+<p>Firmware cannot find valid boot software.</p>
+<p>Possible causes:</p>
+<ul>
+<li>Storage disconnected</li>
+<li>Boot order changed</li>
+<li>Bootloader damaged</li>
+<li>Drive failed</li>
+</ul>
+<hr />
+<h2 id="bootloader-corruption">Bootloader corruption</h2>
+<p>The kernel exists, but no working program can load it.</p>
+<hr />
+<h2 id="secure-boot-rejection">Secure Boot rejection</h2>
+<p>A component is:</p>
+<ul>
+<li>Unsigned</li>
+<li>Signed by an untrusted key</li>
+<li>Modified after signing</li>
+<li>Disallowed by policy</li>
+</ul>
+<p>Startup stops or enters recovery.</p>
+<hr />
+<h2 id="missing-storage-driver">Missing storage driver</h2>
+<p>The kernel starts but cannot access the device containing the root file system.</p>
+<hr />
+<h2 id="encrypted-storage-cannot-be-unlocked">Encrypted storage cannot be unlocked</h2>
+<p>Possible causes:</p>
+<ul>
+<li>Incorrect password</li>
+<li>Missing key</li>
+<li>Security hardware failure</li>
+<li>Damaged encryption metadata</li>
+</ul>
+<hr />
+<h2 id="root-file-system-cannot-be-mounted">Root file system cannot be mounted</h2>
+<p>Possible causes:</p>
+<ul>
+<li>File-system damage</li>
+<li>Wrong device selection</li>
+<li>Missing file-system support</li>
+<li>Storage failure</li>
+</ul>
+<hr />
+<h2 id="driver-failure">Driver failure</h2>
+<p>A driver crashes or hangs during device initialization.</p>
+<hr />
+<h2 id="service-dependency-cycle">Service dependency cycle</h2>
+<p>Service A waits for B while B waits for A.</p>
+<p>This resembles deadlock at the service-management level.</p>
+<hr />
+<h2 id="full-system-storage">Full system storage</h2>
+<p>Services may fail because they cannot create:</p>
+<ul>
+<li>Logs</li>
+<li>Temporary files</li>
+<li>Databases</li>
+<li>User-session files</li>
+</ul>
+<hr />
+<h2 id="incorrect-system-time">Incorrect system time</h2>
+<p>Networking, certificates, and authentication may fail when the clock is far from the correct time.</p>
+<hr />
+<h2 id="damaged-configuration">Damaged configuration</h2>
+<p>The kernel starts, but services cannot establish the normal environment.</p>
+<hr />
+<h2 id="hardware-disappears-during-boot">Hardware disappears during boot</h2>
+<p>A removable or unstable device used during startup becomes unavailable.</p>
+<hr />
+<h2 id="firmware-or-kernel-incompatibility">Firmware or kernel incompatibility</h2>
+<p>New software expects hardware behavior not provided by the current firmware, or vice versa.</p>
+<hr />
+<h1 id="15-54-common-misconceptions">15.54 Common Misconceptions</h1>
+<h2 id="misconception-the-operating-system-is-running-as-soon-as-power-is-applied">Misconception: “The operating system is running as soon as power is applied”</h2>
+<p>Firmware runs first.</p>
+<p>The OS kernel is loaded and started later.</p>
+<hr />
+<h2 id="misconception-the-firmware-is-the-operating-system">Misconception: “The firmware is the operating system”</h2>
+<p>Firmware provides early startup and low-level configuration.</p>
+<p>The operating system kernel later manages normal processes, memory, files, scheduling, and devices.</p>
+<hr />
+<h2 id="misconception-the-bootloader-remains-in-charge-after-the-kernel-starts">Misconception: “The bootloader remains in charge after the kernel starts”</h2>
+<p>The bootloader transfers control to the kernel.</p>
+<p>It is no longer the main system manager afterward.</p>
+<hr />
+<h2 id="misconception-the-desktop-is-the-operating-system-kernel">Misconception: “The desktop is the operating system kernel”</h2>
+<p>The desktop is a collection of user-space programs and services.</p>
+<p>The kernel runs underneath it.</p>
+<hr />
+<h2 id="misconception-all-device-drivers-must-be-loaded-before-the-kernel-begins">Misconception: “All device drivers must be loaded before the kernel begins”</h2>
+<p>Some essential drivers must be available early, but many drivers can be initialized after the kernel starts.</p>
+<hr />
+<h2 id="misconception-the-kernel-directly-starts-every-application-and-service-manually">Misconception: “The kernel directly starts every application and service manually”</h2>
+<p>The kernel creates the first user-space process.</p>
+<p>User-space service managers then start most higher-level services and sessions.</p>
+<hr />
+<h2 id="misconception-a-black-screen-always-means-the-kernel-failed">Misconception: “A black screen always means the kernel failed”</h2>
+<p>The kernel may be running while:</p>
+<ul>
+<li>Graphics failed</li>
+<li>Login service failed</li>
+<li>Display configuration is incorrect</li>
+<li>User-space startup stalled</li>
+</ul>
+<p>The failure stage must be identified.</p>
+<hr />
+<h2 id="misconception-secure-boot-encrypts-the-operating-system">Misconception: “Secure Boot encrypts the operating system”</h2>
+<p>Secure Boot verifies approved startup software.</p>
+<p>Storage encryption protects data confidentiality.</p>
+<p>They solve different problems.</p>
+<hr />
+<h2 id="misconception-secure-boot-guarantees-that-the-operating-system-contains-no-malware">Misconception: “Secure Boot guarantees that the operating system contains no malware”</h2>
+<p>It verifies components according to a trust policy.</p>
+<p>Approved software can still contain vulnerabilities or malicious behavior.</p>
+<hr />
+<h2 id="misconception-a-restart-always-completely-removes-electrical-power">Misconception: “A restart always completely removes electrical power”</h2>
+<p>A warm reboot may reset the system without a full power loss.</p>
+<hr />
+<h2 id="misconception-sleep-is-a-shortened-boot">Misconception: “Sleep is a shortened boot”</h2>
+<p>Sleep preserves the existing system state in RAM.</p>
+<p>A fresh boot creates a new kernel and process environment.</p>
+<hr />
+<h2 id="misconception-closing-the-laptop-always-saves-all-state-to-storage">Misconception: “Closing the laptop always saves all state to storage”</h2>
+<p>The configured action may be:</p>
+<ul>
+<li>Sleep</li>
+<li>Hibernation</li>
+<li>Lock screen</li>
+<li>Shutdown</li>
+<li>Nothing</li>
+</ul>
+<p>The behavior depends on system policy.</p>
+<hr />
+<h1 id="15-55-real-world-analogy-starting-a-city-each-morning">15.55 Real-World Analogy: Starting a City Each Morning</h1>
+<p>Imagine a city that must become operational each morning.</p>
+<h2 id="firmware">Firmware</h2>
+<p>The electrical and infrastructure control center activates essential systems.</p>
+<h2 id="hardware-checks">Hardware checks</h2>
+<p>Power, communications, and transportation controls are tested.</p>
+<h2 id="bootloader">Bootloader</h2>
+<p>A coordinator selects the day’s operating plan and summons the central administration.</p>
+<h2 id="kernel">Kernel</h2>
+<p>The central administration takes authority over:</p>
+<ul>
+<li>Roads</li>
+<li>Utilities</li>
+<li>Public resources</li>
+<li>Scheduling</li>
+<li>Safety systems</li>
+</ul>
+<h2 id="drivers">Drivers</h2>
+<p>Specialized departments operate:</p>
+<ul>
+<li>Trains</li>
+<li>Water systems</li>
+<li>Communications</li>
+<li>Traffic lights</li>
+</ul>
+<h2 id="initial-system-process">Initial system process</h2>
+<p>A city manager starts departments and public services.</p>
+<h2 id="system-services">System services</h2>
+<p>Hospitals, transit, communications, and record offices open.</p>
+<h2 id="login-manager">Login manager</h2>
+<p>Security desks verify workers and citizens entering controlled areas.</p>
+<h2 id="user-session">User session</h2>
+<p>An authenticated person begins normal daily activity.</p>
+<p>Each stage depends on the earlier infrastructure being ready.</p>
+<hr />
+<h1 id="15-56-connection-to-earlier-concepts">15.56 Connection to Earlier Concepts</h1>
+<h2 id="connection-to-hardware-kernel-and-applications">Connection to hardware, kernel, and applications</h2>
+<p>The boot process constructs the hierarchy introduced at the beginning:</p>
+<div class="highlight"><pre><span></span><code>Applications
+     │
+System services
+     │
+Kernel
+     │
+Hardware
+</code></pre></div>
+<p>Startup begins at the bottom and builds upward.</p>
+<hr />
+<h2 id="connection-to-user-and-kernel-mode">Connection to user and kernel mode</h2>
+<p>Firmware and boot software run before normal application user mode exists.</p>
+<p>The kernel establishes the protected user/kernel boundary before ordinary applications start.</p>
+<hr />
+<h2 id="connection-to-processes-and-threads">Connection to processes and threads</h2>
+<p>No ordinary process exists at power-on.</p>
+<p>The kernel initializes scheduling and then creates the first user-space process.</p>
+<p>That process starts later services and sessions.</p>
+<hr />
+<h2 id="connection-to-cpu-scheduling">Connection to CPU scheduling</h2>
+<p>The scheduler must be initialized before multiple user processes can share CPU time.</p>
+<p>Idle threads are created for periods with no runnable work.</p>
+<hr />
+<h2 id="connection-to-interrupts-and-exceptions">Connection to interrupts and exceptions</h2>
+<p>The kernel installs handlers before relying on:</p>
+<ul>
+<li>Timer interrupts</li>
+<li>Device interrupts</li>
+<li>Page faults</li>
+<li>System calls</li>
+<li>Processor exceptions</li>
+</ul>
+<hr />
+<h2 id="connection-to-memory">Connection to memory</h2>
+<p>The kernel discovers physical RAM, constructs page tables, and initializes allocators before creating process address spaces.</p>
+<hr />
+<h2 id="connection-to-files-and-file-systems">Connection to files and file systems</h2>
+<p>The kernel or early user space mounts the root file system before system programs and configuration files can be accessed normally.</p>
+<hr />
+<h2 id="connection-to-i-o-and-devices">Connection to I/O and devices</h2>
+<p>Firmware provides minimal device support.</p>
+<p>The kernel and its drivers later establish full device management.</p>
+<hr />
+<h2 id="connection-to-concurrency">Connection to concurrency</h2>
+<p>As services begin, startup becomes concurrent.</p>
+<p>Independent services may initialize in parallel, while dependencies require synchronization.</p>
+<hr />
+<h2 id="connection-to-deadlocks">Connection to deadlocks</h2>
+<p>Incorrect service dependencies or driver-lock ordering can stall startup.</p>
+<hr />
+<h2 id="connection-to-security">Connection to security</h2>
+<p>Secure Boot verifies early components.</p>
+<p>Authentication and user permissions become active once system security services start.</p>
+<hr />
+<h2 id="connection-to-virtual-machines">Connection to virtual machines</h2>
+<p>A virtual machine performs a similar boot sequence using:</p>
+<ul>
+<li>Virtual firmware</li>
+<li>Virtual devices</li>
+<li>Guest bootloader</li>
+<li>Guest kernel</li>
+</ul>
+<p>A container normally skips this process because it starts as isolated host processes using an already running host kernel.</p>
+<hr />
+<h1 id="15-57-simplified-model-versus-technical-reality">15.57 Simplified Model Versus Technical Reality</h1>
+<h2 id="simplified-mental-model">Simplified mental model</h2>
+<div class="highlight"><pre><span></span><code>Power
+  │
+  ▼
+Firmware
+  │
+  ▼
+Bootloader
+  │
+  ▼
+Kernel
+  │
+  ▼
+System services
+  │
+  ▼
+Login and applications
+</code></pre></div>
+<p>This is the model to retain.</p>
+<hr />
+<h2 id="more-exact-reality">More exact reality</h2>
+<p>Modern startup may involve:</p>
+<ul>
+<li>Several firmware processors</li>
+<li>Security coprocessors</li>
+<li>Multiple boot managers</li>
+<li>Encrypted storage</li>
+<li>Measured boot</li>
+<li>Early RAM file systems</li>
+<li>Kernel modules</li>
+<li>Parallel service startup</li>
+<li>Hardware hot-plugging</li>
+<li>Virtual firmware</li>
+<li>Recovery partitions</li>
+<li>Network booting</li>
+<li>Hibernation restoration</li>
+<li>Immutable system images</li>
+<li>User-space driver components</li>
+</ul>
+<p>Some services start before the root file system is fully writable.</p>
+<p>Some drivers initialize asynchronously.</p>
+<p>The desktop may appear while background startup continues.</p>
+<p>The central principle remains:</p>
+<blockquote>
+<p>Booting is a staged transfer of control that begins with firmware, loads the kernel, initializes core operating-system mechanisms, starts user-space services, and finally creates user sessions and applications.</p>
+</blockquote>
+<hr />
+<h1 id="15-58-core-mental-models">15.58 Core Mental Models</h1>
+<h2 id="control-transfer-model">Control-transfer model</h2>
+<div class="highlight"><pre><span></span><code>Hardware-defined CPU start
+           │
+           ▼
+Firmware
+           │
+           ▼
+Bootloader
+           │
+           ▼
+Kernel
+           │
+           ▼
+Initial user-space process
+           │
+           ▼
+System services
+           │
+           ▼
+User session
+</code></pre></div>
+<hr />
+<h2 id="kernel-initialization-model">Kernel initialization model</h2>
+<div class="highlight"><pre><span></span><code>Kernel begins
+     │
+     ├── Initialize memory
+     ├── Configure exceptions
+     ├── Configure interrupts
+     ├── Start timers
+     ├── Start scheduler
+     ├── Start CPU cores
+     ├── Initialize drivers
+     └── Mount root file system
+     │
+     ▼
+Create first user-space process
+</code></pre></div>
+<hr />
+<h2 id="early-storage-model">Early-storage model</h2>
+<div class="highlight"><pre><span></span><code>Kernel needs root file system
+           │
+           ▼
+Required drivers or decryption missing
+           │
+           ▼
+Use temporary RAM-based environment
+           │
+           ▼
+Prepare storage
+           │
+           ▼
+Mount real root file system
+</code></pre></div>
+<hr />
+<h2 id="security-chain-model">Security-chain model</h2>
+<div class="highlight"><pre><span></span><code>Firmware trust
+      │
+      ▼
+Verified bootloader
+      │
+      ▼
+Verified kernel
+      │
+      ▼
+Verified privileged components
+</code></pre></div>
+<hr />
+<h2 id="final-distinctions">Final distinctions</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Essential meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Firmware</strong></td>
+<td>Earliest software that initializes enough hardware to continue</td>
+</tr>
+<tr>
+<td><strong>POST</strong></td>
+<td>Early basic hardware checking and initialization</td>
+</tr>
+<tr>
+<td><strong>Boot source</strong></td>
+<td>Device or environment containing startup software</td>
+</tr>
+<tr>
+<td><strong>Bootloader</strong></td>
+<td>Program that locates, loads, and starts the kernel</td>
+</tr>
+<tr>
+<td><strong>Kernel entry</strong></td>
+<td>Point where the kernel begins taking control</td>
+</tr>
+<tr>
+<td><strong>Early user space</strong></td>
+<td>Temporary environment used to prepare the real system</td>
+</tr>
+<tr>
+<td><strong>Root file system</strong></td>
+<td>Main mounted file hierarchy of the running OS</td>
+</tr>
+<tr>
+<td><strong>Initial process</strong></td>
+<td>First user-space process that starts system services</td>
+</tr>
+<tr>
+<td><strong>System service</strong></td>
+<td>Background process providing OS functionality</td>
+</tr>
+<tr>
+<td><strong>Secure Boot</strong></td>
+<td>Verification of approved startup components</td>
+</tr>
+<tr>
+<td><strong>Cold boot</strong></td>
+<td>Startup from a powered-off state</td>
+</tr>
+<tr>
+<td><strong>Warm boot</strong></td>
+<td>Restart without a complete power removal</td>
+</tr>
+<tr>
+<td><strong>Sleep</strong></td>
+<td>Preserve active state in powered RAM</td>
+</tr>
+<tr>
+<td><strong>Hibernation</strong></td>
+<td>Save active state to persistent storage</td>
+</tr>
+<tr>
+<td><strong>Recovery mode</strong></td>
+<td>Restricted environment for diagnosis and repair</td>
+</tr>
+</tbody>
+</table></div>
+<p>The final foundation section connects all major components into complete end-to-end system behavior.</p>
+<p>It will trace:</p>
+<ul>
+<li>Computer startup</li>
+<li>Program startup</li>
+<li>File reading</li>
+<li>Memory allocation</li>
+<li>Context switching</li>
+<li>Several programs running together</li>
+<li>Program crashes</li>
+<li>How every major OS component interacts</li>
+</ul>
+<h1 id="learning-check">Learning Check</h1>
+<p>Do not look for answers yet.</p>
+<h2 id="conceptual-questions">Conceptual questions</h2>
+<ol>
+<li>What different responsibilities belong to firmware, the bootloader, the kernel, and the initial user-space process?</li>
+<li>Why might a kernel need a temporary RAM-based early user-space environment before mounting the real root file system?</li>
+<li>What is the difference between a fresh boot, sleep resume, and hibernation resume?</li>
+</ol>
+<h2 id="cause-and-effect-questions">Cause-and-effect questions</h2>
+<ol start="4">
+<li>Why must memory management, exception handling, interrupts, timers, and scheduling be initialized before ordinary applications can run safely?</li>
+<li>Why can the kernel start successfully even though the graphical desktop or login screen later fails to appear?</li>
+</ol>
+<h2 id="misconception-question">Misconception question</h2>
+<ol start="6">
+<li>A student says, “Secure Boot encrypts the operating system and proves that every loaded component is free of vulnerabilities.” What is wrong with this statement?</li>
+</ol>
+<h2 id="scenario-based-question">Scenario-based question</h2>
+<ol start="7">
+<li>A computer uses encrypted storage and a graphical login screen. Trace startup from power-on through firmware, bootloader, kernel initialization, early storage unlocking, root-file-system mounting, service startup, graphics initialization, authentication, and user-session creation.</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch02-14-virtual-machines-and-containers.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Virtual Machines and Containers</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+          <a class="pager-card next" href="ch02-16-how-the-major-components-work-together.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">How the Major Components Work Together</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch02-14-virtual-machines-and-containers.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch02-16-how-the-major-components-work-together.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

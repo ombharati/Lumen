@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Part 4 — Automatic Network Configuration with DHCP | Chapter III: Computer Networking">
+  <title>Part 4 — Automatic Network Configuration with DHCP | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch03-04-automatic-network-configuration-with-dhcp.html" data-article-title="Part 4 — Automatic Network Configuration with DHCP" data-chapter-numeral="Chapter III" data-chapter-title="Computer Networking">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter III</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch03-04-automatic-network-configuration-with-dhcp.html" aria-current="page">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-3">Chapter III: Computer Networking</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="part-4-automatic-network-configuration-with-dhcp">Part 4 — Automatic Network Configuration with DHCP</h1>
+<h1 id="33-why-hosts-need-network-configuration">33. Why Hosts Need Network Configuration</h1>
+<p>A host usually needs more than an IP address to communicate.</p>
+<p>Typical IPv4 configuration includes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Configuration item</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IPv4 address</td>
+<td>Identifies the interface</td>
+</tr>
+<tr>
+<td>Prefix length</td>
+<td>Determines which destinations are local</td>
+</tr>
+<tr>
+<td>Default gateway</td>
+<td>Provides a route to remote networks</td>
+</tr>
+<tr>
+<td>DNS server</td>
+<td>Resolves names into addresses</td>
+</tr>
+<tr>
+<td>Lease lifetime</td>
+<td>Defines how long dynamic configuration remains valid</td>
+</tr>
+<tr>
+<td>Optional search domain</td>
+<td>Helps resolve short hostnames</td>
+</tr>
+<tr>
+<td>MTU or static routes</td>
+<td>Supplies additional network-specific settings</td>
+</tr>
+</tbody>
+</table></div>
+<p>Without correct configuration, different failures occur.</p>
+<div class="highlight"><pre><span></span><code>Missing IP address
+└── Host cannot participate normally in the IPv4 network
+
+Wrong prefix
+└── Host misclassifies local and remote destinations
+
+Missing gateway
+└── Local communication works, remote communication fails
+
+Missing DNS server
+└── IP communication may work, hostname-based communication fails
+</code></pre></div>
+<hr />
+<h2 id="33-1-static-configuration">33.1 Static configuration</h2>
+<p>With static configuration, an administrator manually assigns parameters.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Address:         192.0.2.10/24
+Default gateway: 192.0.2.1
+DNS server:      192.0.2.53
+</code></pre></div>
+<p>Static configuration is useful when an address should remain predictable.</p>
+<p>Common cases include:</p>
+<ul>
+<li>Routers</li>
+<li>Infrastructure servers</li>
+<li>Printers</li>
+<li>Management interfaces</li>
+<li>Systems referenced by fixed addresses</li>
+</ul>
+<p>Disadvantages include:</p>
+<ul>
+<li>Manual effort</li>
+<li>Configuration mistakes</li>
+<li>Duplicate addresses</li>
+<li>Difficult large-scale changes</li>
+<li>Poor suitability for temporary client devices</li>
+</ul>
+<hr />
+<h2 id="33-2-dynamic-configuration">33.2 Dynamic configuration</h2>
+<p>Dynamic configuration allows a host to request settings from network infrastructure.</p>
+<p>For IPv4, the most common protocol is <strong>DHCP</strong>.</p>
+<p>DHCP stands for <strong>Dynamic Host Configuration Protocol</strong>.</p>
+<p>It can automatically supply:</p>
+<ul>
+<li>IPv4 address</li>
+<li>Subnet mask or prefix</li>
+<li>Default gateway</li>
+<li>DNS servers</li>
+<li>Lease lifetime</li>
+<li>Other optional parameters</li>
+</ul>
+<hr />
+<h2 id="questions">Questions</h2>
+<ol>
+<li>Why can a host reach local IP addresses while failing to reach remote networks?</li>
+<li>Which configuration error could cause a host to ARP directly for remote destinations?</li>
+<li>Why might servers use static configuration while employee laptops use dynamic configuration?</li>
+<li>Can a host communicate using IP addresses when its DNS configuration is missing?</li>
+<li>Why is an address alone insufficient to describe an interface's network configuration?</li>
+</ol>
+<hr />
+<h1 id="34-dhcp-mental-model">34. DHCP Mental Model</h1>
+<h2 id="34-1-what-dhcp-is">34.1 What DHCP is</h2>
+<p>DHCP is a client-server protocol that dynamically provides network configuration.</p>
+<p>A newly connected client may initially know:</p>
+<ul>
+<li>Its own link-layer interface</li>
+<li>Its MAC address</li>
+<li>That it needs configuration</li>
+</ul>
+<p>It may not yet know:</p>
+<ul>
+<li>Its IPv4 address</li>
+<li>The DHCP server's IP address</li>
+<li>Its local network prefix</li>
+<li>The default gateway</li>
+</ul>
+<p>DHCP therefore supports communication before the client has a normal usable IPv4 configuration.</p>
+<hr />
+<h2 id="34-2-why-dhcp-uses-udp">34.2 Why DHCP uses UDP</h2>
+<p>DHCP for IPv4 commonly uses UDP:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th style="text-align: right;">UDP port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server</td>
+<td style="text-align: right;">67</td>
+</tr>
+<tr>
+<td>Client</td>
+<td style="text-align: right;">68</td>
+</tr>
+</tbody>
+</table></div>
+<p>UDP is appropriate because the client cannot initially establish an ordinary address-specific connection.</p>
+<p>DHCP implements its own transaction and retry behavior over UDP.</p>
+<p>A DHCP message is encapsulated approximately as:</p>
+<div class="highlight"><pre><span></span><code>Ethernet
+└── IPv4
+    └── UDP
+        └── DHCP message
+</code></pre></div>
+<hr />
+<h2 id="34-3-initial-broadcast-behavior">34.3 Initial broadcast behavior</h2>
+<p>At startup, the client may not know:</p>
+<ul>
+<li>Its own IP address</li>
+<li>The server's IP address</li>
+<li>Whether the server is on the local subnet</li>
+</ul>
+<p>An initial DHCP message may therefore use:</p>
+<div class="highlight"><pre><span></span><code>Source IP:      0.0.0.0
+Destination IP: 255.255.255.255
+
+Source UDP port:      68
+Destination UDP port: 67
+</code></pre></div>
+<p>At Ethernet level, it commonly uses broadcast:</p>
+<div class="highlight"><pre><span></span><code>Destination MAC: ff:ff:ff:ff:ff:ff
+</code></pre></div>
+<p>This allows a local DHCP server or relay-capable network device to receive the request.</p>
+<hr />
+<h2 id="34-4-dhcp-lease-model">34.4 DHCP lease model</h2>
+<p>A DHCP-assigned address is normally leased, not permanently transferred.</p>
+<p>The server tells the client:</p>
+<blockquote>
+<p>You may use this address for a defined period.</p>
+</blockquote>
+<p>The client must renew the lease to continue using it.</p>
+<p>This lets the server:</p>
+<ul>
+<li>Reuse addresses</li>
+<li>Change network configuration</li>
+<li>Track allocations</li>
+<li>Remove expired assignments</li>
+<li>Support mobile or temporary devices</li>
+</ul>
+<hr />
+<h2 id="34-5-simplified-dhcp-state-flow">34.5 Simplified DHCP state flow</h2>
+<p>A common initial acquisition process is abbreviated as <strong>DORA</strong>:</p>
+<div class="highlight"><pre><span></span><code>Discover
+Offer
+Request
+Acknowledgement
+</code></pre></div>
+<p>This is a useful mental model, though real DHCP behavior includes additional messages and state transitions.</p>
+<div class="mermaid">flowchart LR
+    C[Client has no IPv4 configuration]
+    D[DHCP Discover]
+    O[DHCP Offer]
+    R[DHCP Request]
+    A[DHCP Acknowledgement]
+    U[Client configures interface]
+
+    C --&gt; D --&gt; O --&gt; R --&gt; A --&gt; U</div>
+<hr />
+<h2 id="questions_1">Questions</h2>
+<ol>
+<li>Why can a DHCP client not simply send its first message to the server's unicast IP address?</li>
+<li>Why does DHCP use a lease instead of permanently assigning every discovered device?</li>
+<li>What roles do UDP ports 67 and 68 distinguish?</li>
+<li>Why is <code>0.0.0.0</code> appropriate as an initial source address?</li>
+<li>What information must the client obtain before it can decide whether a destination is local?</li>
+</ol>
+<hr />
+<h1 id="35-initial-dhcp-address-acquisition">35. Initial DHCP Address Acquisition</h1>
+<p>Assume a client joins this network:</p>
+<div class="highlight"><pre><span></span><code>Network:          192.0.2.0/24
+DHCP server:      192.0.2.53
+Default gateway:  192.0.2.1
+DNS server:       192.0.2.53
+Proposed client:  192.0.2.100
+Lease time:       8 hours
+</code></pre></div>
+<p>The client initially has no assigned IPv4 address.</p>
+<hr />
+<h2 id="35-1-step-1-dhcp-discover">35.1 Step 1: DHCP Discover</h2>
+<p>The client sends a DHCP Discover message.</p>
+<p>Conceptual fields:</p>
+<div class="highlight"><pre><span></span><code>Ethernet source:      Client MAC
+Ethernet destination: ff:ff:ff:ff:ff:ff
+
+IPv4 source:          0.0.0.0
+IPv4 destination:     255.255.255.255
+
+UDP source port:      68
+UDP destination port: 67
+
+DHCP message type:    Discover
+Transaction ID:       0x4a31b20c
+</code></pre></div>
+<p>The transaction ID helps the client associate replies with its request.</p>
+<p>The Discover may include requests for configuration options such as:</p>
+<ul>
+<li>Subnet mask</li>
+<li>Router</li>
+<li>DNS servers</li>
+<li>Domain name</li>
+<li>Lease duration</li>
+</ul>
+<p>It may also include a client identifier or previously used address information.</p>
+<hr />
+<h2 id="35-2-step-2-dhcp-offer">35.2 Step 2: DHCP Offer</h2>
+<p>A DHCP server receives the Discover and selects an available address.</p>
+<p>It sends an Offer containing a proposal.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Offered address: 192.0.2.100
+Subnet mask:     255.255.255.0
+Router:          192.0.2.1
+DNS server:      192.0.2.53
+Lease time:      8 hours
+Server ID:       192.0.2.53
+Transaction ID:  0x4a31b20c
+</code></pre></div>
+<p>The matching transaction ID allows the client to identify the offer as a response to its Discover.</p>
+<p>The Offer may be broadcast or unicast depending on the client's state, flags, and network behavior.</p>
+<hr />
+<h2 id="35-3-step-3-dhcp-request">35.3 Step 3: DHCP Request</h2>
+<p>The client selects an offer and sends a DHCP Request.</p>
+<p>The request commonly identifies:</p>
+<ul>
+<li>Requested IP address</li>
+<li>Selected DHCP server</li>
+<li>Transaction ID</li>
+</ul>
+<p>Why broadcast the selection?</p>
+<p>There may be multiple DHCP servers.</p>
+<p>Broadcasting the Request informs:</p>
+<ul>
+<li>The selected server that its offer was accepted</li>
+<li>Other servers that their offers were not selected</li>
+</ul>
+<p>Conceptual message:</p>
+<div class="highlight"><pre><span></span><code>DHCP message type:       Request
+Requested IP address:    192.0.2.100
+Selected server:         192.0.2.53
+Transaction ID:          0x4a31b20c
+</code></pre></div>
+<hr />
+<h2 id="35-4-step-4-dhcp-acknowledgement">35.4 Step 4: DHCP Acknowledgement</h2>
+<p>The selected server sends a DHCP Acknowledgement, commonly called <strong>DHCPACK</strong>.</p>
+<p>The acknowledgement confirms:</p>
+<ul>
+<li>Address assignment</li>
+<li>Prefix or mask</li>
+<li>Lease time</li>
+<li>Default gateway</li>
+<li>DNS servers</li>
+<li>Other options</li>
+</ul>
+<p>After receiving and accepting the acknowledgement, the client configures its interface.</p>
+<hr />
+<h2 id="35-5-step-5-client-applies-configuration">35.5 Step 5: Client applies configuration</h2>
+<p>The client may perform actions such as:</p>
+<ol>
+<li>Check whether the address appears to be in use.</li>
+<li>Assign the address to the interface.</li>
+<li>Add a connected route.</li>
+<li>Add a default route.</li>
+<li>Configure DNS resolver information.</li>
+<li>Start lease timers.</li>
+<li>Send announcements indicating its use of the address.</li>
+</ol>
+<p>Exact behavior differs by operating system and DHCP client implementation.</p>
+<hr />
+<h2 id="35-6-full-initial-sequence">35.6 Full initial sequence</h2>
+<div class="mermaid">sequenceDiagram
+    participant C as DHCP Client
+    participant S as Ethernet Network
+    participant D as DHCP Server
+
+    C-&gt;&gt;S: Broadcast DHCP Discover
+    S-&gt;&gt;D: Deliver Discover
+    D--&gt;&gt;S: DHCP Offer: 192.0.2.100
+    S--&gt;&gt;C: Deliver Offer
+
+    C-&gt;&gt;S: Broadcast DHCP Request for 192.0.2.100
+    S-&gt;&gt;D: Deliver Request
+    D--&gt;&gt;S: DHCP ACK with lease and options
+    S--&gt;&gt;C: Deliver ACK
+
+    C-&gt;&gt;C: Check and configure address
+    C-&gt;&gt;C: Install connected/default routes
+    C-&gt;&gt;C: Configure DNS resolver</div>
+<hr />
+<h2 id="35-7-resulting-client-state">35.7 Resulting client state</h2>
+<p>After successful configuration:</p>
+<div class="highlight"><pre><span></span><code>Interface:       eth0
+Address:         192.0.2.100/24
+Connected route: 192.0.2.0/24 dev eth0
+Default route:   via 192.0.2.1 dev eth0
+DNS server:      192.0.2.53
+Lease expires:   8 hours after assignment
+</code></pre></div>
+<p>The client can now classify destinations, resolve local neighbors, and route remote traffic.</p>
+<hr />
+<h2 id="questions_2">Questions</h2>
+<ol>
+<li>How does the client associate a DHCP Offer with its own Discover?</li>
+<li>Why may the DHCP Request be broadcast even after the client knows the selected server's address?</li>
+<li>At what point can the client install a connected route?</li>
+<li>Why might the client check whether the offered address is already in use?</li>
+<li>Which DHCP-supplied value controls whether <code>192.0.2.25</code> is treated as local?</li>
+<li>Which DHCP-supplied value is used when sending to <code>203.0.113.20</code>?</li>
+<li>How can multiple DHCP servers coexist during the offer phase?</li>
+</ol>
+<hr />
+<h1 id="36-dhcp-message-types">36. DHCP Message Types</h1>
+<p>The initial DORA sequence uses only part of DHCP.</p>
+<p>Important DHCPv4 message types include:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DHCPDISCOVER</code></td>
+<td>Client searches for available servers</td>
+</tr>
+<tr>
+<td><code>DHCPOFFER</code></td>
+<td>Server proposes configuration</td>
+</tr>
+<tr>
+<td><code>DHCPREQUEST</code></td>
+<td>Client requests or confirms an address</td>
+</tr>
+<tr>
+<td><code>DHCPACK</code></td>
+<td>Server confirms the lease</td>
+</tr>
+<tr>
+<td><code>DHCPNAK</code></td>
+<td>Server rejects the requested configuration</td>
+</tr>
+<tr>
+<td><code>DHCPDECLINE</code></td>
+<td>Client reports that the offered address appears unusable</td>
+</tr>
+<tr>
+<td><code>DHCPRELEASE</code></td>
+<td>Client voluntarily releases a lease</td>
+</tr>
+<tr>
+<td><code>DHCPINFORM</code></td>
+<td>Client requests options without asking for an address</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="36-1-dhcpnak">36.1 DHCPNAK</h2>
+<p>A DHCP server may send a negative acknowledgement when the client's requested configuration is invalid.</p>
+<p>Possible situations:</p>
+<ul>
+<li>Client moved to another subnet</li>
+<li>Previously used address is no longer valid</li>
+<li>Requested lease cannot be honored</li>
+<li>Server policy rejects the request</li>
+</ul>
+<p>After receiving a valid DHCPNAK, the client normally stops using the rejected configuration and begins acquisition again.</p>
+<hr />
+<h2 id="36-2-dhcpdecline">36.2 DHCPDECLINE</h2>
+<p>A client may detect that an offered address is already in use.</p>
+<p>It can send a DHCPDECLINE to the server.</p>
+<p>The server may mark the address as temporarily unusable and investigate or delay reallocation.</p>
+<p>This does not guarantee perfect duplicate-address prevention, because detection can fail or conflicting devices may appear later.</p>
+<hr />
+<h2 id="36-3-dhcprelease">36.3 DHCPRELEASE</h2>
+<p>A client can tell the server that it no longer needs the lease.</p>
+<p>The server may return the address to the available pool.</p>
+<p>Clients do not always successfully send a Release.</p>
+<p>Examples:</p>
+<ul>
+<li>Sudden power loss</li>
+<li>Network disconnection</li>
+<li>Operating system crash</li>
+<li>Device leaves Wi-Fi range</li>
+</ul>
+<p>Lease expiration is therefore still necessary.</p>
+<hr />
+<h2 id="36-4-dhcpinform">36.4 DHCPINFORM</h2>
+<p>A client that already has an IPv4 address may request other configuration options without requesting a new address.</p>
+<p>For example, it may request:</p>
+<ul>
+<li>DNS server information</li>
+<li>Domain settings</li>
+<li>Other site-specific options</li>
+</ul>
+<hr />
+<h2 id="questions_3">Questions</h2>
+<ol>
+<li>Why is lease expiration necessary even though DHCPRELEASE exists?</li>
+<li>What should a client do after receiving a DHCPNAK for its current address?</li>
+<li>Why can DHCPDECLINE reduce duplicate allocation without guaranteeing that duplicates never occur?</li>
+<li>How does DHCPINFORM differ from the initial address-acquisition process?</li>
+<li>What observable difference would you expect between a DHCPNAK and receiving no server response?</li>
+</ol>
+<hr />
+<h1 id="37-dhcp-lease-renewal">37. DHCP Lease Renewal</h1>
+<h2 id="37-1-why-renewal-exists">37.1 Why renewal exists</h2>
+<p>A dynamically assigned address is valid only for its lease period.</p>
+<p>The client attempts to renew before expiration.</p>
+<p>This avoids unnecessary interruption while allowing the server to retain control of the address.</p>
+<hr />
+<h2 id="37-2-lease-timers">37.2 Lease timers</h2>
+<p>DHCP leases commonly involve:</p>
+<ul>
+<li>Lease duration</li>
+<li>Renewal time, often called <strong>T1</strong></li>
+<li>Rebinding time, often called <strong>T2</strong></li>
+</ul>
+<p>A common default relationship is approximately:</p>
+<div class="highlight"><pre><span></span><code>T1 ≈ 50% of lease duration
+T2 ≈ 87.5% of lease duration
+</code></pre></div>
+<p>These are common defaults, not fixed requirements. The server may provide timer values.</p>
+<p>For an eight-hour lease, a simplified example might be:</p>
+<div class="highlight"><pre><span></span><code>Lease start:  08:00
+T1:           12:00
+T2:           15:00
+Lease expiry: 16:00
+</code></pre></div>
+<hr />
+<h2 id="37-3-renewal-phase">37.3 Renewal phase</h2>
+<p>At T1, the client attempts to renew with the server that granted the lease.</p>
+<p>Because the client now has a usable address and knows the server, the request may be unicast.</p>
+<div class="mermaid">sequenceDiagram
+    participant C as Client
+    participant D as Original DHCP Server
+
+    C-&gt;&gt;D: DHCP Request to renew current lease
+    D--&gt;&gt;C: DHCP ACK with extended lease</div>
+<p>If successful:</p>
+<ul>
+<li>Address remains configured</li>
+<li>Lease timers restart</li>
+<li>Options may be refreshed</li>
+</ul>
+<hr />
+<h2 id="37-4-rebinding-phase">37.4 Rebinding phase</h2>
+<p>If the original server does not respond, the client eventually reaches T2.</p>
+<p>It then attempts to rebind with any available DHCP server.</p>
+<p>The request is commonly broadcast because the original server may be unavailable.</p>
+<div class="mermaid">sequenceDiagram
+    participant C as Client
+    participant N as Local Network
+    participant D2 as Any DHCP Server
+
+    C-&gt;&gt;N: Broadcast DHCP Request for current address
+    N-&gt;&gt;D2: Deliver request
+    D2--&gt;&gt;C: DHCP ACK or DHCP NAK</div>
+<hr />
+<h2 id="37-5-lease-expiration">37.5 Lease expiration</h2>
+<p>If the lease expires without successful renewal or rebinding, the client should stop using the address.</p>
+<p>Continuing to use an expired address could create conflicts if the server reallocates it.</p>
+<p>The client returns to an address-acquisition state.</p>
+<hr />
+<h2 id="37-6-temporary-server-failure">37.6 Temporary server failure</h2>
+<p>A DHCP server becoming temporarily unavailable does not necessarily disconnect all clients immediately.</p>
+<p>Existing clients can normally keep using valid leases until expiration.</p>
+<p>The practical impact depends on:</p>
+<ul>
+<li>Remaining lease duration</li>
+<li>Whether new devices need addresses</li>
+<li>Whether clients reboot</li>
+<li>Whether renewal succeeds later</li>
+</ul>
+<hr />
+<h2 id="questions_4">Questions</h2>
+<ol>
+<li>Why does a client first try the original server instead of immediately broadcasting?</li>
+<li>Why does the client broaden its request during rebinding?</li>
+<li>What risk arises if a client continues using an address after lease expiration?</li>
+<li>Why might a DHCP outage affect newly connected devices before existing devices?</li>
+<li>How does a short lease time change DHCP server load and client dependence?</li>
+<li>Can DHCP options change during renewal even when the IP address remains the same?</li>
+</ol>
+<hr />
+<h1 id="38-dhcp-relay">38. DHCP Relay</h1>
+<h2 id="38-1-the-broadcast-limitation">38.1 The broadcast limitation</h2>
+<p>Initial DHCP clients use local broadcasts.</p>
+<p>Routers normally do not forward ordinary IPv4 broadcasts between subnets.</p>
+<p>Therefore, a DHCP server on one subnet would not automatically receive Discover messages from another subnet.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Client subnet: 192.0.2.0/24
+DHCP server:   198.51.100.20
+</code></pre></div>
+<p>A router separates the two broadcast domains.</p>
+<p>Without an additional mechanism, the Discover remains on <code>192.0.2.0/24</code>.</p>
+<hr />
+<h2 id="38-2-what-a-dhcp-relay-does">38.2 What a DHCP relay does</h2>
+<p>A DHCP relay receives DHCP client broadcasts and forwards them toward a DHCP server, usually using unicast IP communication.</p>
+<p>The relay also includes information identifying the client's originating network.</p>
+<p>This lets the server select an address from the correct pool.</p>
+<hr />
+<h2 id="38-3-relay-data-flow">38.3 Relay data flow</h2>
+<div class="mermaid">sequenceDiagram
+    participant C as Client
+    participant R as Router / DHCP Relay
+    participant D as Central DHCP Server
+
+    C-&gt;&gt;R: Broadcast DHCP Discover
+    R-&gt;&gt;D: Relay Discover using unicast
+    D-&gt;&gt;D: Select pool for client's subnet
+    D--&gt;&gt;R: DHCP Offer
+    R--&gt;&gt;C: Deliver Offer on local subnet
+
+    C-&gt;&gt;R: Broadcast DHCP Request
+    R-&gt;&gt;D: Relay Request
+    D--&gt;&gt;R: DHCP ACK
+    R--&gt;&gt;C: Deliver ACK</div>
+<hr />
+<h2 id="38-4-where-the-relay-fits">38.4 Where the relay fits</h2>
+<p>The relay is often placed on the router or Layer-3 interface serving the client subnet.</p>
+<p>It knows which interface received the client broadcast.</p>
+<p>It can therefore indicate:</p>
+<div class="highlight"><pre><span></span><code>This request came from the 192.0.2.0/24 client network.
+</code></pre></div>
+<p>The DHCP server uses that information to choose:</p>
+<ul>
+<li>Address pool</li>
+<li>Prefix</li>
+<li>Gateway</li>
+<li>DNS options</li>
+<li>Lease policy</li>
+</ul>
+<hr />
+<h2 id="38-5-centralized-server-architecture">38.5 Centralized server architecture</h2>
+<p>Without relay:</p>
+<div class="highlight"><pre><span></span><code>One DHCP server per subnet
+</code></pre></div>
+<p>With relay:</p>
+<div class="highlight"><pre><span></span><code>Many client subnets
+        │
+        ▼
+DHCP relays
+        │
+        ▼
+Central DHCP server
+</code></pre></div>
+<p>This simplifies administration but introduces dependencies:</p>
+<ul>
+<li>Relay configuration must be correct</li>
+<li>Routing to the server must work</li>
+<li>Server must have matching address pools</li>
+<li>Replies must return through the relay</li>
+</ul>
+<p>Detailed enterprise redundancy design is outside the current scope.</p>
+<hr />
+<h2 id="38-6-relay-failure-scenario">38.6 Relay failure scenario</h2>
+<p>Symptoms:</p>
+<ul>
+<li>Clients on one subnet cannot obtain addresses</li>
+<li>Clients on another subnet work</li>
+<li>DHCP server is operational</li>
+<li>Local Discover messages are visible</li>
+<li>No relayed request reaches the server</li>
+</ul>
+<p>Possible causes:</p>
+<ul>
+<li>Relay not configured on that client subnet</li>
+<li>Wrong server address configured in relay</li>
+<li>Route to DHCP server missing</li>
+<li>Server lacks a pool for the source subnet</li>
+<li>Relay traffic is dropped</li>
+<li>Return path to relay is missing</li>
+</ul>
+<p>This differs from a local DHCP server failure because the fault may be subnet-specific.</p>
+<hr />
+<h2 id="questions_5">Questions</h2>
+<ol>
+<li>Why does a DHCP relay need to identify the client's original subnet?</li>
+<li>Why can one centralized DHCP server allocate different prefixes to different client networks?</li>
+<li>Which device commonly performs the relay function?</li>
+<li>Why might clients on one subnet fail while clients on another subnet continue working?</li>
+<li>What evidence would distinguish a missing relay configuration from an exhausted DHCP pool?</li>
+<li>Why does ordinary IP routing alone not deliver the initial client broadcast to a remote server?</li>
+</ol>
+<hr />
+<h1 id="39-dhcp-options">39. DHCP Options</h1>
+<h2 id="39-1-what-options-are">39.1 What options are</h2>
+<p>DHCP options carry configuration parameters beyond the basic address assignment.</p>
+<p>Common options include:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option category</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subnet information</td>
+<td>Subnet mask</td>
+</tr>
+<tr>
+<td>Routing</td>
+<td>Default router</td>
+</tr>
+<tr>
+<td>Name resolution</td>
+<td>DNS server</td>
+</tr>
+<tr>
+<td>Naming</td>
+<td>Domain name or search information</td>
+</tr>
+<tr>
+<td>Lease control</td>
+<td>Lease duration and renewal timers</td>
+</tr>
+<tr>
+<td>Boot support</td>
+<td>Boot server or boot filename</td>
+</tr>
+<tr>
+<td>Network behavior</td>
+<td>MTU or classless static routes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not every network supplies every option.</p>
+<hr />
+<h2 id="39-2-default-router-option">39.2 Default router option</h2>
+<p>The router option commonly provides one or more default-gateway addresses.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Router: 192.0.2.1
+</code></pre></div>
+<p>The client may install:</p>
+<div class="highlight"><pre><span></span><code>default via 192.0.2.1 dev eth0
+</code></pre></div>
+<p>The gateway address must normally be reachable on the local link.</p>
+<hr />
+<h2 id="39-3-dns-server-option">39.3 DNS server option</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>DNS servers:
+192.0.2.53
+198.51.100.53
+</code></pre></div>
+<p>The operating system or network manager passes this information to the local resolver configuration.</p>
+<p>The exact storage and management differ across systems:</p>
+<ul>
+<li>Direct resolver file</li>
+<li>System resolver service</li>
+<li>Network manager</li>
+<li>Per-interface DNS configuration</li>
+<li>Local caching resolver</li>
+</ul>
+<hr />
+<h2 id="39-4-classless-static-routes">39.4 Classless static routes</h2>
+<p>DHCP can supply routes beyond a default gateway.</p>
+<p>Conceptual example:</p>
+<div class="highlight"><pre><span></span><code>Destination: 10.20.0.0/16
+Next hop:    192.0.2.254
+</code></pre></div>
+<p>The client may install a route equivalent to:</p>
+<div class="highlight"><pre><span></span><code>10.20.0.0/16 via 192.0.2.254
+</code></pre></div>
+<p>This lets a network dynamically distribute specific routing information to clients.</p>
+<p>Behavior depends on client support and local policy.</p>
+<hr />
+<h2 id="39-5-option-ordering-and-precedence">39.5 Option ordering and precedence</h2>
+<p>A system can receive configuration from multiple sources:</p>
+<ul>
+<li>DHCP</li>
+<li>Manual settings</li>
+<li>VPN software</li>
+<li>Network manager</li>
+<li>Static configuration files</li>
+<li>Container or virtual-machine tooling</li>
+</ul>
+<p>The final active configuration may not exactly match one DHCP message.</p>
+<p>When troubleshooting, inspect the actual kernel and resolver state rather than assuming the DHCP option was applied unchanged.</p>
+<hr />
+<h2 id="questions_6">Questions</h2>
+<ol>
+<li>Why might a client receive an IP address successfully but still lack Internet access?</li>
+<li>Why should you inspect the active routing table rather than only the DHCP acknowledgement?</li>
+<li>How could a DHCP-supplied static route override use of the default gateway?</li>
+<li>Why might two interfaces provide different DNS configuration?</li>
+<li>What distinction exists between a DHCP server offering an option and the operating system applying it?</li>
+</ol>
+<hr />
+<h1 id="40-dhcp-address-pools-and-reservations">40. DHCP Address Pools and Reservations</h1>
+<h2 id="40-1-address-pool">40.1 Address pool</h2>
+<p>A DHCP server typically manages a range of assignable addresses.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Subnet:       192.0.2.0/24
+Gateway:      192.0.2.1
+Server:       192.0.2.53
+Dynamic pool: 192.0.2.100–192.0.2.199
+</code></pre></div>
+<p>Addresses outside the pool may be reserved for:</p>
+<ul>
+<li>Routers</li>
+<li>Servers</li>
+<li>Printers</li>
+<li>Static infrastructure</li>
+<li>Future use</li>
+</ul>
+<p>The server should not dynamically allocate addresses known to be statically assigned.</p>
+<hr />
+<h2 id="40-2-reservation">40.2 Reservation</h2>
+<p>A reservation associates a known client identity with a predictable address.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Client identifier: workstation-42
+Reserved address:  192.0.2.120
+</code></pre></div>
+<p>MAC addresses are often used in simple deployments, though DHCP can identify clients in other ways.</p>
+<p>A reservation still uses DHCP.</p>
+<p>This means the client can receive:</p>
+<ul>
+<li>Predictable address</li>
+<li>Gateway</li>
+<li>DNS configuration</li>
+<li>Lease management</li>
+<li>Centralized updates</li>
+</ul>
+<hr />
+<h2 id="40-3-reservation-versus-static-configuration">40.3 Reservation versus static configuration</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>DHCP reservation</th>
+<th>Static client configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Address selected centrally</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Client uses DHCP</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Gateway/DNS updated centrally</td>
+<td>Usually</td>
+<td>Must be changed manually</td>
+</tr>
+<tr>
+<td>Works if DHCP unavailable after reboot</td>
+<td>Usually not for acquisition</td>
+<td>Yes, assuming other network services work</td>
+</tr>
+<tr>
+<td>Duplicate-address risk</td>
+<td>Lower when managed correctly</td>
+<td>Higher if records are poor</td>
+</tr>
+<tr>
+<td>Predictable address</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="40-4-pool-exhaustion">40.4 Pool exhaustion</h2>
+<p>Pool exhaustion occurs when no suitable address remains available.</p>
+<p>Possible causes:</p>
+<ul>
+<li>More clients than available addresses</li>
+<li>Leases are too long</li>
+<li>Abandoned leases remain active</li>
+<li>Incorrectly small pool</li>
+<li>Unexpected devices</li>
+<li>Address-management errors</li>
+<li>Multiple client identifiers from one physical device</li>
+</ul>
+<p>Symptoms:</p>
+<ul>
+<li>Existing clients continue working</li>
+<li>New clients fail to obtain addresses</li>
+<li>DHCP Discover and Request traffic repeats</li>
+<li>Server logs indicate no available leases</li>
+<li>Some clients may assign IPv4 link-local addresses</li>
+</ul>
+<hr />
+<h2 id="40-5-duplicate-allocation-risk">40.5 Duplicate allocation risk</h2>
+<p>A DHCP server's records can become inconsistent with actual network use.</p>
+<p>Example:</p>
+<ol>
+<li>An administrator manually assigns <code>192.0.2.150</code>.</li>
+<li>The address remains inside the dynamic DHCP pool.</li>
+<li>The DHCP server later leases <code>192.0.2.150</code> to another device.</li>
+<li>Both devices claim the address.</li>
+</ol>
+<p>Prevent this by maintaining a consistent address plan.</p>
+<hr />
+<h2 id="questions_7">Questions</h2>
+<ol>
+<li>Why should statically assigned addresses normally be excluded from the dynamic pool?</li>
+<li>How can a DHCP reservation provide central control while preserving a predictable address?</li>
+<li>Why might pool exhaustion affect only new clients?</li>
+<li>How could one physical device consume multiple leases?</li>
+<li>Why is increasing lease duration a tradeoff rather than an unconditional improvement?</li>
+<li>What evidence would distinguish pool exhaustion from complete DHCP-server failure?</li>
+</ol>
+<hr />
+<h1 id="41-dhcp-failure-scenarios">41. DHCP Failure Scenarios</h1>
+<h2 id="41-1-no-dhcp-response">41.1 No DHCP response</h2>
+<p>Client repeatedly sends Discover messages but receives no Offer.</p>
+<p>Possible causes:</p>
+<ul>
+<li>DHCP server is down</li>
+<li>Client is on the wrong physical network</li>
+<li>Relay is missing</li>
+<li>Network path to server is broken</li>
+<li>Server has no matching subnet configuration</li>
+<li>Broadcast is not reaching the server or relay</li>
+<li>Response cannot return to client</li>
+<li>Client interface is not fully connected</li>
+</ul>
+<p>Observed pattern:</p>
+<div class="highlight"><pre><span></span><code>Client → DHCP Discover
+Client → DHCP Discover
+Client → DHCP Discover
+No Offer observed
+</code></pre></div>
+<hr />
+<h2 id="41-2-offer-arrives-but-no-acknowledgement">41.2 Offer arrives but no acknowledgement</h2>
+<p>Possible sequence:</p>
+<div class="highlight"><pre><span></span><code>Discover → Offer → Request → no ACK
+</code></pre></div>
+<p>Possible causes:</p>
+<ul>
+<li>Selected server did not receive Request</li>
+<li>Server state changed</li>
+<li>Address became unavailable</li>
+<li>Response path failed</li>
+<li>Another network issue interrupts the exchange</li>
+<li>Client rejected the Offer</li>
+<li>Server sent a NAK that was not noticed</li>
+</ul>
+<p>Packet capture should determine whether an ACK or NAK was transmitted.</p>
+<hr />
+<h2 id="41-3-client-gets-address-but-cannot-reach-gateway">41.3 Client gets address but cannot reach gateway</h2>
+<p>Possible causes:</p>
+<ul>
+<li>Wrong subnet mask</li>
+<li>Wrong router option</li>
+<li>Address belongs to a different subnet</li>
+<li>Gateway unavailable</li>
+<li>Duplicate address</li>
+<li>Link path broken</li>
+<li>Client applied incorrect configuration</li>
+</ul>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>address
+ip<span class="w"> </span>route
+ip<span class="w"> </span>neighbor
+</code></pre></div>
+<p>The fact that DHCP completed does not prove that the supplied settings are operational.</p>
+<hr />
+<h2 id="41-4-client-gets-address-but-dns-fails">41.4 Client gets address but DNS fails</h2>
+<p>Possible causes:</p>
+<ul>
+<li>DHCP supplied no DNS server</li>
+<li>Incorrect DNS server address</li>
+<li>Resolver configuration was not applied</li>
+<li>DNS server unreachable</li>
+<li>DNS service unavailable</li>
+<li>Search-domain behavior causes unexpected queries</li>
+</ul>
+<p>Test separately:</p>
+<div class="highlight"><pre><span></span><code>Can reach destination by IP?
+Can resolve hostname?
+Can reach configured DNS server?
+</code></pre></div>
+<hr />
+<h2 id="41-5-link-local-fallback">41.5 Link-local fallback</h2>
+<p>A client may assign itself an address in:</p>
+<div class="highlight"><pre><span></span><code>169.254.0.0/16
+</code></pre></div>
+<p>This often indicates that normal DHCP acquisition failed.</p>
+<p>The host may still communicate with some link-local peers, but it usually lacks:</p>
+<ul>
+<li>Normal default gateway</li>
+<li>Expected DNS settings</li>
+<li>Access to routed networks</li>
+</ul>
+<p>Do not treat the link-local address as the original cause. It is often a fallback result.</p>
+<hr />
+<h2 id="41-6-stale-lease-after-moving-networks">41.6 Stale lease after moving networks</h2>
+<p>A laptop moves from one network to another and attempts to reuse an old address.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Old network: 192.0.2.0/24
+New network: 198.51.100.0/24
+Old address: 192.0.2.100
+</code></pre></div>
+<p>The old address is invalid on the new network.</p>
+<p>A DHCP server may reject it, after which the client should obtain configuration appropriate for the new subnet.</p>
+<p>Possible transient symptoms:</p>
+<ul>
+<li>No gateway reachability</li>
+<li>ARP requests for old-network addresses</li>
+<li>Delayed acquisition</li>
+<li>Temporary “connected but no network” state</li>
+</ul>
+<hr />
+<h2 id="41-7-rogue-or-unintended-dhcp-server">41.7 Rogue or unintended DHCP server</h2>
+<p>A second DHCP server may respond with incorrect configuration.</p>
+<p>Symptoms can include clients receiving inconsistent values:</p>
+<div class="highlight"><pre><span></span><code>Client A:
+Gateway 192.0.2.1
+DNS 192.0.2.53
+
+Client B:
+Gateway 192.0.2.254
+DNS 198.51.100.9
+</code></pre></div>
+<p>Potential results:</p>
+<ul>
+<li>Intermittent connectivity</li>
+<li>Wrong gateway</li>
+<li>Unexpected DNS behavior</li>
+<li>Clients placed in incorrect subnets</li>
+<li>Configuration changes after renewal</li>
+</ul>
+<p>Detailed defensive controls belong to network security and enterprise management, which are outside the current scope. At the troubleshooting level, compare server identifiers and offered options.</p>
+<hr />
+<h2 id="41-8-duplicate-address-after-successful-dhcp">41.8 Duplicate address after successful DHCP</h2>
+<p>DHCP completion does not guarantee the address remains unique forever.</p>
+<p>Duplicates can arise because:</p>
+<ul>
+<li>Static address overlaps pool</li>
+<li>Multiple DHCP servers have overlapping pools</li>
+<li>Server database is inconsistent</li>
+<li>Device ignores normal configuration rules</li>
+<li>Address was manually copied</li>
+</ul>
+<p>Symptoms often appear at ARP and neighbor level rather than in DHCP itself.</p>
+<hr />
+<h2 id="questions_8">Questions</h2>
+<ol>
+<li>What packet sequence distinguishes “no server response” from “server rejected the request”?</li>
+<li>Why is a <code>169.254.x.x</code> address usually a symptom rather than the root cause?</li>
+<li>How could an unintended DHCP server create intermittent rather than complete failure?</li>
+<li>Why can DHCP succeed even when the default gateway is unusable?</li>
+<li>How can stale configuration reveal that a device moved between networks?</li>
+<li>What evidence would support the hypothesis of overlapping DHCP pools?</li>
+<li>Why should DNS failure be isolated from DHCP address acquisition?</li>
+</ol>
+<hr />
+<h1 id="42-observing-dhcp-on-linux">42. Observing DHCP on Linux</h1>
+<p>Linux DHCP behavior is often managed by a higher-level network service.</p>
+<p>Possible managers include:</p>
+<ul>
+<li>NetworkManager</li>
+<li><code>systemd-networkd</code></li>
+<li>Distribution-specific networking tools</li>
+<li>A standalone DHCP client</li>
+<li>Container or virtual-machine software</li>
+</ul>
+<p>The exact commands depend on the system.</p>
+<p>Start by observing actual interface, route, resolver, and packet state.</p>
+<hr />
+<h2 id="42-1-inspect-active-address-configuration">42.1 Inspect active address configuration</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>address
+</code></pre></div>
+<h3 id="what-it-does">What it does</h3>
+<p>Displays addresses assigned to each interface.</p>
+<h3 id="why-it-is-useful">Why it is useful</h3>
+<p>It answers:</p>
+<ul>
+<li>Was an IPv4 address assigned?</li>
+<li>Which prefix was applied?</li>
+<li>Is the address link-local?</li>
+<li>Which interface received it?</li>
+</ul>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>eth0    UP    192.0.2.100/24
+</code></pre></div>
+<hr />
+<h2 id="42-2-inspect-active-routes">42.2 Inspect active routes</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route
+</code></pre></div>
+<h3 id="what-it-does_1">What it does</h3>
+<p>Displays the IPv4 routing table.</p>
+<h3 id="why-it-is-useful_1">Why it is useful</h3>
+<p>It confirms whether DHCP configuration resulted in:</p>
+<ul>
+<li>Connected route</li>
+<li>Default route</li>
+<li>Additional routes</li>
+</ul>
+<p>Conceptual expected output:</p>
+<div class="highlight"><pre><span></span><code>default via 192.0.2.1 dev eth0
+192.0.2.0/24 dev eth0 proto kernel scope link src 192.0.2.100
+</code></pre></div>
+<hr />
+<h2 id="42-3-inspect-configured-dns-servers">42.3 Inspect configured DNS servers</h2>
+<p>On systems using <code>systemd-resolved</code>:</p>
+<div class="highlight"><pre><span></span><code>resolvectl<span class="w"> </span>status
+</code></pre></div>
+<h3 id="what-it-does_2">What it does</h3>
+<p>Displays resolver configuration, often per interface.</p>
+<h3 id="why-it-is-useful_2">Why it is useful</h3>
+<p>It may show:</p>
+<ul>
+<li>DNS servers</li>
+<li>Search domains</li>
+<li>Per-interface DNS routing</li>
+<li>Resolver state</li>
+</ul>
+<p>The command is not available or authoritative on every Linux system.</p>
+<p>Another common file is:</p>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>/etc/resolv.conf
+</code></pre></div>
+<h3 id="safety">Safety</h3>
+<p>Reading the file is safe.</p>
+<p>Interpret it carefully because <code>/etc/resolv.conf</code> may:</p>
+<ul>
+<li>Be generated automatically</li>
+<li>Point to a local stub resolver</li>
+<li>Be managed by another service</li>
+<li>Not list upstream servers directly</li>
+</ul>
+<hr />
+<h2 id="42-4-capture-dhcp-traffic">42.4 Capture DHCP traffic</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>eth0<span class="w"> </span><span class="s1">'udp port 67 or udp port 68'</span>
+</code></pre></div>
+<h3 id="what-it-does_3">What it does</h3>
+<p>Captures DHCPv4-related UDP traffic on <code>eth0</code>.</p>
+<h3 id="why-it-is-useful_3">Why it is useful</h3>
+<p>It reveals whether the client sends and receives:</p>
+<ul>
+<li>Discover</li>
+<li>Offer</li>
+<li>Request</li>
+<li>ACK</li>
+<li>NAK</li>
+</ul>
+<h3 id="important-elements">Important elements</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>udp port 67</code></td>
+<td>DHCP server-side UDP traffic</td>
+</tr>
+<tr>
+<td><code>udp port 68</code></td>
+<td>DHCP client-side UDP traffic</td>
+</tr>
+<tr>
+<td><code>or</code></td>
+<td>Match either condition</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="safety_1">Safety</h3>
+<p>DHCP captures can reveal:</p>
+<ul>
+<li>MAC addresses</li>
+<li>Device names</li>
+<li>Network addresses</li>
+<li>DNS settings</li>
+<li>Internal topology</li>
+</ul>
+<p>Capture only where authorized.</p>
+<hr />
+<h2 id="42-5-verbose-dhcp-decoding">42.5 Verbose DHCP decoding</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span><span class="s1">'udp port 67 or udp port 68'</span>
+</code></pre></div>
+<p>The <code>-v</code> flag requests more detailed decoding.</p>
+<p>Depending on the implementation and packet, it may show:</p>
+<ul>
+<li>Transaction ID</li>
+<li>Offered address</li>
+<li>Server identifier</li>
+<li>Lease time</li>
+<li>Requested options</li>
+<li>Message type</li>
+</ul>
+<p>Use additional verbosity cautiously:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvvi<span class="w"> </span>eth0<span class="w"> </span><span class="s1">'udp port 67 or udp port 68'</span>
+</code></pre></div>
+<hr />
+<h2 id="42-6-save-a-dhcp-capture">42.6 Save a DHCP capture</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-w<span class="w"> </span>dhcp-session.pcap<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'udp port 67 or udp port 68'</span>
+</code></pre></div>
+<p>Read it later:</p>
+<div class="highlight"><pre><span></span><code>tcpdump<span class="w"> </span>-nr<span class="w"> </span>dhcp-session.pcap
+</code></pre></div>
+<p>A graphical packet analyzer can provide more detailed field inspection.</p>
+<h3 id="safety_2">Safety</h3>
+<p>The capture file contains network configuration details. Store and share it carefully.</p>
+<hr />
+<h2 id="42-7-check-networkmanager-state">42.7 Check NetworkManager state</h2>
+<p>On systems using NetworkManager:</p>
+<div class="highlight"><pre><span></span><code>nmcli<span class="w"> </span>device<span class="w"> </span>status
+</code></pre></div>
+<h3 id="what-it-does_4">What it does</h3>
+<p>Displays device-management state.</p>
+<h3 id="why-it-is-useful_4">Why it is useful</h3>
+<p>It shows whether NetworkManager considers an interface:</p>
+<ul>
+<li>Connected</li>
+<li>Disconnected</li>
+<li>Unmanaged</li>
+<li>Connecting</li>
+<li>Unavailable</li>
+</ul>
+<p>Inspect one device:</p>
+<div class="highlight"><pre><span></span><code>nmcli<span class="w"> </span>device<span class="w"> </span>show<span class="w"> </span>eth0
+</code></pre></div>
+<p>Potentially useful fields include:</p>
+<ul>
+<li>IPv4 address</li>
+<li>Gateway</li>
+<li>DNS servers</li>
+<li>Routes</li>
+<li>DHCP-related values</li>
+</ul>
+<p>Exact field names can vary by version and configuration.</p>
+<hr />
+<h2 id="42-8-check-systemd-networkd">42.8 Check <code>systemd-networkd</code></h2>
+<p>On systems using <code>systemd-networkd</code>:</p>
+<div class="highlight"><pre><span></span><code>networkctl<span class="w"> </span>status
+</code></pre></div>
+<p>For a specific interface:</p>
+<div class="highlight"><pre><span></span><code>networkctl<span class="w"> </span>status<span class="w"> </span>eth0
+</code></pre></div>
+<h3 id="what-it-does_5">What it does</h3>
+<p>Displays link and network configuration known to <code>systemd-networkd</code>.</p>
+<h3 id="why-it-is-useful_5">Why it is useful</h3>
+<p>It can expose:</p>
+<ul>
+<li>Operational state</li>
+<li>Address</li>
+<li>Gateway</li>
+<li>DNS server</li>
+<li>DHCP-related state</li>
+<li>Network file used</li>
+</ul>
+<p>The command is relevant only when that subsystem manages the interface.</p>
+<hr />
+<h2 id="42-9-renewing-a-lease-carefully">42.9 Renewing a lease carefully</h2>
+<p>Lease-renewal commands depend on the network manager.</p>
+<p>Examples may involve:</p>
+<ul>
+<li>Reapplying a connection using NetworkManager</li>
+<li>Restarting a network-management service</li>
+<li>Invoking a standalone DHCP client</li>
+<li>Disconnecting and reconnecting an interface</li>
+</ul>
+<p>Do not blindly run a command such as restarting networking on a remote machine. It can terminate the management session.</p>
+<p>First determine which service owns the interface:</p>
+<div class="highlight"><pre><span></span><code>nmcli<span class="w"> </span>device<span class="w"> </span>status
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>networkctl<span class="w"> </span>status
+</code></pre></div>
+<p>Then use that manager's documented operation.</p>
+<hr />
+<h1 id="43-practical-dhcp-walkthrough">43. Practical DHCP Walkthrough</h1>
+<h2 id="objective">Objective</h2>
+<p>Observe a client obtaining IPv4 configuration.</p>
+<p>Perform this only on a test system where disconnecting and reconnecting the interface is safe.</p>
+<hr />
+<h2 id="step-1-record-current-state">Step 1: Record current state</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>address
+ip<span class="w"> </span>route
+resolvectl<span class="w"> </span>status
+</code></pre></div>
+<p><code>resolvectl</code> may not apply on every Linux system.</p>
+<p>Record:</p>
+<ul>
+<li>Interface address</li>
+<li>Prefix</li>
+<li>Default gateway</li>
+<li>DNS server</li>
+<li>Interface name</li>
+</ul>
+<hr />
+<h2 id="step-2-start-a-packet-capture">Step 2: Start a packet capture</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>eth0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'udp port 67 or udp port 68'</span>
+</code></pre></div>
+<p>Use the actual interface name.</p>
+<hr />
+<h2 id="step-3-reconnect-through-the-correct-network-manager">Step 3: Reconnect through the correct network manager</h2>
+<p>For a NetworkManager-controlled test interface, an example is:</p>
+<div class="highlight"><pre><span></span><code>nmcli<span class="w"> </span>device<span class="w"> </span>disconnect<span class="w"> </span>eth0
+nmcli<span class="w"> </span>device<span class="w"> </span>connect<span class="w"> </span>eth0
+</code></pre></div>
+<h3 id="what-the-commands-do">What the commands do</h3>
+<div class="highlight"><pre><span></span><code>nmcli device disconnect eth0
+</code></pre></div>
+<p>Disconnects and deactivates the device.</p>
+<div class="highlight"><pre><span></span><code>nmcli device connect eth0
+</code></pre></div>
+<p>Requests that NetworkManager activate it.</p>
+<h3 id="safety-concerns">Safety concerns</h3>
+<p>This can immediately remove connectivity.</p>
+<p>Do not run it:</p>
+<ul>
+<li>On a remote session using that interface</li>
+<li>On a production system</li>
+<li>Without a recovery path</li>
+<li>Unless NetworkManager actually controls the interface</li>
+</ul>
+<hr />
+<h2 id="step-4-observe-the-exchange">Step 4: Observe the exchange</h2>
+<p>Look for:</p>
+<div class="highlight"><pre><span></span><code>DHCP Discover
+DHCP Offer
+DHCP Request
+DHCP ACK
+</code></pre></div>
+<p>Packet analyzers may display names in slightly different forms.</p>
+<hr />
+<h2 id="step-5-inspect-resulting-state">Step 5: Inspect resulting state</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>address<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>eth0
+ip<span class="w"> </span>route
+ip<span class="w"> </span>neighbor
+</code></pre></div>
+<p>Check DNS configuration with the resolver tool appropriate to the system.</p>
+<hr />
+<h2 id="step-6-correlate-protocol-with-operating-system-state">Step 6: Correlate protocol with operating-system state</h2>
+<p>Build the mapping:</p>
+<div class="highlight"><pre><span></span><code>DHCP ACK contains 192.0.2.100/24
+        │
+        ▼
+ip address shows 192.0.2.100/24
+
+DHCP ACK contains router 192.0.2.1
+        │
+        ▼
+ip route shows default via 192.0.2.1
+
+DHCP ACK contains DNS server 192.0.2.53
+        │
+        ▼
+resolver status shows 192.0.2.53
+</code></pre></div>
+<p>This connects packet-level configuration to active kernel and resolver state.</p>
+<hr />
+<h1 id="44-dhcp-troubleshooting-workflow">44. DHCP Troubleshooting Workflow</h1>
+<p>Assume the client reports:</p>
+<div class="highlight"><pre><span></span><code>Connected to Ethernet, but no normal IPv4 connectivity.
+</code></pre></div>
+<h2 id="step-1-confirm-link-state">Step 1: Confirm link state</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>link
+</code></pre></div>
+<p>If the interface is not operational, DHCP cannot complete over that link.</p>
+<hr />
+<h2 id="step-2-inspect-address">Step 2: Inspect address</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>address
+</code></pre></div>
+<p>Possible findings:</p>
+<h3 id="no-ipv4-address">No IPv4 address</h3>
+<p>DHCP may not have completed.</p>
+<h3 id="169-254-x-x"><code>169.254.x.x</code></h3>
+<p>Normal DHCP may have failed and fallback configuration was applied.</p>
+<h3 id="unexpected-subnet">Unexpected subnet</h3>
+<p>A wrong DHCP server, stale configuration, or incorrect static setup may exist.</p>
+<hr />
+<h2 id="step-3-capture-dhcp-packets">Step 3: Capture DHCP packets</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>eth0<span class="w"> </span><span class="s1">'udp port 67 or udp port 68'</span>
+</code></pre></div>
+<p>Classify the flow.</p>
+<h3 id="discover-only">Discover only</h3>
+<p>Investigate server, relay, local network path, or interface placement.</p>
+<h3 id="discover-and-offer-only">Discover and Offer only</h3>
+<p>Investigate client Request behavior and return path.</p>
+<h3 id="discover-offer-request-ack">Discover, Offer, Request, ACK</h3>
+<p>DHCP exchange completed. Inspect whether the operating system applied the configuration.</p>
+<h3 id="nak-observed">NAK observed</h3>
+<p>The server rejected the requested configuration. Determine why the requested address or network is invalid.</p>
+<hr />
+<h2 id="step-4-verify-applied-address-and-prefix">Step 4: Verify applied address and prefix</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>address<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>eth0
+</code></pre></div>
+<p>Compare with the acknowledgement.</p>
+<hr />
+<h2 id="step-5-verify-route-state">Step 5: Verify route state</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route
+ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">203</span>.0.113.20
+</code></pre></div>
+<p>Confirm:</p>
+<ul>
+<li>Default route exists</li>
+<li>Gateway is correct</li>
+<li>Source address is correct</li>
+<li>Interface is correct</li>
+</ul>
+<hr />
+<h2 id="step-6-verify-gateway-neighbor-resolution">Step 6: Verify gateway neighbor resolution</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>neighbor<span class="w"> </span>show
+</code></pre></div>
+<p>Then test or capture ARP for the gateway.</p>
+<p>A successful DHCP exchange can coexist with failed ARP to the gateway.</p>
+<hr />
+<h2 id="step-7-verify-dns-separately">Step 7: Verify DNS separately</h2>
+<p>Check the configured DNS server.</p>
+<p>Then distinguish:</p>
+<div class="highlight"><pre><span></span><code>Can reach remote IP address?
+Can resolve hostname?
+Can reach DNS server?
+</code></pre></div>
+<p>This prevents treating every post-DHCP problem as a DHCP problem.</p>
+<hr />
+<h2 id="step-8-check-service-specific-logs">Step 8: Check service-specific logs</h2>
+<p>Identify the network manager first.</p>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code>systemctl<span class="w"> </span>status<span class="w"> </span>NetworkManager
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>systemctl<span class="w"> </span>status<span class="w"> </span>systemd-networkd
+</code></pre></div>
+<p>Recent logs may be inspected with:</p>
+<div class="highlight"><pre><span></span><code>journalctl<span class="w"> </span>-u<span class="w"> </span>NetworkManager
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>journalctl<span class="w"> </span>-u<span class="w"> </span>systemd-networkd
+</code></pre></div>
+<h3 id="what-journalctl-u-does">What <code>journalctl -u</code> does</h3>
+<p>Displays logs for a particular systemd unit.</p>
+<h3 id="useful-flags">Useful flags</h3>
+<div class="highlight"><pre><span></span><code>-u UNIT
+</code></pre></div>
+<p>Filters by service.</p>
+<div class="highlight"><pre><span></span><code>-b
+</code></pre></div>
+<p>Limits logs to the current boot.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>journalctl<span class="w"> </span>-b<span class="w"> </span>-u<span class="w"> </span>NetworkManager
+</code></pre></div>
+<h3 id="safety_3">Safety</h3>
+<p>Reading logs is generally safe, but logs may contain:</p>
+<ul>
+<li>Hostnames</li>
+<li>Addresses</li>
+<li>Interface identifiers</li>
+<li>Network names</li>
+<li>Authentication-related metadata</li>
+</ul>
+<p>Handle shared logs carefully.</p>
+<hr />
+<h1 id="45-example-dhcp-capture-interpretation">45. Example DHCP Capture Interpretation</h1>
+<p>Conceptual capture:</p>
+<div class="highlight"><pre><span></span><code>0.000000  0.0.0.0.68 &gt; 255.255.255.255.67:
+          DHCP Discover, transaction-id 0x4a31b20c
+
+0.018221  192.0.2.53.67 &gt; 255.255.255.255.68:
+          DHCP Offer, offered-address 192.0.2.100,
+          transaction-id 0x4a31b20c
+
+0.020904  0.0.0.0.68 &gt; 255.255.255.255.67:
+          DHCP Request, requested-address 192.0.2.100,
+          server-id 192.0.2.53,
+          transaction-id 0x4a31b20c
+
+0.030121  192.0.2.53.67 &gt; 255.255.255.255.68:
+          DHCP ACK, address 192.0.2.100,
+          mask 255.255.255.0,
+          router 192.0.2.1,
+          DNS 192.0.2.53
+</code></pre></div>
+<h2 id="interpretation">Interpretation</h2>
+<h3 id="transaction-id">Transaction ID</h3>
+<p>All messages refer to the same logical acquisition attempt.</p>
+<h3 id="offered-address">Offered address</h3>
+<p>The server proposes <code>192.0.2.100</code>.</p>
+<h3 id="server-identifier">Server identifier</h3>
+<p>The client selects <code>192.0.2.53</code>.</p>
+<h3 id="acknowledgement-options">Acknowledgement options</h3>
+<p>The client receives enough data to configure:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.100/24
+default via 192.0.2.1
+DNS server 192.0.2.53
+</code></pre></div>
+<h3 id="what-the-capture-does-not-prove">What the capture does not prove</h3>
+<p>It does not prove that:</p>
+<ul>
+<li>Client applied the values</li>
+<li>Gateway responds</li>
+<li>DNS service works</li>
+<li>Address is conflict-free</li>
+<li>Remote routing works</li>
+</ul>
+<p>Packet acquisition and active system state must both be checked.</p>
+<hr />
+<h1 id="46-dhcp-and-the-website-example">46. DHCP and the Website Example</h1>
+<p>Return to:</p>
+<div class="highlight"><pre><span></span><code>https://www.example.com/
+</code></pre></div>
+<p>Before the browser can retrieve the page, the host may need DHCP configuration.</p>
+<h2 id="stage-1-link-becomes-available">Stage 1: Link becomes available</h2>
+<p>The Ethernet or Wi-Fi interface becomes operational.</p>
+<p>At this point, the device may have:</p>
+<ul>
+<li>MAC address</li>
+<li>Link connectivity</li>
+<li>No usable IPv4 configuration</li>
+</ul>
+<hr />
+<h2 id="stage-2-dhcp-acquisition">Stage 2: DHCP acquisition</h2>
+<p>The client obtains:</p>
+<div class="highlight"><pre><span></span><code>Address:  192.0.2.100/24
+Gateway:  192.0.2.1
+DNS:      192.0.2.53
+</code></pre></div>
+<hr />
+<h2 id="stage-3-kernel-installs-network-state">Stage 3: Kernel installs network state</h2>
+<div class="highlight"><pre><span></span><code>Interface address:
+192.0.2.100/24
+
+Connected route:
+192.0.2.0/24 dev eth0
+
+Default route:
+default via 192.0.2.1 dev eth0
+</code></pre></div>
+<hr />
+<h2 id="stage-4-resolver-configuration-is-applied">Stage 4: Resolver configuration is applied</h2>
+<p>The operating system learns to send DNS queries to:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.53
+</code></pre></div>
+<p>Because that address belongs to the local <code>/24</code>, the client treats it as directly connected.</p>
+<hr />
+<h2 id="stage-5-browser-begins-name-resolution">Stage 5: Browser begins name resolution</h2>
+<p>The browser or operating-system resolver asks:</p>
+<div class="highlight"><pre><span></span><code>What address is associated with www.example.com?
+</code></pre></div>
+<p>To transmit the query:</p>
+<ol>
+<li>Kernel performs route lookup for <code>192.0.2.53</code>.</li>
+<li>Connected route is selected.</li>
+<li>Client resolves the DNS server's MAC address.</li>
+<li>Query is placed into an Ethernet frame.</li>
+<li>Frame is sent across the local network.</li>
+</ol>
+<p>DNS internals are covered later.</p>
+<hr />
+<h2 id="stage-6-remote-server-address-is-obtained">Stage 6: Remote server address is obtained</h2>
+<p>Assume DNS returns:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20
+</code></pre></div>
+<p>The client performs another route lookup.</p>
+<p>The destination is remote, so it selects:</p>
+<div class="highlight"><pre><span></span><code>default via 192.0.2.1
+</code></pre></div>
+<p>The client resolves the gateway MAC and begins transport-layer communication.</p>
+<p>DHCP is therefore not part of every web request, but it establishes the configuration that later protocols depend on.</p>
+<hr />
+<h1 id="47-common-dhcp-misconceptions">47. Common DHCP Misconceptions</h1>
+<h2 id="misconception-1-dhcp-only-provides-an-ip-address">Misconception 1: DHCP only provides an IP address</h2>
+<p>DHCP can also supply:</p>
+<ul>
+<li>Prefix information</li>
+<li>Gateway</li>
+<li>DNS servers</li>
+<li>Lease timers</li>
+<li>Routes</li>
+<li>Other configuration options</li>
+</ul>
+<hr />
+<h2 id="misconception-2-a-successful-dhcp-ack-proves-internet-access">Misconception 2: A successful DHCP ACK proves Internet access</h2>
+<p>The acknowledgement proves only that a server supplied configuration.</p>
+<p>The configuration might be:</p>
+<ul>
+<li>Incorrect</li>
+<li>Not applied</li>
+<li>Unusable</li>
+<li>Missing routes</li>
+<li>Pointing to unavailable infrastructure</li>
+</ul>
+<hr />
+<h2 id="misconception-3-dhcp-traffic-always-stays-on-the-local-subnet">Misconception 3: DHCP traffic always stays on the local subnet</h2>
+<p>Client broadcasts stay local, but a relay can forward DHCP messages to a remote server.</p>
+<hr />
+<h2 id="misconception-4-a-reservation-is-the-same-as-static-client-configuration">Misconception 4: A reservation is the same as static client configuration</h2>
+<p>A reservation still uses DHCP. The address is predictable, but configuration remains centrally supplied.</p>
+<hr />
+<h2 id="misconception-5-the-dhcp-server-must-be-the-default-gateway">Misconception 5: The DHCP server must be the default gateway</h2>
+<p>They can be different systems.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>DHCP server:     192.0.2.53
+Default gateway: 192.0.2.1
+</code></pre></div>
+<hr />
+<h2 id="misconception-6-the-dns-server-must-be-the-dhcp-server">Misconception 6: The DNS server must be the DHCP server</h2>
+<p>The DHCP server can advertise any suitable DNS server address.</p>
+<p>The roles may be combined in a home device, but they are logically distinct.</p>
+<hr />
+<h2 id="misconception-7-renewing-dhcp-fixes-every-connectivity-problem">Misconception 7: Renewing DHCP fixes every connectivity problem</h2>
+<p>Renewal may help when configuration is stale or invalid.</p>
+<p>It does not repair:</p>
+<ul>
+<li>Broken cable</li>
+<li>Failed gateway</li>
+<li>Incorrect server application</li>
+<li>Remote routing failure</li>
+<li>Packet loss</li>
+<li>Transport failure</li>
+</ul>
+<hr />
+<h2 id="misconception-8-a-link-local-address-proves-the-network-cable-is-broken">Misconception 8: A link-local address proves the network cable is broken</h2>
+<p>A link-local address often indicates failure to obtain normal configuration.</p>
+<p>The physical link may still be operational.</p>
+<hr />
+<h2 id="misconception-9-dhcp-guarantees-address-uniqueness">Misconception 9: DHCP guarantees address uniqueness</h2>
+<p>DHCP reduces allocation conflicts when correctly administered, but duplicates can still occur through misconfiguration or unmanaged static addresses.</p>
+<hr />
+<h1 id="48-security-and-performance-considerations-at-this-level">48. Security and Performance Considerations at This Level</h1>
+<p>Advanced network security is outside the requested scope, but several foundational implications are necessary for correct understanding.</p>
+<h2 id="48-1-dhcp-does-not-inherently-authenticate-configuration">48.1 DHCP does not inherently authenticate configuration</h2>
+<p>A basic client may accept configuration from a reachable DHCP server without strong proof that the server is trusted.</p>
+<p>Practical implication:</p>
+<ul>
+<li>Unexpected configuration may come from an unintended server.</li>
+<li>DNS and gateway values should be inspected when behavior is inconsistent.</li>
+</ul>
+<p>Detailed prevention mechanisms are an advanced infrastructure topic.</p>
+<hr />
+<h2 id="48-2-lease-duration-tradeoff">48.2 Lease duration tradeoff</h2>
+<h3 id="short-leases">Short leases</h3>
+<p>Advantages:</p>
+<ul>
+<li>Addresses return to the pool quickly</li>
+<li>Configuration changes propagate sooner</li>
+<li>Useful for transient clients</li>
+</ul>
+<p>Costs:</p>
+<ul>
+<li>More renewal traffic</li>
+<li>Greater dependence on server availability</li>
+<li>More frequent state changes</li>
+</ul>
+<h3 id="long-leases">Long leases</h3>
+<p>Advantages:</p>
+<ul>
+<li>Less DHCP traffic</li>
+<li>Clients tolerate short server outages longer</li>
+<li>More stable allocation</li>
+</ul>
+<p>Costs:</p>
+<ul>
+<li>Addresses remain occupied longer</li>
+<li>Configuration changes propagate slowly</li>
+<li>Pool recovery is slower</li>
+</ul>
+<hr />
+<h2 id="48-3-broadcast-scope">48.3 Broadcast scope</h2>
+<p>Initial DHCP messages use broadcasts on the client link.</p>
+<p>Large broadcast domains increase the number of devices that receive such frames.</p>
+<p>DHCP traffic is normally small compared with application traffic, but broadcast-domain design affects how widely initial messages are delivered.</p>
+<p>Detailed segmentation design is outside the current scope.</p>
+<hr />
+<h2 id="48-4-central-service-dependency">48.4 Central service dependency</h2>
+<p>Dynamic configuration introduces dependency on:</p>
+<ul>
+<li>DHCP server</li>
+<li>Relay</li>
+<li>Routing path</li>
+<li>Address pool</li>
+<li>Network manager</li>
+</ul>
+<p>Existing clients may temporarily survive an outage due to active leases, but new or rebooted clients may fail earlier.</p>
+<hr />
+<h1 id="49-recall-and-diagnostic-questions">49. Recall and Diagnostic Questions</h1>
+<ol>
+<li>Trace every header and address used by the initial DHCP Discover:</li>
+</ol>
+<ul>
+<li>Ethernet source and destination</li>
+<li>IPv4 source and destination</li>
+<li>UDP source and destination ports</li>
+</ul>
+<ol start="2">
+<li>
+<p>Why can the client use UDP before it owns a normal IPv4 address?</p>
+</li>
+<li>
+<p>A capture shows Discover, Offer, Request, and ACK, but <code>ip address</code> shows no address. Which component layer should be investigated next?</p>
+</li>
+<li>
+<p>A client receives <code>192.0.2.100/24</code> and gateway <code>192.0.3.1</code>. Explain why this gateway is problematic.</p>
+</li>
+<li>
+<p>A client receives an address and reaches local hosts but not remote IP addresses. Which DHCP option and kernel state should be checked?</p>
+</li>
+<li>
+<p>A client reaches remote IP addresses but cannot resolve names. Which data flow should be traced?</p>
+</li>
+<li>
+<p>Why do initial DHCP broadcasts require a relay when the server is on another subnet?</p>
+</li>
+<li>
+<p>How does the server know which address pool to use for a relayed request?</p>
+</li>
+<li>
+<p>What happens at T1, T2, and lease expiration?</p>
+</li>
+<li>
+<p>Why can an eight-hour DHCP-server outage affect two clients differently?</p>
+</li>
+<li>
+<p>A client repeatedly sends DHCP Discover messages. List evidence that would distinguish:</p>
+<ul>
+<li>No server</li>
+<li>Missing relay</li>
+<li>Exhausted pool</li>
+<li>Wrong client network</li>
+<li>Return-path failure</li>
+</ul>
+</li>
+<li>
+<p>How could two legitimate DHCP servers accidentally assign the same address?</p>
+</li>
+<li>
+<p>Why does DHCP configuration affect later ARP behavior?</p>
+</li>
+<li>
+<p>How does DHCP establish the prerequisites for DNS resolution and remote TCP connections?</p>
+</li>
+<li>
+<p>Why should the active routing table and resolver state be inspected even after decoding a valid DHCP ACK?</p>
+</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+          <a class="pager-card next" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+  <script type="module">
+    try {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          darkMode: true,
+          background: '#0d0d0d',
+          primaryColor: '#1a1a1a',
+          primaryTextColor: '#f4f4f4',
+          primaryBorderColor: '#454545',
+          lineColor: '#a1a1aa',
+          secondaryColor: '#161616',
+          tertiaryColor: '#121212',
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '14px'
+        }
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+      if (window.ekbEnhanceDiagrams) window.ekbEnhanceDiagrams();
+    } catch (_) {}
+  </script>
+</body>
+</html>

@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Replication and Consistency | Chapter V: Database Internals">
+  <title>Replication and Consistency | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch05-12-replication-and-consistency.html" data-article-title="Replication and Consistency" data-chapter-numeral="Chapter V" data-chapter-title="Database Internals">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter V</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch05-12-replication-and-consistency.html" aria-current="page">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-5">Chapter V: Database Internals</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="chapter-11-replication-and-consistency">Chapter 11: Replication and Consistency</h1>
+<h2 id="21-why-replicate-data">21. Why Replicate Data?</h2>
+<h3 id="core-idea">Core idea</h3>
+<p>Replication stores multiple copies of data to provide:</p>
+<ul>
+<li>Redundancy</li>
+<li>Failover</li>
+<li>Higher read capacity</li>
+<li>Geographic proximity</li>
+<li>Datacentre-failure tolerance</li>
+</ul>
+<h3 id="mental-model">Mental model</h3>
+<div class="highlight"><pre><span></span><code>One copy
+    → simple authority
+    → single failure risk
+
+Several copies
+    → redundancy
+    → synchronisation problem
+</code></pre></div>
+<h3 id="failover-models">Failover models</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Primary/replica</th>
+<th>Multi-participant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One source of truth</td>
+<td>Several replicas answer operations</td>
+</tr>
+<tr>
+<td>Replica promoted after failure</td>
+<td>Reads/writes collect several responses</td>
+</tr>
+<tr>
+<td>Explicit leadership change</td>
+<td>Quorums determine operation success</td>
+</tr>
+<tr>
+<td>Simpler ordering</td>
+<td>More conflict handling</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="fundamental-cost">Fundamental cost</h3>
+<p>Updating several copies atomically is an agreement problem and may require consensus-level coordination.</p>
+<p>Systems often relax immediate agreement and allow temporary divergence to reduce cost.</p>
+<h3 id="common-mistakes">Common mistakes</h3>
+<ul>
+<li>Treating replication as simple file copying.</li>
+<li>Assuming redundant data is automatically current.</li>
+<li>Promoting a replica without checking its freshness.</li>
+<li>Confusing replication factor with number of failure domains.</li>
+</ul>
+<h3 id="recall-questions">Recall questions</h3>
+<ol>
+<li>Why does replication remove one failure mode while introducing another?</li>
+<li>What must be checked before promoting a replica?</li>
+<li>Why might synchronous replication increase write latency?</li>
+</ol>
+<hr />
+<h2 id="22-replication-timeline">22. Replication Timeline</h2>
+<h3 id="core-idea_1">Core idea</h3>
+<p>Replication involves three distinct events:</p>
+<ol>
+<li>Client write</li>
+<li>Replica update</li>
+<li>Client read</li>
+</ol>
+<p>These events may occur at different times and on different nodes. </p>
+<h3 id="possible-asynchronous-sequence">Possible asynchronous sequence</h3>
+<div class="highlight"><pre><span></span><code>Client writes V2 to primary
+    ↓
+Primary acknowledges
+    ↓
+Client reads replica before propagation
+    ↓
+Replica returns V1
+</code></pre></div>
+<h3 id="why-it-matters">Why it matters</h3>
+<p>Consistency models define which event orders and observations are permitted.</p>
+<h3 id="common-mistakes_1">Common mistakes</h3>
+<ul>
+<li>Assuming acknowledgment means every replica has applied the write.</li>
+<li>Reading from arbitrary replicas without defining staleness.</li>
+<li>Using replication delay as the only source of inconsistency.</li>
+<li>Ignoring concurrent writes from other clients.</li>
+</ul>
+<h3 id="recall-questions_1">Recall questions</h3>
+<ol>
+<li>How can a successful write be followed by a stale read?</li>
+<li>Which guarantee would ensure the writer observes its own update?</li>
+<li>When is replica-update completion part of write latency?</li>
+</ol>
+<hr />
+<h2 id="23-high-availability">23. High Availability</h2>
+<h3 id="core-idea_2">Core idea</h3>
+<p>A highly available system continues serving useful requests despite failures of some participants.</p>
+<p>Replication helps by allowing healthy replicas to take over work. </p>
+<h3 id="cause-and-effect">Cause and effect</h3>
+<div class="highlight"><pre><span></span><code>Add redundancy
+    → tolerate component loss
+    → copies may diverge
+    → recovery and reconciliation required
+</code></pre></div>
+<h3 id="availability-is-not-only-uptime">Availability is not only uptime</h3>
+<p>A process may be running but unable to:</p>
+<ul>
+<li>Respond before a useful deadline</li>
+<li>Accept writes</li>
+<li>Reach required peers</li>
+<li>Serve correct results</li>
+<li>Keep up with workload</li>
+</ul>
+<h3 id="common-mistakes_2">Common mistakes</h3>
+<ul>
+<li>Reporting process uptime as service availability.</li>
+<li>Counting an incorrect response as successful availability.</li>
+<li>Ignoring latency objectives.</li>
+<li>Assuming failover is instantaneous.</li>
+</ul>
+<h3 id="recall-questions_2">Recall questions</h3>
+<ol>
+<li>Why can a running node still be unavailable?</li>
+<li>Which recovery steps follow replica failover?</li>
+<li>How can replication improve both availability and read latency?</li>
+</ol>
+<hr />
+<h1 id="cap">CAP</h1>
+<h2 id="24-cap-properties">24. CAP Properties</h2>
+<h3 id="consistency">Consistency</h3>
+<p>CAP consistency means linearizable behaviour:</p>
+<ul>
+<li>Operations appear atomic.</li>
+<li>All clients observe one legal operation order.</li>
+<li>Real-time precedence is preserved.</li>
+</ul>
+<h3 id="availability">Availability</h3>
+<p>Every request to a nonfailing node eventually receives a successful response.</p>
+<h3 id="partition-tolerance">Partition tolerance</h3>
+<p>The system continues operating according to its guarantees despite lost communication between groups of nodes.</p>
+<h3 id="core-result">Core result</h3>
+<p>During a network partition, a system cannot guarantee both:</p>
+<ul>
+<li>Linearizable consistency</li>
+<li>Response availability from every nonfailing node</li>
+</ul>
+<h3 id="mental-model_1">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Partition separates replicas
+
+To remain consistent:
+some side must reject or delay operations
+
+To remain available:
+both sides may respond
+but can diverge
+</code></pre></div>
+<hr />
+<h2 id="25-cp-and-ap-behaviour">25. CP and AP Behaviour</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Choice during partition</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CP</strong></td>
+<td>Rejects or blocks operations that cannot be made safely consistent</td>
+</tr>
+<tr>
+<td><strong>AP</strong></td>
+<td>Continues responding but may expose or create divergent state</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="cp-example">CP example</h3>
+<p>A consensus group requires a majority.</p>
+<p>A minority partition cannot commit writes.</p>
+<div class="highlight"><pre><span></span><code>Safety retained
+Availability reduced
+</code></pre></div>
+<h3 id="ap-example">AP example</h3>
+<p>Every reachable replica continues accepting operations.</p>
+<div class="highlight"><pre><span></span><code>Availability retained
+Conflicts or stale reads possible
+</code></pre></div>
+<h3 id="important-rule">Important rule</h3>
+<p>CAP describes behaviour <strong>during partitions</strong>, not the system’s entire normal operating mode.</p>
+<h3 id="common-mistakes_3">Common mistakes</h3>
+<ul>
+<li>Describing a database permanently as only “CP” or “AP” without operation-level detail.</li>
+<li>Assuming AP means no consistency guarantees.</li>
+<li>Assuming CP means the system never responds during any failure.</li>
+<li>Treating one crashed node as identical to an active partitioned node.</li>
+</ul>
+<h3 id="recall-questions_3">Recall questions</h3>
+<ol>
+<li>Why must a CP minority reject some operations?</li>
+<li>What reconciliation work follows AP divergence?</li>
+<li>Can one system make different CAP choices for different operations?</li>
+</ol>
+<hr />
+<h2 id="26-pacelc">26. PACELC</h2>
+<h3 id="core-idea_3">Core idea</h3>
+<p>PACELC extends CAP:</p>
+<div class="highlight"><pre><span></span><code>If Partition:
+    choose Availability or Consistency
+
+Else:
+    choose Latency or Consistency
+</code></pre></div>
+<h3 id="mental-model_2">Mental model</h3>
+<p>Even when the network is healthy, strong consistency may require waiting for remote replicas.</p>
+<div class="highlight"><pre><span></span><code>More coordination
+    → stronger consistency
+    → higher latency
+</code></pre></div>
+<h3 id="examples">Examples</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Normal-operation preference</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wait for multiple replicas</td>
+<td>Stronger consistency, higher latency</td>
+</tr>
+<tr>
+<td>Acknowledge locally</td>
+<td>Lower latency, possible temporary divergence</td>
+</tr>
+<tr>
+<td>Local-region quorum</td>
+<td>Regional latency, weaker global immediacy</td>
+</tr>
+<tr>
+<td>Global quorum</td>
+<td>Global ordering, long-distance delay</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_4">Common mistakes</h3>
+<ul>
+<li>Discussing consistency trade-offs only during outages.</li>
+<li>Ignoring geographic round-trip latency.</li>
+<li>Assuming a system’s normal-case consistency has no availability effect.</li>
+<li>Treating “low latency” as one universal value across regions.</li>
+</ul>
+<h3 id="recall-questions_4">Recall questions</h3>
+<ol>
+<li>Which trade-off exists even when no partition occurs?</li>
+<li>Why does geo-replication make the latency-consistency choice more visible?</li>
+<li>How can a local quorum differ from a global quorum?</li>
+</ol>
+<hr />
+<h2 id="27-using-cap-carefully">27. Using CAP Carefully</h2>
+<h3 id="partition-tolerance-is-not-a-dial">Partition tolerance is not a dial</h3>
+<p>Real distributed systems cannot guarantee that network partitions never occur.</p>
+<p>The practical choice during a partition is how to trade consistency and availability. </p>
+<h3 id="cap-consistency-vs-acid-consistency">CAP consistency vs ACID consistency</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>CAP consistency</th>
+<th>ACID consistency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replica-visible operation ordering</td>
+<td>Database invariant preservation</td>
+</tr>
+<tr>
+<td>Usually means linearizability</td>
+<td>Valid-state transition</td>
+</tr>
+<tr>
+<td>Distributed history property</td>
+<td>Transaction/data-rule property</td>
+</tr>
+<tr>
+<td>Concerns copies and visibility</td>
+<td>Concerns constraints and business rules</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="cap-availability-vs-operational-availability">CAP availability vs operational availability</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>CAP availability</th>
+<th>Practical high availability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every nonfailing node responds eventually</td>
+<td>Service meets useful success and latency targets</td>
+</tr>
+<tr>
+<td>No latency bound</td>
+<td>Usually measured by deadlines and SLOs</td>
+</tr>
+<tr>
+<td>Requires response from every nonfailing node</td>
+<td>May route only to selected healthy nodes</td>
+</tr>
+<tr>
+<td>Theoretical property</td>
+<td>Operational metric</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="important-distinctions">Important distinctions</h3>
+<ul>
+<li>A partitioned node may still run and serve requests.</li>
+<li>A crashed node cannot respond.</li>
+<li>Consistency problems can occur while every process is alive.</li>
+<li>AP systems may still provide useful consistency when enough replicas communicate.</li>
+<li>CAP is a reasoning model, not a complete database classification.</li>
+</ul>
+<h3 id="common-mistakes_5">Common mistakes</h3>
+<ul>
+<li>Drawing CAP as three independently adjustable percentages.</li>
+<li>Using ACID consistency and CAP consistency interchangeably.</li>
+<li>Claiming partition tolerance was sacrificed.</li>
+<li>Concluding that an AP system always returns arbitrary values.</li>
+<li>Evaluating CAP without defining the operation and failure scenario.</li>
+</ul>
+<h3 id="recall-questions_5">Recall questions</h3>
+<ol>
+<li>Why can a cluster violate consistency while every node remains alive?</li>
+<li>How does CAP availability differ from an uptime SLO?</li>
+<li>Why is “partition tolerance” not normally optional?</li>
+<li>What information is missing from a simple CP/AP label?</li>
+</ol>
+<hr />
+<h2 id="28-harvest-and-yield">28. Harvest and Yield</h2>
+<h3 id="core-idea_4">Core idea</h3>
+<p>CAP uses strong binary definitions. Harvest and yield describe weaker, tunable service quality.</p>
+<h3 id="harvest">Harvest</h3>
+<p>The fraction of complete data returned by a query.</p>
+<div class="highlight"><pre><span></span><code>Expected rows: 100
+Returned rows: 99
+
+Harvest = 99%
+</code></pre></div>
+<h3 id="yield">Yield</h3>
+<p>The fraction of attempted requests that complete successfully.</p>
+<div class="highlight"><pre><span></span><code>Successful requests: 980
+Attempted requests: 1,000
+
+Yield = 98%
+</code></pre></div>
+<h3 id="mental-model_3">Mental model</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Harvest</strong></td>
+<td>How complete was this result?</td>
+</tr>
+<tr>
+<td><strong>Yield</strong></td>
+<td>How often did requests succeed?</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="trade-off">Trade-off</h3>
+<p>A system can increase yield by returning partial results from currently available partitions.</p>
+<div class="highlight"><pre><span></span><code>Some partitions unavailable
+    ↓
+Return available records
+    ↓
+higher yield
+lower harvest
+</code></pre></div>
+<h3 id="application-dependent-policy">Application-dependent policy</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Possible policy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Financial account balance</td>
+<td>Require complete result</td>
+</tr>
+<tr>
+<td>Social feed</td>
+<td>Permit missing posts</td>
+</tr>
+<tr>
+<td>Product recommendations</td>
+<td>Return available subset</td>
+</tr>
+<tr>
+<td>Access-control decision</td>
+<td>Fail closed if incomplete</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_6">Common mistakes</h3>
+<ul>
+<li>Returning incomplete data without marking it as partial.</li>
+<li>Treating a partial financial result as better than failure.</li>
+<li>Equating yield with server uptime.</li>
+<li>Applying one harvest policy to every query.</li>
+<li>Measuring request success without measuring result completeness.</li>
+</ul>
+<h3 id="recall-questions_6">Recall questions</h3>
+<ol>
+<li>How can yield increase while harvest decreases?</li>
+<li>Which applications should reject partial results?</li>
+<li>Why is a busy but running node relevant to yield?</li>
+<li>What metadata should accompany an incomplete response?</li>
+</ol>
+<h2 id="29-shared-memory-and-registers">29. Shared Memory and Registers</h2>
+<h3 id="core-idea_5">Core idea</h3>
+<p>A distributed database can present the illusion of shared memory.</p>
+<p>A <strong>register</strong> is one independently readable and writable storage location.</p>
+<div class="highlight"><pre><span></span><code>Distributed replicas
+    ↓ hidden behind an interface
+Logical register x
+    ↓
+read(x), write(x, value)
+</code></pre></div>
+<p>Each operation has:</p>
+<ul>
+<li><strong>Invocation:</strong> operation begins.</li>
+<li><strong>Completion:</strong> operation returns.</li>
+</ul>
+<p>Two operations are:</p>
+<ul>
+<li><strong>Sequential</strong> when one completes before the other begins.</li>
+<li><strong>Concurrent</strong> when their time intervals overlap.</li>
+</ul>
+<h3 id="mental-model_4">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Sequential:
+[ operation A ][ operation B ]
+
+Concurrent:
+[ operation A       ]
+       [ operation B ]
+</code></pre></div>
+<h3 id="why-it-matters_1">Why it matters</h3>
+<p>Concurrent reads and writes may produce different results depending on the register’s consistency guarantees.</p>
+<h3 id="common-mistakes_7">Common mistakes</h3>
+<ul>
+<li>Treating invocation time as completion time.</li>
+<li>Assuming two operations are sequential because one started first.</li>
+<li>Assuming a remote read or write occurs instantaneously.</li>
+<li>Ignoring operation overlap when analysing histories.</li>
+</ul>
+<h3 id="recall-questions_7">Recall questions</h3>
+<ol>
+<li>Can an operation that starts second complete first and still be concurrent?</li>
+<li>Why must consistency models describe overlapping operations?</li>
+<li>Which events define an operation’s time interval?</li>
+</ol>
+<hr />
+<h2 id="30-safe-regular-and-atomic-registers">30. Safe, Regular and Atomic Registers</h2>
+<h3 id="core-idea_6">Core idea</h3>
+<p>Registers can provide different guarantees when reads overlap writes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Register</th>
+<th>Concurrent-read guarantee</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Safe</strong></td>
+<td>May return any value in the register’s value domain</td>
+</tr>
+<tr>
+<td><strong>Regular</strong></td>
+<td>Returns the previous completed value or the overlapping write’s value</td>
+</tr>
+<tr>
+<td><strong>Atomic</strong></td>
+<td>Behaves as though every operation occurs at one instant</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="safe-register">Safe register</h2>
+<p>During a concurrent write, a read may return an arbitrary valid value.</p>
+<div class="highlight"><pre><span></span><code>Binary register during write:
+0, 1, 0, 1 ...
+</code></pre></div>
+<p>This model supplies almost no useful ordering guarantee during overlap.</p>
+<h2 id="regular-register">Regular register</h2>
+<p>A read overlapping a write may return:</p>
+<ul>
+<li>The value from the latest completed write</li>
+<li>The value being written by the overlapping write</li>
+</ul>
+<p>It cannot return an unrelated arbitrary value.</p>
+<h2 id="atomic-register">Atomic register</h2>
+<p>An atomic register has one conceptual transition point:</p>
+<div class="highlight"><pre><span></span><code>Before transition → all reads see old value
+After transition  → all reads see new value
+</code></pre></div>
+<p>Atomic registers provide linearizable behaviour.</p>
+<h3 id="key-relationship">Key relationship</h3>
+<div class="highlight"><pre><span></span><code>Safe
+  ↓ stronger
+Regular
+  ↓ stronger
+Atomic
+</code></pre></div>
+<h3 id="common-mistakes_8">Common mistakes</h3>
+<ul>
+<li>Assuming regular registers make a new value visible simultaneously everywhere.</li>
+<li>Treating “atomic” as meaning physically instantaneous.</li>
+<li>Assuming a safe register returns only the old or new value.</li>
+<li>Confusing atomic-register behaviour with ACID transaction atomicity.</li>
+</ul>
+<h3 id="recall-questions_8">Recall questions</h3>
+<ol>
+<li>Which values may a regular-register read return during an overlapping write?</li>
+<li>What extra guarantee distinguishes an atomic register?</li>
+<li>Why is a safe register usually impractical for database values?</li>
+</ol>
+<hr />
+<h1 id="consistency-models">Consistency Models</h1>
+<h2 id="31-consistency-as-a-contract">31. Consistency as a Contract</h2>
+<h3 id="core-idea_7">Core idea</h3>
+<p>A consistency model defines which operation histories clients are allowed to observe.</p>
+<p>It acts as a contract between:</p>
+<ul>
+<li>Replicas implementing the system</li>
+<li>Clients reading and writing data</li>
+</ul>
+<h3 id="mental-model_5">Mental model</h3>
+<div class="highlight"><pre><span></span><code>All physically possible histories
+    ↓ apply consistency rules
+Permitted observable histories
+</code></pre></div>
+<h3 id="two-perspectives">Two perspectives</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Perspective</th>
+<th>Main question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>State consistency</strong></td>
+<td>Which relationships between replica states are valid?</td>
+</tr>
+<tr>
+<td><strong>Operation consistency</strong></td>
+<td>Which read/write orders may clients observe?</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="synchronisation-cost">Synchronisation cost</h3>
+<p>Stronger consistency may require more:</p>
+<ul>
+<li>Network round trips</li>
+<li>Waiting</li>
+<li>CPU work</li>
+<li>Disk persistence</li>
+<li>Coordination</li>
+<li>Recovery metadata</li>
+</ul>
+<h3 id="trade-off_1">Trade-off</h3>
+<div class="highlight"><pre><span></span><code>Stronger ordering guarantees
+    → fewer possible histories
+    → easier application reasoning
+    → higher coordination cost
+</code></pre></div>
+<h3 id="common-mistakes_9">Common mistakes</h3>
+<ul>
+<li>Assuming one consistency model is correct for every application.</li>
+<li>Describing consistency without specifying its scope.</li>
+<li>Ignoring metadata and synchronisation costs.</li>
+<li>Treating replica-state agreement and client-visible ordering as identical.</li>
+</ul>
+<h3 id="recall-questions_9">Recall questions</h3>
+<ol>
+<li>How does a consistency model simplify client reasoning?</li>
+<li>Why does stronger consistency generally increase latency?</li>
+<li>What is the difference between state and operation consistency?</li>
+</ol>
+<hr />
+<h2 id="32-strict-consistency">32. Strict Consistency</h2>
+<h3 id="core-idea_8">Core idea</h3>
+<p>Strict consistency requires every write to become instantly visible to every later read according to one global real-time clock.</p>
+<div class="highlight"><pre><span></span><code>write(x, 1) at t₁
+
+Any read at t₂ &gt; t₁
+    → must return 1 or a later value
+</code></pre></div>
+<h3 id="important-fact">Important fact</h3>
+<p>Strict consistency is a theoretical model.</p>
+<p>Instantaneous propagation across distributed machines is physically impossible. </p>
+<h3 id="mental-model_6">Mental model</h3>
+<p>Strict consistency assumes:</p>
+<div class="highlight"><pre><span></span><code>zero propagation time
++
+perfect global clock
+</code></pre></div>
+<p>Neither assumption holds in real distributed systems.</p>
+<h3 id="common-mistakes_10">Common mistakes</h3>
+<ul>
+<li>Using “strict consistency” as a synonym for linearizability.</li>
+<li>Assuming clock synchronisation makes propagation instantaneous.</li>
+<li>Claiming a geographically replicated system provides strict consistency.</li>
+</ul>
+<h3 id="recall-questions_10">Recall questions</h3>
+<ol>
+<li>Which physical limitation makes strict consistency impossible?</li>
+<li>How does strict consistency differ from linearizability?</li>
+<li>Why is a global clock insufficient by itself?</li>
+</ol>
+<hr />
+<h2 id="33-linearizability">33. Linearizability</h2>
+<h3 id="core-idea_9">Core idea</h3>
+<p>Each operation appears to take effect atomically at one point between its invocation and completion.</p>
+<div class="highlight"><pre><span></span><code>invoke write
+    ─────●─────
+         ↑
+linearization point
+    ───────────
+complete write
+</code></pre></div>
+<h3 id="rules">Rules</h3>
+<ul>
+<li>Real-time order must be preserved.</li>
+<li>A completed write must be visible to later operations.</li>
+<li>Partial or unfinished effects cannot be observed.</li>
+<li>Concurrent operations may be ordered either way.</li>
+<li>All clients must agree on one legal total order.</li>
+</ul>
+<h3 id="mental-model_7">Mental model</h3>
+<p>The system may execute concurrently internally, but externally behaves like one correct sequential machine.</p>
+<h3 id="overlapping-operations">Overlapping operations</h3>
+<p>Suppose two writes overlap:</p>
+<div class="highlight"><pre><span></span><code>W1: write x = 1
+W2: write x = 2
+</code></pre></div>
+<p>The system may order them as:</p>
+<div class="highlight"><pre><span></span><code>W1 → W2
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>W2 → W1
+</code></pre></div>
+<p>Once one order becomes observable, later reads cannot reverse it.</p>
+<h3 id="non-overlapping-operations">Non-overlapping operations</h3>
+<div class="highlight"><pre><span></span><code>W1 completes
+    ↓
+W2 begins
+</code></pre></div>
+<p>Linearizability must place <code>W1</code> before <code>W2</code>.</p>
+<h3 id="why-it-matters_2">Why it matters</h3>
+<p>Linearizability prevents:</p>
+<ul>
+<li>Stale reads after completed writes</li>
+<li>Values appearing and disappearing</li>
+<li>Real-time order reversal</li>
+<li>Observation of partially applied operations</li>
+</ul>
+<h3 id="common-mistakes_11">Common mistakes</h3>
+<ul>
+<li>Assuming every replica must physically update at the linearization point.</li>
+<li>Reordering operations that did not overlap.</li>
+<li>Treating eventual convergence as linearizability.</li>
+<li>Assuming linearizability automatically provides multi-object transaction semantics.</li>
+</ul>
+<h3 id="recall-questions_11">Recall questions</h3>
+<ol>
+<li>Which operations may linearizability reorder?</li>
+<li>Why can a completed write not become invisible again?</li>
+<li>Can two overlapping writes be linearized in either order?</li>
+<li>Why does a linearizable key-value store not automatically provide atomic transfers across two keys?</li>
+</ol>
+<hr />
+<h2 id="34-linearization-point">34. Linearization Point</h2>
+<h3 id="core-idea_10">Core idea</h3>
+<p>The <strong>linearization point</strong> is the conceptual instant at which an operation’s effect becomes visible.</p>
+<div class="highlight"><pre><span></span><code>Before point:
+old value
+
+After point:
+new value or a later value
+</code></pre></div>
+<h3 id="rule">Rule</h3>
+<p>The point must occur:</p>
+<div class="highlight"><pre><span></span><code>after invocation
+and
+before completion
+</code></pre></div>
+<p>An effect cannot appear before the request exists or only after the operation has already reported completion.</p>
+<h3 id="monotonic-visibility">Monotonic visibility</h3>
+<p>Once a read sees version <code>V</code>:</p>
+<div class="highlight"><pre><span></span><code>later reads
+    → V or a newer version
+    → never an older version
+</code></pre></div>
+<h3 id="implementation-mechanisms">Implementation mechanisms</h3>
+<p>Possible linearization points include:</p>
+<ul>
+<li>Lock-protected update</li>
+<li>Atomic pointer swap</li>
+<li>Compare-and-swap</li>
+<li>Consensus commitment</li>
+<li>Durable log position</li>
+</ul>
+<h3 id="common-mistakes_12">Common mistakes</h3>
+<ul>
+<li>Confusing the linearization point with the start of execution.</li>
+<li>Returning success before the operation has a valid linearization point.</li>
+<li>Allowing later reads to return an older value.</li>
+<li>Assuming the physical update happens at only one machine instruction.</li>
+</ul>
+<h3 id="recall-questions_12">Recall questions</h3>
+<ol>
+<li>Where must the linearization point lie?</li>
+<li>How does it create the illusion of instantaneous execution?</li>
+<li>Which visibility rule prevents “time travel” to an older value?</li>
+</ol>
+<hr />
+<h2 id="35-compare-and-swap-and-the-aba-problem">35. Compare-and-Swap and the ABA Problem</h2>
+<h3 id="compare-and-swap">Compare-and-swap</h3>
+<p>CAS changes a value only when the current value still equals an expected value.</p>
+<div class="highlight"><pre><span></span><code>CAS(location, expected=A, new=C)
+</code></pre></div>
+<ul>
+<li>Current value is <code>A</code> → install <code>C</code>.</li>
+<li>Current value differs → fail.</li>
+</ul>
+<h3 id="aba-problem">ABA problem</h3>
+<div class="highlight"><pre><span></span><code>Thread 1 reads A
+
+Thread 2:
+A → B → A
+
+Thread 1 performs CAS expecting A
+    → succeeds
+</code></pre></div>
+<p>The value is again <code>A</code>, but its history changed.</p>
+<h3 id="mental-model_8">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Same current value
+    ≠
+same unchanged state
+</code></pre></div>
+<h3 id="common-mitigation">Common mitigation</h3>
+<p>Associate a version with the value:</p>
+<div class="highlight"><pre><span></span><code>(A, version 1)
+→ (B, version 2)
+→ (A, version 3)
+</code></pre></div>
+<p>A CAS expecting <code>(A, 1)</code> now fails against <code>(A, 3)</code>.</p>
+<h3 id="common-mistakes_13">Common mistakes</h3>
+<ul>
+<li>Treating value equality as proof that no modification occurred.</li>
+<li>Using CAS without considering object reclamation or reuse.</li>
+<li>Performing read-modify-write without validating the version.</li>
+</ul>
+<h3 id="recall-questions_13">Recall questions</h3>
+<ol>
+<li>Why does ordinary CAS miss an <code>A → B → A</code> transition?</li>
+<li>How can version tags detect ABA?</li>
+<li>Why is ABA relevant to lock-free pointer structures?</li>
+</ol>
+<hr />
+<h2 id="36-cost-and-composition-of-linearizability">36. Cost and Composition of Linearizability</h2>
+<h3 id="cost">Cost</h3>
+<p>Distributed linearizability requires coordination and ordering, commonly through consensus.</p>
+<div class="highlight"><pre><span></span><code>Client operation
+    ↓
+replica coordination
+    ↓
+agreement on order
+    ↓
+publish result
+</code></pre></div>
+<h3 id="sources-of-cost">Sources of cost</h3>
+<ul>
+<li>Multiple network messages</li>
+<li>Quorum waiting</li>
+<li>Durable logging</li>
+<li>Cache invalidation</li>
+<li>Synchronisation</li>
+<li>Reduced availability during partitions</li>
+</ul>
+<h3 id="composition-property">Composition property</h3>
+<p>Linearizability is <strong>composable</strong>:</p>
+<blockquote>
+<p>A system composed of independently linearizable objects remains linearizable at the object level.</p>
+</blockquote>
+<h3 id="important-exception">Important exception</h3>
+<p>Composition does not create a transaction spanning several objects.</p>
+<div class="highlight"><pre><span></span><code>Account A is linearizable
+Account B is linearizable
+</code></pre></div>
+<p>This alone does not make:</p>
+<div class="highlight"><pre><span></span><code>debit A + credit B
+</code></pre></div>
+<p>one atomic operation.</p>
+<h3 id="common-mistakes_14">Common mistakes</h3>
+<ul>
+<li>Assuming linearizable objects imply serializable multi-object transactions.</li>
+<li>Comparing linearizability cost only through average latency.</li>
+<li>Ignoring loss of availability when a quorum cannot form.</li>
+<li>Adding consensus to operations that do not require real-time ordering.</li>
+</ul>
+<h3 id="recall-questions_14">Recall questions</h3>
+<ol>
+<li>Why does distributed linearizability often require consensus?</li>
+<li>What does composability guarantee?</li>
+<li>Which additional mechanism is needed for atomic multi-object changes?</li>
+</ol>
+<hr />
+<h2 id="37-rifl-linearizable-rpcs">37. RIFL: Linearizable RPCs</h2>
+<h3 id="core-idea_11">Core idea</h3>
+<p>Reusable Infrastructure for Linearizability assigns every RPC a stable identifier:</p>
+<div class="highlight"><pre><span></span><code>(client ID, client sequence number)
+</code></pre></div>
+<p>Retries use the same identifier.</p>
+<h3 id="deduplication-path">Deduplication path</h3>
+<div class="highlight"><pre><span></span><code>Receive RPC ID
+    ↓
+Completion object exists?
+├─ Yes → return stored result
+└─ No  → execute operation
+          + store completion object atomically
+</code></pre></div>
+<h3 id="completion-object">Completion object</h3>
+<p>A durable completion object records:</p>
+<ul>
+<li>That the operation executed</li>
+<li>Its result</li>
+<li>The client and sequence number</li>
+</ul>
+<p>The data mutation and completion object must be committed atomically.</p>
+<h3 id="client-leases">Client leases</h3>
+<p>Client IDs are associated with renewable leases.</p>
+<p>When a lease expires:</p>
+<ul>
+<li>Old requests are rejected.</li>
+<li>Completion objects can eventually be reclaimed.</li>
+<li>A recovering client must acquire a new lease.</li>
+</ul>
+<h3 id="cause-and-effect_1">Cause and effect</h3>
+<div class="highlight"><pre><span></span><code>Stable RPC ID
+    + durable completion record
+    + atomic mutation
+    =
+retry without repeated execution
+</code></pre></div>
+<h3 id="common-mistakes_15">Common mistakes</h3>
+<ul>
+<li>Assigning a new sequence number to a retry.</li>
+<li>Keeping completion records only in memory.</li>
+<li>Executing the mutation before atomically reserving its completion state.</li>
+<li>Accepting operations under an expired lease.</li>
+<li>Deleting completion objects while the client may still retry.</li>
+</ul>
+<h3 id="recall-questions_15">Recall questions</h3>
+<ol>
+<li>Why must a retry preserve its original request ID?</li>
+<li>What should the server return for a completed duplicate request?</li>
+<li>Why must the completion object be stored atomically with the mutation?</li>
+<li>How do leases bound deduplication-state lifetime?</li>
+</ol>
+<hr />
+<h2 id="38-sequential-consistency">38. Sequential Consistency</h2>
+<h3 id="core-idea_12">Core idea</h3>
+<p>All operations appear in one shared sequential order that preserves each process’s program order.</p>
+<p>Unlike linearizability, this order does not have to respect real-time order between different processes.</p>
+<h3 id="mental-model_9">Mental model</h3>
+<div class="highlight"><pre><span></span><code>One global sequence exists
+but
+it may not match wall-clock order
+</code></pre></div>
+<h3 id="rules_1">Rules</h3>
+<ul>
+<li>Operations from one process remain in program order.</li>
+<li>All clients observe the same global operation order.</li>
+<li>Operations from different processes may be rearranged.</li>
+<li>A completed write may become visible later.</li>
+</ul>
+<h3 id="example">Example</h3>
+<p>Wall-clock order:</p>
+<div class="highlight"><pre><span></span><code>P1 writes 1
+P2 later writes 2
+</code></pre></div>
+<p>A sequentially consistent system may globally order them:</p>
+<div class="highlight"><pre><span></span><code>2 → 1
+</code></pre></div>
+<p>provided every observer sees <code>2</code> before <code>1</code>.</p>
+<h3 id="linearizability-vs-sequential-consistency">Linearizability vs sequential consistency</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Linearizability</th>
+<th>Sequential consistency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preserves real-time precedence</td>
+<td>Does not require real-time precedence</td>
+</tr>
+<tr>
+<td>Completed write constrains later reads</td>
+<td>Visibility may lag completion</td>
+</tr>
+<tr>
+<td>Composable</td>
+<td>Not generally composable</td>
+</tr>
+<tr>
+<td>Stronger model</td>
+<td>Weaker model</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_16">Common mistakes</h3>
+<ul>
+<li>Assuming sequential consistency means every process sees changes immediately.</li>
+<li>Allowing different readers to observe conflicting operation orders.</li>
+<li>Treating process-local program order as optional.</li>
+<li>Using “sequential” to mean operations physically execute one at a time.</li>
+</ul>
+<h3 id="recall-questions_16">Recall questions</h3>
+<ol>
+<li>Which ordering constraint does sequential consistency relax?</li>
+<li>Can an operation become visible after it has completed?</li>
+<li>Must all clients observe writes in the same order?</li>
+<li>Why is sequential consistency weaker than linearizability?</li>
+</ol>
+<hr />
+<h2 id="39-causal-consistency">39. Causal Consistency</h2>
+<h3 id="core-idea_13">Core idea</h3>
+<p>All processes must observe causally related operations in the same order.</p>
+<p>Concurrent operations with no causal relationship may appear in different orders to different clients.</p>
+<h3 id="causal-relationship">Causal relationship</h3>
+<div class="highlight"><pre><span></span><code>Write W1
+    ↓ observed by a client
+Client issues W2 because of W1
+
+Therefore:
+W1 → W2
+</code></pre></div>
+<p>Every replica must reveal <code>W1</code> before <code>W2</code>.</p>
+<h3 id="concurrent-independent-writes">Concurrent independent writes</h3>
+<div class="highlight"><pre><span></span><code>P1 writes A
+P2 independently writes B
+</code></pre></div>
+<p>Possible observations:</p>
+<div class="highlight"><pre><span></span><code>P3 sees A → B
+P4 sees B → A
+</code></pre></div>
+<p>Both are valid because neither write caused the other.</p>
+<h3 id="mental-model_10">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Cause before effect
+but
+unrelated events need no global order
+</code></pre></div>
+<h3 id="dependency-buffering">Dependency buffering</h3>
+<p>An update carrying dependencies cannot be exposed until all preceding operations are available.</p>
+<div class="highlight"><pre><span></span><code>Receive W2 depending on W1
+    ↓
+W1 missing
+    ↓
+buffer W2
+    ↓
+apply W1
+    ↓
+publish W2
+</code></pre></div>
+<h3 id="implementation">Implementation</h3>
+<p>Causal systems may attach:</p>
+<ul>
+<li>Logical timestamps</li>
+<li>Version metadata</li>
+<li>Dependency context</li>
+<li>Prior operation identifiers</li>
+</ul>
+<h3 id="common-mistakes_17">Common mistakes</h3>
+<ul>
+<li>Ordering every independent write globally.</li>
+<li>Publishing an effect before its dependency.</li>
+<li>Using wall-clock timestamps as proof of causality.</li>
+<li>Assuming causal consistency automatically resolves concurrent conflicts.</li>
+</ul>
+<h3 id="recall-questions_17">Recall questions</h3>
+<ol>
+<li>Which operations must every replica observe in the same order?</li>
+<li>Why may independent writes appear in different orders?</li>
+<li>What should a replica do when a dependency is missing?</li>
+<li>How does causal consistency reduce coordination relative to linearizability?</li>
+</ol>
+<hr />
+<h2 id="40-vector-clocks">40. Vector Clocks</h2>
+<h3 id="core-idea_14">Core idea</h3>
+<p>A vector clock records one logical counter per participant.</p>
+<div class="highlight"><pre><span></span><code>[P1 counter, P2 counter, P3 counter]
+</code></pre></div>
+<p>It establishes a <strong>partial order</strong> between events and detects concurrent histories. </p>
+<h3 id="local-update">Local update</h3>
+<p>When process <code>Pi</code> creates an event:</p>
+<div class="highlight"><pre><span></span><code>vector[i] += 1
+</code></pre></div>
+<h3 id="merge">Merge</h3>
+<p>When receiving another vector:</p>
+<div class="highlight"><pre><span></span><code>merged[j] = max(local[j], received[j])
+</code></pre></div>
+<p>for every participant <code>j</code>.</p>
+<h3 id="comparing-vectors">Comparing vectors</h3>
+<p>For vectors <code>A</code> and <code>B</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A ≤ B</code> in every component</td>
+<td>A causally precedes or equals B</td>
+</tr>
+<tr>
+<td><code>A &lt; B</code> in at least one component</td>
+<td>A causally precedes B</td>
+</tr>
+<tr>
+<td>Some components greater and others smaller</td>
+<td>A and B are concurrent</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="divergence">Divergence</h3>
+<div class="highlight"><pre><span></span><code>Replica 1 history: [2,1,0]
+Replica 2 history: [1,2,0]
+</code></pre></div>
+<p>Neither dominates the other, so the writes conflict concurrently.</p>
+<h3 id="important-limitation">Important limitation</h3>
+<p>Vector clocks detect conflict; they do not determine the application-correct resolution.</p>
+<p>Possible resolution policies include:</p>
+<ul>
+<li>Keep all versions</li>
+<li>Application merge</li>
+<li>Last-write-wins</li>
+<li>CRDT merge</li>
+</ul>
+<h3 id="trade-off_2">Trade-off</h3>
+<div class="highlight"><pre><span></span><code>More tracked participants
+    → more precise causality
+    → larger metadata
+</code></pre></div>
+<h3 id="common-mistakes_18">Common mistakes</h3>
+<ul>
+<li>Treating incomparable vectors as corrupt.</li>
+<li>Selecting one conflicting version arbitrarily.</li>
+<li>Assuming vector clocks provide a total order.</li>
+<li>Growing vectors indefinitely without membership and garbage-collection rules.</li>
+<li>Using last-write-wins while claiming causal conflict preservation.</li>
+</ul>
+<h3 id="recall-questions_18">Recall questions</h3>
+<ol>
+<li>What does component-wise maximum represent?</li>
+<li>How does a vector clock distinguish causality from concurrency?</li>
+<li>Why can it detect but not solve a business conflict?</li>
+<li>What scaling problem appears as participant count grows?</li>
+</ol>
+<hr />
+<h1 id="session-models">Session Models</h1>
+<h2 id="41-client-centric-consistency">41. Client-Centric Consistency</h2>
+<h3 id="core-idea_15">Core idea</h3>
+<p>Session models describe consistency from one client’s perspective while it may communicate with different replicas.</p>
+<h3 id="mental-model_11">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Global replicas may diverge
+but
+one client’s experience follows defined rules
+</code></pre></div>
+<h3 id="scope">Scope</h3>
+<p>Session guarantees:</p>
+<ul>
+<li>Apply separately to every client session.</li>
+<li>Do not impose a complete order between different clients.</li>
+<li>Assume a client’s own operations are sequential.</li>
+<li>Make no guarantee about an incomplete operation after client failure.</li>
+</ul>
+<h3 id="why-they-matter">Why they matter</h3>
+<p>A client may move between replicas:</p>
+<div class="highlight"><pre><span></span><code>Write V2 to replica A
+    ↓
+Read from lagging replica B
+    ↓
+Unexpectedly observe V1
+</code></pre></div>
+<p>Session guarantees prevent specific forms of this behaviour.</p>
+<h3 id="common-mistakes_19">Common mistakes</h3>
+<ul>
+<li>Treating session consistency as global consistency.</li>
+<li>Losing session context when routing to another replica.</li>
+<li>Starting a new logical session without understanding that guarantees may reset.</li>
+<li>Assuming incomplete operations succeeded or failed.</li>
+</ul>
+<h3 id="recall-questions_19">Recall questions</h3>
+<ol>
+<li>Why do mobile clients need session guarantees?</li>
+<li>Do session models order writes from different clients?</li>
+<li>What metadata must follow a client between replicas?</li>
+</ol>
+<hr />
+<h2 id="42-read-your-writes">42. Read-Your-Writes</h2>
+<h3 id="rule_1">Rule</h3>
+<p>After a client successfully writes <code>V</code>, its later reads must observe:</p>
+<ul>
+<li><code>V</code></li>
+<li>A version newer than <code>V</code></li>
+</ul>
+<div class="highlight"><pre><span></span><code>write(x, V2)
+    ↓
+later read(x)
+    → V2 or newer
+</code></pre></div>
+<h3 id="why-it-matters_3">Why it matters</h3>
+<p>Without it, users may:</p>
+<ul>
+<li>Update a profile and see old data.</li>
+<li>Submit an item and not find it.</li>
+<li>Change a setting that appears to revert.</li>
+</ul>
+<h3 id="common-implementation">Common implementation</h3>
+<p>Route the client to:</p>
+<ul>
+<li>The same replica</li>
+<li>A replica known to have applied the write</li>
+<li>A replica that waits until the required version arrives</li>
+</ul>
+<h3 id="recall-questions_20">Recall questions</h3>
+<ol>
+<li>Does read-your-writes guarantee that another client sees the write?</li>
+<li>How can version tokens preserve the guarantee across replicas?</li>
+<li>What should happen if the selected replica has not applied the required version?</li>
+</ol>
+<hr />
+<h2 id="43-monotonic-reads">43. Monotonic Reads</h2>
+<h3 id="rule_2">Rule</h3>
+<p>After a client observes version <code>V</code>, later reads cannot return an older version.</p>
+<div class="highlight"><pre><span></span><code>read → V5
+later read → V5, V6, V7...
+never V4
+</code></pre></div>
+<h3 id="mental-model_12">Mental model</h3>
+<p>The client’s visible timeline only moves forward.</p>
+<h3 id="common-mistakes_20">Common mistakes</h3>
+<ul>
+<li>Routing each read randomly without tracking observed versions.</li>
+<li>Assuming monotonic reads imply the latest global value.</li>
+<li>Resetting version context silently during failover.</li>
+</ul>
+<h3 id="recall-questions_21">Recall questions</h3>
+<ol>
+<li>Can a monotonic read still be stale globally?</li>
+<li>How does the guarantee differ from read-your-writes?</li>
+<li>Which client metadata can enforce it?</li>
+</ol>
+<hr />
+<h2 id="44-monotonic-writes">44. Monotonic Writes</h2>
+<h3 id="rule_3">Rule</h3>
+<p>Writes from one client must become visible in that client’s submission order.</p>
+<div class="highlight"><pre><span></span><code>Client:
+write V1
+write V2
+
+Visibility:
+V1 → V2
+never V2 → V1
+</code></pre></div>
+<h3 id="why-it-matters_4">Why it matters</h3>
+<p>If <code>V2</code> propagates before <code>V1</code>, the delayed older write may later overwrite the newer state.</p>
+<div class="highlight"><pre><span></span><code>new state visible
+    ↓
+late old write arrives
+    ↓
+old data resurrected
+</code></pre></div>
+<h3 id="common-mistakes_21">Common mistakes</h3>
+<ul>
+<li>Sending one client’s writes through independent unordered channels.</li>
+<li>Retrying an older write after a newer write has committed.</li>
+<li>Ignoring client sequence numbers.</li>
+</ul>
+<h3 id="recall-questions_22">Recall questions</h3>
+<ol>
+<li>How can out-of-order propagation cause data loss?</li>
+<li>Which metadata preserves per-client write order?</li>
+<li>Does monotonic writes order operations from different clients?</li>
+</ol>
+<hr />
+<h2 id="45-writes-follow-reads">45. Writes-Follow-Reads</h2>
+<h3 id="rule_4">Rule</h3>
+<p>A client’s write must be ordered after every write whose effect the client previously observed.</p>
+<div class="highlight"><pre><span></span><code>Client reads V1
+    ↓
+Client writes V2 based on V1
+    ↓
+V1 must become visible before V2
+</code></pre></div>
+<h3 id="mental-model_13">Mental model</h3>
+<p>A response cannot appear before the message it responds to.</p>
+<h3 id="quick-example">Quick example</h3>
+<div class="highlight"><pre><span></span><code>Read: article version 4
+Write: comment on version 4
+</code></pre></div>
+<p>Other clients should not see the comment without first being able to observe the article state that caused it.</p>
+<h3 id="recall-questions_23">Recall questions</h3>
+<ol>
+<li>Why is writes-follow-reads a causal guarantee?</li>
+<li>What dependency metadata must accompany the new write?</li>
+<li>Can the write be exposed while its observed dependency is absent?</li>
+</ol>
+<hr />
+<h2 id="46-pram-fifo-consistency">46. PRAM/FIFO Consistency</h2>
+<h3 id="core-idea_16">Core idea</h3>
+<p>PRAM consistency combines:</p>
+<ul>
+<li>Read-your-writes</li>
+<li>Monotonic reads</li>
+<li>Monotonic writes</li>
+</ul>
+<p>Writes from each individual process appear in program order.</p>
+<p>Writes from different processes may appear in different orders to different observers.</p>
+<h3 id="comparison">Comparison</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sequential consistency</th>
+<th>PRAM consistency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One global order for all writes</td>
+<td>Per-writer order only</td>
+</tr>
+<tr>
+<td>All readers agree on cross-writer order</td>
+<td>Readers may disagree</td>
+</tr>
+<tr>
+<td>Stronger</td>
+<td>Weaker and cheaper</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="recall-questions_24">Recall questions</h3>
+<ol>
+<li>Which order does PRAM preserve?</li>
+<li>Can two readers disagree about writes from different clients?</li>
+<li>Why does PRAM require less coordination than sequential consistency?</li>
+</ol>
+<hr />
+<h1 id="eventual-and-tunable-consistency">Eventual and Tunable Consistency</h1>
+<h2 id="47-eventual-consistency">47. Eventual Consistency</h2>
+<h3 id="core-idea_17">Core idea</h3>
+<p>When updates stop, all replicas eventually converge to the latest resolved value.</p>
+<div class="highlight"><pre><span></span><code>No new updates
+    +
+replication continues
+    +
+conflicts are resolved
+    ↓
+all replicas converge
+</code></pre></div>
+<h3 id="important-limitations">Important limitations</h3>
+<p>“Eventually” specifies no fixed upper time bound.</p>
+<p>During convergence, clients may observe:</p>
+<ul>
+<li>Stale values</li>
+<li>Missing values</li>
+<li>Different replica states</li>
+<li>Concurrent versions</li>
+</ul>
+<h3 id="conflict-resolution">Conflict resolution</h3>
+<p>When replicas accepted conflicting writes, convergence requires a rule such as:</p>
+<ul>
+<li>Last-write-wins</li>
+<li>Vector-clock conflict handling</li>
+<li>Application merge</li>
+<li>CRDT merge</li>
+</ul>
+<h3 id="important-exception_1">Important exception</h3>
+<p>Eventual consistency does not mean arbitrary permanent inconsistency.</p>
+<p>The guarantee depends on:</p>
+<ul>
+<li>Updates eventually stopping</li>
+<li>Communication eventually recovering</li>
+<li>Replication continuing</li>
+<li>Conflict resolution being deterministic</li>
+</ul>
+<h3 id="common-mistakes_22">Common mistakes</h3>
+<ul>
+<li>Claiming a specific staleness bound from eventual consistency alone.</li>
+<li>Assuming replicas converge while writes continue indefinitely.</li>
+<li>Omitting a conflict-resolution policy.</li>
+<li>Treating stale data as a protocol violation under this model.</li>
+</ul>
+<h3 id="recall-questions_25">Recall questions</h3>
+<ol>
+<li>Which conditions are required for convergence?</li>
+<li>What timing guarantee does eventual consistency provide?</li>
+<li>Why is conflict resolution necessary after concurrent writes?</li>
+<li>Can eventual consistency provide session guarantees?</li>
+</ol>
+<hr />
+<h2 id="48-tunable-consistency">48. Tunable Consistency</h2>
+<h3 id="core-parameters">Core parameters</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>N</code></td>
+<td>Number of replicas</td>
+</tr>
+<tr>
+<td><code>W</code></td>
+<td>Write acknowledgments required</td>
+</tr>
+<tr>
+<td><code>R</code></td>
+<td>Read responses required</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="overlap-rule">Overlap rule</h3>
+<div class="highlight"><pre><span></span><code>R + W &gt; N
+</code></pre></div>
+<p>ensures every read set overlaps every successful write set in at least one replica.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>N = 3
+W = 2
+R = 2
+</code></pre></div>
+<p>Any two read replicas overlap the two replicas that acknowledged the write.</p>
+<h3 id="trade-offs">Trade-offs</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Benefit</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low <code>W</code>, high <code>R</code></td>
+<td>Fast writes</td>
+<td>Expensive and less available reads</td>
+</tr>
+<tr>
+<td>High <code>W</code>, low <code>R</code></td>
+<td>Cheap reads of completed writes</td>
+<td>Expensive and less available writes</td>
+</tr>
+<tr>
+<td>Quorum <code>R</code> and <code>W</code></td>
+<td>Balanced overlap</td>
+<td>Requires majority availability</td>
+</tr>
+<tr>
+<td>Low <code>R</code> and <code>W</code></td>
+<td>High availability</td>
+<td>Greater stale-read risk</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="important-assumption">Important assumption</h3>
+<p>Set overlap alone is insufficient unless the read reconciles versions correctly.</p>
+<p>The overlapping replica must:</p>
+<ul>
+<li>Return its latest value</li>
+<li>Include sufficient version metadata</li>
+<li>Be compared with other replies</li>
+</ul>
+<h3 id="common-mistakes_23">Common mistakes</h3>
+<ul>
+<li>Treating <code>R + W &gt; N</code> as a universal linearizability guarantee.</li>
+<li>Sending writes to only <code>W</code> replicas instead of attempting all <code>N</code>.</li>
+<li>Returning the first read response instead of reconciling <code>R</code> replies.</li>
+<li>Ignoring failed or partial writes.</li>
+<li>Assuming the same <code>R</code> and <code>W</code> are ideal for every operation.</li>
+</ul>
+<h3 id="recall-questions_26">Recall questions</h3>
+<ol>
+<li>Why does <code>R + W &gt; N</code> create an overlap?</li>
+<li>What extra assumptions are required for the overlap to reveal the latest value?</li>
+<li>Which configuration favours write latency?</li>
+<li>How do higher consistency levels affect availability?</li>
+</ol>
+<hr />
+<h2 id="49-quorums">49. Quorums</h2>
+<h3 id="core-idea_18">Core idea</h3>
+<p>A majority quorum contains:</p>
+<div class="highlight"><pre><span></span><code>⌊N / 2⌋ + 1
+</code></pre></div>
+<p>participants.</p>
+<p>For:</p>
+<div class="highlight"><pre><span></span><code>N = 2f + 1
+</code></pre></div>
+<p>a majority system can tolerate up to <code>f</code> unavailable replicas while still forming a quorum. </p>
+<h3 id="quorum-intersection">Quorum intersection</h3>
+<p>Any two majorities share at least one participant.</p>
+<div class="highlight"><pre><span></span><code>N = 5
+Quorum size = 3
+
+{A, B, C}
+{C, D, E}
+
+Overlap: C
+</code></pre></div>
+<h3 id="why-it-matters_5">Why it matters</h3>
+<p>A read quorum can intersect the quorum that accepted the latest completed write.</p>
+<h3 id="important-exception-incomplete-writes">Important exception: incomplete writes</h3>
+<p>Suppose a failed write reaches only one replica.</p>
+<p>Different quorum reads may:</p>
+<ul>
+<li>Include that replica and return the new value</li>
+<li>Exclude it and return the old value</li>
+</ul>
+<p>Later reads can therefore alternate between versions unless repair or stricter rules are applied. </p>
+<h3 id="common-mistakes_24">Common mistakes</h3>
+<ul>
+<li>Assuming quorum intersection makes every observed value monotonic.</li>
+<li>Counting an incomplete write as either universally committed or universally absent.</li>
+<li>Using stale replica membership to calculate quorum size.</li>
+<li>Assuming a quorum tolerates failure of a majority.</li>
+</ul>
+<h3 id="recall-questions_27">Recall questions</h3>
+<ol>
+<li>Why do any two majorities overlap?</li>
+<li>How many failures can a <code>2f + 1</code> group tolerate while retaining a majority?</li>
+<li>How can an incomplete write break monotonic reads?</li>
+<li>Which repair mechanism can restore monotonicity?</li>
+</ol>
+<hr />
+<h2 id="50-witness-replicas">50. Witness Replicas</h2>
+<h3 id="core-idea_19">Core idea</h3>
+<p>A witness participates in quorum decisions without permanently storing a full copy of every record.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Copy replica</th>
+<th>Witness replica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stores normal data copy</td>
+<td>Usually stores evidence that a write occurred</td>
+</tr>
+<tr>
+<td>Serves record reads</td>
+<td>Primarily supports quorum</td>
+</tr>
+<tr>
+<td>Full storage cost</td>
+<td>Lower normal storage cost</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="temporary-upgrade">Temporary upgrade</h3>
+<p>When a copy replica is unavailable, a witness may temporarily store the full value.</p>
+<div class="highlight"><pre><span></span><code>Copies: 1c, 2c
+Witness: 3w
+
+2c unavailable
+    ↓
+3w temporarily stores value
+    ↓
+2c recovers
+    ↓
+repair 2c
+    ↓
+3w discards temporary copy
+</code></pre></div>
+<h3 id="required-rules">Required rules</h3>
+<p>With <code>n</code> copy replicas and <code>m</code> witnesses:</p>
+<ul>
+<li>Reads and writes use majorities of <code>n + m</code>.</li>
+<li>Every quorum must contain at least one replica holding the data.</li>
+</ul>
+<h3 id="benefits">Benefits</h3>
+<ul>
+<li>Lower storage duplication</li>
+<li>Majority availability</li>
+<li>Temporary failover storage</li>
+<li>Retains evidence of completed writes</li>
+</ul>
+<h3 id="costs">Costs</h3>
+<ul>
+<li>More complex repair</li>
+<li>Witness promotion and demotion</li>
+<li>Reads cannot rely on witness metadata alone</li>
+<li>Temporary copies must be tracked</li>
+<li>Failure combinations must preserve at least one accessible value</li>
+</ul>
+<h3 id="common-mistakes_25">Common mistakes</h3>
+<ul>
+<li>Forming a read quorum containing only metadata witnesses.</li>
+<li>Removing the temporary witness value before repairing copies.</li>
+<li>Treating witnesses as ordinary permanent replicas.</li>
+<li>Counting a witness acknowledgment without persisting required evidence.</li>
+</ul>
+<h3 id="recall-questions_28">Recall questions</h3>
+<ol>
+<li>How does a witness reduce storage cost?</li>
+<li>When must it store a full record temporarily?</li>
+<li>Why must a read quorum contain a data-holding replica?</li>
+<li>What repair occurs after the original copy returns?</li>
+</ol>
+<hr />
+<h1 id="strong-eventual-consistency-and-crdts">Strong Eventual Consistency and CRDTs</h1>
+<h2 id="51-strong-eventual-consistency">51. Strong Eventual Consistency</h2>
+<h3 id="core-idea_20">Core idea</h3>
+<p>Replicas may receive updates:</p>
+<ul>
+<li>Late</li>
+<li>In different orders</li>
+<li>During network partitions</li>
+</ul>
+<p>But replicas that have received the same set of updates converge to the same valid state.</p>
+<h3 id="mental-model_14">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Same updates
+    +
+deterministic conflict-free merge
+    ↓
+same final state
+</code></pre></div>
+<h3 id="difference-from-ordinary-eventual-consistency">Difference from ordinary eventual consistency</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Eventual consistency</th>
+<th>Strong eventual consistency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replicas eventually converge under a resolution process</td>
+<td>Same update set is sufficient for deterministic convergence</td>
+</tr>
+<tr>
+<td>Conflict handling may be external</td>
+<td>Data type embeds merge semantics</td>
+</tr>
+<tr>
+<td>Resolution may discard or ask application</td>
+<td>Operations or states are designed to merge</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="why-it-matters_6">Why it matters</h3>
+<p>Replicas can accept local updates without synchronising first, improving:</p>
+<ul>
+<li>Availability</li>
+<li>Partition tolerance</li>
+<li>Local latency</li>
+</ul>
+<h3 id="common-mistakes_26">Common mistakes</h3>
+<ul>
+<li>Assuming strong eventual consistency provides linearizability.</li>
+<li>Applying arbitrary non-mergeable operations and expecting convergence.</li>
+<li>Ignoring duplicate or reordered delivery.</li>
+<li>Treating convergence as immediate.</li>
+</ul>
+<h3 id="recall-questions_29">Recall questions</h3>
+<ol>
+<li>What condition guarantees that two replicas converge?</li>
+<li>Which coordination cost can SEC avoid during a partition?</li>
+<li>Why does SEC not guarantee that clients immediately see the same state?</li>
+</ol>
+<hr />
+<h2 id="52-conflict-free-replicated-data-types">52. Conflict-Free Replicated Data Types</h2>
+<h3 id="core-idea_21">Core idea</h3>
+<p>A CRDT defines state or operations whose merges converge regardless of arrival order under the data type’s assumptions.</p>
+<div class="highlight"><pre><span></span><code>Replica A updates locally
+Replica B updates locally
+    ↓ communication restored
+Merge
+    ↓
+same result on both replicas
+</code></pre></div>
+<h3 id="mental-model_15">Mental model</h3>
+<p>Do not detect a conflict after it happens.</p>
+<p>Design the data type so concurrent updates have a valid deterministic combination.</p>
+<h3 id="useful-properties">Useful properties</h3>
+<p>CRDT merge behaviour commonly relies on operations or merge functions that are:</p>
+<ul>
+<li>Commutative</li>
+<li>Deterministic</li>
+<li>Compatible with duplicates and reordering</li>
+<li>Causally constrained where required</li>
+</ul>
+<p>The material highlights commutativity and causal ordering for operation-based CRDTs. </p>
+<h3 id="trade-off_3">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Benefit</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local writes during partitions</td>
+<td>Additional metadata</td>
+</tr>
+<tr>
+<td>Deterministic convergence</td>
+<td>Restricted operation semantics</td>
+</tr>
+<tr>
+<td>No central conflict resolver</td>
+<td>State growth or tombstones</td>
+</tr>
+<tr>
+<td>Reordering tolerance</td>
+<td>Application must choose appropriate CRDT</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_27">Common mistakes</h3>
+<ul>
+<li>Calling any application-level merge a CRDT.</li>
+<li>Assuming every business invariant can be encoded conflict-free.</li>
+<li>Using a CRDT whose merge semantics do not match user intent.</li>
+<li>Forgetting metadata and garbage-collection costs.</li>
+<li>Treating convergence as serial execution.</li>
+</ul>
+<h3 id="recall-questions_30">Recall questions</h3>
+<ol>
+<li>Why do commutative operations tolerate reordering?</li>
+<li>Which application invariants may still require coordination?</li>
+<li>What cost replaces synchronous conflict prevention?</li>
+</ol>
+<hr />
+<h2 id="53-grow-only-counter">53. Grow-Only Counter</h2>
+<h3 id="core-idea_22">Core idea</h3>
+<p>Each node owns one position in a counter vector and may increment only its own component.</p>
+<div class="highlight"><pre><span></span><code>Node 1: [1, 0, 0]
+Node 2: [0, 0, 0]
+Node 3: [0, 0, 1]
+</code></pre></div>
+<h3 id="merge_1">Merge</h3>
+<p>Take the component-wise maximum:</p>
+<div class="highlight"><pre><span></span><code>merge([1,0,0], [0,0,1])
+    =
+[1,0,1]
+</code></pre></div>
+<h3 id="value">Value</h3>
+<p>Sum all components:</p>
+<div class="highlight"><pre><span></span><code>value([1,0,1]) = 2
+</code></pre></div>
+<h3 id="why-it-converges">Why it converges</h3>
+<ul>
+<li>Nodes never decrease their own components.</li>
+<li>Maximum is independent of merge order.</li>
+<li>Replaying the same state does not increase the result twice.</li>
+</ul>
+<h3 id="limitation">Limitation</h3>
+<p>The grow-only counter supports increments but not decrements.</p>
+<h3 id="common-mistakes_28">Common mistakes</h3>
+<ul>
+<li>Adding vectors component-wise during merge, which double-counts repeated messages.</li>
+<li>Allowing one node to modify another node’s component.</li>
+<li>Summing before merging all known state.</li>
+<li>Expecting the vector to remain small as membership grows.</li>
+</ul>
+<h3 id="recall-questions_31">Recall questions</h3>
+<ol>
+<li>Why is component-wise maximum used instead of addition?</li>
+<li>What prevents duplicate delivery from increasing the count twice?</li>
+<li>Why may only one node update each component?</li>
+</ol>
+<hr />
+<h2 id="54-pn-counter">54. PN-Counter</h2>
+<h3 id="core-idea_23">Core idea</h3>
+<p>A positive-negative counter uses two grow-only vectors:</p>
+<ul>
+<li><code>P</code> for increments</li>
+<li><code>N</code> for decrements</li>
+</ul>
+<div class="highlight"><pre><span></span><code>value = sum(P) - sum(N)
+</code></pre></div>
+<h3 id="update-rules">Update rules</h3>
+<div class="highlight"><pre><span></span><code>increment at node i:
+P[i] += 1
+
+decrement at node i:
+N[i] += 1
+</code></pre></div>
+<p>Both vectors merge using component-wise maximum.</p>
+<h3 id="trade-off_4">Trade-off</h3>
+<ul>
+<li>Supports increments and decrements.</li>
+<li>Requires twice the vector metadata.</li>
+<li>Membership growth increases state size.</li>
+</ul>
+<h3 id="recall-questions_32">Recall questions</h3>
+<ol>
+<li>Why cannot a grow-only counter simply decrement its component?</li>
+<li>How is the final PN-counter value calculated?</li>
+<li>Which merge rule applies to both vectors?</li>
+</ol>
+<hr />
+<h2 id="55-replicated-registers">55. Replicated Registers</h2>
+<h3 id="last-write-wins-register">Last-write-wins register</h3>
+<p>Stores:</p>
+<div class="highlight"><pre><span></span><code>(value, globally ordered timestamp)
+</code></pre></div>
+<p>During merge, retain the value with the greatest timestamp. </p>
+<h3 id="benefit">Benefit</h3>
+<ul>
+<li>Simple deterministic merge</li>
+<li>One final value</li>
+</ul>
+<h3 id="cost_1">Cost</h3>
+<ul>
+<li>Concurrent values may be discarded.</li>
+<li>Correctness depends on a safe ordering mechanism.</li>
+<li>Clock errors can select the wrong winner.</li>
+</ul>
+<h3 id="multi-value-register">Multi-value register</h3>
+<p>When concurrent values must not be silently discarded:</p>
+<div class="highlight"><pre><span></span><code>Replica A writes VA
+Replica B writes VB
+    ↓
+merge → {VA, VB}
+</code></pre></div>
+<p>The application later resolves or displays both values.</p>
+<h3 id="common-mistakes_29">Common mistakes</h3>
+<ul>
+<li>Calling physical-clock last-write-wins conflict-free without accounting for clock errors.</li>
+<li>Assuming “last” means causally latest.</li>
+<li>Discarding concurrent values when the application requires preservation.</li>
+<li>Letting a multi-value register grow without conflict resolution.</li>
+</ul>
+<h3 id="recall-questions_33">Recall questions</h3>
+<ol>
+<li>What information determines the LWW winner?</li>
+<li>Which data can LWW silently lose?</li>
+<li>When is a multi-value register more appropriate?</li>
+<li>Why is a globally ordered timestamp difficult to guarantee?</li>
+</ol>
+<hr />
+<h2 id="56-replicated-sets">56. Replicated Sets</h2>
+<h3 id="grow-only-set">Grow-only set</h3>
+<p>Each replica may add elements.</p>
+<p>Merge uses set union:</p>
+<div class="highlight"><pre><span></span><code>merge(A, B) = A ∪ B
+</code></pre></div>
+<p>Union is independent of merge order.</p>
+<h3 id="add-remove-set">Add-remove set</h3>
+<p>Use two sets:</p>
+<ul>
+<li><code>A</code>: elements ever added</li>
+<li><code>R</code>: elements removed</li>
+</ul>
+<p>Current state:</p>
+<div class="highlight"><pre><span></span><code>A − R
+</code></pre></div>
+<p>Only previously added elements should enter the removal set. </p>
+<h3 id="trade-off_5">Trade-off</h3>
+<ul>
+<li>Removes cannot simply erase historical add information.</li>
+<li>Removal metadata may grow.</li>
+<li>Re-adding a removed element requires a more precise set design than this simple model.</li>
+</ul>
+<h3 id="common-mistakes_30">Common mistakes</h3>
+<ul>
+<li>Physically deleting an element and losing convergence information.</li>
+<li>Removing an element that was never observed as added.</li>
+<li>Assuming a simple two-set model supports every add/remove ordering.</li>
+<li>Garbage-collecting removal markers before all replicas have observed them.</li>
+</ul>
+<h3 id="recall-questions_34">Recall questions</h3>
+<ol>
+<li>Why does union make a grow-only set converge?</li>
+<li>Why must removal information be retained?</li>
+<li>What ambiguity appears when an element is removed and later re-added?</li>
+</ol>
+<hr />
+<h2 id="57-structured-crdts">57. Structured CRDTs</h2>
+<h3 id="core-idea_24">Core idea</h3>
+<p>CRDT principles can be applied to nested structures such as:</p>
+<ul>
+<li>Maps</li>
+<li>Lists</li>
+<li>JSON documents</li>
+<li>Collaborative text</li>
+</ul>
+<p>A replicated JSON structure can merge nested insertions, deletions and assignments without requiring one global delivery order. </p>
+<h3 id="why-it-matters_7">Why it matters</h3>
+<p>Users can edit different parts of a document while disconnected, then merge their changes after reconnection.</p>
+<h3 id="trade-off_6">Trade-off</h3>
+<ul>
+<li>Operation identifiers and causal metadata</li>
+<li>Complex deletion semantics</li>
+<li>Retention of tombstones</li>
+<li>Potentially surprising concurrent edits</li>
+<li>More difficult debugging</li>
+</ul>
+<h3 id="common-mistakes_31">Common mistakes</h3>
+<ul>
+<li>Assuming every pair of text edits has one obvious merge.</li>
+<li>Removing operation metadata too early.</li>
+<li>Treating deterministic convergence as proof of user-intended output.</li>
+<li>Ignoring document growth caused by retained history.</li>
+</ul>
+<h3 id="recall-questions_35">Recall questions</h3>
+<ol>
+<li>How can nested operations be merged without one global order?</li>
+<li>Why can converged output still differ from user intent?</li>
+<li>Which metadata enables concurrent edits to remain distinguishable?</li>
+</ol>
+<hr />
+<h2 id="58-chapter-11-consistency-hierarchy">58. Chapter 11 Consistency Hierarchy</h2>
+<h3 id="single-operation-models">Single-operation models</h3>
+<p>From stronger global ordering to weaker ordering:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Main guarantee</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Linearizability</strong></td>
+<td>Real-time order and atomic visibility</td>
+</tr>
+<tr>
+<td><strong>Sequential consistency</strong></td>
+<td>One global order preserving each process’s order</td>
+</tr>
+<tr>
+<td><strong>Causal consistency</strong></td>
+<td>One order only for causally related operations</td>
+</tr>
+<tr>
+<td><strong>PRAM/FIFO consistency</strong></td>
+<td>Per-writer order</td>
+</tr>
+<tr>
+<td><strong>Eventual consistency</strong></td>
+<td>Eventual convergence after updates stop</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="session-guarantees">Session guarantees</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Guarantee</th>
+<th>Prevents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read-your-writes</td>
+<td>Own successful update disappearing</td>
+</tr>
+<tr>
+<td>Monotonic reads</td>
+<td>Returning to an older observed state</td>
+</tr>
+<tr>
+<td>Monotonic writes</td>
+<td>One client’s writes appearing out of order</td>
+</tr>
+<tr>
+<td>Writes-follow-reads</td>
+<td>Effects appearing before their observed causes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="core-relationships">Core relationships</h3>
+<div class="highlight"><pre><span></span><code>More global ordering
+    → stronger guarantees
+    → greater coordination
+
+More local/session ordering
+    → lower coordination
+    → more cross-client divergence
+</code></pre></div>
+<h3 id="rules-to-retain">Rules to retain</h3>
+<ul>
+<li>Linearizability respects real-time order.</li>
+<li>Sequential consistency preserves program order but may violate wall-clock order.</li>
+<li>Causal consistency orders causes before effects.</li>
+<li>Vector clocks detect concurrent histories but do not decide business resolution.</li>
+<li>Session models protect one client’s experience, not global state.</li>
+<li>Eventual consistency supplies convergence, not a fixed staleness limit.</li>
+<li><code>R + W &gt; N</code> supplies set overlap, not complete correctness by itself.</li>
+<li>Quorum reads may still alternate after incomplete writes.</li>
+<li>Witnesses reduce storage only when data remains recoverable through the quorum.</li>
+<li>CRDTs embed deterministic merge semantics but restrict allowed operations.</li>
+<li>Stronger underlying consistency can be weakened by an incorrectly designed upper layer.</li>
+</ul>
+<h3 id="applied-recall-questions">Applied recall questions</h3>
+<ol>
+<li>A write completes, but a later real-time read returns an older value. Which model was violated?</li>
+<li>All clients observe the same write order, but that order contradicts wall-clock completion order. Which model may still hold?</li>
+<li>Two independent writes are observed in opposite orders by two replicas. Which model allows this?</li>
+<li>A user updates a profile and immediately sees the old profile from another replica. Which session guarantee is missing?</li>
+<li><code>N = 5</code>, <code>W = 2</code>, <code>R = 3</code>. Does every read necessarily overlap every write?</li>
+<li>A failed write reaches one replica. Why can majority reads alternate between old and new values?</li>
+<li>Two vector clocks are incomparable. What does this reveal, and what does it not decide?</li>
+<li>A last-write-wins register uses unsynchronised physical clocks. Which failure can occur?</li>
+<li>Why can CRDT convergence preserve every increment but still fail a cross-record business invariant?</li>
+<li>Which consistency model is the weakest one that still preserves cause-before-effect ordering?</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch05-11-leader-election.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Leader Election</span>
+  <span class="pager-sub">Chapter V: Database Internals</span>
+</a>
+          <a class="pager-card next" href="ch05-13-anti-entropy-and-dissemination.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Anti-Entropy and Dissemination</span>
+  <span class="pager-sub">Chapter V: Database Internals</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch05-11-leader-election.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch05-13-anti-entropy-and-dissemination.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

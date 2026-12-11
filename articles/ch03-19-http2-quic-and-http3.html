@@ -1,0 +1,3158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Part 19 — HTTP/2, QUIC, and HTTP/3 | Chapter III: Computer Networking">
+  <title>Part 19 — HTTP/2, QUIC, and HTTP/3 | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch03-19-http2-quic-and-http3.html" data-article-title="Part 19 — HTTP/2, QUIC, and HTTP/3" data-chapter-numeral="Chapter III" data-chapter-title="Computer Networking">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter III</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch03-19-http2-quic-and-http3.html" aria-current="page">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-3">Chapter III: Computer Networking</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="part-19-http-2-quic-and-http-3">Part 19 — HTTP/2, QUIC, and HTTP/3</h1>
+<h1 id="473-why-http-evolved-beyond-http-1-1">473. Why HTTP Evolved Beyond HTTP/1.1</h1>
+<h2 id="473-1-http-1-1-connection-limitations">473.1 HTTP/1.1 connection limitations</h2>
+<p>HTTP/1.1 can reuse a TCP connection, but requests and responses on that connection are fundamentally ordered.</p>
+<p>Consider three requests:</p>
+<div class="highlight"><pre><span></span><code>Request A: small HTML
+Request B: slow database query
+Request C: small image
+</code></pre></div>
+<p>With HTTP/1.1 pipelining, responses must remain in request order:</p>
+<div class="highlight"><pre><span></span><code>Response A
+Response B
+Response C
+</code></pre></div>
+<p>Even if Response C is ready before Response B, it cannot pass the earlier response on the same connection.</p>
+<hr />
+<h2 id="473-2-multiple-connections-as-a-workaround">473.2 Multiple connections as a workaround</h2>
+<p>Browsers historically opened several TCP connections to one origin.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Connection 1 → HTML
+Connection 2 → CSS
+Connection 3 → JavaScript
+Connection 4 → Images
+</code></pre></div>
+<p>This allows parallel transfers, but each connection can require:</p>
+<ul>
+<li>TCP handshake</li>
+<li>TLS handshake</li>
+<li>Kernel socket state</li>
+<li>Congestion-control state</li>
+<li>NAT mapping</li>
+<li>Server resources</li>
+</ul>
+<hr />
+<h2 id="473-3-repeated-headers">473.3 Repeated headers</h2>
+<p>HTTP requests often repeat similar headers:</p>
+<div class="highlight"><pre><span></span><code>Host
+User-Agent
+Accept
+Cookie
+Authorization
+</code></pre></div>
+<p>A page containing many resources can transmit the same or similar header fields repeatedly.</p>
+<p>This wastes bandwidth, especially when cookies are large.</p>
+<hr />
+<h2 id="473-4-http-2-goals">473.4 HTTP/2 goals</h2>
+<p>HTTP/2 was designed to improve HTTP transport efficiency through:</p>
+<ul>
+<li>Binary framing</li>
+<li>Multiple concurrent streams</li>
+<li>Header compression</li>
+<li>Per-stream flow control</li>
+<li>Connection-level flow control</li>
+<li>Better request concurrency</li>
+<li>Stream prioritization mechanisms</li>
+</ul>
+<p>The application semantics remain HTTP.</p>
+<p>Methods such as:</p>
+<div class="highlight"><pre><span></span><code>GET
+POST
+PUT
+DELETE
+</code></pre></div>
+<p>and status codes such as:</p>
+<div class="highlight"><pre><span></span><code>200
+404
+503
+</code></pre></div>
+<p>still exist.</p>
+<hr />
+<h2 id="473-5-http-3-goals">473.5 HTTP/3 goals</h2>
+<p>HTTP/3 carries HTTP over QUIC rather than TCP.</p>
+<p>It aims to preserve multiplexing while avoiding TCP's connection-wide packet-loss blocking between otherwise independent HTTP streams.</p>
+<hr />
+<h2 id="questions">Questions</h2>
+<ol>
+<li>Why did HTTP/1.1 clients often open several connections?</li>
+<li>What is application-layer head-of-line blocking?</li>
+<li>Which repeated HTTP data can header compression reduce?</li>
+<li>Does HTTP/2 replace methods such as <code>GET</code>?</li>
+<li>Which transport does HTTP/3 use?</li>
+</ol>
+<hr />
+<h1 id="474-http-2-binary-framing">474. HTTP/2 Binary Framing</h1>
+<h2 id="474-1-binary-protocol">474.1 Binary protocol</h2>
+<p>HTTP/1.1 messages are represented using textual lines:</p>
+<div class="highlight"><pre><span></span><code>GET /index.html HTTP/1.1
+Host: www.example.com
+</code></pre></div>
+<p>HTTP/2 encodes communication into binary frames.</p>
+<p>A frame contains fields such as:</p>
+<ul>
+<li>Length</li>
+<li>Type</li>
+<li>Flags</li>
+<li>Stream identifier</li>
+<li>Frame payload</li>
+</ul>
+<hr />
+<h2 id="474-2-frame-types">474.2 Frame types</h2>
+<p>Important HTTP/2 frame types include:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Frame</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HEADERS</code></td>
+<td>Carries compressed HTTP header fields</td>
+</tr>
+<tr>
+<td><code>DATA</code></td>
+<td>Carries request or response body data</td>
+</tr>
+<tr>
+<td><code>SETTINGS</code></td>
+<td>Communicates connection parameters</td>
+</tr>
+<tr>
+<td><code>WINDOW_UPDATE</code></td>
+<td>Increases flow-control allowance</td>
+</tr>
+<tr>
+<td><code>RST_STREAM</code></td>
+<td>Terminates one stream</td>
+</tr>
+<tr>
+<td><code>PING</code></td>
+<td>Tests connection responsiveness</td>
+</tr>
+<tr>
+<td><code>GOAWAY</code></td>
+<td>Begins graceful connection shutdown</td>
+</tr>
+<tr>
+<td><code>PRIORITY</code></td>
+<td>Carries priority-related information in applicable protocol use</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="474-3-http-messages-become-frame-sequences">474.3 HTTP messages become frame sequences</h2>
+<p>An HTTP response may be represented as:</p>
+<div class="highlight"><pre><span></span><code>HEADERS frame
+DATA frame
+DATA frame
+DATA frame
+</code></pre></div>
+<p>For example, these conceptual headers:</p>
+<div class="highlight"><pre><span></span><code>:status: 200
+content-type: text/html
+content-length: 12000
+</code></pre></div>
+<p>are encoded in a <code>HEADERS</code> frame.</p>
+<p>The body is carried in one or more <code>DATA</code> frames.</p>
+<hr />
+<h2 id="474-4-frames-can-be-interleaved">474.4 Frames can be interleaved</h2>
+<p>Suppose Stream 1 and Stream 3 both have response data.</p>
+<p>The connection can carry:</p>
+<div class="highlight"><pre><span></span><code>Stream 1 HEADERS
+Stream 1 DATA
+Stream 3 HEADERS
+Stream 3 DATA
+Stream 1 DATA
+Stream 3 DATA
+</code></pre></div>
+<p>The receiver separates frames using their stream identifiers.</p>
+<hr />
+<h2 id="474-5-tcp-still-carries-bytes">474.5 TCP still carries bytes</h2>
+<p>For ordinary HTTPS HTTP/2:</p>
+<div class="highlight"><pre><span></span><code>HTTP/2 frames
+    ↓
+TLS records
+    ↓
+TCP byte stream
+    ↓
+IP packets
+</code></pre></div>
+<p>TCP does not understand HTTP/2 streams.</p>
+<p>It sees only encrypted ordered bytes.</p>
+<hr />
+<h2 id="questions_1">Questions</h2>
+<ol>
+<li>Is HTTP/2 line-oriented like HTTP/1.1?</li>
+<li>Which frame carries HTTP body bytes?</li>
+<li>Which field identifies the logical stream?</li>
+<li>Can frames from separate streams be interleaved?</li>
+<li>Does TCP know which bytes belong to Stream 1?</li>
+</ol>
+<hr />
+<h1 id="475-http-2-streams">475. HTTP/2 Streams</h1>
+<h2 id="475-1-logical-request-response-channels">475.1 Logical request-response channels</h2>
+<p>An HTTP/2 stream is a bidirectional sequence of frames within one connection.</p>
+<p>A typical request and response use one stream:</p>
+<div class="highlight"><pre><span></span><code>Client HEADERS
+Optional client DATA
+Server HEADERS
+Optional server DATA
+</code></pre></div>
+<hr />
+<h2 id="475-2-multiple-streams-per-connection">475.2 Multiple streams per connection</h2>
+<p>One TCP connection can carry:</p>
+<div class="highlight"><pre><span></span><code>Stream 1 → HTML
+Stream 3 → CSS
+Stream 5 → JavaScript
+Stream 7 → image
+Stream 9 → API request
+</code></pre></div>
+<p>These exchanges can progress concurrently.</p>
+<hr />
+<h2 id="475-3-stream-identifiers">475.3 Stream identifiers</h2>
+<p>Streams have numeric identifiers.</p>
+<p>Client-initiated bidirectional streams use one identifier sequence, while server-initiated streams use another according to the protocol rules.</p>
+<p>The identifier distinguishes frames that share the same connection.</p>
+<hr />
+<h2 id="475-4-stream-lifecycle">475.4 Stream lifecycle</h2>
+<p>A stream can conceptually be:</p>
+<ul>
+<li>Idle</li>
+<li>Open</li>
+<li>Half-closed locally</li>
+<li>Half-closed remotely</li>
+<li>Closed</li>
+</ul>
+<p>One side can finish sending while the other continues sending.</p>
+<hr />
+<h2 id="475-5-stream-termination">475.5 Stream termination</h2>
+<p>A stream normally ends when the relevant final frames carry an end-of-stream indication.</p>
+<p>A stream can also be terminated with:</p>
+<div class="highlight"><pre><span></span><code>RST_STREAM
+</code></pre></div>
+<p>This cancels one HTTP exchange without necessarily closing the complete TCP connection.</p>
+<hr />
+<h2 id="475-6-connection-versus-stream-failure">475.6 Connection versus stream failure</h2>
+<h3 id="stream-failure">Stream failure</h3>
+<p>One request fails.</p>
+<p>Other streams can continue.</p>
+<h3 id="connection-failure">Connection failure</h3>
+<p>Every stream on the connection is affected.</p>
+<p>Examples include:</p>
+<ul>
+<li>TCP reset</li>
+<li>TLS failure</li>
+<li>HTTP/2 connection protocol error</li>
+<li>Underlying path failure</li>
+</ul>
+<hr />
+<h2 id="questions_2">Questions</h2>
+<ol>
+<li>What does an HTTP/2 stream represent?</li>
+<li>Can several streams share one TCP connection?</li>
+<li>What does <code>RST_STREAM</code> terminate?</li>
+<li>Does cancelling one stream necessarily close the connection?</li>
+<li>What happens to all streams after a TCP reset?</li>
+</ol>
+<hr />
+<h1 id="476-http-2-multiplexing">476. HTTP/2 Multiplexing</h1>
+<h2 id="476-1-multiplexing-model">476.1 Multiplexing model</h2>
+<p>Multiplexing combines several independent HTTP exchanges over one transport connection.</p>
+<div class="mermaid">sequenceDiagram
+    participant C as HTTP/2 Client
+    participant S as HTTP/2 Server
+
+    C-&gt;&gt;S: Stream 1 HEADERS: GET /index.html
+    C-&gt;&gt;S: Stream 3 HEADERS: GET /style.css
+    C-&gt;&gt;S: Stream 5 HEADERS: GET /app.js
+
+    S--&gt;&gt;C: Stream 1 HEADERS: 200
+    S--&gt;&gt;C: Stream 3 HEADERS: 200
+    S--&gt;&gt;C: Stream 3 DATA
+    S--&gt;&gt;C: Stream 5 HEADERS: 200
+    S--&gt;&gt;C: Stream 1 DATA
+    S--&gt;&gt;C: Stream 5 DATA</div>
+<p>Responses do not have to finish in request order.</p>
+<hr />
+<h2 id="476-2-benefits">476.2 Benefits</h2>
+<p>Multiplexing can reduce:</p>
+<ul>
+<li>Number of TCP connections</li>
+<li>Repeated handshakes</li>
+<li>Socket consumption</li>
+<li>NAT mappings</li>
+<li>Duplicate congestion-control state</li>
+<li>HTTP/1.1 response-order blocking</li>
+</ul>
+<hr />
+<h2 id="476-3-one-connection-can-still-become-a-bottleneck">476.3 One connection can still become a bottleneck</h2>
+<p>All streams share:</p>
+<ul>
+<li>One TCP connection</li>
+<li>One congestion-control context</li>
+<li>One network path</li>
+<li>One TLS connection</li>
+<li>One connection-level flow-control window</li>
+</ul>
+<p>A connection-wide problem affects every stream.</p>
+<hr />
+<h2 id="476-4-server-concurrency-limit">476.4 Server concurrency limit</h2>
+<p>The peer communicates a maximum concurrent-stream setting.</p>
+<p>If the client exceeds the allowed number, it must wait or create another suitable connection.</p>
+<p>Multiplexing does not imply unlimited simultaneous requests.</p>
+<hr />
+<h2 id="476-5-application-limits-remain">476.5 Application limits remain</h2>
+<p>A server may still limit:</p>
+<ul>
+<li>Worker concurrency</li>
+<li>Requests per user</li>
+<li>Database operations</li>
+<li>Backend connections</li>
+<li>CPU</li>
+<li>Memory</li>
+<li>Request rate</li>
+</ul>
+<p>HTTP/2 multiplexing cannot make a slow backend inherently fast.</p>
+<hr />
+<h2 id="questions_3">Questions</h2>
+<ol>
+<li>Does HTTP/2 require responses to finish in request order?</li>
+<li>Which resources can multiplexing reduce?</li>
+<li>What state do all streams still share?</li>
+<li>Are concurrent streams unlimited?</li>
+<li>Can HTTP/2 eliminate backend processing delay?</li>
+</ol>
+<hr />
+<h1 id="477-http-2-pseudo-headers">477. HTTP/2 Pseudo-Headers</h1>
+<h2 id="477-1-purpose">477.1 Purpose</h2>
+<p>HTTP/2 represents request and response control information using pseudo-header fields.</p>
+<p>Their names begin with:</p>
+<div class="highlight"><pre><span></span><code>:
+</code></pre></div>
+<hr />
+<h2 id="477-2-request-pseudo-headers">477.2 Request pseudo-headers</h2>
+<p>Common request pseudo-headers include:</p>
+<div class="highlight"><pre><span></span><code>:method
+:scheme
+:authority
+:path
+</code></pre></div>
+<p>Conceptual request:</p>
+<div class="highlight"><pre><span></span><code>:method: GET
+:scheme: https
+:authority: www.example.com
+:path: /products?id=42
+</code></pre></div>
+<hr />
+<h2 id="477-3-response-pseudo-header">477.3 Response pseudo-header</h2>
+<p>The response status is carried using:</p>
+<div class="highlight"><pre><span></span><code>:status
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>:status: 200
+</code></pre></div>
+<p>HTTP/2 does not transmit this HTTP/1.1 textual status line:</p>
+<div class="highlight"><pre><span></span><code>HTTP/1.1 200 OK
+</code></pre></div>
+<hr />
+<h2 id="477-4-authority">477.4 <code>:authority</code></h2>
+<p><code>:authority</code> carries the authority information corresponding broadly to the target hostname and optional port.</p>
+<p>It serves a role related to the HTTP/1.1 <code>Host</code> field.</p>
+<hr />
+<h2 id="477-5-header-ordering">477.5 Header ordering</h2>
+<p>Pseudo-headers must appear before ordinary header fields in the header block.</p>
+<p>They are protocol control fields, not arbitrary application headers.</p>
+<hr />
+<h2 id="questions_4">Questions</h2>
+<ol>
+<li>Which pseudo-header carries the HTTP method?</li>
+<li>Which pseudo-header carries the response status?</li>
+<li>What broadly corresponds to the HTTP/1.1 <code>Host</code> field?</li>
+<li>Does HTTP/2 send the text <code>HTTP/1.1 200 OK</code>?</li>
+<li>Where must pseudo-headers appear relative to ordinary headers?</li>
+</ol>
+<hr />
+<h1 id="478-hpack-header-compression">478. HPACK Header Compression</h1>
+<h2 id="478-1-why-compression-is-useful">478.1 Why compression is useful</h2>
+<p>A browser may send similar headers across many streams:</p>
+<div class="highlight"><pre><span></span><code>user-agent
+accept
+accept-encoding
+cookie
+authorization
+</code></pre></div>
+<p>Repeating all bytes for every request is inefficient.</p>
+<p>HTTP/2 uses HPACK to compress header fields.</p>
+<hr />
+<h2 id="478-2-static-table">478.2 Static table</h2>
+<p>HPACK defines a static table containing common header names and values.</p>
+<p>Instead of sending a full field, an endpoint can reference a table entry.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Index 2 → :method: GET
+</code></pre></div>
+<p>The exact indexes are protocol-defined.</p>
+<hr />
+<h2 id="478-3-dynamic-table">478.3 Dynamic table</h2>
+<p>Endpoints maintain a dynamic table containing recently used header fields.</p>
+<p>A later request may refer to an earlier value instead of retransmitting it.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>cookie: session=...
+</code></pre></div>
+<p>may be indexed for reuse, subject to encoding and sensitivity rules.</p>
+<hr />
+<h2 id="478-4-table-state-is-connection-specific">478.4 Table state is connection-specific</h2>
+<p>The dynamic table exists within the HTTP/2 connection.</p>
+<p>A new connection begins with new compression state.</p>
+<p>A proxy's client-facing and server-facing connections maintain independent tables.</p>
+<hr />
+<h2 id="478-5-compression-errors">478.5 Compression errors</h2>
+<p>If endpoints disagree about compression state, header decoding can fail.</p>
+<p>This is a connection-level protocol problem because later header blocks may depend on shared dynamic-table state.</p>
+<hr />
+<h2 id="478-6-sensitive-fields">478.6 Sensitive fields</h2>
+<p>Header encoders can avoid indexing sensitive values.</p>
+<p>This limits their insertion into the dynamic table.</p>
+<p>Compression policy must consider fields such as:</p>
+<div class="highlight"><pre><span></span><code>authorization
+cookie
+set-cookie
+</code></pre></div>
+<hr />
+<h2 id="questions_5">Questions</h2>
+<ol>
+<li>Which HTTP/2 mechanism compresses headers?</li>
+<li>How does the static table differ from the dynamic table?</li>
+<li>Is dynamic-table state shared across unrelated TCP connections?</li>
+<li>Why can compression-state corruption affect the whole connection?</li>
+<li>Why might a header be encoded without indexing?</li>
+</ol>
+<hr />
+<h1 id="479-http-2-flow-control">479. HTTP/2 Flow Control</h1>
+<h2 id="479-1-purpose">479.1 Purpose</h2>
+<p>Flow control prevents a sender from overwhelming a receiver's available buffering.</p>
+<p>HTTP/2 implements flow control for <code>DATA</code> frames.</p>
+<hr />
+<h2 id="479-2-two-levels">479.2 Two levels</h2>
+<p>HTTP/2 has:</p>
+<ul>
+<li>Per-stream flow control</li>
+<li>Connection-level flow control</li>
+</ul>
+<p>A sender must have allowance at both levels before transmitting applicable body data.</p>
+<hr />
+<h2 id="479-3-stream-level-window">479.3 Stream-level window</h2>
+<p>One slow consumer can reduce the window for its stream.</p>
+<p>Other streams may continue if:</p>
+<ul>
+<li>Their own windows remain open</li>
+<li>Connection-level allowance remains available</li>
+</ul>
+<hr />
+<h2 id="479-4-connection-level-window">479.4 Connection-level window</h2>
+<p>All streams share the connection-level allowance.</p>
+<p>If that window reaches zero, no stream can transmit further flow-controlled data until the receiver increases it.</p>
+<hr />
+<h2 id="479-5-window-update">479.5 <code>WINDOW_UPDATE</code></h2>
+<p>The receiver sends:</p>
+<div class="highlight"><pre><span></span><code>WINDOW_UPDATE
+</code></pre></div>
+<p>to grant additional transmission allowance.</p>
+<p>The update can apply to:</p>
+<ul>
+<li>One stream</li>
+<li>The complete connection</li>
+</ul>
+<hr />
+<h2 id="479-6-http-2-versus-tcp-flow-control">479.6 HTTP/2 versus TCP flow control</h2>
+<p>HTTP/2 flow control exists above TCP.</p>
+<p>The stack therefore has several limits:</p>
+<div class="highlight"><pre><span></span><code>Application consumption
+    ↓
+HTTP/2 stream window
+    ↓
+HTTP/2 connection window
+    ↓
+TCP receive window
+    ↓
+Network delivery
+</code></pre></div>
+<p>Any layer can become limiting.</p>
+<hr />
+<h2 id="479-7-headers-are-treated-differently">479.7 Headers are treated differently</h2>
+<p>HTTP/2 flow control primarily applies to body data carried in <code>DATA</code> frames.</p>
+<p>Header compression and header-size limits use other mechanisms.</p>
+<hr />
+<h2 id="questions_6">Questions</h2>
+<ol>
+<li>At which two scopes does HTTP/2 flow control operate?</li>
+<li>Can one stream stop while another continues?</li>
+<li>What happens when the connection-level window reaches zero?</li>
+<li>Which frame increases available allowance?</li>
+<li>How does HTTP/2 flow control differ from TCP flow control?</li>
+</ol>
+<hr />
+<h1 id="480-http-2-prioritization">480. HTTP/2 Prioritization</h1>
+<h2 id="480-1-purpose">480.1 Purpose</h2>
+<p>When several streams compete for one connection, the sender needs to decide which data to transmit first.</p>
+<p>A page might prefer:</p>
+<div class="highlight"><pre><span></span><code>HTML before images
+Critical CSS before background media
+Visible content before low-priority data
+</code></pre></div>
+<hr />
+<h2 id="480-2-priority-is-advisory">480.2 Priority is advisory</h2>
+<p>Priority information guides scheduling.</p>
+<p>It does not guarantee:</p>
+<ul>
+<li>Exact completion order</li>
+<li>Reserved bandwidth</li>
+<li>Application processing priority</li>
+<li>Immediate response generation</li>
+</ul>
+<p>The server or intermediary may apply its own scheduling policy.</p>
+<hr />
+<h2 id="480-3-network-availability-matters">480.3 Network availability matters</h2>
+<p>A high-priority stream cannot transmit faster than allowed by:</p>
+<ul>
+<li>Congestion window</li>
+<li>Receive window</li>
+<li>HTTP/2 flow-control window</li>
+<li>Available server data</li>
+<li>Network capacity</li>
+</ul>
+<hr />
+<h2 id="480-4-intermediary-behavior">480.4 Intermediary behavior</h2>
+<p>A reverse proxy may terminate one HTTP/2 connection and create another connection to the backend.</p>
+<p>Priority information may be:</p>
+<ul>
+<li>Translated</li>
+<li>Reinterpreted</li>
+<li>Ignored</li>
+<li>Rebuilt</li>
+</ul>
+<p>End-to-end scheduling is not guaranteed merely because the client assigned a priority.</p>
+<hr />
+<h2 id="questions_7">Questions</h2>
+<ol>
+<li>Why does HTTP/2 need stream scheduling?</li>
+<li>Is priority an absolute bandwidth guarantee?</li>
+<li>Can a high-priority stream transmit before its server data exists?</li>
+<li>How can a reverse proxy affect priority information?</li>
+<li>Which lower-layer limits can override application priority?</li>
+</ol>
+<hr />
+<h1 id="481-negotiating-http-2-over-tls">481. Negotiating HTTP/2 over TLS</h1>
+<h2 id="481-1-tcp-connection">481.1 TCP connection</h2>
+<p>The client first establishes TCP, commonly to:</p>
+<div class="highlight"><pre><span></span><code>server:443
+</code></pre></div>
+<hr />
+<h2 id="481-2-tls-clienthello">481.2 TLS ClientHello</h2>
+<p>The client offers ALPN protocols such as:</p>
+<div class="highlight"><pre><span></span><code>h2
+http/1.1
+</code></pre></div>
+<hr />
+<h2 id="481-3-server-selection">481.3 Server selection</h2>
+<p>The server selects:</p>
+<div class="highlight"><pre><span></span><code>h2
+</code></pre></div>
+<p>when both sides support HTTP/2 and the server chooses it.</p>
+<p>The TLS handshake output records the selected ALPN protocol.</p>
+<hr />
+<h2 id="481-4-http-2-connection-startup">481.4 HTTP/2 connection startup</h2>
+<p>After TLS completes, endpoints exchange HTTP/2 connection information.</p>
+<p>The client sends the HTTP/2 connection preface and settings.</p>
+<p>The server sends its settings.</p>
+<p>Only then do normal HTTP/2 streams proceed.</p>
+<hr />
+<h2 id="481-5-fallback">481.5 Fallback</h2>
+<p>If the server selects:</p>
+<div class="highlight"><pre><span></span><code>http/1.1
+</code></pre></div>
+<p>the client uses HTTP/1.1 on that TLS connection.</p>
+<p>The same port and certificate can support both protocols.</p>
+<hr />
+<h2 id="481-6-cleartext-http-2">481.6 Cleartext HTTP/2</h2>
+<p>HTTP/2 can also operate without TLS in specific cleartext modes commonly associated with:</p>
+<div class="highlight"><pre><span></span><code>h2c
+</code></pre></div>
+<p>Public browser usage is predominantly associated with TLS negotiation, but controlled internal tools may use cleartext HTTP/2.</p>
+<p>Do not assume plain port 80 automatically uses HTTP/2.</p>
+<hr />
+<h2 id="questions_8">Questions</h2>
+<ol>
+<li>Which ALPN identifier represents HTTP/2?</li>
+<li>When does the client send the HTTP/2 connection preface?</li>
+<li>Can port 443 support both HTTP/1.1 and HTTP/2?</li>
+<li>What happens when the server selects <code>http/1.1</code>?</li>
+<li>What does <code>h2c</code> refer to?</li>
+</ol>
+<hr />
+<h1 id="482-http-2-connection-startup">482. HTTP/2 Connection Startup</h1>
+<h2 id="482-1-client-connection-preface">482.1 Client connection preface</h2>
+<p>After an appropriate connection is established, the client sends a fixed HTTP/2 connection preface followed by a <code>SETTINGS</code> frame.</p>
+<p>The preface identifies the protocol and reduces ambiguity with HTTP/1.x traffic.</p>
+<hr />
+<h2 id="482-2-settings">482.2 Settings</h2>
+<p>HTTP/2 settings can communicate parameters such as:</p>
+<ul>
+<li>Maximum concurrent streams</li>
+<li>Initial flow-control window</li>
+<li>Maximum frame size</li>
+<li>Header-table size</li>
+<li>Maximum accepted header-list size</li>
+</ul>
+<hr />
+<h2 id="482-3-acknowledging-settings">482.3 Acknowledging settings</h2>
+<p>Settings are acknowledged using a <code>SETTINGS</code> frame with an acknowledgement flag.</p>
+<p>The setting exchange is connection-level control traffic.</p>
+<hr />
+<h2 id="482-4-settings-can-change">482.4 Settings can change</h2>
+<p>An endpoint can send updated settings during a connection.</p>
+<p>New values apply according to protocol rules.</p>
+<p>They do not necessarily retroactively alter every previously processed frame.</p>
+<hr />
+<h2 id="482-5-connection-protocol-errors">482.5 Connection protocol errors</h2>
+<p>Invalid settings or frames can cause the peer to terminate the connection, often using:</p>
+<div class="highlight"><pre><span></span><code>GOAWAY
+</code></pre></div>
+<p>followed by transport closure.</p>
+<hr />
+<h2 id="questions_9">Questions</h2>
+<ol>
+<li>What follows the HTTP/2 client connection preface?</li>
+<li>Which setting can limit concurrency?</li>
+<li>How are settings acknowledged?</li>
+<li>Can settings change during a connection?</li>
+<li>Why can an invalid connection-level setting affect every stream?</li>
+</ol>
+<hr />
+<h1 id="483-http-2-goaway">483. HTTP/2 <code>GOAWAY</code></h1>
+<h2 id="483-1-purpose">483.1 Purpose</h2>
+<p><code>GOAWAY</code> tells the peer that the sender will not accept new streams on the connection.</p>
+<p>It supports graceful shutdown or error reporting.</p>
+<hr />
+<h2 id="483-2-last-processed-stream">483.2 Last processed stream</h2>
+<p>The frame identifies a stream boundary indicating which client-initiated streams may have been processed.</p>
+<p>The client can determine which later requests may need retry consideration.</p>
+<hr />
+<h2 id="483-3-existing-streams">483.3 Existing streams</h2>
+<p>Streams at or below the indicated boundary may be allowed to complete, depending on the error and connection state.</p>
+<p>The client should open a new connection for later requests.</p>
+<hr />
+<h2 id="483-4-retry-ambiguity">483.4 Retry ambiguity</h2>
+<p>Retrying is safe only when application semantics permit it.</p>
+<p>A <code>GET</code> is commonly safer to retry than an operation that may create a payment or modify state.</p>
+<p>The transport protocol cannot determine application-level replay safety universally.</p>
+<hr />
+<h2 id="483-5-common-operational-use">483.5 Common operational use</h2>
+<p>A server can send <code>GOAWAY</code> before:</p>
+<ul>
+<li>Restart</li>
+<li>Connection rotation</li>
+<li>Maintenance</li>
+<li>Maximum connection age</li>
+<li>Graceful load-balancer removal</li>
+</ul>
+<hr />
+<h2 id="questions_10">Questions</h2>
+<ol>
+<li>What does <code>GOAWAY</code> prevent?</li>
+<li>Why does it include a stream boundary?</li>
+<li>Must every request after <code>GOAWAY</code> be retried?</li>
+<li>Why are some methods safer to retry than others?</li>
+<li>Can existing streams continue after graceful <code>GOAWAY</code>?</li>
+</ol>
+<hr />
+<h1 id="484-http-2-and-tcp-head-of-line-blocking">484. HTTP/2 and TCP Head-of-Line Blocking</h1>
+<h2 id="484-1-multiplexing-above-tcp">484.1 Multiplexing above TCP</h2>
+<p>Suppose one TCP connection carries:</p>
+<div class="highlight"><pre><span></span><code>Stream 1
+Stream 3
+Stream 5
+</code></pre></div>
+<p>Their frames are interleaved in the TCP byte stream.</p>
+<hr />
+<h2 id="484-2-one-lost-tcp-segment">484.2 One lost TCP segment</h2>
+<p>Assume a TCP segment contains bytes earlier than later-arriving data.</p>
+<p>That segment is lost.</p>
+<p>The receiver obtains later TCP segments, but TCP must deliver bytes to TLS and HTTP/2 in order.</p>
+<hr />
+<h2 id="484-3-connection-wide-delay">484.3 Connection-wide delay</h2>
+<p>Even if the missing bytes belong primarily to Stream 1, frames for Streams 3 and 5 located after them in the TCP stream cannot be delivered to HTTP/2 until TCP repairs the gap.</p>
+<div class="highlight"><pre><span></span><code>TCP bytes:
+[Stream 1 data] [Stream 3 data] [Stream 5 data]
+       X lost         arrived         arrived
+
+Application delivery waits for the missing earlier bytes.
+</code></pre></div>
+<hr />
+<h2 id="484-4-different-from-http-1-1-blocking">484.4 Different from HTTP/1.1 blocking</h2>
+<h3 id="http-1-1-application-blocking">HTTP/1.1 application blocking</h3>
+<p>Responses must remain in protocol order on a pipelined connection.</p>
+<h3 id="http-2-tcp-blocking">HTTP/2 TCP blocking</h3>
+<p>HTTP/2 frames can be interleaved, but one lost TCP segment temporarily blocks delivery of later bytes from every stream.</p>
+<hr />
+<h2 id="484-5-motivation-for-quic">484.5 Motivation for QUIC</h2>
+<p>QUIC provides independent stream delivery above its own loss-recovery system.</p>
+<p>Loss affecting one stream does not generally block completed data on unrelated streams.</p>
+<p>This is one major reason HTTP/3 uses QUIC.</p>
+<hr />
+<h2 id="questions_11">Questions</h2>
+<ol>
+<li>Why can one lost TCP segment delay several HTTP/2 streams?</li>
+<li>Does HTTP/2 multiplexing remove TCP's ordered-byte requirement?</li>
+<li>How does HTTP/1.1 response-order blocking differ?</li>
+<li>Why can later TCP packets not immediately reach HTTP/2?</li>
+<li>Which transport addresses this limitation for HTTP/3?</li>
+</ol>
+<hr />
+<h1 id="485-observing-http-versions-with-curl">485. Observing HTTP Versions with Curl</h1>
+<h2 id="485-1-check-curl-capabilities">485.1 Check curl capabilities</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-V
+</code></pre></div>
+<p>Inspect the output for supported features and protocols.</p>
+<p>Whether HTTP/2 or HTTP/3 is available depends on how curl and its libraries were built.</p>
+<hr />
+<h2 id="485-2-request-http-1-1">485.2 Request HTTP/1.1</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--http1.1<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://www.example.com/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>/dev/null
+</code></pre></div>
+<p>Verbose output should indicate use of HTTP/1.1 if the connection succeeds.</p>
+<hr />
+<h2 id="485-3-request-http-2">485.3 Request HTTP/2</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--http2<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://www.example.com/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>/dev/null
+</code></pre></div>
+<p>This requests HTTP/2 where supported.</p>
+<p>The endpoint must also support and negotiate <code>h2</code>.</p>
+<hr />
+<h2 id="485-4-require-prior-knowledge-for-cleartext-http-2">485.4 Require prior knowledge for cleartext HTTP/2</h2>
+<p>Where supported and against an authorized cleartext HTTP/2 server:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--http2-prior-knowledge<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>http://127.0.0.1:8080/
+</code></pre></div>
+<p>This sends HTTP/2 directly rather than beginning with HTTP/1.1 upgrade behavior.</p>
+<p>A normal HTTP/1.1 server will not understand it.</p>
+<hr />
+<h2 id="485-5-compare-protocol-output">485.5 Compare protocol output</h2>
+<p>Look for concepts such as:</p>
+<div class="highlight"><pre><span></span><code>ALPN: server accepted h2
+using HTTP/2
+HTTP/2 200
+</code></pre></div>
+<p>Exact wording varies by curl version and TLS backend.</p>
+<hr />
+<h2 id="485-6-do-not-assume-support-from-port-number">485.6 Do not assume support from port number</h2>
+<p>Port 443 can carry:</p>
+<ul>
+<li>HTTP/1.1 over TLS</li>
+<li>HTTP/2 over TLS</li>
+<li>A non-HTTP TLS protocol</li>
+<li>A proxy protocol arrangement</li>
+<li>Another authorized application</li>
+</ul>
+<p>Negotiation and actual bytes determine the protocol.</p>
+<hr />
+<h2 id="questions_12">Questions</h2>
+<ol>
+<li>Which command displays curl's compiled capabilities?</li>
+<li>Which option requests HTTP/1.1 explicitly?</li>
+<li>What must happen for <code>--http2</code> to succeed?</li>
+<li>What does <code>--http2-prior-knowledge</code> assume?</li>
+<li>Does TCP port 443 prove HTTP/2 is in use?</li>
+</ol>
+<hr />
+<h1 id="486-observing-http-2-with-openssl">486. Observing HTTP/2 with OpenSSL</h1>
+<h2 id="486-1-offer-http-2-using-alpn">486.1 Offer HTTP/2 using ALPN</h2>
+<div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>s_client<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-connect<span class="w"> </span>www.example.com:443<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-servername<span class="w"> </span>www.example.com<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-alpn<span class="w"> </span>h2
+</code></pre></div>
+<p>Inspect the negotiated ALPN protocol.</p>
+<hr />
+<h2 id="486-2-offer-several-protocols">486.2 Offer several protocols</h2>
+<div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>s_client<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-connect<span class="w"> </span>www.example.com:443<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-servername<span class="w"> </span>www.example.com<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-alpn<span class="w"> </span><span class="s1">'h2,http/1.1'</span>
+</code></pre></div>
+<p>The server selects one protocol.</p>
+<hr />
+<h2 id="486-3-limitation">486.3 Limitation</h2>
+<p><code>openssl s_client</code> can negotiate TLS and ALPN, but manually typing an HTTP/2 request is not like typing HTTP/1.1 text.</p>
+<p>HTTP/2 requires:</p>
+<ul>
+<li>Binary connection preface</li>
+<li>Binary settings frames</li>
+<li>HPACK-encoded headers</li>
+<li>Correct stream framing</li>
+</ul>
+<p>Use an HTTP/2-aware client for actual request testing.</p>
+<hr />
+<h2 id="486-4-what-the-command-proves">486.4 What the command proves</h2>
+<p>If ALPN selects <code>h2</code>, it proves:</p>
+<ul>
+<li>TCP succeeded</li>
+<li>TLS negotiation succeeded</li>
+<li>Server accepted HTTP/2 for that connection</li>
+</ul>
+<p>It does not prove:</p>
+<ul>
+<li>A particular HTTP request succeeds</li>
+<li>Backend is healthy</li>
+<li>Every stream works</li>
+<li>Response body is complete</li>
+</ul>
+<hr />
+<h2 id="questions_13">Questions</h2>
+<ol>
+<li>Which option offers ALPN protocols in <code>openssl s_client</code>?</li>
+<li>Why can an HTTP/1.1 request not simply be typed after negotiating <code>h2</code>?</li>
+<li>What does successful <code>h2</code> selection prove?</li>
+<li>Does it prove that <code>/api/users</code> exists?</li>
+<li>Why is an HTTP/2-aware client needed after the handshake?</li>
+</ol>
+<hr />
+<h1 id="487-http-2-failure-scenarios">487. HTTP/2 Failure Scenarios</h1>
+<h2 id="487-1-server-does-not-negotiate-h2">487.1 Server does not negotiate <code>h2</code></h2>
+<p>Client offers:</p>
+<div class="highlight"><pre><span></span><code>h2
+http/1.1
+</code></pre></div>
+<p>Server selects:</p>
+<div class="highlight"><pre><span></span><code>http/1.1
+</code></pre></div>
+<p>Possible reasons:</p>
+<ul>
+<li>HTTP/2 disabled</li>
+<li>TLS endpoint lacks HTTP/2 support</li>
+<li>Proxy does not support it</li>
+<li>Server policy chooses HTTP/1.1</li>
+<li>Negotiation configuration error</li>
+</ul>
+<p>This is fallback, not necessarily a failure.</p>
+<hr />
+<h2 id="487-2-alpn-selects-h2-then-connection-closes">487.2 ALPN selects <code>h2</code>, then connection closes</h2>
+<p>Possible causes:</p>
+<ul>
+<li>Invalid connection preface</li>
+<li>Invalid settings</li>
+<li>Client implementation problem</li>
+<li>Server HTTP/2 parser failure</li>
+<li>Protocol mismatch behind a proxy</li>
+</ul>
+<hr />
+<h2 id="487-3-one-stream-resets">487.3 One stream resets</h2>
+<p>Observed:</p>
+<div class="highlight"><pre><span></span><code>RST_STREAM
+</code></pre></div>
+<p>Possible causes:</p>
+<ul>
+<li>Request cancelled</li>
+<li>Application rejected stream</li>
+<li>Flow-control error</li>
+<li>Protocol error specific to stream</li>
+<li>Client no longer needs resource</li>
+</ul>
+<p>Other streams may continue.</p>
+<hr />
+<h2 id="487-4-goaway">487.4 <code>GOAWAY</code></h2>
+<p>The server stops accepting new streams.</p>
+<p>Possible causes:</p>
+<ul>
+<li>Graceful restart</li>
+<li>Connection-age limit</li>
+<li>Protocol error</li>
+<li>Resource pressure</li>
+<li>Maintenance</li>
+</ul>
+<p>The client may create another connection.</p>
+<hr />
+<h2 id="487-5-http-2-works-specific-request-fails">487.5 HTTP/2 works, specific request fails</h2>
+<p>Possible causes remain ordinary HTTP/application issues:</p>
+<ul>
+<li><code>404</code></li>
+<li><code>403</code></li>
+<li><code>500</code></li>
+<li>Invalid body</li>
+<li>Backend timeout</li>
+<li>Authentication error</li>
+</ul>
+<p>Do not blame HTTP/2 merely because the protocol is binary.</p>
+<hr />
+<h2 id="487-6-many-streams-stall">487.6 Many streams stall</h2>
+<p>Investigate:</p>
+<ul>
+<li>TCP loss</li>
+<li>Connection-level flow-control exhaustion</li>
+<li>Server process blocked</li>
+<li>TLS connection problem</li>
+<li>Congestion</li>
+<li>Reverse proxy</li>
+<li>TCP zero window</li>
+</ul>
+<hr />
+<h2 id="487-7-one-stream-stalls">487.7 One stream stalls</h2>
+<p>Investigate:</p>
+<ul>
+<li>Stream-level flow control</li>
+<li>Slow backend request</li>
+<li>Application not reading request body</li>
+<li>Priority scheduling</li>
+<li>Stream-specific reset</li>
+<li>Resource generation delay</li>
+</ul>
+<hr />
+<h2 id="questions_14">Questions</h2>
+<ol>
+<li>Is fallback to HTTP/1.1 always an error?</li>
+<li>What does one <code>RST_STREAM</code> affect?</li>
+<li>What does <code>GOAWAY</code> affect?</li>
+<li>Why can TCP loss stall many HTTP/2 streams?</li>
+<li>How does one-stream stalling differ diagnostically from all-stream stalling?</li>
+</ol>
+<hr />
+<h1 id="488-quic-overview">488. QUIC Overview</h1>
+<h2 id="488-1-what-quic-is">488.1 What QUIC is</h2>
+<p>QUIC is a secure transport protocol carried over UDP.</p>
+<p>It provides features including:</p>
+<ul>
+<li>Reliable delivery</li>
+<li>Congestion control</li>
+<li>Loss recovery</li>
+<li>Multiple streams</li>
+<li>Integrated TLS 1.3 security</li>
+<li>Connection identifiers</li>
+<li>Path migration support</li>
+<li>Reduced connection-establishment latency</li>
+</ul>
+<hr />
+<h2 id="488-2-udp-as-the-outer-carrier">488.2 UDP as the outer carrier</h2>
+<p>A common packet shape is:</p>
+<div class="highlight"><pre><span></span><code>IP
+└── UDP
+    └── QUIC
+        └── HTTP/3 or other application data
+</code></pre></div>
+<p>UDP supplies:</p>
+<ul>
+<li>Source port</li>
+<li>Destination port</li>
+<li>Datagram boundary</li>
+<li>Checksum</li>
+</ul>
+<p>QUIC implements the reliable transport behavior above UDP.</p>
+<hr />
+<h2 id="488-3-quic-is-not-unreliable-application-delivery">488.3 QUIC is not unreliable application delivery</h2>
+<p>Although QUIC uses UDP, it can provide reliable ordered delivery within streams.</p>
+<p>The statement:</p>
+<div class="highlight"><pre><span></span><code>UDP is unreliable
+</code></pre></div>
+<p>does not imply:</p>
+<div class="highlight"><pre><span></span><code>Every protocol carried over UDP is unreliable.
+</code></pre></div>
+<p>Applications can implement reliability above UDP.</p>
+<hr />
+<h2 id="488-4-quic-is-not-tcp-inside-udp">488.4 QUIC is not TCP inside UDP</h2>
+<p>QUIC has its own:</p>
+<ul>
+<li>Packet format</li>
+<li>Acknowledgements</li>
+<li>Packet numbers</li>
+<li>Stream model</li>
+<li>Loss recovery</li>
+<li>Flow control</li>
+<li>Connection migration</li>
+<li>Security integration</li>
+</ul>
+<p>It does not encapsulate ordinary TCP segments.</p>
+<hr />
+<h2 id="488-5-common-http-3-port">488.5 Common HTTP/3 port</h2>
+<p>HTTP/3 commonly uses UDP port:</p>
+<div class="highlight"><pre><span></span><code>443
+</code></pre></div>
+<p>HTTPS over HTTP/1.1 or HTTP/2 commonly uses TCP port 443.</p>
+<p>The same server address can therefore use both:</p>
+<div class="highlight"><pre><span></span><code>TCP 443
+UDP 443
+</code></pre></div>
+<p>without a port conflict.</p>
+<hr />
+<h2 id="questions_15">Questions</h2>
+<ol>
+<li>Which transport carries QUIC packets?</li>
+<li>Does QUIC provide reliable stream delivery?</li>
+<li>Is QUIC TCP encapsulated in UDP?</li>
+<li>Which security protocol is integrated into modern QUIC?</li>
+<li>Can TCP 443 and UDP 443 coexist?</li>
+</ol>
+<hr />
+<h1 id="489-quic-connections-and-streams">489. QUIC Connections and Streams</h1>
+<h2 id="489-1-connection">489.1 Connection</h2>
+<p>A QUIC connection associates two endpoints and shared transport state.</p>
+<p>It includes:</p>
+<ul>
+<li>Cryptographic keys</li>
+<li>Congestion-control state</li>
+<li>Packet-number state</li>
+<li>Flow-control state</li>
+<li>Stream state</li>
+<li>Connection identifiers</li>
+<li>Path information</li>
+</ul>
+<hr />
+<h2 id="489-2-streams">489.2 Streams</h2>
+<p>A QUIC connection can carry many independent streams.</p>
+<p>Streams can be:</p>
+<ul>
+<li>Bidirectional</li>
+<li>Unidirectional</li>
+</ul>
+<p>HTTP/3 uses both types for different protocol purposes.</p>
+<hr />
+<h2 id="489-3-stream-reliability">489.3 Stream reliability</h2>
+<p>Within one reliable QUIC stream:</p>
+<ul>
+<li>Bytes are delivered in order</li>
+<li>Missing data is retransmitted</li>
+<li>Duplicate data is suppressed</li>
+<li>Flow control limits transmission</li>
+</ul>
+<hr />
+<h2 id="489-4-independent-delivery">489.4 Independent delivery</h2>
+<p>Suppose Stream 1 loses data.</p>
+<p>Complete data received for Stream 5 can still be delivered to the application without waiting for Stream 1's missing bytes.</p>
+<p>This avoids TCP's connection-wide ordered-byte blocking.</p>
+<hr />
+<h2 id="489-5-same-stream-ordering-remains">489.5 Same-stream ordering remains</h2>
+<p>If bytes 1000–1199 of Stream 1 are missing, later Stream 1 bytes cannot be delivered in order before the gap is repaired.</p>
+<p>QUIC removes cross-stream blocking, not within-stream ordering.</p>
+<hr />
+<h2 id="489-6-connection-level-limits">489.6 Connection-level limits</h2>
+<p>Streams still share:</p>
+<ul>
+<li>Congestion control</li>
+<li>Connection flow control</li>
+<li>Network path</li>
+<li>Encryption context</li>
+<li>Endpoint resources</li>
+</ul>
+<p>Severe connection-level congestion affects all streams.</p>
+<hr />
+<h2 id="questions_16">Questions</h2>
+<ol>
+<li>Can one QUIC connection carry several streams?</li>
+<li>Does loss in Stream 1 necessarily block Stream 5?</li>
+<li>Can later bytes in Stream 1 pass missing earlier bytes?</li>
+<li>Which limits remain connection-wide?</li>
+<li>What stream types can QUIC provide?</li>
+</ol>
+<hr />
+<h1 id="490-quic-packet-numbers-and-acknowledgements">490. QUIC Packet Numbers and Acknowledgements</h1>
+<h2 id="490-1-packet-numbers">490.1 Packet numbers</h2>
+<p>QUIC assigns packet numbers to packets.</p>
+<p>The receiver sends acknowledgement information identifying received packet-number ranges.</p>
+<hr />
+<h2 id="490-2-packet-number-versus-tcp-sequence-number">490.2 Packet number versus TCP sequence number</h2>
+<h3 id="tcp-sequence-number">TCP sequence number</h3>
+<p>Identifies byte positions in one connection-wide stream.</p>
+<h3 id="quic-packet-number">QUIC packet number</h3>
+<p>Identifies QUIC packets.</p>
+<p>Individual stream frames contain separate stream offsets identifying byte positions within each stream.</p>
+<hr />
+<h2 id="490-3-retransmission-behavior">490.3 Retransmission behavior</h2>
+<p>When QUIC detects loss, it retransmits the lost information in new packets.</p>
+<p>The replacement packet receives a new packet number.</p>
+<p>QUIC does not simply resend an identical packet with the same number.</p>
+<hr />
+<h2 id="490-4-ack-ranges">490.4 ACK ranges</h2>
+<p>A receiver can report discontiguous packet-number ranges.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Received:
+100–110
+112–120
+
+Missing:
+111
+</code></pre></div>
+<p>This helps the sender identify loss.</p>
+<hr />
+<h2 id="490-5-transport-acknowledgements">490.5 Transport acknowledgements</h2>
+<p>QUIC acknowledgements mean transport packets were received.</p>
+<p>They do not prove:</p>
+<ul>
+<li>HTTP request completed</li>
+<li>Server application processed data</li>
+<li>Database update succeeded</li>
+<li>User operation succeeded</li>
+</ul>
+<p>Application-level confirmation remains separate.</p>
+<hr />
+<h2 id="questions_17">Questions</h2>
+<ol>
+<li>What does a QUIC packet number identify?</li>
+<li>How does it differ from a TCP byte sequence number?</li>
+<li>Does retransmitted QUIC information reuse the same packet number?</li>
+<li>What can ACK ranges represent?</li>
+<li>Does a QUIC ACK prove HTTP application success?</li>
+</ol>
+<hr />
+<h1 id="491-quic-security-and-tls-integration">491. QUIC Security and TLS Integration</h1>
+<h2 id="491-1-tls-1-3-inside-quic">491.1 TLS 1.3 inside QUIC</h2>
+<p>QUIC integrates TLS 1.3 handshake messages into its transport.</p>
+<p>It does not run TLS as an ordinary byte stream over TCP.</p>
+<hr />
+<h2 id="491-2-handshake-establishes">491.2 Handshake establishes</h2>
+<p>The handshake provides:</p>
+<ul>
+<li>Server authentication</li>
+<li>Shared keys</li>
+<li>Cipher negotiation</li>
+<li>Integrity protection</li>
+<li>Application protocol negotiation</li>
+</ul>
+<p>HTTP/3 commonly uses ALPN identifier:</p>
+<div class="highlight"><pre><span></span><code>h3
+</code></pre></div>
+<hr />
+<h2 id="491-3-transport-information-protection">491.3 Transport information protection</h2>
+<p>QUIC encrypts application data and much of its transport control information.</p>
+<p>An observer still sees outer metadata including:</p>
+<ul>
+<li>Source and destination IP</li>
+<li>UDP ports</li>
+<li>Packet sizes</li>
+<li>Timing</li>
+<li>Traffic direction</li>
+</ul>
+<hr />
+<h2 id="491-4-certificate-validation">491.4 Certificate validation</h2>
+<p>For HTTP/3, the client still validates:</p>
+<ul>
+<li>Requested hostname</li>
+<li>Certificate chain</li>
+<li>Validity period</li>
+<li>Certificate usage</li>
+<li>Server proof</li>
+</ul>
+<p>Using UDP does not weaken the hostname-validation requirement.</p>
+<hr />
+<h2 id="491-5-handshake-failure">491.5 Handshake failure</h2>
+<p>Possible causes include:</p>
+<ul>
+<li>Certificate rejection</li>
+<li>No compatible QUIC version</li>
+<li>No compatible cryptographic parameters</li>
+<li>Wrong server name</li>
+<li>UDP path failure</li>
+<li>Protocol negotiation failure</li>
+</ul>
+<hr />
+<h2 id="questions_18">Questions</h2>
+<ol>
+<li>Which TLS generation is integrated with QUIC?</li>
+<li>Which ALPN identifier commonly represents HTTP/3?</li>
+<li>Does HTTP/3 still require certificate hostname validation?</li>
+<li>Which metadata remains visible?</li>
+<li>Can UDP reachability fail before certificate validation begins?</li>
+</ol>
+<hr />
+<h1 id="492-quic-connection-establishment">492. QUIC Connection Establishment</h1>
+<h2 id="492-1-initial-packet">492.1 Initial packet</h2>
+<p>The client sends an Initial QUIC packet to the server, commonly at UDP 443.</p>
+<p>It contains information needed to begin:</p>
+<ul>
+<li>QUIC version negotiation</li>
+<li>TLS handshake</li>
+<li>Connection establishment</li>
+</ul>
+<hr />
+<h2 id="492-2-server-response">492.2 Server response</h2>
+<p>The server responds with handshake-related QUIC packets.</p>
+<p>The client validates the server certificate and derives traffic keys.</p>
+<hr />
+<h2 id="492-3-application-data">492.3 Application data</h2>
+<p>Once sufficient handshake state exists, HTTP/3 control and request streams can begin.</p>
+<p>Resumed connections may allow early data under applicable conditions.</p>
+<hr />
+<h2 id="492-4-fewer-transport-layers">492.4 Fewer transport layers</h2>
+<p>TCP-based HTTPS requires conceptually:</p>
+<div class="highlight"><pre><span></span><code>TCP handshake
+    ↓
+TLS handshake
+    ↓
+HTTP
+</code></pre></div>
+<p>QUIC combines secure transport establishment:</p>
+<div class="highlight"><pre><span></span><code>QUIC and TLS handshake
+    ↓
+HTTP/3
+</code></pre></div>
+<p>This can reduce setup latency.</p>
+<hr />
+<h2 id="492-5-retry-and-address-validation">492.5 Retry and address validation</h2>
+<p>A server can require the client to prove reachability at its claimed source address before the server sends substantial data.</p>
+<p>This limits amplification toward a forged victim address.</p>
+<p>The server may send a retry-related response that causes an additional exchange.</p>
+<hr />
+<h2 id="questions_19">Questions</h2>
+<ol>
+<li>Which packet begins a QUIC connection?</li>
+<li>How are QUIC and TLS establishment related?</li>
+<li>Why can QUIC reduce setup latency?</li>
+<li>Why might a server validate the client's source address?</li>
+<li>Can validation introduce another round trip?</li>
+</ol>
+<hr />
+<h1 id="493-quic-connection-identifiers">493. QUIC Connection Identifiers</h1>
+<h2 id="493-1-address-tuple-problem">493.1 Address-tuple problem</h2>
+<p>A TCP connection is strongly associated with:</p>
+<div class="highlight"><pre><span></span><code>Source IP
+Source port
+Destination IP
+Destination port
+</code></pre></div>
+<p>If the client changes IP address, the TCP tuple changes and the connection normally cannot continue as the same connection.</p>
+<hr />
+<h2 id="493-2-quic-connection-id">493.2 QUIC connection ID</h2>
+<p>QUIC can identify a connection using connection identifiers rather than relying only on the IP and UDP tuple.</p>
+<p>This allows the connection to survive some path changes.</p>
+<hr />
+<h2 id="493-3-nat-rebinding">493.3 NAT rebinding</h2>
+<p>A NAT device may change the public UDP source port:</p>
+<div class="highlight"><pre><span></span><code>Before:
+198.51.100.25:61001
+
+After:
+198.51.100.25:62005
+</code></pre></div>
+<p>The server can associate packets carrying the correct connection identifier with the existing QUIC connection, after appropriate validation.</p>
+<hr />
+<h2 id="493-4-network-change">493.4 Network change</h2>
+<p>A mobile device may move:</p>
+<div class="highlight"><pre><span></span><code>Wi-Fi
+    ↓
+Mobile network
+</code></pre></div>
+<p>Its source IP changes.</p>
+<p>QUIC can potentially migrate the existing connection to the new path.</p>
+<hr />
+<h2 id="493-5-not-unconditional">493.5 Not unconditional</h2>
+<p>Migration depends on:</p>
+<ul>
+<li>Endpoint support</li>
+<li>Valid connection state</li>
+<li>Path validation</li>
+<li>Address availability</li>
+<li>Application behavior</li>
+<li>Network policy</li>
+</ul>
+<p>A connection can still fail during movement.</p>
+<hr />
+<h2 id="questions_20">Questions</h2>
+<ol>
+<li>Why does a TCP connection usually fail after a client IP change?</li>
+<li>What allows QUIC to recognize a connection on a new path?</li>
+<li>What is NAT rebinding?</li>
+<li>Does QUIC migration require path validation?</li>
+<li>Is connection survival guaranteed during every network change?</li>
+</ol>
+<hr />
+<h1 id="494-quic-path-validation">494. QUIC Path Validation</h1>
+<h2 id="494-1-why-validate-a-new-path">494.1 Why validate a new path</h2>
+<p>An attacker could otherwise send packets claiming a victim's source address and cause the server to transmit traffic toward that victim.</p>
+<p>Before trusting a new path, the endpoint confirms bidirectional reachability.</p>
+<hr />
+<h2 id="494-2-challenge-and-response">494.2 Challenge and response</h2>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>Endpoint A → PATH_CHALLENGE
+Endpoint B → PATH_RESPONSE
+</code></pre></div>
+<p>A valid response demonstrates that the peer receives packets on the path.</p>
+<hr />
+<h2 id="494-3-migration-sequence">494.3 Migration sequence</h2>
+<ol>
+<li>Client begins using a new source address.</li>
+<li>Server recognizes the connection identifier.</li>
+<li>Server validates the new path.</li>
+<li>Congestion and path state are updated.</li>
+<li>Traffic continues on the validated path.</li>
+</ol>
+<p>Exact packet scheduling depends on implementation.</p>
+<hr />
+<h2 id="494-4-path-characteristics-can-change">494.4 Path characteristics can change</h2>
+<p>The new path may have a different:</p>
+<ul>
+<li>RTT</li>
+<li>Bandwidth</li>
+<li>Loss rate</li>
+<li>MTU</li>
+<li>NAT behavior</li>
+<li>Cost</li>
+</ul>
+<p>Transport state must adapt.</p>
+<hr />
+<h2 id="494-5-application-impact">494.5 Application impact</h2>
+<p>The HTTP/3 connection can remain logically open, but requests may experience:</p>
+<ul>
+<li>Brief delay</li>
+<li>Packet loss</li>
+<li>Congestion-window adjustment</li>
+<li>Reordering</li>
+<li>Path-validation latency</li>
+</ul>
+<hr />
+<h2 id="questions_21">Questions</h2>
+<ol>
+<li>Why must a new QUIC path be validated?</li>
+<li>Which frame concepts perform validation?</li>
+<li>Can the new path have a different MTU?</li>
+<li>Does migration always have zero interruption?</li>
+<li>Which transport estimates may need adjustment?</li>
+</ol>
+<hr />
+<h1 id="495-quic-loss-recovery">495. QUIC Loss Recovery</h1>
+<h2 id="495-1-quic-handles-reliability">495.1 QUIC handles reliability</h2>
+<p>UDP does not retransmit lost datagrams.</p>
+<p>QUIC detects and repairs loss itself.</p>
+<hr />
+<h2 id="495-2-detection-signals">495.2 Detection signals</h2>
+<p>QUIC can infer loss using information such as:</p>
+<ul>
+<li>Acknowledgement ranges</li>
+<li>Packet-number gaps</li>
+<li>Elapsed time</li>
+<li>RTT estimates</li>
+<li>Probe timers</li>
+</ul>
+<hr />
+<h2 id="495-3-retransmitting-information">495.3 Retransmitting information</h2>
+<p>Lost stream data or control information is sent again in new QUIC packets.</p>
+<p>The retransmission can be combined with other new frames.</p>
+<hr />
+<h2 id="495-4-no-tcp-retransmission-beneath-it">495.4 No TCP retransmission beneath it</h2>
+<p>For ordinary QUIC:</p>
+<div class="highlight"><pre><span></span><code>Application
+    ↓
+QUIC reliability
+    ↓
+UDP
+    ↓
+IP
+</code></pre></div>
+<p>There is no TCP layer also retransmitting the same data.</p>
+<hr />
+<h2 id="495-5-congestion-response">495.5 Congestion response</h2>
+<p>QUIC reduces or adjusts sending behavior when congestion is inferred.</p>
+<p>Although QUIC is implemented differently from TCP, it must coexist responsibly with other traffic.</p>
+<hr />
+<h2 id="questions_22">Questions</h2>
+<ol>
+<li>Which layer retransmits HTTP/3 stream data?</li>
+<li>Does UDP also retransmit the datagram?</li>
+<li>Why do packet-number gaps help detect loss?</li>
+<li>Can retransmitted data be combined with new frames?</li>
+<li>Does QUIC implement congestion control?</li>
+</ol>
+<hr />
+<h1 id="496-quic-flow-control">496. QUIC Flow Control</h1>
+<h2 id="496-1-receiver-protection">496.1 Receiver protection</h2>
+<p>QUIC implements flow control to prevent a sender from overwhelming receiver buffers.</p>
+<hr />
+<h2 id="496-2-stream-level-limit">496.2 Stream-level limit</h2>
+<p>Each stream can have an allowed maximum amount of data.</p>
+<p>A stream sender must stop when it reaches the receiver's advertised stream limit.</p>
+<hr />
+<h2 id="496-3-connection-level-limit">496.3 Connection-level limit</h2>
+<p>The receiver also limits total data across the connection.</p>
+<p>Even if one stream has allowance, the sender cannot exceed the connection-wide maximum.</p>
+<hr />
+<h2 id="496-4-flow-control-updates">496.4 Flow-control updates</h2>
+<p>As the application consumes data, the receiver can increase limits.</p>
+<p>These updates are carried in QUIC control frames.</p>
+<hr />
+<h2 id="496-5-flow-control-versus-congestion-control">496.5 Flow control versus congestion control</h2>
+<h3 id="flow-control">Flow control</h3>
+<p>Protects the receiver.</p>
+<h3 id="congestion-control">Congestion control</h3>
+<p>Protects the network path.</p>
+<p>A sender must obey both.</p>
+<hr />
+<h2 id="496-6-http-3-has-additional-stream-behavior">496.6 HTTP/3 has additional stream behavior</h2>
+<p>HTTP/3 maps its own request streams and control streams onto QUIC.</p>
+<p>The HTTP layer still imposes:</p>
+<ul>
+<li>Header limits</li>
+<li>Request concurrency rules</li>
+<li>Application buffering</li>
+<li>Server resource limits</li>
+</ul>
+<hr />
+<h2 id="questions_23">Questions</h2>
+<ol>
+<li>What does QUIC flow control protect?</li>
+<li>At which two scopes does it operate?</li>
+<li>How does congestion control differ?</li>
+<li>When can the receiver grant more allowance?</li>
+<li>Does transport flow control remove HTTP application limits?</li>
+</ol>
+<hr />
+<h1 id="497-quic-congestion-control">497. QUIC Congestion Control</h1>
+<h2 id="497-1-shared-path-capacity">497.1 Shared path capacity</h2>
+<p>QUIC sends many streams through one connection and usually one active path.</p>
+<p>They share a congestion-control state for that path.</p>
+<hr />
+<h2 id="497-2-congestion-window">497.2 Congestion window</h2>
+<p>The congestion window limits how much unacknowledged data may be in flight based on estimated network conditions.</p>
+<hr />
+<h2 id="497-3-loss-and-delay">497.3 Loss and delay</h2>
+<p>The sender uses feedback such as:</p>
+<ul>
+<li>Acknowledgements</li>
+<li>Loss</li>
+<li>RTT</li>
+<li>Delivery rate</li>
+</ul>
+<p>to adjust transmission.</p>
+<hr />
+<h2 id="497-4-independent-streams-do-not-mean-independent-bandwidth">497.4 Independent streams do not mean independent bandwidth</h2>
+<p>A connection with 100 streams does not obtain 100 independent congestion windows.</p>
+<p>The streams compete within the connection's available sending capacity.</p>
+<hr />
+<h2 id="497-5-multiple-connections">497.5 Multiple connections</h2>
+<p>Applications can create several QUIC connections, but doing so can:</p>
+<ul>
+<li>Increase resource use</li>
+<li>Create competing congestion contexts</li>
+<li>Reduce multiplexing benefits</li>
+<li>Change load distribution</li>
+</ul>
+<p>More connections are not automatically faster.</p>
+<hr />
+<h2 id="questions_24">Questions</h2>
+<ol>
+<li>What limits QUIC data in flight?</li>
+<li>Do all streams usually share one congestion context?</li>
+<li>Does 100 streams imply 100 times the bandwidth?</li>
+<li>Which measurements influence sending behavior?</li>
+<li>Why are several QUIC connections not always beneficial?</li>
+</ol>
+<hr />
+<h1 id="498-quic-packet-size-and-mtu">498. QUIC Packet Size and MTU</h1>
+<h2 id="498-1-udp-datagram-constraint">498.1 UDP datagram constraint</h2>
+<p>A QUIC packet is carried inside a UDP datagram and an IP packet.</p>
+<p>The complete outer packet must fit the usable path MTU or be handled appropriately.</p>
+<hr />
+<h2 id="498-2-header-overhead">498.2 Header overhead</h2>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>IP header
+UDP header
+QUIC header
+Protected QUIC frames
+</code></pre></div>
+<p>The exact overhead varies with:</p>
+<ul>
+<li>IPv4 versus IPv6</li>
+<li>QUIC header form</li>
+<li>Packet-number length</li>
+<li>Connection-ID length</li>
+<li>Encryption overhead</li>
+<li>Frame types</li>
+</ul>
+<hr />
+<h2 id="498-3-initial-packet-size">498.3 Initial packet size</h2>
+<p>QUIC requires sufficiently large Initial datagrams for protocol and anti-amplification behavior.</p>
+<p>A path unable to carry the required minimum-sized datagram can prevent connection establishment.</p>
+<hr />
+<h2 id="498-4-datagram-fragmentation">498.4 Datagram fragmentation</h2>
+<p>Relying on IP fragmentation is undesirable because:</p>
+<ul>
+<li>One lost fragment loses the full datagram</li>
+<li>Middleboxes may mishandle fragments</li>
+<li>Reassembly consumes resources</li>
+<li>Diagnostics become harder</li>
+</ul>
+<p>QUIC implementations perform path-size discovery and packet sizing.</p>
+<hr />
+<h2 id="498-5-tunnel-interaction">498.5 Tunnel interaction</h2>
+<p>QUIC through a VPN adds more headers:</p>
+<div class="highlight"><pre><span></span><code>Inner QUIC packet
+    ↓
+VPN encapsulation
+    ↓
+Outer packet
+</code></pre></div>
+<p>A tunnel MTU error can appear as:</p>
+<ul>
+<li>QUIC handshake failure</li>
+<li>Large-transfer stalls</li>
+<li>Repeated retransmission</li>
+<li>Connection fallback</li>
+</ul>
+<hr />
+<h2 id="questions_25">Questions</h2>
+<ol>
+<li>Which headers reduce usable QUIC payload?</li>
+<li>Why is IP fragmentation undesirable?</li>
+<li>Can a path MTU problem prevent the handshake?</li>
+<li>How can a VPN affect QUIC packet size?</li>
+<li>Why is exact QUIC overhead variable?</li>
+</ol>
+<hr />
+<h1 id="499-http-3-architecture">499. HTTP/3 Architecture</h1>
+<h2 id="499-1-layering">499.1 Layering</h2>
+<p>HTTP/3 uses:</p>
+<div class="highlight"><pre><span></span><code>HTTP/3
+    ↓
+QUIC
+    ↓
+UDP
+    ↓
+IP
+</code></pre></div>
+<p>There is no TCP layer.</p>
+<hr />
+<h2 id="499-2-request-streams">499.2 Request streams</h2>
+<p>Each HTTP request-response exchange commonly uses its own QUIC bidirectional stream.</p>
+<p>Conceptually:</p>
+<div class="highlight"><pre><span></span><code>QUIC Stream A → Request and response for HTML
+QUIC Stream B → Request and response for CSS
+QUIC Stream C → Request and response for image
+</code></pre></div>
+<hr />
+<h2 id="499-3-control-streams">499.3 Control streams</h2>
+<p>HTTP/3 also uses unidirectional streams for connection-level control and compression state.</p>
+<p>These are separate from normal request streams.</p>
+<hr />
+<h2 id="499-4-http-semantics-remain">499.4 HTTP semantics remain</h2>
+<p>HTTP/3 still supports:</p>
+<ul>
+<li>Methods</li>
+<li>Status codes</li>
+<li>Header fields</li>
+<li>Request bodies</li>
+<li>Response bodies</li>
+<li>Caching</li>
+<li>Cookies</li>
+<li>Redirects</li>
+<li>Authentication</li>
+</ul>
+<p>The wire representation and transport differ.</p>
+<hr />
+<h2 id="499-5-pseudo-headers">499.5 Pseudo-headers</h2>
+<p>HTTP/3 uses pseudo-header concepts such as:</p>
+<div class="highlight"><pre><span></span><code>:method
+:scheme
+:authority
+:path
+:status
+</code></pre></div>
+<p>similar to HTTP/2.</p>
+<hr />
+<h2 id="questions_26">Questions</h2>
+<ol>
+<li>Which transport does HTTP/3 use?</li>
+<li>Does each request commonly use a separate QUIC stream?</li>
+<li>Does HTTP/3 still use status code 404?</li>
+<li>Why are control streams needed?</li>
+<li>Are HTTP/3 headers transmitted as HTTP/1.1 text lines?</li>
+</ol>
+<hr />
+<h1 id="500-qpack-header-compression">500. QPACK Header Compression</h1>
+<h2 id="500-1-http-3-compression">500.1 HTTP/3 compression</h2>
+<p>HTTP/3 uses QPACK for header compression.</p>
+<p>It serves a role analogous to HPACK in HTTP/2.</p>
+<hr />
+<h2 id="500-2-why-hpack-cannot-be-reused-unchanged">500.2 Why HPACK cannot be reused unchanged</h2>
+<p>HTTP/2 depends on one ordered TCP byte stream.</p>
+<p>HTTP/3 streams can be delivered independently.</p>
+<p>A header-compression design that depends too strongly on globally ordered updates could reintroduce cross-stream blocking.</p>
+<hr />
+<h2 id="500-3-static-and-dynamic-state">500.3 Static and dynamic state</h2>
+<p>QPACK uses:</p>
+<ul>
+<li>Static table entries</li>
+<li>Dynamic table entries</li>
+<li>Encoded header references</li>
+<li>Dedicated instruction streams</li>
+</ul>
+<hr />
+<h2 id="500-4-blocking-risk-management">500.4 Blocking risk management</h2>
+<p>A request stream can reference dynamic-table state that the decoder has not received yet.</p>
+<p>QPACK includes mechanisms and limits for managing this dependency.</p>
+<p>Implementations balance:</p>
+<ul>
+<li>Better compression</li>
+<li>Lower blocking risk</li>
+<li>Memory use</li>
+<li>Complexity</li>
+</ul>
+<hr />
+<h2 id="500-5-sensitive-values">500.5 Sensitive values</h2>
+<p>As with HPACK, sensitive header values can be represented without adding them to reusable dynamic compression state.</p>
+<hr />
+<h2 id="questions_27">Questions</h2>
+<ol>
+<li>Which compression mechanism does HTTP/3 use?</li>
+<li>Why was a new design needed instead of unchanged HPACK?</li>
+<li>What types of tables does QPACK use?</li>
+<li>Can compression dependencies still cause some blocking?</li>
+<li>Why avoid indexing sensitive headers?</li>
+</ol>
+<hr />
+<h1 id="501-http-3-discovery-and-negotiation">501. HTTP/3 Discovery and Negotiation</h1>
+<h2 id="501-1-the-client-needs-to-learn-http-3-availability">501.1 The client needs to learn HTTP/3 availability</h2>
+<p>A client may initially know only:</p>
+<div class="highlight"><pre><span></span><code>https://www.example.com/
+</code></pre></div>
+<p>It needs to determine whether the origin supports HTTP/3 over QUIC.</p>
+<hr />
+<h2 id="501-2-alternative-service-advertisement">501.2 Alternative service advertisement</h2>
+<p>An HTTP response can advertise another protocol endpoint using an alternative-service mechanism.</p>
+<p>Conceptual header:</p>
+<div class="highlight"><pre><span></span><code>Alt-Svc: h3=":443"
+</code></pre></div>
+<p>Meaning:</p>
+<div class="highlight"><pre><span></span><code>This origin is available using HTTP/3 on UDP port 443.
+</code></pre></div>
+<hr />
+<h2 id="501-3-cached-knowledge">501.3 Cached knowledge</h2>
+<p>A client can remember an alternative service and attempt HTTP/3 on a later request.</p>
+<p>This means:</p>
+<ul>
+<li>First visit may use HTTP/2</li>
+<li>Later visit may attempt HTTP/3</li>
+</ul>
+<hr />
+<h2 id="501-4-other-discovery-mechanisms">501.4 Other discovery mechanisms</h2>
+<p>DNS-related service metadata can also help clients discover supported HTTPS connection parameters.</p>
+<p>Actual client behavior depends on:</p>
+<ul>
+<li>Browser or library</li>
+<li>Cached state</li>
+<li>DNS resolver support</li>
+<li>Network policy</li>
+<li>Server configuration</li>
+</ul>
+<hr />
+<h2 id="501-5-origin-identity-remains">501.5 Origin identity remains</h2>
+<p>Using an alternative service does not change the HTTP origin identity.</p>
+<p>The client must still verify the service for the requested hostname.</p>
+<p>An advertisement cannot legitimately remove certificate validation.</p>
+<hr />
+<h2 id="questions_28">Questions</h2>
+<ol>
+<li>What can an <code>Alt-Svc</code> advertisement communicate?</li>
+<li>Why might a first request use HTTP/2 and a later request use HTTP/3?</li>
+<li>Does an alternative service change the requested origin's identity?</li>
+<li>Must certificate validation still succeed?</li>
+<li>Can DNS participate in HTTP/3 discovery?</li>
+</ol>
+<hr />
+<h1 id="502-http-3-request-flow">502. HTTP/3 Request Flow</h1>
+<p>Assume:</p>
+<div class="highlight"><pre><span></span><code>Hostname:
+www.example.com
+
+Server:
+203.0.113.20
+
+Protocol:
+HTTP/3
+
+UDP port:
+443
+</code></pre></div>
+<hr />
+<h2 id="502-1-name-resolution">502.1 Name resolution</h2>
+<p>The client resolves the hostname.</p>
+<p>It may also obtain service-related information indicating HTTP/3 availability.</p>
+<hr />
+<h2 id="502-2-route-lookup">502.2 Route lookup</h2>
+<p>The kernel selects:</p>
+<ul>
+<li>Source address</li>
+<li>Outgoing interface</li>
+<li>Next hop</li>
+</ul>
+<p>for UDP traffic to <code>203.0.113.20:443</code>.</p>
+<hr />
+<h2 id="502-3-udp-socket">502.3 UDP socket</h2>
+<p>The application creates or uses a UDP socket.</p>
+<p>Conceptual endpoint:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10:53000
+    →
+203.0.113.20:443
+</code></pre></div>
+<hr />
+<h2 id="502-4-quic-handshake">502.4 QUIC handshake</h2>
+<p>Client sends an Initial packet carrying TLS handshake information.</p>
+<p>Server responds.</p>
+<p>The client validates the certificate for:</p>
+<div class="highlight"><pre><span></span><code>www.example.com
+</code></pre></div>
+<p>ALPN selects:</p>
+<div class="highlight"><pre><span></span><code>h3
+</code></pre></div>
+<hr />
+<h2 id="502-5-http-3-control-state">502.5 HTTP/3 control state</h2>
+<p>Endpoints establish:</p>
+<ul>
+<li>Control streams</li>
+<li>Settings</li>
+<li>QPACK encoder and decoder state</li>
+<li>Flow-control state</li>
+</ul>
+<hr />
+<h2 id="502-6-request-stream">502.6 Request stream</h2>
+<p>Client opens a bidirectional QUIC stream carrying conceptual fields:</p>
+<div class="highlight"><pre><span></span><code>:method: GET
+:scheme: https
+:authority: www.example.com
+:path: /
+</code></pre></div>
+<hr />
+<h2 id="502-7-response-stream">502.7 Response stream</h2>
+<p>Server returns on the same request stream:</p>
+<div class="highlight"><pre><span></span><code>:status: 200
+content-type: text/html
+</code></pre></div>
+<p>followed by response body data.</p>
+<hr />
+<h2 id="502-8-additional-requests">502.8 Additional requests</h2>
+<p>The client opens more streams for:</p>
+<ul>
+<li>CSS</li>
+<li>JavaScript</li>
+<li>Images</li>
+<li>API calls</li>
+</ul>
+<p>Loss in one stream does not generally prevent completed data from unrelated streams from reaching HTTP/3.</p>
+<hr />
+<h2 id="502-9-closure">502.9 Closure</h2>
+<p>Endpoints can close:</p>
+<ul>
+<li>Individual streams</li>
+<li>The complete QUIC connection</li>
+</ul>
+<p>A connection-level close affects every HTTP/3 stream.</p>
+<hr />
+<h2 id="sequence-diagram">Sequence diagram</h2>
+<div class="mermaid">sequenceDiagram
+    participant C as HTTP/3 Client
+    participant S as HTTP/3 Server
+
+    C-&gt;&gt;S: QUIC Initial + TLS ClientHello
+    S--&gt;&gt;C: QUIC handshake + certificate
+    C-&gt;&gt;C: Validate certificate
+    C-&gt;&gt;S: Handshake completion
+
+    C-&gt;&gt;S: HTTP/3 control streams and settings
+    C-&gt;&gt;S: Request Stream 0: GET /
+    C-&gt;&gt;S: Request Stream 4: GET /style.css
+    S--&gt;&gt;C: Stream 4 response headers and data
+    S--&gt;&gt;C: Stream 0 response headers and data</div>
+<hr />
+<h2 id="questions_29">Questions</h2>
+<ol>
+<li>Which socket type carries the connection?</li>
+<li>Which layer validates the certificate?</li>
+<li>Which ALPN value selects HTTP/3?</li>
+<li>Does the response use the request's QUIC stream?</li>
+<li>What happens to all streams after a connection-level close?</li>
+</ol>
+<hr />
+<h1 id="503-quic-and-udp-path-problems">503. QUIC and UDP Path Problems</h1>
+<h2 id="503-1-udp-blocked">503.1 UDP blocked</h2>
+<p>Some paths allow TCP 443 but block or restrict UDP 443.</p>
+<p>Symptoms:</p>
+<ul>
+<li>HTTP/1.1 or HTTP/2 works</li>
+<li>HTTP/3 attempt times out</li>
+<li>Client falls back to TCP</li>
+<li>Initial page load may be delayed</li>
+</ul>
+<hr />
+<h2 id="503-2-udp-rate-limiting">503.2 UDP rate limiting</h2>
+<p>A network may allow low-rate UDP but rate-limit sustained traffic.</p>
+<p>Possible pattern:</p>
+<div class="highlight"><pre><span></span><code>QUIC handshake succeeds
+Small response succeeds
+Large transfer performs poorly
+</code></pre></div>
+<hr />
+<h2 id="503-3-nat-timeout">503.3 NAT timeout</h2>
+<p>A NAT mapping for UDP may expire sooner than a long-lived TCP mapping.</p>
+<p>After idle time:</p>
+<ul>
+<li>Peer sends to old mapped port</li>
+<li>NAT lacks state</li>
+<li>Packet is dropped</li>
+<li>Client must re-establish path state</li>
+</ul>
+<p>QUIC keepalive behavior can help where appropriate.</p>
+<hr />
+<h2 id="503-4-source-port-change">503.4 Source-port change</h2>
+<p>A NAT device can change the translated source port.</p>
+<p>QUIC may treat this as NAT rebinding and validate the path.</p>
+<p>An implementation or network that mishandles migration can reset the connection.</p>
+<hr />
+<h2 id="503-5-fragment-handling">503.5 Fragment handling</h2>
+<p>A path may discard fragmented UDP packets.</p>
+<p>Small QUIC packets work while oversized or fragmented traffic fails.</p>
+<p>Correct packet sizing should avoid dependence on IP fragmentation.</p>
+<hr />
+<h2 id="503-6-stateful-devices">503.6 Stateful devices</h2>
+<p>Some network devices understand TCP behavior more thoroughly than unfamiliar UDP application protocols.</p>
+<p>They may:</p>
+<ul>
+<li>Apply short UDP timeouts</li>
+<li>Block unknown UDP</li>
+<li>Rate-limit UDP</li>
+<li>Misclassify QUIC</li>
+<li>Reset state during path changes</li>
+</ul>
+<hr />
+<h2 id="questions_30">Questions</h2>
+<ol>
+<li>What pattern suggests UDP 443 is blocked?</li>
+<li>Can a QUIC handshake succeed while large transfer performance is poor?</li>
+<li>Why can idle UDP mappings expire?</li>
+<li>How can QUIC respond to NAT rebinding?</li>
+<li>Why should QUIC avoid IP fragmentation?</li>
+</ol>
+<hr />
+<h1 id="504-http-3-fallback">504. HTTP/3 Fallback</h1>
+<h2 id="504-1-need-for-fallback">504.1 Need for fallback</h2>
+<p>A server may support both:</p>
+<div class="highlight"><pre><span></span><code>HTTP/3 over QUIC and UDP
+HTTP/2 over TLS and TCP
+</code></pre></div>
+<p>If the UDP path fails, the client can use TCP.</p>
+<hr />
+<h2 id="504-2-possible-sequence">504.2 Possible sequence</h2>
+<div class="highlight"><pre><span></span><code>Attempt QUIC
+    ↓ timeout or failure
+Attempt TCP
+    ↓
+TLS selects h2
+    ↓
+HTTP/2 succeeds
+</code></pre></div>
+<hr />
+<h2 id="504-3-user-visible-effect">504.3 User-visible effect</h2>
+<p>The page may still load, but:</p>
+<ul>
+<li>First connection is slower</li>
+<li>Initial delay varies by network</li>
+<li>Repeated visits may avoid failed QUIC attempts temporarily</li>
+<li>Different clients show different behavior</li>
+</ul>
+<hr />
+<h2 id="504-4-successful-fallback-hides-network-defects">504.4 Successful fallback hides network defects</h2>
+<p>A user may report:</p>
+<div class="highlight"><pre><span></span><code>The website works.
+</code></pre></div>
+<p>while UDP 443 is entirely unusable.</p>
+<p>Explicit protocol testing is required to identify the difference.</p>
+<hr />
+<h2 id="504-5-fallback-is-not-downgrade-of-certificate-validation">504.5 Fallback is not downgrade of certificate validation</h2>
+<p>HTTP/2 over TLS still requires:</p>
+<ul>
+<li>Trusted certificate</li>
+<li>Hostname match</li>
+<li>Validity checks</li>
+<li>Secure handshake</li>
+</ul>
+<p>The transport changes; server identity validation remains.</p>
+<hr />
+<h2 id="questions_31">Questions</h2>
+<ol>
+<li>Which protocol can be used when QUIC fails?</li>
+<li>Why can a blocked UDP path merely slow rather than break a website?</li>
+<li>Does successful browsing prove HTTP/3 works?</li>
+<li>Does fallback remove certificate checks?</li>
+<li>Why can client behavior change after a remembered failure?</li>
+</ol>
+<hr />
+<h1 id="505-observing-http-3-with-curl">505. Observing HTTP/3 with Curl</h1>
+<h2 id="505-1-check-availability">505.1 Check availability</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-V
+</code></pre></div>
+<p>Look for HTTP/3 support in the build information.</p>
+<p>If unsupported, <code>--http3</code> will fail locally before making a useful protocol test.</p>
+<hr />
+<h2 id="505-2-attempt-http-3-with-fallback">505.2 Attempt HTTP/3 with fallback</h2>
+<p>Where curl supports it:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--http3<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://www.example.com/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>/dev/null
+</code></pre></div>
+<p>Behavior can include attempting HTTP/3 and falling back according to curl's supported mode and version.</p>
+<hr />
+<h2 id="505-3-require-http-3">505.3 Require HTTP/3</h2>
+<p>Where supported:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--http3-only<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://www.example.com/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>/dev/null
+</code></pre></div>
+<p>This is useful for distinguishing:</p>
+<div class="highlight"><pre><span></span><code>HTTP/3 works
+</code></pre></div>
+<p>from:</p>
+<div class="highlight"><pre><span></span><code>HTTP/3 failed but TCP fallback succeeded
+</code></pre></div>
+<hr />
+<h2 id="505-4-compare-protocols">505.4 Compare protocols</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--http2<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://www.example.com/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>/dev/null
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--http3-only<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://www.example.com/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>/dev/null
+</code></pre></div>
+<p>Compare:</p>
+<ul>
+<li>Connection time</li>
+<li>Selected address</li>
+<li>Protocol</li>
+<li>Status</li>
+<li>Transfer completion</li>
+</ul>
+<p>The endpoint must support the requested protocols.</p>
+<hr />
+<h2 id="505-5-udp-capture">505.5 UDP capture</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>any<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'udp port 443'</span>
+</code></pre></div>
+<p>For a known server address:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>any<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'host 203.0.113.20 and udp port 443'</span>
+</code></pre></div>
+<p>QUIC contents are encrypted, but packet direction, timing, and size remain visible.</p>
+<hr />
+<h2 id="questions_32">Questions</h2>
+<ol>
+<li>Why check <code>curl -V</code> first?</li>
+<li>How does <code>--http3-only</code> differ from a fallback-capable attempt?</li>
+<li>Which capture filter shows ordinary QUIC traffic on port 443?</li>
+<li>Can tcpdump read normal HTTP/3 headers without keys?</li>
+<li>Why compare HTTP/2 and HTTP/3 against the same endpoint?</li>
+</ol>
+<hr />
+<h1 id="506-observing-tcp-and-quic-fallback">506. Observing TCP and QUIC Fallback</h1>
+<h2 id="506-1-capture-both-transports">506.1 Capture both transports</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>any<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'(tcp port 443) or (udp port 443)'</span>
+</code></pre></div>
+<p>Narrow by host where possible.</p>
+<hr />
+<h2 id="506-2-quic-success-pattern">506.2 QUIC success pattern</h2>
+<p>Possible capture pattern:</p>
+<div class="highlight"><pre><span></span><code>UDP client → server
+UDP server → client
+Further bidirectional UDP
+No new TCP connection required
+</code></pre></div>
+<hr />
+<h2 id="506-3-quic-failure-with-tcp-fallback">506.3 QUIC failure with TCP fallback</h2>
+<p>Possible pattern:</p>
+<div class="highlight"><pre><span></span><code>UDP client → server
+UDP retransmission or repeated attempt
+No UDP response
+TCP SYN → server
+TCP SYN-ACK → client
+TLS over TCP
+</code></pre></div>
+<hr />
+<h2 id="506-4-server-rejects-udp">506.4 Server rejects UDP</h2>
+<p>A UDP port has no TCP-style RST.</p>
+<p>Possible responses include:</p>
+<ul>
+<li>ICMP Port Unreachable</li>
+<li>QUIC version or connection response</li>
+<li>Silent drop</li>
+</ul>
+<p>The application interprets the result and may fall back.</p>
+<hr />
+<h2 id="506-5-timing-correlation">506.5 Timing correlation</h2>
+<p>Record timestamps to determine:</p>
+<ul>
+<li>How long QUIC was attempted</li>
+<li>When TCP began</li>
+<li>Whether both attempts overlapped</li>
+<li>Which connection delivered the response</li>
+</ul>
+<hr />
+<h2 id="questions_33">Questions</h2>
+<ol>
+<li>Which packet pattern indicates fallback?</li>
+<li>Does a closed UDP port return a TCP RST?</li>
+<li>What network error may report an unavailable UDP port?</li>
+<li>Why are timestamps important?</li>
+<li>Can QUIC and TCP attempts overlap?</li>
+</ol>
+<hr />
+<h1 id="507-http-3-and-connection-migration-walkthrough">507. HTTP/3 and Connection Migration Walkthrough</h1>
+<p>Assume a phone begins on Wi-Fi:</p>
+<div class="highlight"><pre><span></span><code>Private Wi-Fi address:
+192.168.1.50
+
+Public translated address:
+198.51.100.25:61000
+</code></pre></div>
+<p>It has a QUIC connection to:</p>
+<div class="highlight"><pre><span></span><code>203.0.113.20:443
+</code></pre></div>
+<hr />
+<h2 id="507-1-initial-path">507.1 Initial path</h2>
+<p>Server observes:</p>
+<div class="highlight"><pre><span></span><code>198.51.100.25:61000
+    →
+203.0.113.20:443
+</code></pre></div>
+<p>QUIC associates packets with a connection identifier.</p>
+<hr />
+<h2 id="507-2-wi-fi-disconnects">507.2 Wi-Fi disconnects</h2>
+<p>The phone switches to mobile data.</p>
+<p>New public path:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.100:53000
+    →
+203.0.113.20:443
+</code></pre></div>
+<p>Both source IP and source port changed.</p>
+<hr />
+<h2 id="507-3-connection-recognition">507.3 Connection recognition</h2>
+<p>The server receives a packet with the expected connection identifier.</p>
+<p>It associates the packet with the existing logical QUIC connection rather than relying only on the tuple.</p>
+<hr />
+<h2 id="507-4-path-validation">507.4 Path validation</h2>
+<p>Server and client perform path-validation exchange.</p>
+<p>Until validation completes, transmission on the new path can be restricted.</p>
+<hr />
+<h2 id="507-5-transport-adaptation">507.5 Transport adaptation</h2>
+<p>The new path may have:</p>
+<div class="highlight"><pre><span></span><code>Higher RTT
+Lower bandwidth
+Different MTU
+Different loss
+</code></pre></div>
+<p>QUIC updates path and congestion information.</p>
+<hr />
+<h2 id="507-6-http-3-continuity">507.6 HTTP/3 continuity</h2>
+<p>Existing HTTP/3 streams can potentially continue.</p>
+<p>The application may experience a pause rather than a complete connection restart.</p>
+<hr />
+<h2 id="507-7-failure-alternatives">507.7 Failure alternatives</h2>
+<p>Migration can fail if:</p>
+<ul>
+<li>Server disables migration</li>
+<li>Connection state expired</li>
+<li>New path blocks UDP</li>
+<li>Validation packets are lost</li>
+<li>Client creates a new connection instead</li>
+<li>Application closes the old connection</li>
+</ul>
+<hr />
+<h2 id="questions_34">Questions</h2>
+<ol>
+<li>Which tuple fields change after the network switch?</li>
+<li>How does the server recognize the logical connection?</li>
+<li>Why is path validation required?</li>
+<li>Which path measurements must be updated?</li>
+<li>Is uninterrupted migration guaranteed?</li>
+</ol>
+<hr />
+<h1 id="508-http-2-versus-http-3-loss-example">508. HTTP/2 versus HTTP/3 Loss Example</h1>
+<h2 id="508-1-http-2-case">508.1 HTTP/2 case</h2>
+<p>One TCP connection carries:</p>
+<div class="highlight"><pre><span></span><code>Stream 1: HTML
+Stream 3: CSS
+Stream 5: image
+</code></pre></div>
+<p>A TCP segment containing Stream 1 bytes is lost.</p>
+<p>Later TCP bytes containing Stream 3 and Stream 5 arrive.</p>
+<p>TCP waits for retransmission before delivering the later bytes upward.</p>
+<p>Result:</p>
+<div class="highlight"><pre><span></span><code>All later HTTP/2 stream processing pauses temporarily.
+</code></pre></div>
+<hr />
+<h2 id="508-2-http-3-case">508.2 HTTP/3 case</h2>
+<p>One QUIC connection carries:</p>
+<div class="highlight"><pre><span></span><code>Stream A: HTML
+Stream B: CSS
+Stream C: image
+</code></pre></div>
+<p>A QUIC packet containing Stream A data is lost.</p>
+<p>Later packets containing complete Stream B and Stream C data arrive.</p>
+<p>Result:</p>
+<div class="highlight"><pre><span></span><code>Streams B and C can continue.
+Stream A waits for its missing data.
+</code></pre></div>
+<hr />
+<h2 id="508-3-connection-congestion-still-applies">508.3 Connection congestion still applies</h2>
+<p>The loss can reduce the QUIC congestion window.</p>
+<p>All streams may receive less total bandwidth temporarily.</p>
+<p>The difference is that application delivery is not blocked solely by missing bytes from an unrelated stream.</p>
+<hr />
+<h2 id="508-4-same-stream-loss">508.4 Same-stream loss</h2>
+<p>If Stream B itself has a gap, later bytes of Stream B wait.</p>
+<p>QUIC does not eliminate ordered delivery within a reliable stream.</p>
+<hr />
+<h2 id="questions_35">Questions</h2>
+<ol>
+<li>Why does TCP loss block later HTTP/2 bytes?</li>
+<li>Why can unrelated HTTP/3 streams continue?</li>
+<li>Does loss have no effect on other QUIC streams at all?</li>
+<li>What remains ordered within QUIC?</li>
+<li>Can congestion control reduce throughput for every stream?</li>
+</ol>
+<hr />
+<h1 id="509-http-2-and-http-3-through-proxies">509. HTTP/2 and HTTP/3 Through Proxies</h1>
+<h2 id="509-1-protocols-can-differ-on-each-side">509.1 Protocols can differ on each side</h2>
+<p>A reverse proxy can accept:</p>
+<div class="highlight"><pre><span></span><code>Client → HTTP/3
+</code></pre></div>
+<p>and use:</p>
+<div class="highlight"><pre><span></span><code>Proxy → HTTP/2
+</code></pre></div>
+<p>or:</p>
+<div class="highlight"><pre><span></span><code>Proxy → HTTP/1.1
+</code></pre></div>
+<p>toward the backend.</p>
+<hr />
+<h2 id="509-2-separate-connections">509.2 Separate connections</h2>
+<div class="mermaid">flowchart LR
+    C[Client]
+    P[Reverse Proxy]
+    B[Backend]
+
+    C --&gt;|HTTP/3 over QUIC| P
+    P --&gt;|HTTP/1.1 over TCP| B</div>
+<p>The client-side protocol does not prove the backend-side protocol.</p>
+<hr />
+<h2 id="509-3-independent-failures">509.3 Independent failures</h2>
+<p>Possible cases:</p>
+<ul>
+<li>Client QUIC connection healthy</li>
+<li>Proxy backend TCP connection fails</li>
+<li>Proxy returns HTTP 502</li>
+</ul>
+<p>Or:</p>
+<ul>
+<li>Backend healthy</li>
+<li>Client UDP path blocked</li>
+<li>Client falls back to HTTP/2</li>
+</ul>
+<hr />
+<h2 id="509-4-multiplexing-mismatch">509.4 Multiplexing mismatch</h2>
+<p>Many client HTTP/2 or HTTP/3 streams may be mapped onto:</p>
+<ul>
+<li>One backend connection</li>
+<li>Several backend connections</li>
+<li>One connection per request</li>
+<li>A worker pool</li>
+</ul>
+<p>The proxy implementation controls the mapping.</p>
+<hr />
+<h2 id="509-5-source-identity">509.5 Source identity</h2>
+<p>The backend transport peer is the proxy.</p>
+<p>Original client information may be conveyed through trusted metadata, but it is no longer the backend TCP or QUIC source address.</p>
+<hr />
+<h2 id="questions_36">Questions</h2>
+<ol>
+<li>Must a reverse proxy use the same HTTP version on both sides?</li>
+<li>Can HTTP/3 clients reach an HTTP/1.1 backend?</li>
+<li>Why can a 502 occur with a healthy client QUIC connection?</li>
+<li>Does the backend see the original client as its transport peer?</li>
+<li>Who determines how client streams map to backend connections?</li>
+</ol>
+<hr />
+<h1 id="510-http-2-and-http-3-performance-interpretation">510. HTTP/2 and HTTP/3 Performance Interpretation</h1>
+<h2 id="510-1-protocol-is-only-one-factor">510.1 Protocol is only one factor</h2>
+<p>Performance also depends on:</p>
+<ul>
+<li>RTT</li>
+<li>Loss</li>
+<li>Bandwidth</li>
+<li>Server processing</li>
+<li>Proxy behavior</li>
+<li>Resource size</li>
+<li>Number of requests</li>
+<li>Caching</li>
+<li>Compression</li>
+<li>Browser scheduling</li>
+<li>Application dependencies</li>
+</ul>
+<hr />
+<h2 id="510-2-high-latency-networks">510.2 High-latency networks</h2>
+<p>Reduced setup round trips and connection reuse can provide significant benefits when RTT is high.</p>
+<p>However, a slow backend remains slow regardless of protocol version.</p>
+<hr />
+<h2 id="510-3-lossy-networks">510.3 Lossy networks</h2>
+<p>HTTP/3 can reduce cross-stream application blocking under packet loss.</p>
+<p>It does not eliminate:</p>
+<ul>
+<li>Retransmission time</li>
+<li>Congestion response</li>
+<li>Radio loss</li>
+<li>Path outage</li>
+<li>Server delay</li>
+</ul>
+<hr />
+<h2 id="510-4-small-page">510.4 Small page</h2>
+<p>A page containing one small object may show little benefit from multiplexing.</p>
+<p>Setup overhead can dominate.</p>
+<hr />
+<h2 id="510-5-many-resources">510.5 Many resources</h2>
+<p>A page containing many independent resources can benefit more from:</p>
+<ul>
+<li>Stream concurrency</li>
+<li>Header compression</li>
+<li>Connection reuse</li>
+<li>Reduced cross-stream blocking</li>
+</ul>
+<hr />
+<h2 id="510-6-measurement-caution">510.6 Measurement caution</h2>
+<p>Comparing one HTTP/2 request with one HTTP/3 request can be misleading because of:</p>
+<ul>
+<li>DNS cache</li>
+<li>TLS or QUIC resumption</li>
+<li>HTTP cache</li>
+<li>Different server backend</li>
+<li>Different connection reuse</li>
+<li>Different network conditions</li>
+<li>Previous alternative-service knowledge</li>
+</ul>
+<p>Use repeated controlled measurements and record protocol selection.</p>
+<hr />
+<h2 id="questions_37">Questions</h2>
+<ol>
+<li>Why does protocol version not determine total performance alone?</li>
+<li>Which environment increases the value of reduced round trips?</li>
+<li>Does HTTP/3 eliminate loss recovery delay?</li>
+<li>Which page structure benefits most from multiplexing?</li>
+<li>Why should caches and resumption be controlled during comparisons?</li>
+</ol>
+<hr />
+<h1 id="511-http-2-troubleshooting-workflow">511. HTTP/2 Troubleshooting Workflow</h1>
+<p>Assume HTTP/1.1 works but HTTP/2 does not.</p>
+<hr />
+<h2 id="step-1-confirm-client-support">Step 1: Confirm client support</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-V
+</code></pre></div>
+<p>Verify the client was built with HTTP/2 capability.</p>
+<hr />
+<h2 id="step-2-test-http-1-1-explicitly">Step 2: Test HTTP/1.1 explicitly</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--http1.1<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://www.example.com/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>/dev/null
+</code></pre></div>
+<p>Record:</p>
+<ul>
+<li>Address</li>
+<li>TLS version</li>
+<li>Certificate result</li>
+<li>HTTP status</li>
+</ul>
+<hr />
+<h2 id="step-3-test-http-2-explicitly">Step 3: Test HTTP/2 explicitly</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--http2<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://www.example.com/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>/dev/null
+</code></pre></div>
+<p>Confirm whether ALPN selects:</p>
+<div class="highlight"><pre><span></span><code>h2
+</code></pre></div>
+<hr />
+<h2 id="step-4-test-alpn-separately">Step 4: Test ALPN separately</h2>
+<div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>s_client<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-connect<span class="w"> </span>www.example.com:443<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-servername<span class="w"> </span>www.example.com<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-alpn<span class="w"> </span><span class="s1">'h2,http/1.1'</span>
+</code></pre></div>
+<hr />
+<h2 id="step-5-interpret-negotiation">Step 5: Interpret negotiation</h2>
+<h3 id="server-selects-http-1-1">Server selects <code>http/1.1</code></h3>
+<p>Investigate HTTP/2 server or proxy configuration.</p>
+<h3 id="server-selects-h2-then-closes">Server selects <code>h2</code>, then closes</h3>
+<p>Investigate HTTP/2 framing, proxy translation, server logs, and protocol errors.</p>
+<h3 id="request-returns-http-status">Request returns HTTP status</h3>
+<p>HTTP/2 transport worked; investigate application result.</p>
+<hr />
+<h2 id="step-6-check-intermediary">Step 6: Check intermediary</h2>
+<p>Determine whether TLS terminates at:</p>
+<ul>
+<li>Reverse proxy</li>
+<li>Load balancer</li>
+<li>CDN</li>
+<li>Application server</li>
+</ul>
+<p>The HTTP/2 configuration belongs at the actual TLS endpoint.</p>
+<hr />
+<h2 id="step-7-inspect-connection-level-symptoms">Step 7: Inspect connection-level symptoms</h2>
+<p>If all streams stall, inspect:</p>
+<ul>
+<li>TCP retransmission</li>
+<li>TCP receive window</li>
+<li>Connection-level flow control</li>
+<li>Server process</li>
+<li>Proxy logs</li>
+</ul>
+<hr />
+<h2 id="step-8-inspect-stream-level-symptoms">Step 8: Inspect stream-level symptoms</h2>
+<p>If one request stalls:</p>
+<ul>
+<li>Compare its path and body</li>
+<li>Check stream reset</li>
+<li>Inspect backend timing</li>
+<li>Check application logs</li>
+<li>Check per-stream flow control</li>
+</ul>
+<hr />
+<h1 id="512-http-3-troubleshooting-workflow">512. HTTP/3 Troubleshooting Workflow</h1>
+<p>Assume HTTP/2 succeeds but HTTP/3 does not.</p>
+<hr />
+<h2 id="step-1-confirm-client-support_1">Step 1: Confirm client support</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-V
+</code></pre></div>
+<p>Verify HTTP/3 support.</p>
+<hr />
+<h2 id="step-2-test-http-2-baseline">Step 2: Test HTTP/2 baseline</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--http2<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://www.example.com/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>/dev/null
+</code></pre></div>
+<p>This verifies:</p>
+<ul>
+<li>DNS</li>
+<li>IP path</li>
+<li>TCP 443</li>
+<li>TLS certificate</li>
+<li>HTTP application</li>
+</ul>
+<p>It does not verify UDP 443.</p>
+<hr />
+<h2 id="step-3-require-http-3">Step 3: Require HTTP/3</h2>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--http3-only<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://www.example.com/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>/dev/null
+</code></pre></div>
+<p>Record the exact failure stage.</p>
+<hr />
+<h2 id="step-4-capture-udp-443">Step 4: Capture UDP 443</h2>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nvi<span class="w"> </span>any<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'udp port 443'</span>
+</code></pre></div>
+<p>Prefer a server-address filter when known.</p>
+<hr />
+<h2 id="step-5-classify-packet-behavior">Step 5: Classify packet behavior</h2>
+<h3 id="no-udp-packets-leave">No UDP packets leave</h3>
+<p>Possible causes:</p>
+<ul>
+<li>Client lacks HTTP/3 support</li>
+<li>No HTTP/3 attempt</li>
+<li>Local configuration</li>
+<li>Name or address-selection issue</li>
+</ul>
+<h3 id="initial-packets-leave-no-replies">Initial packets leave, no replies</h3>
+<p>Possible causes:</p>
+<ul>
+<li>UDP blocked</li>
+<li>Server lacks QUIC listener</li>
+<li>Wrong destination</li>
+<li>Return path broken</li>
+<li>NAT problem</li>
+</ul>
+<h3 id="bidirectional-udp-then-close">Bidirectional UDP, then close</h3>
+<p>Possible causes:</p>
+<ul>
+<li>Certificate failure</li>
+<li>QUIC version issue</li>
+<li>TLS negotiation failure</li>
+<li>Protocol error</li>
+<li>Server policy</li>
+</ul>
+<h3 id="handshake-succeeds-request-fails">Handshake succeeds, request fails</h3>
+<p>Investigate HTTP/3 or application result.</p>
+<hr />
+<h2 id="step-6-compare-network-paths">Step 6: Compare network paths</h2>
+<p>Test from:</p>
+<ul>
+<li>Different local network</li>
+<li>Wired versus Wi-Fi</li>
+<li>VPN disabled versus enabled</li>
+<li>IPv4 versus IPv6</li>
+</ul>
+<p>Only where authorized and operationally safe.</p>
+<p>A network-specific failure strongly suggests UDP-path handling.</p>
+<hr />
+<h2 id="step-7-check-server-listener">Step 7: Check server listener</h2>
+<p>On a controlled server:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-lunp<span class="w"> </span><span class="s1">'sport = :443'</span>
+</code></pre></div>
+<p>A TCP listener alone is insufficient for HTTP/3.</p>
+<p>Also inspect:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-ltnp<span class="w"> </span><span class="s1">'sport = :443'</span>
+</code></pre></div>
+<p>A dual-protocol service may have both.</p>
+<hr />
+<h2 id="step-8-check-mtu">Step 8: Check MTU</h2>
+<p>If connection starts but transfer stalls:</p>
+<ul>
+<li>Compare small and large responses</li>
+<li>Inspect VPN or tunnel MTU</li>
+<li>Look for ICMP errors</li>
+<li>Check interface drops</li>
+<li>Avoid assuming a certificate issue</li>
+</ul>
+<hr />
+<h2 id="step-9-check-idle-behavior">Step 9: Check idle behavior</h2>
+<p>If failure occurs after inactivity:</p>
+<ul>
+<li>NAT UDP timeout</li>
+<li>QUIC keepalive policy</li>
+<li>Path migration</li>
+<li>Server idle timeout</li>
+<li>Client resumption behavior</li>
+</ul>
+<hr />
+<h1 id="513-worked-http-2-and-http-3-scenarios">513. Worked HTTP/2 and HTTP/3 Scenarios</h1>
+<h2 id="513-1-http-2-request-silently-uses-http-1-1">513.1 HTTP/2 request silently uses HTTP/1.1</h2>
+<p>Observed:</p>
+<div class="highlight"><pre><span></span><code>Client offers h2,http/1.1
+Server selects http/1.1
+</code></pre></div>
+<p>Conclusion:</p>
+<ul>
+<li>TCP and TLS work</li>
+<li>Certificate validation can work</li>
+<li>HTTP/2 was not negotiated</li>
+</ul>
+<p>Investigate the TLS endpoint's ALPN and HTTP/2 configuration.</p>
+<hr />
+<h2 id="513-2-h2-selected-every-request-fails">513.2 <code>h2</code> selected, every request fails</h2>
+<p>Possible causes:</p>
+<ul>
+<li>Broken HTTP/2 implementation</li>
+<li>Proxy protocol mismatch</li>
+<li>Invalid connection preface</li>
+<li>Invalid settings</li>
+<li>Connection-level protocol error</li>
+</ul>
+<p>Capture confirms TLS success, but server logs are usually needed to identify the frame-level error.</p>
+<hr />
+<h2 id="513-3-one-http-2-request-resets">513.3 One HTTP/2 request resets</h2>
+<p>Other streams continue.</p>
+<p>Likely scope:</p>
+<div class="highlight"><pre><span></span><code>One stream or application request
+</code></pre></div>
+<p>Investigate:</p>
+<ul>
+<li>Request body</li>
+<li>Header limits</li>
+<li>Cancellation</li>
+<li>Backend error</li>
+<li>Stream-level protocol error</li>
+</ul>
+<hr />
+<h2 id="513-4-http-3-fails-only-on-corporate-network">513.4 HTTP/3 fails only on corporate network</h2>
+<p>Observed:</p>
+<div class="highlight"><pre><span></span><code>Home network:
+HTTP/3 works
+
+Corporate network:
+HTTP/3-only times out
+HTTP/2 works
+</code></pre></div>
+<p>Likely area:</p>
+<div class="highlight"><pre><span></span><code>UDP 443 filtering, rate limiting, or middlebox handling
+</code></pre></div>
+<hr />
+<h2 id="513-5-http-3-succeeds-until-vpn-connects">513.5 HTTP/3 succeeds until VPN connects</h2>
+<p>Possible causes:</p>
+<ul>
+<li>VPN does not carry UDP correctly</li>
+<li>Tunnel MTU too small</li>
+<li>Route changes</li>
+<li>Source address changes</li>
+<li>UDP policy</li>
+<li>Nested encapsulation overhead</li>
+</ul>
+<hr />
+<h2 id="513-6-http-3-small-response-works-large-response-fails">513.6 HTTP/3 small response works, large response fails</h2>
+<p>Investigate:</p>
+<ul>
+<li>PMTU</li>
+<li>UDP fragmentation</li>
+<li>Tunnel overhead</li>
+<li>Interface drops</li>
+<li>Large-response application behavior</li>
+<li>QUIC implementation logs</li>
+</ul>
+<hr />
+<h2 id="513-7-phone-changes-networks-and-request-pauses-briefly">513.7 Phone changes networks and request pauses briefly</h2>
+<p>Possible explanation:</p>
+<ul>
+<li>QUIC connection migration</li>
+<li>Path validation</li>
+<li>Congestion-state adjustment</li>
+<li>New NAT mapping</li>
+</ul>
+<p>A pause does not necessarily mean a new HTTP connection was created.</p>
+<hr />
+<h2 id="513-8-browser-uses-http-3-curl-uses-http-2">513.8 Browser uses HTTP/3, curl uses HTTP/2</h2>
+<p>Possible causes:</p>
+<ul>
+<li>Curl lacks HTTP/3 support</li>
+<li>Browser cached alternative-service information</li>
+<li>Different DNS behavior</li>
+<li>Different address family</li>
+<li>Different proxy settings</li>
+<li>Different protocol policy</li>
+</ul>
+<hr />
+<h2 id="513-9-http-3-handshake-succeeds-server-returns-404">513.9 HTTP/3 handshake succeeds, server returns 404</h2>
+<p>This proves:</p>
+<ul>
+<li>UDP path works</li>
+<li>QUIC handshake works</li>
+<li>Certificate validation works</li>
+<li>HTTP/3 request reached the application</li>
+<li>Requested resource was not found</li>
+</ul>
+<p>The problem is not generic QUIC connectivity.</p>
+<hr />
+<h2 id="513-10-http-2-streams-all-pause-during-packet-loss">513.10 HTTP/2 streams all pause during packet loss</h2>
+<p>This can be TCP-level head-of-line blocking.</p>
+<p>Verify:</p>
+<ul>
+<li>TCP retransmission</li>
+<li>Out-of-order packets</li>
+<li>RTT increase</li>
+<li>Recovery timing</li>
+</ul>
+<p>The HTTP/2 framing may be correct.</p>
+<hr />
+<h1 id="514-http-version-comparison">514. HTTP Version Comparison</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>HTTP/1.1</th>
+<th>HTTP/2</th>
+<th>HTTP/3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Common transport</td>
+<td>TCP</td>
+<td>TCP</td>
+<td>QUIC over UDP</td>
+</tr>
+<tr>
+<td>Common security for browser use</td>
+<td>TLS for HTTPS</td>
+<td>TLS for HTTPS</td>
+<td>Integrated TLS 1.3 through QUIC</td>
+</tr>
+<tr>
+<td>Wire representation</td>
+<td>Textual message syntax</td>
+<td>Binary frames</td>
+<td>Binary frames over QUIC</td>
+</tr>
+<tr>
+<td>Concurrent streams per connection</td>
+<td>Limited by ordering model</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Header compression</td>
+<td>No protocol-wide dynamic compression</td>
+<td>HPACK</td>
+<td>QPACK</td>
+</tr>
+<tr>
+<td>Cross-stream blocking on transport loss</td>
+<td>Connection use is ordered</td>
+<td>Yes, because TCP</td>
+<td>Generally avoided</td>
+</tr>
+<tr>
+<td>Connection migration</td>
+<td>No ordinary support</td>
+<td>No ordinary support</td>
+<td>Supported by QUIC design</td>
+</tr>
+<tr>
+<td>Common secure port</td>
+<td>TCP 443</td>
+<td>TCP 443</td>
+<td>UDP 443</td>
+</tr>
+<tr>
+<td>Fallback possibility</td>
+<td>—</td>
+<td>To HTTP/1.1</td>
+<td>To HTTP/2 or HTTP/1.1</td>
+</tr>
+<tr>
+<td>Application semantics</td>
+<td>HTTP</td>
+<td>HTTP</td>
+<td>HTTP</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="515-http-2-and-http-3-misconceptions">515. HTTP/2 and HTTP/3 Misconceptions</h1>
+<h2 id="misconception-1-http-2-creates-one-tcp-connection-per-request">Misconception 1: HTTP/2 creates one TCP connection per request</h2>
+<p>HTTP/2 multiplexes many streams over one connection.</p>
+<hr />
+<h2 id="misconception-2-http-2-removes-every-form-of-head-of-line-blocking">Misconception 2: HTTP/2 removes every form of head-of-line blocking</h2>
+<p>TCP packet loss can still block delivery across HTTP/2 streams.</p>
+<hr />
+<h2 id="misconception-3-http-3-is-unreliable-because-it-uses-udp">Misconception 3: HTTP/3 is unreliable because it uses UDP</h2>
+<p>QUIC implements reliability, loss recovery, and flow control above UDP.</p>
+<hr />
+<h2 id="misconception-4-quic-is-tcp-encapsulated-in-udp">Misconception 4: QUIC is TCP encapsulated in UDP</h2>
+<p>QUIC is a separate transport protocol.</p>
+<hr />
+<h2 id="misconception-5-each-quic-stream-has-completely-independent-network-capacity">Misconception 5: Each QUIC stream has completely independent network capacity</h2>
+<p>Streams generally share connection congestion control and path resources.</p>
+<hr />
+<h2 id="misconception-6-quic-migration-guarantees-uninterrupted-sessions">Misconception 6: QUIC migration guarantees uninterrupted sessions</h2>
+<p>Migration requires valid state, endpoint support, UDP reachability, and path validation.</p>
+<hr />
+<h2 id="misconception-7-udp-443-and-tcp-443-conflict">Misconception 7: UDP 443 and TCP 443 conflict</h2>
+<p>TCP and UDP have separate port namespaces.</p>
+<hr />
+<h2 id="misconception-8-successful-browsing-proves-http-3-works">Misconception 8: Successful browsing proves HTTP/3 works</h2>
+<p>The client may have fallen back to HTTP/2.</p>
+<hr />
+<h2 id="misconception-9-alpn-h2-proves-the-requested-page-exists">Misconception 9: ALPN <code>h2</code> proves the requested page exists</h2>
+<p>It proves protocol negotiation, not the application result.</p>
+<hr />
+<h2 id="misconception-10-http-3-removes-the-need-for-certificates">Misconception 10: HTTP/3 removes the need for certificates</h2>
+<p>HTTPS identity validation still applies.</p>
+<hr />
+<h2 id="misconception-11-a-quic-ack-proves-the-server-processed-the-request">Misconception 11: A QUIC ACK proves the server processed the request</h2>
+<p>It confirms transport reception, not application success.</p>
+<hr />
+<h2 id="misconception-12-http-3-is-always-faster">Misconception 12: HTTP/3 is always faster</h2>
+<p>Performance depends on path, loss, RTT, server implementation, caching, and workload.</p>
+<hr />
+<h1 id="516-security-and-privacy-boundaries">516. Security and Privacy Boundaries</h1>
+<h2 id="516-1-encryption-coverage">516.1 Encryption coverage</h2>
+<p>HTTP/2 over TLS and HTTP/3 protect HTTP content between protocol security endpoints.</p>
+<p>Protected content includes:</p>
+<ul>
+<li>Request paths</li>
+<li>Header fields</li>
+<li>Cookies</li>
+<li>Bodies</li>
+<li>Status and response headers</li>
+</ul>
+<hr />
+<h2 id="516-2-visible-metadata">516.2 Visible metadata</h2>
+<p>An observer can still commonly see:</p>
+<ul>
+<li>Source and destination IP</li>
+<li>TCP or UDP ports</li>
+<li>Timing</li>
+<li>Packet sizes</li>
+<li>Traffic direction</li>
+<li>Connection duration</li>
+<li>DNS traffic when unencrypted</li>
+<li>Some handshake information</li>
+</ul>
+<hr />
+<h2 id="516-3-connection-migration-and-privacy">516.3 Connection migration and privacy</h2>
+<p>A stable connection identifier can help maintain connectivity across network changes.</p>
+<p>Protocols also include mechanisms intended to reduce straightforward long-term linkability, such as allowing connection identifiers to change.</p>
+<p>Privacy still depends on implementation and surrounding metadata.</p>
+<hr />
+<h2 id="516-4-header-compression-sensitivity">516.4 Header compression sensitivity</h2>
+<p>Compression state can interact with sensitive values.</p>
+<p>Protocol implementations must follow correct rules for indexing and encoding credentials.</p>
+<p>Applications should not treat transport encryption as permission to log secrets.</p>
+<hr />
+<h2 id="516-5-fallback-policy">516.5 Fallback policy</h2>
+<p>Fallback improves connectivity but can change transport characteristics.</p>
+<p>It should not disable:</p>
+<ul>
+<li>Certificate validation</li>
+<li>Hostname checking</li>
+<li>Application authorization</li>
+<li>Data integrity requirements</li>
+</ul>
+<hr />
+<h1 id="517-practical-review-questions">517. Practical Review Questions</h1>
+<ol>
+<li>
+<p>Why did HTTP/1.1 clients use several parallel TCP connections?</p>
+</li>
+<li>
+<p>What problem does HTTP/2 multiplexing solve?</p>
+</li>
+<li>
+<p>What is an HTTP/2 frame?</p>
+</li>
+<li>
+<p>Which frame carries body bytes?</p>
+</li>
+<li>
+<p>Which frame carries compressed headers?</p>
+</li>
+<li>
+<p>What does a stream identifier do?</p>
+</li>
+<li>
+<p>Can frames from separate streams be interleaved?</p>
+</li>
+<li>
+<p>What does <code>RST_STREAM</code> terminate?</p>
+</li>
+<li>
+<p>What does <code>GOAWAY</code> communicate?</p>
+</li>
+<li>
+<p>Does <code>GOAWAY</code> prove every later request was unprocessed?</p>
+</li>
+<li>
+<p>What are HTTP/2 pseudo-headers?</p>
+</li>
+<li>
+<p>Which pseudo-header carries the request hostname or authority?</p>
+</li>
+<li>
+<p>Which pseudo-header carries the status code?</p>
+</li>
+<li>
+<p>What is HPACK?</p>
+</li>
+<li>
+<p>How does HPACK's static table differ from its dynamic table?</p>
+</li>
+<li>
+<p>Why is dynamic compression state connection-specific?</p>
+</li>
+<li>
+<p>At which levels does HTTP/2 flow control operate?</p>
+</li>
+<li>
+<p>What happens when the connection-level window is zero?</p>
+</li>
+<li>
+<p>Which frame grants more flow-control allowance?</p>
+</li>
+<li>
+<p>How does HTTP/2 flow control differ from TCP flow control?</p>
+</li>
+<li>
+<p>What does ALPN <code>h2</code> mean?</p>
+</li>
+<li>
+<p>What does <code>h2c</code> mean?</p>
+</li>
+<li>
+<p>Why cannot plain HTTP/1.1 text be typed after negotiating <code>h2</code>?</p>
+</li>
+<li>
+<p>Why can one lost TCP segment delay several HTTP/2 streams?</p>
+</li>
+<li>
+<p>How does this differ from HTTP/1.1 pipelining?</p>
+</li>
+<li>
+<p>What command shows whether curl supports HTTP/2?</p>
+</li>
+<li>
+<p>How can OpenSSL test HTTP/2 ALPN selection?</p>
+</li>
+<li>
+<p>What does successful <code>h2</code> selection prove?</p>
+</li>
+<li>
+<p>What is QUIC?</p>
+</li>
+<li>
+<p>Why does QUIC use UDP?</p>
+</li>
+<li>
+<p>Does QUIC rely on UDP for retransmission?</p>
+</li>
+<li>
+<p>How does a QUIC packet number differ from a TCP sequence number?</p>
+</li>
+<li>
+<p>What is a QUIC stream offset?</p>
+</li>
+<li>
+<p>Why can one QUIC stream continue when another has missing data?</p>
+</li>
+<li>
+<p>What remains ordered within one QUIC stream?</p>
+</li>
+<li>
+<p>Which state remains shared across QUIC streams?</p>
+</li>
+<li>
+<p>Which TLS version is integrated with QUIC?</p>
+</li>
+<li>
+<p>Which ALPN identifier represents HTTP/3?</p>
+</li>
+<li>
+<p>What is a QUIC connection identifier?</p>
+</li>
+<li>
+<p>How does it support NAT rebinding?</p>
+</li>
+<li>
+<p>How can it support migration from Wi-Fi to mobile data?</p>
+</li>
+<li>
+<p>Why must a new path be validated?</p>
+</li>
+<li>
+<p>What do <code>PATH_CHALLENGE</code> and <code>PATH_RESPONSE</code> accomplish?</p>
+</li>
+<li>
+<p>How does QUIC detect packet loss?</p>
+</li>
+<li>
+<p>Does retransmitted QUIC information keep the old packet number?</p>
+</li>
+<li>
+<p>Distinguish QUIC flow control from congestion control.</p>
+</li>
+<li>
+<p>Why does UDP packet size matter for QUIC?</p>
+</li>
+<li>
+<p>How can a VPN create QUIC MTU problems?</p>
+</li>
+<li>
+<p>What is HTTP/3?</p>
+</li>
+<li>
+<p>Which compression system does HTTP/3 use?</p>
+</li>
+<li>
+<p>Why was QPACK designed instead of reusing HPACK unchanged?</p>
+</li>
+<li>
+<p>What can <code>Alt-Svc: h3=":443"</code> advertise?</p>
+</li>
+<li>
+<p>Does an alternative service remove hostname validation?</p>
+</li>
+<li>
+<p>Trace an HTTP/3 request from DNS through UDP, QUIC, TLS, QPACK, and the request stream.</p>
+</li>
+<li>
+<p>Why can TCP 443 and UDP 443 operate simultaneously?</p>
+</li>
+<li>
+<p>What happens when UDP 443 is blocked but TCP 443 works?</p>
+</li>
+<li>
+<p>Why can a browser still load the page?</p>
+</li>
+<li>
+<p>Which curl mode helps distinguish fallback from actual HTTP/3 success?</p>
+</li>
+<li>
+<p>Which tcpdump filter captures both HTTPS transport possibilities?</p>
+</li>
+<li>
+<p>Diagnose:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>HTTP/1.1 succeeds.
+Client offers h2.
+Server selects http/1.1.
+</code></pre></div>
+<ol start="61">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>ALPN selects h2.
+Server closes immediately after connection startup.
+</code></pre></div>
+<ol start="62">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>One HTTP/2 stream resets.
+Other streams continue.
+</code></pre></div>
+<ol start="63">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Every HTTP/2 stream pauses during one TCP retransmission.
+</code></pre></div>
+<ol start="64">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>HTTP/2 works.
+HTTP/3-only sends UDP packets but receives no replies.
+</code></pre></div>
+<ol start="65">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>HTTP/3 works at home.
+It fails on a corporate network.
+</code></pre></div>
+<ol start="66">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>QUIC handshake succeeds.
+Small response works.
+Large response stalls through a VPN.
+</code></pre></div>
+<ol start="67">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Phone moves from Wi-Fi to mobile data.
+QUIC connection pauses and then continues.
+</code></pre></div>
+<ol start="68">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Browser reports HTTP/3.
+Curl reports HTTP/2.
+</code></pre></div>
+<ol start="69">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>UDP 443 is blocked.
+Browser page still loads after a delay.
+</code></pre></div>
+<ol start="70">
+<li>Diagnose:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>HTTP/3 returns 404.
+</code></pre></div>
+<ol start="71">
+<li>Construct a test plan that separately verifies:</li>
+</ol>
+<ul>
+<li>Client HTTP/3 capability</li>
+<li>DNS resolution</li>
+<li>UDP route</li>
+<li>UDP 443 reachability</li>
+<li>QUIC handshake</li>
+<li>Certificate validation</li>
+<li>ALPN <code>h3</code></li>
+<li>HTTP status</li>
+<li>Response-body completion</li>
+<li>TCP fallback</li>
+</ul>
+<ol start="72">
+<li>Compare the complete protocol stacks:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>HTTP/1.1 over TLS over TCP
+HTTP/2 over TLS over TCP
+HTTP/3 over QUIC over UDP
+</code></pre></div>
+<ol start="73">
+<li>
+<p>Explain why HTTP semantics can remain stable while the framing and transport change.</p>
+</li>
+<li>
+<p>Explain why HTTP/3 reduces cross-stream blocking but cannot eliminate congestion, retransmission delay, server processing, or path outages.</p>
+</li>
+<li>
+<p>Explain how a reverse proxy can accept HTTP/3 from a client while using HTTP/1.1 to its backend.</p>
+</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch03-18-http-tls-and-https-fundamentals.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Part 18 — HTTP, TLS, and HTTPS Fundamentals</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+          <a class="pager-card next" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Part 20 — SSH, Secure Remote Access, and Port Forwarding</span>
+  <span class="pager-sub">Chapter III: Computer Networking</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch03-18-http-tls-and-https-fundamentals.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+  <script type="module">
+    try {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          darkMode: true,
+          background: '#0d0d0d',
+          primaryColor: '#1a1a1a',
+          primaryTextColor: '#f4f4f4',
+          primaryBorderColor: '#454545',
+          lineColor: '#a1a1aa',
+          secondaryColor: '#161616',
+          tertiaryColor: '#121212',
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '14px'
+        }
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+      if (window.ekbEnhanceDiagrams) window.ekbEnhanceDiagrams();
+    } catch (_) {}
+  </script>
+</body>
+</html>

@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="How the Major Components Work Together | Chapter II: Operating Systems">
+  <title>How the Major Components Work Together | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch02-16-how-the-major-components-work-together.html" data-article-title="How the Major Components Work Together" data-chapter-numeral="Chapter II" data-chapter-title="Operating Systems">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter II</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch02-16-how-the-major-components-work-together.html" aria-current="page">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-13-anti-entropy-and-dissemination.html">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-2">Chapter II: Operating Systems</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="how-the-major-components-work-together">How the Major Components Work Together</h1>
+<p>An operating system is not one isolated mechanism.</p>
+<p>It is a coordinated system in which:</p>
+<ul>
+<li>Hardware executes instructions.</li>
+<li>The kernel controls privileged resources.</li>
+<li>Processes provide isolated application environments.</li>
+<li>Threads perform execution.</li>
+<li>The scheduler distributes CPU time.</li>
+<li>Virtual memory protects and organizes RAM.</li>
+<li>File systems organize persistent data.</li>
+<li>Drivers control devices.</li>
+<li>System calls connect applications to the kernel.</li>
+<li>Interrupts and exceptions return control to the kernel.</li>
+<li>Synchronization coordinates concurrent work.</li>
+<li>Security policy limits authority.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Users
+  │
+  ▼
+Applications and system services
+  │
+  │ system calls and messages
+  ▼
+Kernel
+├── Process and thread management
+├── CPU scheduling
+├── Virtual memory
+├── File systems
+├── Device management
+├── Networking
+├── Security and permissions
+└── Inter-process communication
+  │
+  ▼
+Hardware
+├── CPU cores
+├── RAM
+├── Storage
+├── Network adapter
+├── Display and graphics
+└── Input/output devices
+</code></pre></div>
+<p>The components are separated for clarity, but real operations normally involve several of them together.</p>
+<hr />
+<h1 id="16-1-the-complete-layered-mental-model">16.1 The Complete Layered Mental Model</h1>
+<p>A useful layered model is:</p>
+<div class="highlight"><pre><span></span><code>┌──────────────────────────────────────────────┐
+│ Users                                        │
+├──────────────────────────────────────────────┤
+│ Applications                                 │
+│ Browser, editor, music player, server        │
+├──────────────────────────────────────────────┤
+│ Libraries, runtimes, and system services     │
+├──────────────────────────────────────────────┤
+│ System-call and communication interfaces     │
+├──────────────────────────────────────────────┤
+│ Kernel                                       │
+│ Scheduling, memory, files, devices, security │
+├──────────────────────────────────────────────┤
+│ Drivers and hardware-control mechanisms      │
+├──────────────────────────────────────────────┤
+│ CPU, RAM, storage, network, devices           │
+└──────────────────────────────────────────────┘
+</code></pre></div>
+<p>Each layer uses services provided by the layer below it.</p>
+<p>An application does not normally control an SSD directly.</p>
+<p>It requests a file operation from the kernel.</p>
+<p>The kernel uses:</p>
+<ul>
+<li>The file system</li>
+<li>Memory caches</li>
+<li>A storage driver</li>
+<li>A hardware controller</li>
+<li>The physical storage device</li>
+</ul>
+<hr />
+<h1 id="16-2-mechanisms-and-policies">16.2 Mechanisms and Policies</h1>
+<p>The OS contains both <strong>mechanisms</strong> and <strong>policies</strong>.</p>
+<h2 id="mechanism">Mechanism</h2>
+<p>A mechanism makes an action possible.</p>
+<p>Examples:</p>
+<ul>
+<li>Context switching</li>
+<li>Page-table translation</li>
+<li>Interrupt handling</li>
+<li>File-descriptor lookup</li>
+<li>Lock waiting</li>
+<li>Device command submission</li>
+</ul>
+<h2 id="policy">Policy</h2>
+<p>A policy determines what should be done.</p>
+<p>Examples:</p>
+<ul>
+<li>Which thread runs next</li>
+<li>Whether file access is permitted</li>
+<li>Which memory page should be evicted</li>
+<li>Which process should be terminated under memory pressure</li>
+<li>Which I/O request should be processed first</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Mechanism:
+“How can the CPU switch threads?”
+
+Policy:
+“Which thread should it switch to?”
+</code></pre></div>
+<p>Many OS components separate these concerns.</p>
+<hr />
+<h1 id="16-3-the-central-control-cycle">16.3 The Central Control Cycle</h1>
+<p>Most operating-system activity follows a recurring cycle:</p>
+<div class="highlight"><pre><span></span><code>Application or hardware event
+            │
+            ▼
+Kernel gains control
+            │
+            ▼
+Validate and interpret event
+            │
+            ▼
+Update system state
+            │
+            ▼
+Perform or schedule work
+            │
+            ▼
+Choose what executes next
+            │
+            ▼
+Return to user mode
+</code></pre></div>
+<p>The kernel does not necessarily remain active continuously.</p>
+<p>Much of the time, CPU cores execute user-mode application instructions.</p>
+<p>The kernel becomes active when:</p>
+<ul>
+<li>A system call occurs.</li>
+<li>An interrupt arrives.</li>
+<li>An exception occurs.</li>
+<li>A thread must be scheduled.</li>
+<li>Background kernel work is ready.</li>
+</ul>
+<hr />
+<h1 id="16-4-three-ways-control-reaches-the-kernel">16.4 Three Ways Control Reaches the Kernel</h1>
+<p>Keep this distinction central:</p>
+<div class="highlight"><pre><span></span><code>Why did the CPU enter the kernel?
+             │
+      ┌──────┼────────┐
+      │      │        │
+Application Hardware Current instruction
+requested   signaled caused condition
+      │      │        │
+System call Interrupt Exception
+</code></pre></div>
+<h2 id="system-call">System call</h2>
+<p>An application deliberately requests a protected service.</p>
+<p>Example:</p>
+<blockquote>
+<p>Open this file.</p>
+</blockquote>
+<h2 id="interrupt">Interrupt</h2>
+<p>Hardware reports an asynchronous event.</p>
+<p>Example:</p>
+<blockquote>
+<p>The storage read has completed.</p>
+</blockquote>
+<h2 id="exception">Exception</h2>
+<p>The current instruction encounters a condition requiring kernel handling.</p>
+<p>Example:</p>
+<blockquote>
+<p>This virtual-memory page is not currently available.</p>
+</blockquote>
+<p>Any of these events may lead to scheduling, but the event itself and the scheduling decision are distinct.</p>
+<hr />
+<h1 id="16-5-detailed-walkthrough-from-power-on-to-a-usable-computer">16.5 Detailed Walkthrough: From Power-On to a Usable Computer</h1>
+<p>This is the complete startup path.</p>
+<h2 id="stage-1-electrical-power-becomes-stable">Stage 1: Electrical power becomes stable</h2>
+<p>The CPU enters a predefined reset state.</p>
+<p>At this point:</p>
+<ul>
+<li>No application is running.</li>
+<li>No process exists.</li>
+<li>No file system is mounted.</li>
+<li>No scheduler exists.</li>
+<li>Normal virtual memory is not configured.</li>
+</ul>
+<p><strong>Primary component:</strong> Hardware</p>
+<hr />
+<h2 id="stage-2-firmware-begins">Stage 2: Firmware begins</h2>
+<p>The CPU executes firmware instructions from a hardware-defined starting location.</p>
+<p>Firmware:</p>
+<ul>
+<li>Initializes essential memory</li>
+<li>Detects basic devices</li>
+<li>Performs startup checks</li>
+<li>Selects a boot source</li>
+</ul>
+<p><strong>Primary component:</strong> Firmware</p>
+<hr />
+<h2 id="stage-3-bootloader-is-located">Stage 3: Bootloader is located</h2>
+<p>Firmware finds an approved boot application or initial boot region.</p>
+<p>Secure Boot may verify it before execution.</p>
+<p><strong>Primary component:</strong> Firmware security and boot manager</p>
+<hr />
+<h2 id="stage-4-bootloader-loads-the-kernel">Stage 4: Bootloader loads the kernel</h2>
+<p>The bootloader:</p>
+<ul>
+<li>Selects an OS or kernel version</li>
+<li>Reads the kernel image from storage</li>
+<li>Places it in RAM</li>
+<li>Loads early startup data</li>
+<li>Passes hardware and configuration information</li>
+</ul>
+<p><strong>Primary components:</strong> Bootloader, firmware storage interfaces, RAM</p>
+<hr />
+<h2 id="stage-5-kernel-gains-control">Stage 5: Kernel gains control</h2>
+<p>The bootloader jumps to the kernel’s entry point.</p>
+<p>The kernel begins privileged execution.</p>
+<p><strong>CPU mode:</strong> Privileged kernel mode</p>
+<hr />
+<h2 id="stage-6-kernel-establishes-memory-management">Stage 6: Kernel establishes memory management</h2>
+<p>The kernel:</p>
+<ul>
+<li>Identifies usable physical RAM</li>
+<li>Reserves its own memory</li>
+<li>Initializes physical-frame tracking</li>
+<li>Constructs page tables</li>
+<li>Establishes kernel virtual memory</li>
+<li>Applies read, write, and execute permissions</li>
+</ul>
+<p><strong>Primary component:</strong> Kernel memory manager
+<strong>Hardware support:</strong> MMU</p>
+<hr />
+<h2 id="stage-7-kernel-configures-exceptions-and-interrupts">Stage 7: Kernel configures exceptions and interrupts</h2>
+<p>The kernel installs handlers for:</p>
+<ul>
+<li>Page faults</li>
+<li>Invalid instructions</li>
+<li>Timer interrupts</li>
+<li>Device interrupts</li>
+<li>System calls</li>
+</ul>
+<p><strong>Primary component:</strong> Kernel interrupt and exception subsystem
+<strong>Hardware support:</strong> CPU and interrupt controller</p>
+<hr />
+<h2 id="stage-8-kernel-initializes-scheduling">Stage 8: Kernel initializes scheduling</h2>
+<p>It creates:</p>
+<ul>
+<li>Ready queues</li>
+<li>Idle threads</li>
+<li>Per-core scheduler state</li>
+<li>Timer accounting</li>
+<li>Thread-management structures</li>
+</ul>
+<p><strong>Primary component:</strong> Scheduler</p>
+<hr />
+<h2 id="stage-9-additional-cpu-cores-start">Stage 9: Additional CPU cores start</h2>
+<p>Each core receives:</p>
+<ul>
+<li>Kernel stack</li>
+<li>Interrupt state</li>
+<li>Scheduler state</li>
+<li>Memory-management context</li>
+</ul>
+<p><strong>Primary components:</strong> Kernel CPU-management and scheduler subsystems</p>
+<hr />
+<h2 id="stage-10-essential-drivers-initialize">Stage 10: Essential drivers initialize</h2>
+<p>The kernel detects controllers and associates drivers with them.</p>
+<p>Examples:</p>
+<ul>
+<li>Storage driver</li>
+<li>Display driver</li>
+<li>Input driver</li>
+<li>Network driver</li>
+</ul>
+<p><strong>Primary component:</strong> Device-management subsystem</p>
+<hr />
+<h2 id="stage-11-early-user-space-environment-may-run">Stage 11: Early user-space environment may run</h2>
+<p>If the main storage requires preparation, an early RAM-based environment may:</p>
+<ul>
+<li>Load additional drivers</li>
+<li>Unlock encrypted storage</li>
+<li>Assemble logical volumes</li>
+<li>Locate the root file system</li>
+</ul>
+<p><strong>Primary components:</strong> Kernel and early user-space tools</p>
+<hr />
+<h2 id="stage-12-root-file-system-is-mounted">Stage 12: Root file system is mounted</h2>
+<p>The kernel gains normal access to:</p>
+<ul>
+<li>System programs</li>
+<li>Configuration files</li>
+<li>Libraries</li>
+<li>Service definitions</li>
+<li>User account information</li>
+</ul>
+<p><strong>Primary component:</strong> File-system subsystem</p>
+<hr />
+<h2 id="stage-13-first-user-space-process-starts">Stage 13: First user-space process starts</h2>
+<p>The kernel creates the initial system process.</p>
+<p>This requires:</p>
+<ul>
+<li>A process record</li>
+<li>A virtual address space</li>
+<li>At least one thread</li>
+<li>Credentials</li>
+<li>File descriptors</li>
+<li>Executable mappings</li>
+</ul>
+<p><strong>Primary components:</strong> Process manager, virtual-memory manager, file system, scheduler</p>
+<hr />
+<h2 id="stage-14-system-services-start">Stage 14: System services start</h2>
+<p>Services may include:</p>
+<ul>
+<li>Logging</li>
+<li>Device management</li>
+<li>Networking</li>
+<li>Graphics</li>
+<li>Audio</li>
+<li>Authentication</li>
+<li>Time synchronization</li>
+<li>Login management</li>
+</ul>
+<p><strong>Primary components:</strong> User-space system services using kernel facilities</p>
+<hr />
+<h2 id="stage-15-user-authenticates">Stage 15: User authenticates</h2>
+<p>The login system verifies credentials.</p>
+<p>The kernel and security services establish:</p>
+<ul>
+<li>User identity</li>
+<li>Group memberships</li>
+<li>Session credentials</li>
+<li>Resource access</li>
+<li>Desktop or shell environment</li>
+</ul>
+<p><strong>Primary component:</strong> Authentication and authorization services</p>
+<hr />
+<h2 id="stage-16-user-applications-start">Stage 16: User applications start</h2>
+<p>A desktop, shell, browser, editor, or other application is launched.</p>
+<p>The machine is now in normal operation.</p>
+<hr />
+<h2 id="complete-startup-flow">Complete startup flow</h2>
+<div class="highlight"><pre><span></span><code>Power
+  │
+  ▼
+Firmware
+  │
+  ▼
+Bootloader
+  │
+  ▼
+Kernel
+  ├── Memory
+  ├── Interrupts
+  ├── Scheduler
+  ├── Drivers
+  └── Root file system
+  │
+  ▼
+Initial system process
+  │
+  ▼
+System services
+  │
+  ▼
+Authentication
+  │
+  ▼
+User session
+  │
+  ▼
+Applications
+</code></pre></div>
+<hr />
+<h1 id="16-6-detailed-walkthrough-starting-a-program">16.6 Detailed Walkthrough: Starting a Program</h1>
+<p>Suppose the user opens a text editor.</p>
+<h2 id="stage-1-user-action-is-received">Stage 1: User action is received</h2>
+<p>The user clicks an icon or enters a command.</p>
+<p>A keyboard or mouse event travels through:</p>
+<div class="highlight"><pre><span></span><code>Input hardware
+      │
+      ▼
+Device controller
+      │ interrupt
+      ▼
+Input driver
+      │
+      ▼
+Graphical system or shell
+</code></pre></div>
+<p><strong>Components:</strong> Hardware, driver, kernel input system, user-space interface</p>
+<hr />
+<h2 id="stage-2-existing-process-requests-program-creation">Stage 2: Existing process requests program creation</h2>
+<p>The desktop or shell asks the kernel to start the editor.</p>
+<p>This occurs through system calls or a system service.</p>
+<p><strong>CPU mode:</strong> User → kernel</p>
+<hr />
+<h2 id="stage-3-kernel-validates-the-request">Stage 3: Kernel validates the request</h2>
+<p>The kernel checks:</p>
+<ul>
+<li>Does the executable exist?</li>
+<li>May the requesting identity execute it?</li>
+<li>Is the file a valid executable format?</li>
+<li>Do sandbox or policy rules permit it?</li>
+<li>Are required resources available?</li>
+</ul>
+<p><strong>Components:</strong> Security subsystem, file system, process manager</p>
+<hr />
+<h2 id="stage-4-process-record-is-created">Stage 4: Process record is created</h2>
+<p>The kernel assigns a process identity and records:</p>
+<ul>
+<li>Credentials</li>
+<li>Parent relationship</li>
+<li>Resource limits</li>
+<li>Security policy</li>
+<li>Process state</li>
+</ul>
+<p><strong>Component:</strong> Process manager</p>
+<hr />
+<h2 id="stage-5-virtual-address-space-is-created">Stage 5: Virtual address space is created</h2>
+<p>The kernel constructs a new memory environment for the process.</p>
+<p>It prepares regions for:</p>
+<ul>
+<li>Program instructions</li>
+<li>Static data</li>
+<li>Heap</li>
+<li>Libraries</li>
+<li>Thread stack</li>
+<li>Shared mappings</li>
+</ul>
+<p><strong>Component:</strong> Virtual-memory manager</p>
+<hr />
+<h2 id="stage-6-executable-and-libraries-are-mapped">Stage 6: Executable and libraries are mapped</h2>
+<p>The kernel does not necessarily copy the whole program into RAM immediately.</p>
+<p>It creates file-backed virtual-memory mappings.</p>
+<div class="highlight"><pre><span></span><code>Executable file
+      │
+      ▼
+Virtual instruction pages
+      │
+      ▼
+Loaded into physical frames when needed
+</code></pre></div>
+<p><strong>Components:</strong> File system and virtual-memory manager</p>
+<hr />
+<h2 id="stage-7-initial-thread-is-created">Stage 7: Initial thread is created</h2>
+<p>The thread receives:</p>
+<ul>
+<li>Initial instruction location</li>
+<li>Stack</li>
+<li>CPU context</li>
+<li>Scheduling information</li>
+</ul>
+<p><strong>Component:</strong> Thread manager</p>
+<hr />
+<h2 id="stage-8-process-descriptors-are-prepared">Stage 8: Process descriptors are prepared</h2>
+<p>The process may inherit or receive:</p>
+<ul>
+<li>Standard input</li>
+<li>Standard output</li>
+<li>Standard error</li>
+<li>Desktop communication channel</li>
+<li>Selected open files</li>
+<li>Environment information</li>
+</ul>
+<p><strong>Components:</strong> Process manager and I/O subsystem</p>
+<hr />
+<h2 id="stage-9-thread-becomes-ready">Stage 9: Thread becomes ready</h2>
+<div class="highlight"><pre><span></span><code>New thread
+    │
+    ▼
+READY
+</code></pre></div>
+<p>It is able to execute but may not yet have a CPU core.</p>
+<p><strong>Component:</strong> Scheduler</p>
+<hr />
+<h2 id="stage-10-scheduler-selects-it">Stage 10: Scheduler selects it</h2>
+<p>The scheduler chooses the editor thread for a core.</p>
+<p>A context switch restores its initial CPU state.</p>
+<div class="highlight"><pre><span></span><code>READY → RUNNING
+</code></pre></div>
+<hr />
+<h2 id="stage-11-cpu-enters-user-mode">Stage 11: CPU enters user mode</h2>
+<p>The editor begins executing its program instructions.</p>
+<p><strong>CPU mode:</strong> Kernel → user</p>
+<hr />
+<h2 id="stage-12-demand-page-faults-occur">Stage 12: Demand page faults occur</h2>
+<p>The first instruction page or library page may not yet be in RAM.</p>
+<ol>
+<li>MMU cannot complete the access.</li>
+<li>CPU raises a page fault.</li>
+<li>Kernel locates the executable data.</li>
+<li>Storage may be read.</li>
+<li>Page table is updated.</li>
+<li>Instruction retries.</li>
+</ol>
+<p><strong>Components:</strong> CPU, MMU, virtual-memory manager, file system, storage driver</p>
+<hr />
+<h2 id="stage-13-application-initializes">Stage 13: Application initializes</h2>
+<p>The editor may:</p>
+<ul>
+<li>Allocate heap memory</li>
+<li>Create more threads</li>
+<li>Load configuration</li>
+<li>Connect to graphics services</li>
+<li>Register input handlers</li>
+<li>Restore a previous session</li>
+</ul>
+<p>The program is now fully active.</p>
+<hr />
+<h1 id="16-7-program-process-and-thread-in-the-full-system">16.7 Program, Process, and Thread in the Full System</h1>
+<p>Keep the distinctions clear:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Program</strong></td>
+<td>Stored instructions and data</td>
+</tr>
+<tr>
+<td><strong>Process</strong></td>
+<td>Running resource and isolation environment</td>
+</tr>
+<tr>
+<td><strong>Thread</strong></td>
+<td>Execution sequence scheduled on a CPU</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight"><pre><span></span><code>Program file
+    │ started
+    ▼
+Process
+├── Address space
+├── Credentials
+├── File descriptors
+├── Resources
+└── Threads
+    ├── Thread A
+    └── Thread B
+</code></pre></div>
+<p>The scheduler does not normally schedule a stored program.</p>
+<p>It schedules runnable threads belonging to processes.</p>
+<hr />
+<h1 id="16-8-detailed-walkthrough-allocating-memory">16.8 Detailed Walkthrough: Allocating Memory</h1>
+<p>Suppose the text editor needs memory for a large document.</p>
+<h2 id="stage-1-application-asks-its-allocator">Stage 1: Application asks its allocator</h2>
+<p>The application requests a heap block.</p>
+<p><strong>Component:</strong> User-space memory allocator
+<strong>Mode:</strong> User mode</p>
+<hr />
+<h2 id="stage-2-allocator-checks-existing-free-space">Stage 2: Allocator checks existing free space</h2>
+<p>If a suitable free block already exists, it returns that block without entering the kernel.</p>
+<div class="highlight"><pre><span></span><code>Application request
+       │
+       ▼
+Allocator free block available?
+   ┌───┴────┐
+   │        │
+  Yes       No
+   │        │
+Return    Request more memory
+</code></pre></div>
+<hr />
+<h2 id="stage-3-allocator-requests-more-virtual-memory">Stage 3: Allocator requests more virtual memory</h2>
+<p>If necessary, it makes a system call.</p>
+<p><strong>Mode:</strong> User → kernel
+<strong>Component:</strong> Kernel virtual-memory manager</p>
+<hr />
+<h2 id="stage-4-kernel-validates-the-request">Stage 4: Kernel validates the request</h2>
+<p>It checks:</p>
+<ul>
+<li>Process limits</li>
+<li>Address-space availability</li>
+<li>System memory policy</li>
+<li>Requested permissions</li>
+<li>Sandbox restrictions</li>
+</ul>
+<hr />
+<h2 id="stage-5-kernel-reserves-a-virtual-range">Stage 5: Kernel reserves a virtual range</h2>
+<p>The process receives valid virtual addresses.</p>
+<p>Physical RAM may not yet be assigned to every page.</p>
+<div class="highlight"><pre><span></span><code>Virtual heap pages
+├── Page A: reserved
+├── Page B: reserved
+└── Page C: reserved
+</code></pre></div>
+<hr />
+<h2 id="stage-6-system-call-returns">Stage 6: System call returns</h2>
+<p>The allocator divides the region and returns an address to the application.</p>
+<p><strong>Mode:</strong> Kernel → user</p>
+<hr />
+<h2 id="stage-7-application-first-writes-to-the-memory">Stage 7: Application first writes to the memory</h2>
+<p>The page may not be physically backed.</p>
+<p>The MMU detects this and raises a page fault.</p>
+<hr />
+<h2 id="stage-8-kernel-handles-the-page-fault">Stage 8: Kernel handles the page fault</h2>
+<p>It verifies that:</p>
+<ul>
+<li>The address belongs to a valid heap region.</li>
+<li>Writing is permitted.</li>
+<li>Physical backing should be supplied.</li>
+</ul>
+<hr />
+<h2 id="stage-9-physical-frame-is-selected">Stage 9: Physical frame is selected</h2>
+<p>The kernel may use:</p>
+<ul>
+<li>A free frame</li>
+<li>A reclaimed cache frame</li>
+<li>A frame freed by another process</li>
+<li>A frame made available after eviction</li>
+</ul>
+<hr />
+<h2 id="stage-10-frame-is-cleared">Stage 10: Frame is cleared</h2>
+<p>The kernel usually ensures that old data from another process is not exposed.</p>
+<hr />
+<h2 id="stage-11-page-table-is-updated">Stage 11: Page table is updated</h2>
+<div class="highlight"><pre><span></span><code>Virtual page A → Physical frame 72
+Permissions: read and write
+</code></pre></div>
+<hr />
+<h2 id="stage-12-instruction-retries">Stage 12: Instruction retries</h2>
+<p>The application’s original write succeeds.</p>
+<p>The application normally does not know that the page fault occurred.</p>
+<hr />
+<h2 id="full-allocation-flow">Full allocation flow</h2>
+<div class="highlight"><pre><span></span><code>Application
+    │
+    ▼
+User-space allocator
+    │ no suitable block
+    ▼
+Memory system call
+    │
+    ▼
+Reserve virtual pages
+    │
+    ▼
+Return virtual address
+    │
+    ▼
+First memory access
+    │
+    ▼
+Page fault
+    │
+    ▼
+Assign physical frame
+    │
+    ▼
+Retry access
+</code></pre></div>
+<hr />
+<h1 id="16-9-stack-and-heap-in-the-complete-process">16.9 Stack and Heap in the Complete Process</h1>
+<p>A process may have several threads.</p>
+<p>Each thread normally has its own stack:</p>
+<div class="highlight"><pre><span></span><code>Process
+├── Shared program code
+├── Shared process data
+├── Shared heap
+│
+├── Thread A
+│   └── Stack A
+│
+└── Thread B
+    └── Stack B
+</code></pre></div>
+<h2 id="stack">Stack</h2>
+<p>Tracks nested active operations for one thread.</p>
+<h2 id="heap">Heap</h2>
+<p>Stores dynamically managed process data.</p>
+<h2 id="shared-memory-risk">Shared-memory risk</h2>
+<p>Because threads share the heap, they may access the same objects.</p>
+<p>This requires synchronization when data is mutable.</p>
+<hr />
+<h1 id="16-10-detailed-walkthrough-reading-a-file">16.10 Detailed Walkthrough: Reading a File</h1>
+<p>Suppose the editor opens a document.</p>
+<h2 id="stage-1-application-supplies-a-path">Stage 1: Application supplies a path</h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Documents/report.txt
+</code></pre></div>
+<p>The application requests read access.</p>
+<p><strong>Mode:</strong> User mode</p>
+<hr />
+<h2 id="stage-2-open-system-call-occurs">Stage 2: Open system call occurs</h2>
+<p>Control enters the kernel through a controlled system-call entry.</p>
+<p><strong>Mode:</strong> User → kernel</p>
+<hr />
+<h2 id="stage-3-kernel-resolves-the-path">Stage 3: Kernel resolves the path</h2>
+<p>The kernel begins from:</p>
+<ul>
+<li>Root, for an absolute path</li>
+<li>Current working directory, for a relative path</li>
+</ul>
+<p>It follows directory entries one component at a time.</p>
+<div class="highlight"><pre><span></span><code>Documents
+    │
+    ▼
+report.txt
+</code></pre></div>
+<p><strong>Component:</strong> File-system layer</p>
+<hr />
+<h2 id="stage-4-permission-checks-occur">Stage 4: Permission checks occur</h2>
+<p>The kernel examines:</p>
+<ul>
+<li>Process credentials</li>
+<li>Directory traversal permission</li>
+<li>File ownership</li>
+<li>ACLs</li>
+<li>Sandbox restrictions</li>
+<li>Security labels</li>
+</ul>
+<p><strong>Component:</strong> Security subsystem</p>
+<hr />
+<h2 id="stage-5-file-descriptor-is-created">Stage 5: File descriptor is created</h2>
+<p>The kernel creates open-file state containing:</p>
+<ul>
+<li>Target file</li>
+<li>Access mode</li>
+<li>Current offset</li>
+<li>Status information</li>
+</ul>
+<p>The process receives a descriptor, such as:</p>
+<div class="highlight"><pre><span></span><code>Descriptor 5 → report.txt
+</code></pre></div>
+<hr />
+<h2 id="stage-6-application-requests-a-read">Stage 6: Application requests a read</h2>
+<p>The application supplies:</p>
+<ul>
+<li>Descriptor</li>
+<li>Destination memory</li>
+<li>Requested byte count</li>
+</ul>
+<p>A second system call enters the kernel.</p>
+<hr />
+<h2 id="stage-7-kernel-validates-the-request">Stage 7: Kernel validates the request</h2>
+<p>It checks:</p>
+<ul>
+<li>Descriptor validity</li>
+<li>Read permission</li>
+<li>Destination memory validity</li>
+<li>Requested length</li>
+<li>Current file position</li>
+</ul>
+<hr />
+<h2 id="stage-8-file-cache-is-checked">Stage 8: File cache is checked</h2>
+<h3 id="cache-hit">Cache hit</h3>
+<p>Data is already in RAM.</p>
+<p>The kernel can supply it quickly.</p>
+<h3 id="cache-miss">Cache miss</h3>
+<p>The file system identifies required storage blocks.</p>
+<hr />
+<h2 id="stage-9-driver-prepares-storage-i-o">Stage 9: Driver prepares storage I/O</h2>
+<p>The storage driver creates a device-specific command.</p>
+<p>It may configure DMA so the controller can transfer data into RAM.</p>
+<p><strong>Components:</strong> File system, storage driver, controller</p>
+<hr />
+<h2 id="stage-10-calling-thread-waits">Stage 10: Calling thread waits</h2>
+<p>Because the result is not ready:</p>
+<div class="highlight"><pre><span></span><code>RUNNING → WAITING
+</code></pre></div>
+<p>The thread no longer consumes CPU time.</p>
+<p><strong>Component:</strong> Scheduler</p>
+<hr />
+<h2 id="stage-11-another-thread-runs">Stage 11: Another thread runs</h2>
+<p>The CPU may execute:</p>
+<ul>
+<li>Another editor thread</li>
+<li>Browser thread</li>
+<li>Music thread</li>
+<li>Kernel background work</li>
+</ul>
+<hr />
+<h2 id="stage-12-storage-device-retrieves-data">Stage 12: Storage device retrieves data</h2>
+<p>The controller and SSD work independently.</p>
+<p>DMA may transfer the data into RAM.</p>
+<hr />
+<h2 id="stage-13-device-reports-completion">Stage 13: Device reports completion</h2>
+<p>The controller generates an interrupt.</p>
+<p><strong>Mode:</strong> User or kernel → kernel</p>
+<hr />
+<h2 id="stage-14-interrupt-handler-processes-completion">Stage 14: Interrupt handler processes completion</h2>
+<p>The driver:</p>
+<ul>
+<li>Identifies the completed request</li>
+<li>Checks status</li>
+<li>Acknowledges the interrupt</li>
+<li>Updates kernel I/O state</li>
+</ul>
+<hr />
+<h2 id="stage-15-file-data-enters-the-cache">Stage 15: File data enters the cache</h2>
+<p>The kernel records the data as available in RAM.</p>
+<hr />
+<h2 id="stage-16-original-thread-becomes-ready">Stage 16: Original thread becomes ready</h2>
+<div class="highlight"><pre><span></span><code>WAITING → READY
+</code></pre></div>
+<p>It does not necessarily run immediately.</p>
+<hr />
+<h2 id="stage-17-scheduler-selects-the-thread">Stage 17: Scheduler selects the thread</h2>
+<p>A context switch restores the editor thread’s saved CPU context.</p>
+<div class="highlight"><pre><span></span><code>READY → RUNNING
+</code></pre></div>
+<hr />
+<h2 id="stage-18-read-system-call-completes">Stage 18: Read system call completes</h2>
+<p>The kernel:</p>
+<ul>
+<li>Makes data available in process memory</li>
+<li>Advances the file offset</li>
+<li>Returns the number of bytes read</li>
+</ul>
+<p><strong>Mode:</strong> Kernel → user</p>
+<hr />
+<h2 id="stage-19-editor-interprets-the-bytes">Stage 19: Editor interprets the bytes</h2>
+<p>The application determines:</p>
+<ul>
+<li>Character encoding</li>
+<li>Document structure</li>
+<li>Formatting</li>
+<li>Display representation</li>
+</ul>
+<p>The file system did not interpret the document format for the editor.</p>
+<hr />
+<h2 id="full-file-read-path">Full file-read path</h2>
+<div class="highlight"><pre><span></span><code>Editor
+  │ open system call
+  ▼
+Kernel path resolution
+  │
+  ▼
+Permission check
+  │
+  ▼
+File descriptor
+  │ read system call
+  ▼
+File cache
+  │ miss
+  ▼
+File system
+  │
+  ▼
+Storage driver
+  │
+  ▼
+Controller and SSD
+  │ interrupt
+  ▼
+Kernel completion handling
+  │
+  ▼
+Thread becomes ready
+  │
+  ▼
+Scheduler resumes editor
+  │
+  ▼
+Data returned to application
+</code></pre></div>
+<hr />
+<h1 id="16-11-detailed-walkthrough-saving-a-file">16.11 Detailed Walkthrough: Saving a File</h1>
+<p>Suppose the user edits the document and selects Save.</p>
+<h2 id="stage-1-application-holds-updated-document-data">Stage 1: Application holds updated document data</h2>
+<p>The updated information exists in the editor’s process memory.</p>
+<hr />
+<h2 id="stage-2-synchronization-protects-document-state">Stage 2: Synchronization protects document state</h2>
+<p>If an auto-save thread and interface thread share the document, the editor may:</p>
+<ol>
+<li>Acquire a mutex.</li>
+<li>Copy a consistent document snapshot.</li>
+<li>Release the mutex.</li>
+<li>Perform slow storage work outside the lock.</li>
+</ol>
+<p><strong>Components:</strong> Application threads and synchronization primitives</p>
+<hr />
+<h2 id="stage-3-write-system-call-occurs">Stage 3: Write system call occurs</h2>
+<p>The application supplies:</p>
+<ul>
+<li>File descriptor</li>
+<li>Source memory</li>
+<li>Byte count</li>
+</ul>
+<hr />
+<h2 id="stage-4-kernel-validates-access">Stage 4: Kernel validates access</h2>
+<p>It checks:</p>
+<ul>
+<li>Descriptor is writable</li>
+<li>Source memory is readable</li>
+<li>Process has permission</li>
+<li>Storage limits permit growth</li>
+</ul>
+<hr />
+<h2 id="stage-5-file-system-cache-is-updated">Stage 5: File-system cache is updated</h2>
+<p>The data may first enter RAM-backed dirty pages.</p>
+<div class="highlight"><pre><span></span><code>Process memory
+      │
+      ▼
+Kernel file cache
+      │
+      ▼
+Persistent storage later
+</code></pre></div>
+<hr />
+<h2 id="stage-6-file-system-metadata-changes">Stage 6: File-system metadata changes</h2>
+<p>The file system may update:</p>
+<ul>
+<li>File size</li>
+<li>Modification time</li>
+<li>Block mappings</li>
+<li>Allocation records</li>
+</ul>
+<hr />
+<h2 id="stage-7-write-system-call-returns">Stage 7: Write system call returns</h2>
+<p>The application may receive success after the kernel accepts the data into cache.</p>
+<p>This does not always mean the storage hardware has physically committed it.</p>
+<hr />
+<h2 id="stage-8-kernel-schedules-storage-output">Stage 8: Kernel schedules storage output</h2>
+<p>Dirty pages are sent through:</p>
+<ul>
+<li>File system</li>
+<li>Storage request queue</li>
+<li>Driver</li>
+<li>Controller</li>
+<li>Device</li>
+</ul>
+<hr />
+<h2 id="stage-9-device-completes-the-write">Stage 9: Device completes the write</h2>
+<p>An interrupt reports completion or error.</p>
+<hr />
+<h2 id="stage-10-durability-requirements-are-handled">Stage 10: Durability requirements are handled</h2>
+<p>Applications needing stronger guarantees may explicitly request that relevant cached data and metadata reach persistent storage.</p>
+<hr />
+<h1 id="16-12-detailed-walkthrough-a-context-switch">16.12 Detailed Walkthrough: A Context Switch</h1>
+<p>Suppose the browser is running when its time slice expires.</p>
+<h2 id="stage-1-browser-thread-executes-in-user-mode">Stage 1: Browser thread executes in user mode</h2>
+<p>The CPU registers contain the browser thread’s current state.</p>
+<hr />
+<h2 id="stage-2-timer-interrupt-occurs">Stage 2: Timer interrupt occurs</h2>
+<p>The CPU pauses ordinary execution and enters the kernel.</p>
+<hr />
+<h2 id="stage-3-kernel-saves-the-browser-thread-s-context">Stage 3: Kernel saves the browser thread’s context</h2>
+<p>This includes conceptually:</p>
+<ul>
+<li>Instruction pointer</li>
+<li>Stack pointer</li>
+<li>General registers</li>
+<li>Processor flags</li>
+<li>Architecture-specific state</li>
+</ul>
+<hr />
+<h2 id="stage-4-browser-state-changes">Stage 4: Browser state changes</h2>
+<p>If it can continue:</p>
+<div class="highlight"><pre><span></span><code>RUNNING → READY
+</code></pre></div>
+<hr />
+<h2 id="stage-5-scheduler-selects-another-thread">Stage 5: Scheduler selects another thread</h2>
+<p>Suppose it selects a music thread because audio work is ready.</p>
+<p>The scheduler considers:</p>
+<ul>
+<li>Priority</li>
+<li>Fairness</li>
+<li>Waiting time</li>
+<li>CPU affinity</li>
+<li>Recent runtime</li>
+<li>Timing requirements</li>
+</ul>
+<hr />
+<h2 id="stage-6-address-space-context-is-prepared">Stage 6: Address-space context is prepared</h2>
+<p>If the music thread belongs to another process, the kernel activates that process’s memory mappings.</p>
+<hr />
+<h2 id="stage-7-music-thread-context-is-restored">Stage 7: Music thread context is restored</h2>
+<p>The CPU receives the music thread’s saved:</p>
+<ul>
+<li>Registers</li>
+<li>Stack location</li>
+<li>Instruction position</li>
+</ul>
+<hr />
+<h2 id="stage-8-cpu-returns-to-user-mode">Stage 8: CPU returns to user mode</h2>
+<p>The music thread resumes exactly where it stopped.</p>
+<div class="highlight"><pre><span></span><code>Browser user code
+       │ timer interrupt
+       ▼
+Kernel
+├── Save browser
+├── Choose music thread
+└── Restore music thread
+       │
+       ▼
+Music user code
+</code></pre></div>
+<hr />
+<h2 id="context-switch-versus-mode-switch">Context switch versus mode switch</h2>
+<p>A timer interrupt followed by the browser resuming causes mode switches but no thread context switch.</p>
+<div class="highlight"><pre><span></span><code>Browser user mode
+      │
+Kernel mode
+      │
+Browser user mode
+</code></pre></div>
+<p>A switch from browser to music changes both privilege mode and thread context.</p>
+<hr />
+<h1 id="16-13-detailed-walkthrough-several-programs-running-together">16.13 Detailed Walkthrough: Several Programs Running Together</h1>
+<p>Assume one CPU core for simplicity.</p>
+<p>Active programs:</p>
+<ul>
+<li>Browser</li>
+<li>Text editor</li>
+<li>Music player</li>
+<li>File downloader</li>
+</ul>
+<p>Their threads may be in these states:</p>
+<div class="highlight"><pre><span></span><code>Browser:      READY
+Editor:       WAITING for keyboard input
+Music player: READY
+Downloader:   WAITING for network data
+</code></pre></div>
+<hr />
+<h2 id="timeline-stage-1-music-thread-runs">Timeline stage 1: Music thread runs</h2>
+<p>The scheduler selects music work because audio output requires timely data.</p>
+<div class="highlight"><pre><span></span><code>Music:
+READY → RUNNING
+</code></pre></div>
+<p>It decodes audio and fills an output buffer.</p>
+<hr />
+<h2 id="timeline-stage-2-music-thread-waits">Timeline stage 2: Music thread waits</h2>
+<p>After supplying enough audio, it waits for the next buffer event.</p>
+<div class="highlight"><pre><span></span><code>Music:
+RUNNING → WAITING
+</code></pre></div>
+<hr />
+<h2 id="timeline-stage-3-browser-runs">Timeline stage 3: Browser runs</h2>
+<p>The scheduler selects the browser.</p>
+<p>It performs page layout calculations.</p>
+<div class="highlight"><pre><span></span><code>Browser:
+READY → RUNNING
+</code></pre></div>
+<hr />
+<h2 id="timeline-stage-4-keyboard-interrupt-occurs">Timeline stage 4: Keyboard interrupt occurs</h2>
+<p>The user presses a key.</p>
+<ol>
+<li>Keyboard controller signals the CPU.</li>
+<li>Kernel input driver handles the event.</li>
+<li>Graphical system associates it with the editor.</li>
+<li>Editor thread becomes ready.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Editor:
+WAITING → READY
+</code></pre></div>
+<hr />
+<h2 id="timeline-stage-5-scheduler-selects-editor">Timeline stage 5: Scheduler selects editor</h2>
+<p>The browser may be preempted.</p>
+<div class="highlight"><pre><span></span><code>Browser:
+RUNNING → READY
+
+Editor:
+READY → RUNNING
+</code></pre></div>
+<p>The editor updates the document.</p>
+<hr />
+<h2 id="timeline-stage-6-editor-initiates-auto-save">Timeline stage 6: Editor initiates auto-save</h2>
+<p>A worker thread requests a file write.</p>
+<p>The write may enter the file cache quickly or wait for storage.</p>
+<hr />
+<h2 id="timeline-stage-7-network-packet-arrives">Timeline stage 7: Network packet arrives</h2>
+<p>The network adapter uses DMA to place data in RAM and signals an interrupt.</p>
+<p>The kernel networking subsystem identifies the downloader’s connection.</p>
+<div class="highlight"><pre><span></span><code>Downloader:
+WAITING → READY
+</code></pre></div>
+<hr />
+<h2 id="timeline-stage-8-downloader-runs">Timeline stage 8: Downloader runs</h2>
+<p>The scheduler gives it CPU time.</p>
+<p>It processes the received data and may request a file write.</p>
+<hr />
+<h2 id="timeline-stage-9-audio-device-requires-more-data">Timeline stage 9: Audio device requires more data</h2>
+<p>An audio completion event wakes the music thread.</p>
+<p>The scheduler ensures it runs soon enough to avoid a buffer underrun.</p>
+<hr />
+<h2 id="simplified-cpu-timeline">Simplified CPU timeline</h2>
+<div class="highlight"><pre><span></span><code>Time ─────────────────────────────────────────────────────▶
+
+CPU:
+[Music][Browser][Editor][Downloader][Browser][Music]
+</code></pre></div>
+<h2 id="simultaneous-device-activity">Simultaneous device activity</h2>
+<div class="highlight"><pre><span></span><code>CPU:       Browser calculations
+SSD:       Writing downloaded data
+Network:   Receiving more packets
+Audio:     Playing buffered samples
+Keyboard:  Waiting for user input
+</code></pre></div>
+<p>The CPU and devices operate concurrently.</p>
+<p>The OS coordinates their interactions through:</p>
+<ul>
+<li>Scheduling</li>
+<li>Interrupts</li>
+<li>Buffers</li>
+<li>Drivers</li>
+<li>Wait queues</li>
+<li>Memory mappings</li>
+</ul>
+<hr />
+<h1 id="16-14-concurrency-inside-one-application">16.14 Concurrency Inside One Application</h1>
+<p>Suppose the editor contains:</p>
+<ul>
+<li>Interface thread</li>
+<li>File-loading thread</li>
+<li>Auto-save thread</li>
+<li>Spell-check thread</li>
+</ul>
+<p>They share the process heap.</p>
+<div class="highlight"><pre><span></span><code>Editor process
+├── Interface thread
+├── File-loading thread
+├── Auto-save thread
+└── Spell-check thread
+        │
+        ▼
+Shared document data
+</code></pre></div>
+<p>Without coordination, they may produce:</p>
+<ul>
+<li>Lost updates</li>
+<li>Inconsistent document state</li>
+<li>Use-after-release defects</li>
+<li>Corrupted internal structures</li>
+</ul>
+<p>The application uses synchronization such as:</p>
+<ul>
+<li>Mutexes</li>
+<li>Condition variables</li>
+<li>Queues</li>
+<li>Immutable snapshots</li>
+<li>Ownership transfer</li>
+</ul>
+<hr />
+<h2 id="safe-auto-save-pattern">Safe auto-save pattern</h2>
+<div class="highlight"><pre><span></span><code>Interface thread:
+lock document
+update text and metadata
+restore invariants
+unlock document
+
+Auto-save thread:
+lock document
+copy consistent snapshot
+unlock document
+write snapshot to file
+</code></pre></div>
+<p>The slow file operation occurs outside the document lock.</p>
+<p>This preserves correctness without blocking editing for the entire storage operation.</p>
+<hr />
+<h1 id="16-15-race-and-deadlock-in-the-integrated-system">16.15 Race and Deadlock in the Integrated System</h1>
+<h2 id="race-example">Race example</h2>
+<p>Two threads both perform:</p>
+<ol>
+<li>Check whether a queue has space.</li>
+<li>Insert an item.</li>
+</ol>
+<p>Without one protected critical section, both may act on the same outdated observation.</p>
+<hr />
+<h2 id="deadlock-example">Deadlock example</h2>
+<p>Thread A:</p>
+<div class="highlight"><pre><span></span><code>Holds document lock
+Waits for file-service response
+</code></pre></div>
+<p>Thread B:</p>
+<div class="highlight"><pre><span></span><code>Handles file-service response
+Needs document lock
+</code></pre></div>
+<p>Neither can continue.</p>
+<hr />
+<h2 id="prevention-principles">Prevention principles</h2>
+<ul>
+<li>Protect complete logical operations.</li>
+<li>Define what each lock protects.</li>
+<li>Keep critical sections short.</li>
+<li>Avoid blocking I/O while holding locks.</li>
+<li>Acquire multiple locks in a consistent order.</li>
+<li>Release locks on every failure path.</li>
+<li>Recheck conditions after waking.</li>
+</ul>
+<hr />
+<h1 id="16-16-detailed-walkthrough-a-program-crash">16.16 Detailed Walkthrough: A Program Crash</h1>
+<p>Suppose the editor dereferences an invalid memory address.</p>
+<h2 id="stage-1-faulting-instruction-executes">Stage 1: Faulting instruction executes</h2>
+<p>The editor thread attempts to read or write a virtual address.</p>
+<p><strong>Mode:</strong> User mode</p>
+<hr />
+<h2 id="stage-2-mmu-checks-the-mapping">Stage 2: MMU checks the mapping</h2>
+<p>The page table contains no valid permitted mapping.</p>
+<p>The hardware blocks the operation.</p>
+<hr />
+<h2 id="stage-3-cpu-raises-an-exception">Stage 3: CPU raises an exception</h2>
+<p>Control transfers to the kernel’s memory-exception handler.</p>
+<p><strong>Mode:</strong> User → kernel</p>
+<hr />
+<h2 id="stage-4-kernel-examines-the-cause">Stage 4: Kernel examines the cause</h2>
+<p>The kernel checks whether the access represents:</p>
+<ul>
+<li>Valid demand allocation</li>
+<li>Stack growth</li>
+<li>Copy-on-write</li>
+<li>A file-backed page needing loading</li>
+<li>A genuinely invalid address</li>
+</ul>
+<p>Assume the address is invalid.</p>
+<hr />
+<h2 id="stage-5-process-failure-policy-is-applied">Stage 5: Process failure policy is applied</h2>
+<p>The kernel may:</p>
+<ul>
+<li>Notify an application runtime</li>
+<li>Create diagnostic information</li>
+<li>Terminate the faulting process</li>
+</ul>
+<hr />
+<h2 id="stage-6-threads-are-stopped">Stage 6: Threads are stopped</h2>
+<p>Other threads in the same process are normally terminated as part of process failure.</p>
+<hr />
+<h2 id="stage-7-scheduler-removes-them">Stage 7: Scheduler removes them</h2>
+<p>They no longer appear in ready or waiting collections.</p>
+<hr />
+<h2 id="stage-8-virtual-memory-is-reclaimed">Stage 8: Virtual memory is reclaimed</h2>
+<p>The kernel releases:</p>
+<ul>
+<li>Page tables</li>
+<li>Private physical frames</li>
+<li>Stack pages</li>
+<li>Heap pages</li>
+<li>Mapped libraries</li>
+<li>File-backed mappings</li>
+</ul>
+<p>Shared pages remain if other processes still use them.</p>
+<hr />
+<h2 id="stage-9-file-descriptors-are-closed">Stage 9: File descriptors are closed</h2>
+<p>The kernel releases references to:</p>
+<ul>
+<li>Files</li>
+<li>Network connections</li>
+<li>Pipes</li>
+<li>Devices</li>
+</ul>
+<p>Pending operations are canceled or safely completed according to OS rules.</p>
+<hr />
+<h2 id="stage-10-security-and-device-sessions-end">Stage 10: Security and device sessions end</h2>
+<p>Camera, microphone, graphics, or other controlled resources are released.</p>
+<hr />
+<h2 id="stage-11-parent-or-system-service-is-notified">Stage 11: Parent or system service is notified</h2>
+<p>The desktop may show:</p>
+<blockquote>
+<p>The application closed unexpectedly.</p>
+</blockquote>
+<p>A service manager may restart a crashed background service.</p>
+<hr />
+<h2 id="stage-12-other-processes-continue">Stage 12: Other processes continue</h2>
+<p>The browser, music player, and kernel normally remain active because process isolation contained the invalid memory access.</p>
+<hr />
+<h2 id="crash-flow">Crash flow</h2>
+<div class="highlight"><pre><span></span><code>Invalid user memory access
+          │
+          ▼
+MMU blocks access
+          │
+          ▼
+CPU raises exception
+          │
+          ▼
+Kernel investigates
+          │
+          ▼
+Access is invalid
+          │
+          ▼
+Terminate process
+          │
+          ├── Stop threads
+          ├── Reclaim memory
+          ├── Close descriptors
+          ├── Cancel I/O
+          └── Report failure
+</code></pre></div>
+<hr />
+<h1 id="16-17-application-crash-versus-kernel-crash">16.17 Application Crash Versus Kernel Crash</h1>
+<h2 id="application-crash">Application crash</h2>
+<p>The failure occurs in user mode.</p>
+<p>The kernel remains trusted and can clean up the process.</p>
+<div class="highlight"><pre><span></span><code>Faulty application
+       │
+       ▼
+Kernel contains failure
+       │
+       ▼
+Other processes continue
+</code></pre></div>
+<h2 id="kernel-crash">Kernel crash</h2>
+<p>The failure occurs in privileged kernel code.</p>
+<p>The kernel may no longer trust:</p>
+<ul>
+<li>Memory-management state</li>
+<li>Scheduler state</li>
+<li>File-system state</li>
+<li>Device state</li>
+<li>Security policy</li>
+</ul>
+<p>The system may stop or restart.</p>
+<div class="highlight"><pre><span></span><code>Critical kernel failure
+        │
+        ▼
+Safe continuation uncertain
+        │
+        ▼
+System stop or restart
+</code></pre></div>
+<p>Process isolation cannot protect the system from every kernel defect because the kernel controls the isolation mechanisms themselves.</p>
+<hr />
+<h1 id="16-18-security-throughout-an-operation">16.18 Security Throughout an Operation</h1>
+<p>Security is not checked only at login.</p>
+<p>It is applied throughout the system.</p>
+<p>Suppose a photo application opens a private image.</p>
+<p>Checks may include:</p>
+<ol>
+<li>User authenticated successfully.</li>
+<li>Application is allowed to request the file.</li>
+<li>Directory traversal is permitted.</li>
+<li>File read permission is granted.</li>
+<li>Sandbox permits access to that location.</li>
+<li>File descriptor belongs to the process.</li>
+<li>Destination memory is writable.</li>
+<li>Device access remains controlled by the kernel.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Application request
+       │
+       ▼
+Identity check
+       │
+       ▼
+Permission and sandbox check
+       │
+       ▼
+Resource-table validation
+       │
+       ▼
+Memory validation
+       │
+       ▼
+Operation performed
+</code></pre></div>
+<p>A process cannot generally bypass a denied file operation by reading raw storage because raw-device access is separately protected.</p>
+<hr />
+<h1 id="16-19-process-isolation-as-a-combined-system">16.19 Process Isolation as a Combined System</h1>
+<p>Process isolation depends on several mechanisms working together.</p>
+<h2 id="cpu-privilege-isolation">CPU privilege isolation</h2>
+<p>User-mode code cannot execute privileged instructions freely.</p>
+<h2 id="memory-isolation">Memory isolation</h2>
+<p>The MMU applies per-process page tables and permissions.</p>
+<h2 id="resource-isolation">Resource isolation</h2>
+<p>File descriptors are interpreted in the calling process’s table.</p>
+<h2 id="identity-isolation">Identity isolation</h2>
+<p>System calls are evaluated using process credentials.</p>
+<h2 id="communication-isolation">Communication isolation</h2>
+<p>Processes communicate through controlled mechanisms.</p>
+<h2 id="failure-isolation">Failure isolation</h2>
+<p>The kernel can terminate one process and reclaim its resources.</p>
+<div class="highlight"><pre><span></span><code>Process boundary
+├── CPU privilege restrictions
+├── Virtual address space
+├── Descriptor table
+├── Credentials
+├── Sandbox policy
+└── Resource limits
+</code></pre></div>
+<p>If one of these mechanisms is misconfigured or defective, the isolation boundary can weaken.</p>
+<hr />
+<h1 id="16-20-physical-resources-and-virtual-abstractions">16.20 Physical Resources and Virtual Abstractions</h1>
+<p>The operating system repeatedly turns physical resources into virtual abstractions.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Physical resource</th>
+<th>OS abstraction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU cores</td>
+<td>Threads receiving scheduled execution</td>
+</tr>
+<tr>
+<td>Physical RAM</td>
+<td>Per-process virtual address spaces</td>
+</tr>
+<tr>
+<td>Storage blocks</td>
+<td>Files and directories</td>
+</tr>
+<tr>
+<td>Network adapter</td>
+<td>Sockets and connections</td>
+</tr>
+<tr>
+<td>Display hardware</td>
+<td>Windows and graphical surfaces</td>
+</tr>
+<tr>
+<td>Keyboard hardware</td>
+<td>Input events</td>
+</tr>
+<tr>
+<td>Physical machine</td>
+<td>Virtual machines</td>
+</tr>
+<tr>
+<td>Host kernel resources</td>
+<td>Containers</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is one of the OS’s most important general patterns:</p>
+<blockquote>
+<p>Hide difficult physical details behind controlled logical interfaces.</p>
+</blockquote>
+<hr />
+<h1 id="16-21-the-illusions-created-by-the-os">16.21 The Illusions Created by the OS</h1>
+<p>The OS creates several useful illusions.</p>
+<h2 id="cpu-illusion">CPU illusion</h2>
+<p>Each runnable process appears to have continuing execution, even though threads take turns.</p>
+<h2 id="memory-illusion">Memory illusion</h2>
+<p>Each process appears to have its own large address space, even though RAM is shared.</p>
+<h2 id="storage-illusion">Storage illusion</h2>
+<p>Files appear as named byte sequences, even though storage uses physical blocks.</p>
+<h2 id="device-illusion">Device illusion</h2>
+<p>Applications use common interfaces rather than hardware-specific command registers.</p>
+<h2 id="machine-illusion">Machine illusion</h2>
+<p>A VM appears to be an independent computer even though hardware is shared.</p>
+<p>These are not deceptions in a harmful sense.</p>
+<p>They are carefully enforced abstractions.</p>
+<hr />
+<h1 id="16-22-what-happens-during-a-system-call-in-the-integrated-model">16.22 What Happens During a System Call in the Integrated Model</h1>
+<p>Consider any system call.</p>
+<div class="highlight"><pre><span></span><code>User thread
+   │
+   ▼
+Prepare arguments in process memory
+   │
+   ▼
+Execute controlled entry instruction
+   │
+   ▼
+CPU enters kernel mode
+   │
+   ▼
+Kernel identifies process and requested service
+   │
+   ▼
+Validate memory, descriptor, permission, and state
+   │
+   ▼
+Perform immediate work or start asynchronous operation
+   │
+   ├── Return immediately
+   └── Block thread and schedule another
+</code></pre></div>
+<p>A system call may therefore involve:</p>
+<ul>
+<li>CPU privilege transition</li>
+<li>Memory validation</li>
+<li>Security checks</li>
+<li>File-descriptor lookup</li>
+<li>Device operations</li>
+<li>Thread-state changes</li>
+<li>Context switching</li>
+<li>Interrupt handling</li>
+</ul>
+<hr />
+<h1 id="16-23-what-happens-during-a-page-fault-in-the-integrated-model">16.23 What Happens During a Page Fault in the Integrated Model</h1>
+<div class="highlight"><pre><span></span><code>Thread accesses virtual address
+          │
+          ▼
+MMU checks page table
+          │
+          ▼
+Current mapping cannot satisfy access
+          │
+          ▼
+CPU raises exception
+          │
+          ▼
+Kernel checks process memory map
+     ┌────┴─────────────┐
+     │                  │
+Recoverable          Invalid
+     │                  │
+Assign/load/copy page   Report or terminate
+     │
+Update page table
+     │
+Retry instruction
+</code></pre></div>
+<p>A page fault connects:</p>
+<ul>
+<li>CPU exception hardware</li>
+<li>Page tables</li>
+<li>Physical-memory allocation</li>
+<li>File systems or swap</li>
+<li>Storage I/O</li>
+<li>Scheduling</li>
+<li>Process isolation</li>
+</ul>
+<hr />
+<h1 id="16-24-what-happens-during-device-i-o-in-the-integrated-model">16.24 What Happens During Device I/O in the Integrated Model</h1>
+<div class="highlight"><pre><span></span><code>Application requests I/O
+          │
+          ▼
+System call
+          │
+          ▼
+Kernel validates request
+          │
+          ▼
+Driver configures controller
+          │
+          ▼
+DMA transfers between device and RAM
+          │
+          ▼
+Calling thread may wait
+          │
+          ▼
+Scheduler runs another thread
+          │
+          ▼
+Device completes and interrupts CPU
+          │
+          ▼
+Kernel handles completion
+          │
+          ▼
+Waiting thread becomes ready
+          │
+          ▼
+Scheduler resumes it
+</code></pre></div>
+<p>This is one of the clearest examples of every major OS mechanism cooperating.</p>
+<hr />
+<h1 id="16-25-virtual-machines-in-the-complete-model">16.25 Virtual Machines in the Complete Model</h1>
+<p>Inside a VM, the same operating-system concepts exist again.</p>
+<div class="highlight"><pre><span></span><code>Guest application
+       │ system call
+       ▼
+Guest kernel
+├── Guest scheduler
+├── Guest virtual memory
+├── Guest file system
+└── Guest drivers
+       │ virtual hardware
+       ▼
+Hypervisor
+       │
+       ▼
+Physical hardware
+</code></pre></div>
+<p>A guest file read may pass through:</p>
+<ol>
+<li>Guest application</li>
+<li>Guest kernel</li>
+<li>Guest file system</li>
+<li>Guest virtual-storage driver</li>
+<li>Hypervisor</li>
+<li>Host storage system</li>
+<li>Physical device</li>
+<li>Back through the same layers</li>
+</ol>
+<p>The VM contains its own kernel and performs its own boot process.</p>
+<hr />
+<h1 id="16-26-containers-in-the-complete-model">16.26 Containers in the Complete Model</h1>
+<p>A container does not normally contain a separate kernel.</p>
+<div class="highlight"><pre><span></span><code>Containerized application
+          │ system call
+          ▼
+Host kernel
+├── Host scheduler
+├── Host virtual memory
+├── Host file system
+├── Host networking
+└── Host drivers
+          │
+          ▼
+Physical hardware
+</code></pre></div>
+<p>The host kernel applies:</p>
+<ul>
+<li>Isolated process views</li>
+<li>File-system views</li>
+<li>Network views</li>
+<li>Resource limits</li>
+<li>Capability restrictions</li>
+<li>Security labels</li>
+</ul>
+<p>Container processes remain host processes.</p>
+<hr />
+<h1 id="16-27-vm-and-container-failure-boundaries">16.27 VM and Container Failure Boundaries</h1>
+<h2 id="application-crash-in-a-container">Application crash in a container</h2>
+<p>The host kernel terminates the process. Other containers normally continue.</p>
+<h2 id="host-kernel-crash">Host-kernel crash</h2>
+<p>All containers sharing that kernel may be affected.</p>
+<h2 id="application-crash-in-a-vm">Application crash in a VM</h2>
+<p>The guest kernel normally contains it.</p>
+<h2 id="guest-kernel-crash">Guest-kernel crash</h2>
+<p>The whole VM may stop, while other VMs and the hypervisor continue.</p>
+<h2 id="hypervisor-failure">Hypervisor failure</h2>
+<p>Several or all VMs on the host may be affected.</p>
+<div class="highlight"><pre><span></span><code>Failure boundaries
+
+Application
+    │
+    ▼
+Process boundary
+    │
+    ▼
+Container host-kernel boundary
+or VM guest-kernel boundary
+    │
+    ▼
+Hypervisor boundary
+    │
+    ▼
+Physical machine
+</code></pre></div>
+<hr />
+<h1 id="16-28-resource-pressure-across-the-system">16.28 Resource Pressure Across the System</h1>
+<p>Suppose several applications use too much memory.</p>
+<h2 id="stage-1-free-ram-decreases">Stage 1: Free RAM decreases</h2>
+<p>Heap pages, stacks, file cache, and kernel data occupy physical frames.</p>
+<h2 id="stage-2-kernel-reclaims-easy-pages">Stage 2: Kernel reclaims easy pages</h2>
+<p>It may discard clean file-cache pages.</p>
+<h2 id="stage-3-less-active-pages-are-moved-or-compressed">Stage 3: Less-active pages are moved or compressed</h2>
+<p>Depending on the OS, memory may be:</p>
+<ul>
+<li>Compressed</li>
+<li>Written to swap</li>
+<li>Reconstructed later</li>
+</ul>
+<h2 id="stage-4-page-faults-increase">Stage 4: Page faults increase</h2>
+<p>Applications must wait for pages to return.</p>
+<h2 id="stage-5-storage-activity-increases">Stage 5: Storage activity increases</h2>
+<p>The CPU may spend more time waiting for memory-related I/O.</p>
+<h2 id="stage-6-thrashing-may-begin">Stage 6: Thrashing may begin</h2>
+<p>Pages are repeatedly evicted and reloaded.</p>
+<h2 id="stage-7-allocation-requests-fail-or-processes-are-terminated">Stage 7: Allocation requests fail or processes are terminated</h2>
+<p>The kernel applies its memory-pressure policy.</p>
+<p>This affects:</p>
+<ul>
+<li>Memory manager</li>
+<li>Scheduler</li>
+<li>Storage subsystem</li>
+<li>Process manager</li>
+<li>Security and resource limits</li>
+</ul>
+<hr />
+<h1 id="16-29-cpu-overload-across-the-system">16.29 CPU Overload Across the System</h1>
+<p>Suppose hundreds of threads are ready.</p>
+<p>The scheduler must distribute limited cores.</p>
+<p>Possible effects include:</p>
+<ul>
+<li>Longer response time</li>
+<li>More context switching</li>
+<li>Cache disruption</li>
+<li>Priority delays</li>
+<li>Reduced throughput</li>
+<li>Starvation if policy is unfair</li>
+</ul>
+<p>Creating more threads does not create more CPU execution capacity.</p>
+<div class="highlight"><pre><span></span><code>Runnable threads: 200
+CPU cores:          8
+</code></pre></div>
+<p>At most a limited number can execute physically at one moment.</p>
+<hr />
+<h1 id="16-30-storage-failure-across-the-system">16.30 Storage Failure Across the System</h1>
+<p>Suppose the SSD begins returning errors.</p>
+<p>The failure may propagate through several layers:</p>
+<div class="highlight"><pre><span></span><code>SSD reports error
+      │
+      ▼
+Controller reports status
+      │
+      ▼
+Driver interprets failure
+      │
+      ▼
+File system receives I/O error
+      │
+      ▼
+Kernel reports operation failure
+      │
+      ▼
+Application receives error
+</code></pre></div>
+<p>Possible system effects include:</p>
+<ul>
+<li>File reads fail</li>
+<li>Writes become unsafe</li>
+<li>File system becomes read-only</li>
+<li>Services fail</li>
+<li>Boot may fail</li>
+<li>Data may be lost</li>
+</ul>
+<p>The application sees a logical error, while lower layers handle hardware-specific details.</p>
+<hr />
+<h1 id="16-31-network-request-across-the-complete-system">16.31 Network Request Across the Complete System</h1>
+<p>Suppose a browser requests a webpage.</p>
+<h2 id="outgoing-path">Outgoing path</h2>
+<div class="highlight"><pre><span></span><code>Browser
+  │
+  ▼
+Networking system call
+  │
+  ▼
+Kernel socket state
+  │
+  ▼
+Protocol processing
+  │
+  ▼
+Network driver
+  │
+  ▼
+Adapter and physical network
+</code></pre></div>
+<h2 id="waiting">Waiting</h2>
+<p>The browser thread may wait for a response.</p>
+<div class="highlight"><pre><span></span><code>RUNNING → WAITING
+</code></pre></div>
+<h2 id="incoming-path">Incoming path</h2>
+<div class="highlight"><pre><span></span><code>Network signal
+    │
+    ▼
+Adapter receives packet
+    │ DMA
+    ▼
+RAM
+    │ interrupt
+    ▼
+Kernel networking subsystem
+    │
+    ▼
+Correct connection identified
+    │
+    ▼
+Browser thread becomes ready
+</code></pre></div>
+<h2 id="application-processing">Application processing</h2>
+<p>The browser:</p>
+<ul>
+<li>Parses content</li>
+<li>Allocates memory</li>
+<li>Reads cached files</li>
+<li>Runs several threads</li>
+<li>Requests graphical updates</li>
+</ul>
+<p>A single webpage request may involve nearly every major OS subsystem.</p>
+<hr />
+<h1 id="16-32-user-input-to-visible-output">16.32 User Input to Visible Output</h1>
+<p>Suppose the user types a letter in the editor.</p>
+<div class="highlight"><pre><span></span><code>Physical keypress
+      │
+      ▼
+Keyboard controller
+      │ interrupt
+      ▼
+Kernel input driver
+      │
+      ▼
+Input service or graphical system
+      │
+      ▼
+Editor thread becomes ready
+      │
+      ▼
+Scheduler runs editor
+      │
+      ▼
+Editor updates heap data
+      │
+      ▼
+Synchronization protects document state
+      │
+      ▼
+Graphics request
+      │
+      ▼
+Graphics service and driver
+      │
+      ▼
+Display hardware
+      │
+      ▼
+Letter appears
+</code></pre></div>
+<p>This apparently simple action uses:</p>
+<ul>
+<li>Hardware input</li>
+<li>Interrupts</li>
+<li>Drivers</li>
+<li>Scheduling</li>
+<li>Threads</li>
+<li>Process memory</li>
+<li>Synchronization</li>
+<li>IPC</li>
+<li>Graphics output</li>
+</ul>
+<hr />
+<h1 id="16-33-a-unified-state-model">16.33 A Unified State Model</h1>
+<p>The OS tracks changing states across many resource types.</p>
+<h2 id="thread-state">Thread state</h2>
+<div class="highlight"><pre><span></span><code>READY ↔ RUNNING ↔ WAITING → TERMINATED
+</code></pre></div>
+<h2 id="lock-state">Lock state</h2>
+<div class="highlight"><pre><span></span><code>AVAILABLE ↔ OWNED
+</code></pre></div>
+<h2 id="memory-page-state">Memory-page state</h2>
+<div class="highlight"><pre><span></span><code>Mapped and present
+Mapped but absent
+Invalid
+Dirty
+Clean
+Shared
+</code></pre></div>
+<h2 id="file-state">File state</h2>
+<div class="highlight"><pre><span></span><code>Named
+Open
+Modified in cache
+Persisted
+Deleted but still referenced
+</code></pre></div>
+<h2 id="device-request-state">Device-request state</h2>
+<div class="highlight"><pre><span></span><code>Queued
+Active
+Completed
+Failed
+Canceled
+</code></pre></div>
+<h2 id="process-state">Process state</h2>
+<div class="highlight"><pre><span></span><code>Created
+Running
+Exiting
+Terminated
+</code></pre></div>
+<p>Correct OS behavior requires transitions between these states to remain consistent.</p>
+<hr />
+<h1 id="16-34-the-kernel-s-major-internal-responsibilities">16.34 The Kernel’s Major Internal Responsibilities</h1>
+<p>A simplified kernel map is:</p>
+<div class="highlight"><pre><span></span><code>Kernel
+├── System-call interface
+├── Process and thread manager
+├── CPU scheduler
+├── Virtual-memory manager
+├── File-system layer
+├── Device and driver framework
+├── Networking subsystem
+├── Security and credentials
+├── IPC and synchronization support
+└── Interrupt and exception handling
+</code></pre></div>
+<p>These are conceptual divisions.</p>
+<p>Real kernels may organize them differently, and the subsystems call one another extensively.</p>
+<hr />
+<h1 id="16-35-what-the-kernel-does-not-normally-do">16.35 What the Kernel Does Not Normally Do</h1>
+<p>The kernel usually does not:</p>
+<ul>
+<li>Interpret a word-processing document</li>
+<li>Render every application button itself</li>
+<li>Decide the meaning of an image file</li>
+<li>Write a user’s email</li>
+<li>Implement every network service</li>
+<li>Manage all application data structures</li>
+</ul>
+<p>These tasks belong largely to applications and user-space services.</p>
+<p>The kernel provides protected mechanisms that make those tasks possible.</p>
+<hr />
+<h1 id="16-36-what-applications-must-still-do-correctly">16.36 What Applications Must Still Do Correctly</h1>
+<p>The OS provides isolation and services, but applications remain responsible for:</p>
+<ul>
+<li>Handling system-call errors</li>
+<li>Synchronizing their threads</li>
+<li>Avoiding memory misuse</li>
+<li>Validating untrusted input</li>
+<li>Preserving file-format consistency</li>
+<li>Releasing resources</li>
+<li>Respecting permission results</li>
+<li>Recovering from network and device failures</li>
+<li>Avoiding deadlocks</li>
+<li>Protecting application-level secrets</li>
+</ul>
+<p>The OS can stop an application from directly corrupting another process’s private RAM, but it cannot automatically make the application’s internal logic correct.</p>
+<hr />
+<h1 id="16-37-failure-containment-hierarchy">16.37 Failure Containment Hierarchy</h1>
+<p>A useful hierarchy is:</p>
+<div class="highlight"><pre><span></span><code>Defective operation
+      │
+      ▼
+Can one thread recover?
+      │
+      ▼
+Can one process be terminated?
+      │
+      ▼
+Can one container or VM be restarted?
+      │
+      ▼
+Must a service group restart?
+      │
+      ▼
+Must the whole OS restart?
+      │
+      ▼
+Is hardware repair required?
+</code></pre></div>
+<p>Good system design tries to contain failures at the smallest reasonable level.</p>
+<p>Examples:</p>
+<ul>
+<li>Invalid user memory access → terminate one process</li>
+<li>Failed service → restart one service</li>
+<li>Guest-kernel failure → restart one VM</li>
+<li>Host-kernel failure → restart host</li>
+<li>Physical RAM failure → replace hardware</li>
+</ul>
+<hr />
+<h1 id="16-38-simplified-model-versus-technical-reality">16.38 Simplified Model Versus Technical Reality</h1>
+<h2 id="simplified-model">Simplified model</h2>
+<div class="highlight"><pre><span></span><code>Applications ask.
+Kernel decides and coordinates.
+Hardware executes and transfers.
+</code></pre></div>
+<p>This model is useful, but real systems contain more layers.</p>
+<hr />
+<h2 id="more-exact-reality">More exact reality</h2>
+<p>A modern operation may involve:</p>
+<ul>
+<li>Application runtime</li>
+<li>Shared libraries</li>
+<li>User-space service</li>
+<li>System call</li>
+<li>Kernel subsystem</li>
+<li>Driver</li>
+<li>Firmware</li>
+<li>Device controller</li>
+<li>Hypervisor</li>
+<li>Remote server</li>
+<li>Security hardware</li>
+</ul>
+<p>For example, a file shown in a container inside a VM may involve:</p>
+<div class="highlight"><pre><span></span><code>Container application
+      │
+Guest host kernel
+      │
+Virtual disk
+      │
+Hypervisor
+      │
+Host storage service
+      │
+Physical storage controller
+      │
+SSD firmware
+</code></pre></div>
+<p>The abstractions remain valuable because each layer exposes a manageable interface.</p>
+<hr />
+<h1 id="16-39-the-most-important-connections">16.39 The Most Important Connections</h1>
+<h2 id="processes-and-virtual-memory">Processes and virtual memory</h2>
+<p>A process is partly defined by its private virtual address space.</p>
+<h2 id="threads-and-scheduling">Threads and scheduling</h2>
+<p>Threads are the execution units selected by the scheduler.</p>
+<h2 id="system-calls-and-kernel-mode">System calls and kernel mode</h2>
+<p>System calls provide controlled access to privileged services.</p>
+<h2 id="interrupts-and-devices">Interrupts and devices</h2>
+<p>Devices use interrupts to report asynchronous events.</p>
+<h2 id="exceptions-and-memory">Exceptions and memory</h2>
+<p>Page faults and invalid accesses enter the kernel through exceptions.</p>
+<h2 id="files-and-storage">Files and storage</h2>
+<p>Files provide logical persistent data over physical storage blocks.</p>
+<h2 id="file-descriptors-and-processes">File descriptors and processes</h2>
+<p>Descriptors are process-local references to kernel-managed resources.</p>
+<h2 id="i-o-and-scheduling">I/O and scheduling</h2>
+<p>Threads wait while devices work, allowing other threads to use the CPU.</p>
+<h2 id="concurrency-and-synchronization">Concurrency and synchronization</h2>
+<p>Shared mutable state requires coordination.</p>
+<h2 id="security-and-isolation">Security and isolation</h2>
+<p>Credentials, page tables, resource tables, and policy limit authority.</p>
+<h2 id="boot-and-all-other-components">Boot and all other components</h2>
+<p>Booting constructs every mechanism needed for normal operation.</p>
+<hr />
+<h1 id="16-40-complete-system-example-opening-and-editing-a-document">16.40 Complete System Example: Opening and Editing a Document</h1>
+<p>This final example combines the entire foundation.</p>
+<h2 id="1-computer-starts">1. Computer starts</h2>
+<p>Firmware loads the bootloader.</p>
+<p>The bootloader loads the kernel.</p>
+<p>The kernel initializes:</p>
+<ul>
+<li>RAM</li>
+<li>Scheduling</li>
+<li>Drivers</li>
+<li>File systems</li>
+<li>Security</li>
+<li>System services</li>
+</ul>
+<hr />
+<h2 id="2-user-logs-in">2. User logs in</h2>
+<p>Authentication establishes an identity.</p>
+<p>A session is created with:</p>
+<ul>
+<li>Credentials</li>
+<li>Desktop processes</li>
+<li>Environment</li>
+<li>Access to permitted resources</li>
+</ul>
+<hr />
+<h2 id="3-user-starts-an-editor">3. User starts an editor</h2>
+<p>The desktop asks the kernel to create a process.</p>
+<p>The kernel:</p>
+<ul>
+<li>Validates the executable</li>
+<li>Creates an address space</li>
+<li>Maps program pages</li>
+<li>Creates a thread</li>
+<li>Adds it to the ready queue</li>
+</ul>
+<hr />
+<h2 id="4-scheduler-runs-the-editor">4. Scheduler runs the editor</h2>
+<p>The thread begins in user mode.</p>
+<p>Demand page faults load required code and libraries.</p>
+<hr />
+<h2 id="5-editor-allocates-memory">5. Editor allocates memory</h2>
+<p>Its allocator obtains heap space.</p>
+<p>Newly touched pages receive physical frames through recoverable page faults.</p>
+<hr />
+<h2 id="6-user-chooses-a-document">6. User chooses a document</h2>
+<p>The editor sends an open system call.</p>
+<p>The kernel:</p>
+<ul>
+<li>Resolves the path</li>
+<li>Checks permissions</li>
+<li>Creates open-file state</li>
+<li>Returns a descriptor</li>
+</ul>
+<hr />
+<h2 id="7-editor-reads-the-document">7. Editor reads the document</h2>
+<p>If data is not cached:</p>
+<ul>
+<li>Storage driver begins I/O</li>
+<li>Editor thread waits</li>
+<li>Another thread runs</li>
+<li>SSD transfers data through DMA</li>
+<li>Interrupt reports completion</li>
+<li>Editor thread becomes ready</li>
+<li>Scheduler resumes it</li>
+</ul>
+<hr />
+<h2 id="8-editor-displays-contents">8. Editor displays contents</h2>
+<p>The application interprets file bytes.</p>
+<p>It sends graphical commands through system services and drivers.</p>
+<p>The display hardware refreshes the screen.</p>
+<hr />
+<h2 id="9-user-types">9. User types</h2>
+<p>Keyboard interrupt reaches the input driver.</p>
+<p>The input system directs the event to the editor.</p>
+<p>The editor thread updates document memory.</p>
+<hr />
+<h2 id="10-auto-save-occurs-concurrently">10. Auto-save occurs concurrently</h2>
+<p>An auto-save thread acquires a document mutex.</p>
+<p>It copies a consistent snapshot, releases the lock, and writes the file.</p>
+<hr />
+<h2 id="11-browser-and-music-player-remain-active">11. Browser and music player remain active</h2>
+<p>The scheduler switches among ready threads.</p>
+<p>The audio device consumes buffered samples while the CPU runs other work.</p>
+<p>Network and storage devices continue independently.</p>
+<hr />
+<h2 id="12-editor-crashes">12. Editor crashes</h2>
+<p>An invalid memory access raises an exception.</p>
+<p>The kernel determines that the fault is fatal.</p>
+<p>It:</p>
+<ul>
+<li>Stops editor threads</li>
+<li>Reclaims memory</li>
+<li>Closes descriptors</li>
+<li>Cancels pending I/O</li>
+<li>Releases locks and device sessions where possible</li>
+<li>Reports the failure</li>
+</ul>
+<hr />
+<h2 id="13-other-applications-continue">13. Other applications continue</h2>
+<p>The browser and music player retain:</p>
+<ul>
+<li>Separate address spaces</li>
+<li>Separate descriptors</li>
+<li>Separate process state</li>
+</ul>
+<p>The kernel and hardware isolation mechanisms contain the crash.</p>
+<hr />
+<h2 id="complete-diagram">Complete diagram</h2>
+<div class="highlight"><pre><span></span><code>Power-on
+   │
+   ▼
+Firmware → Bootloader → Kernel → Services → Login
+                                            │
+                                            ▼
+                                      Start editor
+                                            │
+                          ┌─────────────────┼─────────────────┐
+                          │                 │                 │
+                          ▼                 ▼                 ▼
+                     Virtual memory     Scheduler        Security
+                          │                 │                 │
+                          └──────────┬──────┴─────────────────┘
+                                     ▼
+                                Editor runs
+                                     │
+                                     ▼
+                              Open file system call
+                                     │
+                          ┌──────────┼──────────┐
+                          ▼          ▼          ▼
+                     Permissions  File system  Descriptor
+                                     │
+                                     ▼
+                               Storage driver
+                                     │
+                                     ▼
+                              Device and DMA
+                                     │ interrupt
+                                     ▼
+                                Kernel wakes
+                                editor thread
+                                     │
+                                     ▼
+                              Document displayed
+                                     │
+                                     ▼
+                             User edits and saves
+                                     │
+                                     ▼
+                             Crash may be contained
+</code></pre></div>
+<hr />
+<h1 id="16-41-final-mental-model">16.41 Final Mental Model</h1>
+<p>An operating system is best understood as a <strong>trusted coordinator</strong> between applications and hardware.</p>
+<p>It provides four broad functions:</p>
+<h2 id="1-abstraction">1. Abstraction</h2>
+<p>It turns difficult hardware interfaces into manageable concepts:</p>
+<ul>
+<li>Processes</li>
+<li>Threads</li>
+<li>Virtual memory</li>
+<li>Files</li>
+<li>Sockets</li>
+<li>Windows</li>
+<li>Devices</li>
+</ul>
+<h2 id="2-resource-management">2. Resource management</h2>
+<p>It distributes:</p>
+<ul>
+<li>CPU time</li>
+<li>RAM</li>
+<li>Storage</li>
+<li>Network capacity</li>
+<li>Device access</li>
+</ul>
+<h2 id="3-protection">3. Protection</h2>
+<p>It enforces:</p>
+<ul>
+<li>User and kernel mode</li>
+<li>Process isolation</li>
+<li>Memory permissions</li>
+<li>File permissions</li>
+<li>Sandboxes</li>
+<li>Resource limits</li>
+</ul>
+<h2 id="4-coordination">4. Coordination</h2>
+<p>It connects concurrent activity through:</p>
+<ul>
+<li>Scheduling</li>
+<li>Interrupts</li>
+<li>Waiting and wake-up</li>
+<li>Synchronization</li>
+<li>Inter-process communication</li>
+<li>Device queues</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Operating system
+├── Abstracts hardware
+├── Manages resources
+├── Enforces protection
+└── Coordinates concurrent activity
+</code></pre></div>
+<hr />
+<h1 id="16-42-foundation-summary">16.42 Foundation Summary</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Central idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operating system</td>
+<td>Trusted resource manager and abstraction layer</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>Physical execution and storage resources</td>
+</tr>
+<tr>
+<td>Kernel</td>
+<td>Privileged core controlling protected operations</td>
+</tr>
+<tr>
+<td>User mode</td>
+<td>Restricted execution for applications</td>
+</tr>
+<tr>
+<td>Kernel mode</td>
+<td>Privileged execution for trusted kernel code</td>
+</tr>
+<tr>
+<td>Program</td>
+<td>Stored instructions and data</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Isolated running resource environment</td>
+</tr>
+<tr>
+<td>Thread</td>
+<td>Schedulable execution sequence</td>
+</tr>
+<tr>
+<td>Scheduler</td>
+<td>Chooses which ready thread runs</td>
+</tr>
+<tr>
+<td>Context switch</td>
+<td>Saves one thread and restores another</td>
+</tr>
+<tr>
+<td>System call</td>
+<td>Intentional request to the kernel</td>
+</tr>
+<tr>
+<td>Interrupt</td>
+<td>Asynchronous hardware notification</td>
+</tr>
+<tr>
+<td>Exception</td>
+<td>Condition caused by current execution</td>
+</tr>
+<tr>
+<td>Physical memory</td>
+<td>Actual RAM</td>
+</tr>
+<tr>
+<td>Virtual memory</td>
+<td>Protected process-specific address abstraction</td>
+</tr>
+<tr>
+<td>Stack</td>
+<td>Per-thread nested execution state</td>
+</tr>
+<tr>
+<td>Heap</td>
+<td>Dynamically managed process memory</td>
+</tr>
+<tr>
+<td>Page fault</td>
+<td>Exception requiring memory-manager attention</td>
+</tr>
+<tr>
+<td>File</td>
+<td>Named persistent data and metadata</td>
+</tr>
+<tr>
+<td>Directory</td>
+<td>Mapping from names to file-system objects</td>
+</tr>
+<tr>
+<td>File descriptor</td>
+<td>Process-local reference to an open resource</td>
+</tr>
+<tr>
+<td>File system</td>
+<td>Organization of persistent storage</td>
+</tr>
+<tr>
+<td>Driver</td>
+<td>Software controlling a hardware type</td>
+</tr>
+<tr>
+<td>DMA</td>
+<td>Device-controller transfer between device and RAM</td>
+</tr>
+<tr>
+<td>Concurrency</td>
+<td>Overlapping progress</td>
+</tr>
+<tr>
+<td>Synchronization</td>
+<td>Coordination of shared operations</td>
+</tr>
+<tr>
+<td>Race condition</td>
+<td>Incorrect result caused by uncontrolled timing</td>
+</tr>
+<tr>
+<td>Deadlock</td>
+<td>Permanent waiting caused by dependency</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Enforcement of identity, authority, and protection</td>
+</tr>
+<tr>
+<td>Virtual machine</td>
+<td>Virtual hardware with a separate guest kernel</td>
+</tr>
+<tr>
+<td>Container</td>
+<td>Isolated process group sharing the host kernel</td>
+</tr>
+<tr>
+<td>Boot process</td>
+<td>Staged construction of the running OS environment</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="learning-check">Learning Check</h1>
+<p>Do not look for answers yet.</p>
+<h2 id="conceptual-questions">Conceptual questions</h2>
+<ol>
+<li>How do processes, threads, virtual memory, and CPU scheduling work together when an application runs?</li>
+<li>What distinct roles do system calls, interrupts, and exceptions play in transferring control to the kernel?</li>
+<li>How do files, file descriptors, file systems, drivers, and storage hardware connect during a file read?</li>
+</ol>
+<h2 id="cause-and-effect-questions">Cause-and-effect questions</h2>
+<ol start="4">
+<li>Why can a thread waiting for storage stop using the CPU while its process and the rest of the system continue making progress?</li>
+<li>Why can an invalid memory access terminate one application without normally crashing unrelated applications?</li>
+</ol>
+<h2 id="misconception-question">Misconception question</h2>
+<ol start="6">
+<li>A student says, “The operating system continuously executes every application itself and manually copies every memory access and device byte.” What is incorrect about this model?</li>
+</ol>
+<h2 id="scenario-based-question">Scenario-based question</h2>
+<ol start="7">
+<li>A containerized text editor running inside a virtual machine opens a file from virtual storage, allocates memory for it, displays it, and later crashes from an invalid memory access. Trace the major components involved from the container process through the guest kernel, hypervisor, host storage, physical hardware, scheduling, virtual memory, graphics, and eventual crash cleanup.</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch02-15-the-boot-process.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">The Boot Process</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+          <a class="pager-card next" href="ch02-17-revision-questions-part-1.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Operating-System Revision Questions — Part 1</span>
+  <span class="pager-sub">Chapter II: Operating Systems</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch02-15-the-boot-process.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch02-17-revision-questions-part-1.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

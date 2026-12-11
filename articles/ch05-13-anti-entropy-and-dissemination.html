@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Anti-Entropy and Dissemination | Chapter V: Database Internals">
+  <title>Anti-Entropy and Dissemination | Engineering Knowledge Base</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23121415'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23E2E2E3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+</head>
+<body data-article-slug="ch05-13-anti-entropy-and-dissemination.html" data-article-title="Anti-Entropy and Dissemination" data-chapter-numeral="Chapter V" data-chapter-title="Database Internals">
+  <div class="mobile-topbar">
+    <a class="home-link" href="../index.html"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+    <span class="chapter-count">Chapter V</span>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div id="toc-backdrop" class="toc-sheet-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <a class="home-link" href="../index.html" style="margin:0;"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>All chapters</span></a>
+          <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close chapters drawer">Close</button>
+        </div>
+        <div class="sidebar-brand">Engineering Knowledge Base</div>
+        <input id="sidebar-filter" class="sidebar-filter" type="search" placeholder="Filter articles" aria-label="Filter sidebar articles">
+      </div>
+      <nav class="sidebar-nav" aria-label="Chapters">
+        <div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter I: Computer Science &amp; C Systems Programming</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch01-01-whats-a-computer.html">01. What Is a Computer? Layers of Abstraction</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-02-algorithms-and-flowcharts.html">02. Algorithms and Flowcharts: Computational Recipes as Finite State Machines</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-03-memory-and-data-types.html">03. Memory and Data Types: Physical Bit Layouts, Promotions, and Hardware Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-04-operators-and-precedence.html">04. Operators and Precedence: Evaluation Order, Sequence Points, and Bit-Level ALU Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-05-branching-and-conditionals.html">05. Branching and Conditionals: Jump Tables, Branch Prediction, and Speculative Pipeline Execution</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-06-loops-and-iteration.html">06. Loops and Iteration: Assembly Translation, Loop Unrolling, and Microarchitectural Traps</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-07-functions-and-call-stack.html">07. Functions and the Call Stack: Activation Records, System V AMD64 ABI, and Hardware Calling Conventions</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-08-recursion-and-stack-frames.html">08. Recursion and Stack Frames: Call Stack Exhaustion, Guard Pages, and Tail-Call Optimization (TCO)</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-09-arrays-and-memory-layout.html">09. Arrays and Memory Layout: Contiguity, Row-Major Offset Math, and Pointer Decay Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-10-matrix-operations.html">10. Matrix Operations: Cache Locality, Spatial Strides, and Memory Hierarchy Optimization</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-11-strings-and-null-termination.html">11. Strings and Null-Termination: Sentinel Values, Buffer Overruns, and Memory Safety Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-12-structures-and-memory-alignment.html">12. Structures and Memory Alignment: Padding, Packing, Cache Lines, and offsetof Mechanics</a></li><li class="side-article-item"><a class="side-article-link" href="ch01-13-unions-and-type-punning.html">13. Unions and Type Punning: Memory Overlap, Strict Aliasing Rules, and Endianness Detection</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter II: Operating Systems</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch02-01-what-an-operating-system-actually-does.html">01. What an Operating System Actually Does</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-02-hardware-the-kernel-and-user-applications.html">02. Hardware, the Kernel, and User Applications</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-03-user-mode-and-kernel-mode.html">03. User Mode and Kernel Mode</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-04-programs-processes-and-threads.html">04. Programs, Processes, and Threads</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-05-cpu-scheduling-and-context-switching.html">05. CPU Scheduling and Context Switching</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-06-system-calls-interrupts-and-exceptions.html">06. System Calls, Interrupts, and Exceptions</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-07-physical-memory-and-virtual-memory.html">07. Physical Memory and Virtual Memory</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-08-stack-heap-paging-and-page-faults.html">08. Stack, Heap, Paging, and Page Faults</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-09-files-directories-file-descriptors-and-file-systems.html">09. Files, Directories, File Descriptors, and File Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-10-input-and-output-and-device-management.html">10. Input/Output and Device Management</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-11-concurrency-and-synchronization.html">11. Concurrency and Synchronization</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-12-race-conditions-and-deadlocks.html">12. Race Conditions and Deadlocks</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-13-security-permissions-and-process-isolation.html">13. Security, Permissions, and Process Isolation</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-14-virtual-machines-and-containers.html">14. Virtual Machines and Containers</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-15-the-boot-process.html">15. The Boot Process</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-16-how-the-major-components-work-together.html">16. How the Major Components Work Together</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-17-revision-questions-part-1.html">17. Operating-System Revision Questions — Part 1</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-18-revision-questions-part-2.html">18. Operating-System Revision Questions — Part 2</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-19-revision-questions-part-3.html">19. Operating-System Revision Questions — Part 3</a></li><li class="side-article-item"><a class="side-article-link" href="ch02-20-final-revision-challenges.html">20. Final Revision Challenges</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter III: Computer Networking</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch03-01-networking-foundations-and-local-delivery.html">01. Part 1 — Networking Foundations and Local Delivery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-02-ipv4-addressing-subnetting-and-routing.html">02. Part 2 — IPv4 Addressing, Subnetting, and Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-03-ipv4-packet-internals-mtu-fragmentation-and-icmp.html">03. Part 3 — IPv4 Packet Internals, MTU, Fragmentation, and ICMP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-04-automatic-network-configuration-with-dhcp.html">04. Part 4 — Automatic Network Configuration with DHCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-05-ipv6-addressing-neighbor-discovery-and-automatic-configuration.html">05. Part 5 — IPv6 Addressing, Neighbor Discovery, and Automatic Configuration</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-06-transport-layer-ports-udp-and-tcp.html">06. Part 6 — Transport Layer, Ports, UDP, and TCP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-07-dns-and-name-resolution.html">07. Part 7 — DNS and Name Resolution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-08-application-protocols-and-http.html">08. Part 8 — Application Protocols and HTTP</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-09-common-application-protocols-and-service-discovery.html">09. Part 9 — Common Application Protocols and Service Discovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-10-nat-port-translation-and-internet-edge-addressing.html">10. Part 10 — NAT, Port Translation, and Internet Edge Addressing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-11-integrated-network-troubleshooting-and-packet-analysis.html">11. Part 11 — Integrated Network Troubleshooting and Packet Analysis</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-12-wireless-lan-and-wi-fi-fundamentals.html">12. Part 12 — Wireless LAN and Wi-Fi Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-13-bridges-vlans-and-linux-virtual-networking.html">13. Part 13 — Bridges, VLANs, and Linux Virtual Networking</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-14-sockets-and-operating-system-network-internals.html">14. Part 14 — Sockets and Operating-System Network Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-15-routing-internals-static-routes-and-multi-homed-hosts.html">15. Part 15 — Routing Internals, Static Routes, and Multi-Homed Hosts</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-16-tunnels-overlay-networks-and-vpn-routing.html">16. Part 16 — Tunnels, Overlay Networks, and VPN Routing</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-17-ip-multicast-group-membership-and-local-distribution.html">17. Part 17 — IP Multicast, Group Membership, and Local Distribution</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-18-http-tls-and-https-fundamentals.html">18. Part 18 — HTTP, TLS, and HTTPS Fundamentals</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-19-http2-quic-and-http3.html">19. Part 19 — HTTP/2, QUIC, and HTTP/3</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-20-ssh-secure-remote-access-and-port-forwarding.html">20. Part 20 — SSH, Secure Remote Access, and Port Forwarding</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-21-ftp-ftps-and-multi-connection-application-protocols.html">21. Part 21 — FTP, FTPS, and Multi-Connection Application Protocols</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-22-email-architecture-smtp-imap-pop3-and-mime.html">22. Part 22 — Email Architecture, SMTP, IMAP, POP3, and MIME</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-23-tunnels-vpns-virtual-interfaces-and-encapsulation.html">23. Part 23 — Tunnels, VPNs, Virtual Interfaces, and Encapsulation</a></li><li class="side-article-item"><a class="side-article-link" href="ch03-24-end-to-end-synthesis-capstone-labs-and-final-review.html">24. Part 24 — End-to-End Synthesis, Capstone Labs, and Final Review</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IV: Authentication &amp; Authorization</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch04-01-prerequisites.html">01. Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-02-core-mental-model.html">02. Core Mental Model</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-03-trust-boundaries-and-architecture.html">03. Trust Boundaries and Architecture</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-04-concrete-end-to-end-example.html">04. Concrete End-to-End Example</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-05-credentials-and-authentication-factors.html">05. Credentials and Authentication Factors</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-06-password-authentication-internals.html">06. Password Authentication Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-07-sessions-cookies-and-tokens.html">07. Sessions, Cookies, and Tokens</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-08-authorization-models.html">08. Authorization Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-09-oauth-2-0-openid-connect-and-saml.html">09. OAuth 2.0, OpenID Connect, and SAML</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-10-operating-system-authentication-and-authorization.html">10. Operating-System Authentication and Authorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-11-infrastructure-identities-and-service-to-service-authentication.html">11. Infrastructure Identities and Service-to-Service Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-12-kerberos-ldap-and-enterprise-directory-authentication.html">12. Kerberos, LDAP, and Enterprise Directory Authentication</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-13-authentication-and-authorization-debugging-toolkit.html">13. Authentication and Authorization Debugging Toolkit</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-14-security-performance-and-reliability-engineering.html">14. Security, Performance, and Reliability Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-15-advanced-authentication-and-authorization-internals.html">15. Advanced Authentication and Authorization Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-16-practical-reference-architectures-and-implementation-blueprints.html">16. Practical Reference Architectures and Implementation Blueprints</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-17-hands-on-laboratories-and-capstone-exercises.html">17. Hands-On Laboratories and Capstone Exercises</a></li><li class="side-article-item"><a class="side-article-link" href="ch04-18-final-synthesis-operational-reference-and-comprehensive-review.html">18. Final Synthesis, Operational Reference, and Comprehensive Review</a></li>
+  </ul>
+</div><div class="side-chapter is-open is-current">
+  <button type="button" class="side-chapter-btn" aria-expanded="true">
+    <span>Chapter V: Database Internals</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles">
+    <li class="side-article-item"><a class="side-article-link" href="ch05-00-postgresql-engine-internals.html">01. PostgreSQL &amp; Relational Engine Internals</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-01-introduction-and-overview.html">02. Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-02-b-tree-basics.html">03. B-Tree Basics</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-03-file-formats.html">04. File Formats</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-04-implementing-b-trees.html">05. Implementing B-Trees</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-05-transaction-processing-and-recovery.html">06. Transaction Processing and Recovery</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-06-b-tree-variants.html">07. B-Tree Variants</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-07-log-structured-storage.html">08. Log-Structured Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-08-part-i-conclusion-storage-engine-mental-models.html">09. Part I Conclusion: Storage-Engine Mental Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-09-distributed-systems-introduction-and-overview.html">10. Part II &amp; Chapter 8: Introduction and Overview</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-10-failure-detection.html">11. Failure Detection</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-11-leader-election.html">12. Leader Election</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-12-replication-and-consistency.html">13. Replication and Consistency</a></li><li class="side-article-item"><a class="side-article-link is-active" href="ch05-13-anti-entropy-and-dissemination.html" aria-current="page">14. Anti-Entropy and Dissemination</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-14-distributed-transactions.html">15. Distributed Transactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-15-consensus.html">16. Consensus</a></li><li class="side-article-item"><a class="side-article-link" href="ch05-16-part-ii-conclusion.html">17. Part II Conclusion</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VI: System Design Principles</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch06-01-defining-the-role-the-functional-description-of-a-system-designer.html">01. Defining the Role: The Functional Description of a System Designer</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-02-system-design-as-a-decision-making-discipline.html">02. System Design as a Decision-Making Discipline</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-03-the-architectural-toolkit-core-concepts-and-their-interactions.html">03. The Architectural Toolkit: Core Concepts and Their Interactions</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-04-the-expert-mind-mental-models-and-reasoning-processes.html">04. The Expert Mind: Mental Models and Reasoning Processes</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-05-the-foundation-stack-essential-computer-science-prerequisites.html">05. The Foundation Stack: Essential Computer Science Prerequisites</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-06-technology-mastery-understanding-principles-over-memorization.html">06. Technology Mastery: Understanding Principles Over Memorization</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-07-from-theory-to-practice-a-project-driven-learning-pathway.html">07. From Theory to Practice: A Project-Driven Learning Pathway</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-08-case-studies-in-scale-lessons-from-netflix-and-stripe.html">08. Case Studies in Scale: Lessons from Netflix and Stripe</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-09-bridging-the-gap-learning-methodologies-and-the-interview-divide.html">09. Bridging the Gap: Learning Methodologies and the Interview Divide</a></li><li class="side-article-item"><a class="side-article-link" href="ch06-10-the-roadmap-to-expertise-a-competency-model-and-practical-guidance.html">10. The Roadmap to Expertise: A Competency Model and Practical Guidance</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VII: System Design Case Studies</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch07-01-scaling.html">01. Scale from Zero to Millions of Users</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-02-back-of-the-envelope-estimation.html">02. Back-of-the-Envelope Estimation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-03-system-design-framework.html">03. A Framework for System Design Interviews</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-04-rate-limiter.html">04. Design a Rate Limiter</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-05-consistent-hashing.html">05. Design Consistent Hashing</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-06-key-value-store.html">06. Design a Key-Value Store</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-07-unique-id-generator.html">07. Design a Unique ID Generator in Distributed Systems</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-08-url-shortener.html">08. Design a URL Shortener</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-09-web-crawler.html">09. Design a Web Crawler</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-10-notification-system.html">10. Design a Notification System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-11-news-feed-system.html">11. Design a News Feed System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-12-chat-system.html">12. Design a Chat System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-13-search-autocomplete.html">13. Design a Search Autocomplete System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-14-youtube.html">14. Design YouTube</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-15-google-drive.html">15. Design Google Drive</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-16-proximity-service.html">16. Proximity Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-17-nearby-friends.html">17. Nearby Friends</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-18-google-maps.html">18. Google Maps</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-19-distributed-message-queue.html">19. Distributed Message Queue</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-20-metrics-monitoring-and-alerting-system.html">20. Metrics Monitoring and Alerting System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-21-ad-click-event-aggregation.html">21. Ad Click Event Aggregation</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-22-hotel-reservation-system.html">22. Hotel Reservation System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-23-distributed-email-service.html">23. Distributed Email Service</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-24-s3-like-object-storage.html">24. S3-like Object Storage</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-25-real-time-gaming-leaderboard.html">25. Real-time Gaming Leaderboard</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-26-payment-system.html">26. Payment System</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-27-digital-wallet.html">27. Digital Wallet</a></li><li class="side-article-item"><a class="side-article-link" href="ch07-28-stock-exchange.html">28. Stock Exchange</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter VIII: Generative AI &amp; LLM Engineering</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch08-01-phase-0-the-bedrock.html">01. Phase 0: The Bedrock (Systems &amp; Networking Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-02-phase-1-api-layer.html">02. Phase 1: AI as a Service (The API Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-03-phase-2-vector-layer.html">03. Phase 2: Memory &amp; Data (The Vector Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-04-phase-3-ml-fundamentals.html">04. Phase 3: The Missing ML Fundamentals (Under the Hood)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-05-phase-4-infrastructure-and-serving.html">05. Phase 4: Infrastructure &amp; Serving (The DevOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-06-phase-5-optimization-and-bare-metal.html">06. Phase 5: Optimization &amp; Bare Metal (The Embedded MLOps Layer)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-07-gpt-architecture-from-scratch.html">07. GPT Architecture — Technical Notes (NumPy From Scratch)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-08-genai-introduction.html">08. Generative AI &amp; LLMs: Introduction</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-09-prompting-and-prompt-engineering.html">09. Prompting and Prompt Engineering</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-10-transformers.html">10. Transformers</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-11-pre-training-large-language-models.html">11. Pre-Training Large Language Models</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-12-efficient-multi-gpu-compute-strategies.html">12. Efficient Multi-GPU Compute Strategies</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-13-instruction-fine-tuning.html">13. Instruction Fine-Tuning</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-14-parameter-efficient-fine-tuning-peft.html">14. Parameter Efficient Fine-Tuning (PEFT)</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-15-model-evaluation-metrics-and-benchmarks.html">15. Model Evaluation - Metrics and Benchmarks</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-16-reinforcement-learning-from-human-feedback-rlhf.html">16. Reinforcement Learning From Human Feedback</a></li><li class="side-article-item"><a class="side-article-link" href="ch08-17-deploying-llm-powered-applications.html">17. Deploying LLM-Powered Applications</a></li>
+  </ul>
+</div><div class="side-chapter">
+  <button type="button" class="side-chapter-btn" aria-expanded="false">
+    <span>Chapter IX: Research Papers</span>
+    <svg class="side-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+  </button>
+  <ul class="side-articles" hidden>
+    <li class="side-article-item"><a class="side-article-link" href="ch09-01-intelligent-agents-theory-and-practice-wooldridge-1995.html">01. Intelligent Agents Theory and Practice Wooldridge (1995)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-02-reinforcement-learning-a-survey-kaelbling-1996.html">02. Reinforcement Learning A Survey Kaelbling (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-03-q-learning-watkins-dayan-1992.html">03. Q-Learning Watkins Dayan (1992)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-04-the-soar-cognitive-architecture-laird-1987.html">04. The SOAR Cognitive Architecture Laird (1987)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-05-human-level-control-through-deep-reinforcement-learning-mnih-2015.html">05. Human-level control through deep reinforcement learning Mnih (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-06-chain-of-thought-prompting-elicits-reasoning-wei-2022.html">06. Chain-of-Thought Prompting Elicits Reasoning Wei (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-07-react-synergizing-reasoning-and-acting-yao-2022.html">07. ReAct Synergizing Reasoning and Acting Yao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-08-toolformer-language-models-can-teach-themselves-schick-2023.html">08. Toolformer Language Models Can Teach Themselves Schick (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-09-reflexion-language-agents-with-verbal-rl-shinn-2023.html">09. Reflexion Language Agents with Verbal RL Shinn (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-10-self-refine-iterative-refinement-with-self-feedback-madaan-2023.html">10. Self-Refine Iterative Refinement with Self-Feedback Madaan (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-11-tree-of-thoughts-deliberate-problem-solving-yao-2023.html">11. Tree of Thoughts Deliberate Problem Solving Yao (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-12-webgpt-browser-assisted-question-answering-nakano-2021.html">12. WebGPT Browser-assisted question-answering Nakano (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-13-mind2web-towards-a-generalist-agent-for-web-deng-2023.html">13. Mind2Web Towards a Generalist Agent for Web Deng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-14-webvoyager-building-an-end-to-end-web-agent-he-2024.html">14. WebVoyager Building an End-to-End Web Agent He (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-15-swe-agent-agent-computer-interfaces-jimenez-2024.html">15. SWE-agent Agent-Computer Interfaces Jimenez (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-16-voyager-an-open-ended-embodied-agent-wang-2023.html">16. Voyager An Open-Ended Embodied Agent Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-17-appagent-multimodal-agents-as-smartphone-users-zheng-2023.html">17. AppAgent Multimodal Agents as Smartphone Users Zheng (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-18-ghost-in-the-minecraft-zhu-2023.html">18. Ghost in the Minecraft Zhu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-19-autogpt-for-online-decision-making-wang-2023.html">19. AutoGPT for Online Decision Making Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-20-osworld-benchmarking-multimodal-agents-xie-2024.html">20. OSWorld Benchmarking Multimodal Agents Xie (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-21-the-ai-scientist-fully-automated-scientific-discovery-lu-2024.html">21. The AI Scientist Fully Automated Scientific Discovery Lu (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-22-generative-agents-interactive-simulacra-park-2023.html">22. Generative Agents Interactive Simulacra Park (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-23-camel-communicative-agents-for-mind-exploration-li-2023.html">23. CAMEL Communicative Agents for Mind Exploration Li (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-24-autogen-enabling-next-gen-llm-applications-wu-2023.html">24. AutoGen Enabling Next-Gen LLM Applications Wu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-25-metagpt-meta-programming-framework-hong-2023.html">25. MetaGPT Meta Programming Framework Hong (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-26-chatdev-communicative-agents-for-software-dev-qian-2023.html">26. ChatDev Communicative Agents for Software Dev Qian (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-27-agentverse-facilitating-multi-agent-collaboration-chen-2023.html">27. AgentVerse Facilitating Multi-Agent Collaboration Chen (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-28-a-survey-on-llm-based-autonomous-agents-wang-2023.html">28. A Survey on LLM based Autonomous Agents Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-29-from-copilots-to-colleagues-survey-autonomous-research-chen-2026.html">29. From Copilots to Colleagues Survey Autonomous Research Chen (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-30-llm-and-ai-agents-for-autonomous-systems-survey-ferrag-2026.html">30. LLM and AI Agents for Autonomous Systems Survey Ferrag (2026)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-31-the-unix-time-sharing-system-ritchie-thompson-1974.html">31. The UNIX Time-Sharing System Ritchie Thompson (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-32-cooperating-sequential-processes-dijkstra-1965.html">32. Cooperating Sequential Processes Dijkstra (1965)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-33-communicating-sequential-processes-hoare-1978.html">33. Communicating Sequential Processes Hoare (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-34-an-introduction-to-programming-with-threads-birrell-1989.html">34. An Introduction to Programming with Threads Birrell (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-35-design-of-practical-system-for-fault-tolerant-vms-scales-2010.html">35. Design of Practical System for Fault-Tolerant VMs Scales (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-36-a-protocol-for-packet-network-intercommunication-cerf-kahn-1974.html">36. A Protocol for Packet Network Intercommunication Cerf Kahn (1974)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-37-information-management-a-proposal-berners-lee-1989.html">37. Information Management A Proposal Berners-Lee (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-38-anatomy-of-large-scale-hypertextual-web-search-engine-brin-page-1998.html">38. Anatomy of Large-Scale Hypertextual Web Search Engine Brin Page (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-39-congestion-avoidance-and-control-jacobson-1988.html">39. Congestion Avoidance and Control Jacobson (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-40-design-philosophy-of-the-darpa-internet-protocols-clark-1988.html">40. Design Philosophy of the DARPA Internet Protocols Clark (1988)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-41-new-directions-in-cryptography-diffie-hellman-1976.html">41. New Directions in Cryptography Diffie Hellman (1976)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-42-method-for-obtaining-digital-signatures-rsa-1978.html">42. Method for Obtaining Digital Signatures RSA (1978)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-43-why-cryptosystems-fail-anderson-1993.html">43. Why Cryptosystems Fail Anderson (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-44-smashing-the-stack-for-fun-and-profit-aleph-one-1996.html">44. Smashing The Stack For Fun And Profit Aleph One (1996)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-45-bitcoin-a-peer-to-peer-electronic-cash-system-nakamoto-2008.html">45. Bitcoin A Peer-to-Peer Electronic Cash System Nakamoto (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-46-a-mathematical-theory-of-communication-shannon-1948.html">46. A Mathematical Theory of Communication Shannon (1948)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-47-space-time-trade-offs-in-hash-coding-bloom-1970.html">47. Space-Time Trade-offs in Hash Coding Bloom (1970)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-48-the-ubiquitous-b-tree-comer-1979.html">48. The Ubiquitous B-Tree Comer (1979)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-49-skip-lists-a-probabilistic-alternative-to-balanced-trees-pugh-1990.html">49. Skip Lists A Probabilistic Alternative to Balanced Trees Pugh (1990)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-51-recursive-functions-of-symbolic-expressions-mccarthy-1960.html">50. Recursive Functions of Symbolic Expressions McCarthy (1960)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-52-an-incremental-approach-to-compiler-construction-ghuloum-2006.html">51. An Incremental Approach to Compiler Construction Ghuloum (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-53-can-programming-be-liberated-from-von-neumann-style-backus-1977.html">52. Can Programming Be Liberated from von Neumann Style Backus (1977)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-54-why-functional-programming-matters-hughes-1989.html">53. Why Functional Programming Matters Hughes (1989)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-56-criteria-to-be-used-in-decomposing-systems-into-modules-parnas-1972.html">54. Criteria To Be Used in Decomposing Systems into Modules Parnas (1972)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-57-no-silver-bullet-brooks-1986.html">55. No Silver Bullet Brooks (1986)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-58-go-to-statement-considered-harmful-dijkstra-1968.html">56. Go To Statement Considered Harmful Dijkstra (1968)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-59-on-designing-and-deploying-internet-scale-services-hamilton-2007.html">57. On Designing and Deploying Internet-Scale Services Hamilton (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-60-what-every-programmer-should-know-about-memory-drepper-2007.html">58. What Every Programmer Should Know About Memory Drepper (2007)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-61-recurrent-neural-network-regularization-zaremba-2014.html">59. Recurrent Neural Network Regularization Zaremba (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-62-keeping-neural-networks-simple-by-minimizing-description-length-hinton-1993.html">60. Keeping Neural Networks Simple by Minimizing Description Length Hinton (1993)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-63-pointer-networks-vinyals-2015.html">61. Pointer Networks Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-64-imagenet-classification-with-deep-cnns-krizhevsky-2012.html">62. ImageNet Classification with Deep CNNs Krizhevsky (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-65-order-matters-sequence-to-sequence-for-sets-vinyals-2015.html">63. Order Matters Sequence to Sequence for Sets Vinyals (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-66-gpipe-efficient-training-of-giant-neural-networks-huang-2018.html">64. GPipe Efficient Training of Giant Neural Networks Huang (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-67-deep-residual-learning-for-image-recognition-he-2015.html">65. Deep Residual Learning for Image Recognition He (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-68-multi-scale-context-aggregation-by-dilated-convolutions-yu-2015.html">66. Multi-Scale Context Aggregation by Dilated Convolutions Yu (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-69-neural-message-passing-for-quantum-chemistry-gilmer-2017.html">67. Neural Message Passing for Quantum Chemistry Gilmer (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-70-attention-is-all-you-need-vaswani-2017.html">68. Attention Is All You Need Vaswani (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-71-neural-machine-translation-by-jointly-learning-to-align-and-translate-bahdanau-2014.html">69. Neural Machine Translation by Jointly Learning to Align and Translate Bahdanau (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-72-identity-mappings-in-deep-residual-networks-he-2016.html">70. Identity Mappings in Deep Residual Networks He (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-73-a-simple-neural-network-module-for-relational-reasoning-santoro-2017.html">71. A Simple Neural Network Module for Relational Reasoning Santoro (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-74-variational-lossy-autoencoder-chen-2016.html">72. Variational Lossy Autoencoder Chen (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-75-relational-recurrent-neural-networks-santoro-2018.html">73. Relational Recurrent Neural Networks Santoro (2018)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-76-quantifying-the-rise-and-fall-of-complexity-in-closed-systems-aaronson-2014.html">74. Quantifying the Rise and Fall of Complexity in Closed Systems Aaronson (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-77-neural-turing-machines-graves-2014.html">75. Neural Turing Machines Graves (2014)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-78-deep-speech-2-end-to-end-speech-recognition-amodei-2015.html">76. Deep Speech 2 End-to-End Speech Recognition Amodei (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-79-scaling-laws-for-neural-language-models-kaplan-2020.html">77. Scaling Laws for Neural Language Models Kaplan (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-80-a-tutorial-introduction-to-the-minimum-description-length-principle-grunwald-2004.html">78. A Tutorial Introduction to the Minimum Description Length Principle Grunwald (2004)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-81-machine-super-intelligence-shane-legg-2008.html">79. Machine Super Intelligence Shane Legg (2008)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-82-kolmogorov-complexity-and-algorithmic-randomness-shen-2017.html">80. Kolmogorov Complexity and Algorithmic Randomness Shen (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-83-better-and-faster-llms-via-multi-token-prediction-gloeckle-2024.html">81. Better and Faster LLMs via Multi-token Prediction Gloeckle (2024)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-84-zephyr-direct-distillation-of-lm-alignment-tunstall-2023.html">82. Zephyr Direct Distillation of LM Alignment Tunstall (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-85-precise-zero-shot-dense-retrieval-without-relevance-labels-gao-2022.html">83. Precise Zero-Shot Dense Retrieval without Relevance Labels Gao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-86-alcuna-large-language-models-meet-new-knowledge-yin-2023.html">84. ALCUNA Large Language Models Meet New Knowledge Yin (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-87-the-perils-and-promises-of-fact-checking-with-llms-quelle-2023.html">85. The Perils and Promises of Fact-checking with LLMs Quelle (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-91-retrieval-augmented-generation-for-nlp-tasks-lewis-2020.html">86. Retrieval-Augmented Generation for NLP Tasks Lewis (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-92-dense-passage-retrieval-for-open-domain-qa-karpukhin-2020.html">87. Dense Passage Retrieval for Open-Domain QA Karpukhin (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-93-lost-in-the-middle-how-lms-use-long-contexts-liu-2023.html">88. Lost in the Middle How LMs Use Long Contexts Liu (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-94-evaluating-rag-applications-with-ragas-es-2023.html">89. Evaluating RAG Applications with RAGAS Es (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-95-approximate-nearest-neighbors-in-high-dimensions-indyk-motwani-1998.html">90. Approximate Nearest Neighbors in High Dimensions Indyk Motwani (1998)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-96-language-models-are-few-shot-learners-brown-2020.html">91. Language Models are Few-Shot Learners Brown (2020)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-97-training-lms-to-follow-instructions-with-human-feedback-ouyang-2022.html">92. Training LMs to Follow Instructions with Human Feedback Ouyang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-98-lora-low-rank-adaptation-of-large-language-models-hu-2021.html">93. LoRA Low-Rank Adaptation of Large Language Models Hu (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-99-flashattention-fast-and-memory-efficient-exact-attention-dao-2022.html">94. FlashAttention Fast and Memory-Efficient Exact Attention Dao (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-101-prompt-programming-for-large-language-models-reynolds-2021.html">95. Prompt Programming for Large Language Models Reynolds (2021)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-102-plan-and-solve-prompting-wang-2023.html">96. Plan-and-Solve Prompting Wang (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-103-constitutional-ai-harmlessness-from-ai-feedback-bai-2022.html">97. Constitutional AI Harmlessness from AI Feedback Bai (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-104-sparks-of-artificial-general-intelligence-early-experiments-bubeck-2023.html">98. Sparks of Artificial General Intelligence Early Experiments Bubeck (2023)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-105-large-language-models-can-self-improve-huang-2022.html">99. Large Language Models can Self-Improve Huang (2022)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-108-development-and-deployment-at-facebook-feitelson-2013.html">100. Development and Deployment at Facebook Feitelson (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-109-borg-omega-and-kubernetes-burns-2016.html">101. Borg Omega and Kubernetes Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-112-fallacies-of-distributed-computing-explained-rotem-gal-oz-2006.html">102. Fallacies of Distributed Computing Explained Rotem-Gal-Oz (2006)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-113-design-patterns-for-container-based-distributed-systems-burns-2016.html">103. Design Patterns for Container-Based Distributed Systems Burns (2016)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-114-on-demand-container-based-deployment-in-cloud-computing-pahl-2015.html">104. On-demand Container-based Deployment in Cloud Computing Pahl (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-115-towards-serverless-an-early-overview-baldini-2017.html">105. Towards Serverless An Early Overview Baldini (2017)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-116-the-dataflow-model-akidau-2015.html">106. The Dataflow Model Akidau (2015)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-117-resilient-distributed-datasets-zaharia-2012.html">107. Resilient Distributed Datasets Zaharia (2012)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-118-dremel-interactive-analysis-of-web-scale-datasets-melnik-2010.html">108. Dremel Interactive Analysis of Web-Scale Datasets Melnik (2010)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-119-millwheel-fault-tolerant-stream-processing-at-internet-scale-akidau-2013.html">109. MillWheel Fault-Tolerant Stream Processing at Internet Scale Akidau (2013)</a></li><li class="side-article-item"><a class="side-article-link" href="ch09-120-delta-lake-high-performance-acid-table-storage-armbrust-2020.html">110. Delta Lake High-Performance ACID Table Storage Armbrust (2020)</a></li>
+  </ul>
+</div>
+      </nav>
+    </aside>
+
+    <main class="article-main">
+      <div class="article-container">
+        <div class="article-meta-bar">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="../index.html#chapter-5">Chapter V: Database Internals</a>
+          </div>
+        </div>
+
+        <article class="prose">
+          <h1 id="chapter-12-anti-entropy-and-dissemination">Chapter 12: Anti-Entropy and Dissemination</h1>
+<h2 id="1-why-anti-entropy-is-needed">1. Why Anti-Entropy Is Needed</h2>
+<h3 id="core-idea">Core idea</h3>
+<p>Primary replication may fail to deliver an update to every replica.</p>
+<div class="highlight"><pre><span></span><code>Write accepted
+    ↓
+Some replicas updated
+Some replicas unavailable
+    ↓
+Replica states diverge
+    ↓
+Anti-entropy detects and repairs differences
+</code></pre></div>
+<p><strong>Entropy</strong> means the degree of disorder or divergence between replica states.</p>
+<p><strong>Anti-entropy</strong> is the set of background or request-driven mechanisms that brings replicas back into agreement. </p>
+<h3 id="two-stage-mental-model">Two-stage mental model</h3>
+<div class="highlight"><pre><span></span><code>1. Primary delivery
+   Attempt to send the update immediately
+
+2. Periodic or opportunistic repair
+   Reconcile anything primary delivery missed
+</code></pre></div>
+<h3 id="why-not-require-perfect-primary-delivery">Why not require perfect primary delivery?</h3>
+<p>Immediate broadcast to every node:</p>
+<ul>
+<li>Depends heavily on the originating node</li>
+<li>Becomes expensive as the cluster grows</li>
+<li>Requires sender and receiver availability to overlap</li>
+<li>May fail during temporary outages</li>
+<li>Requires complete membership knowledge</li>
+</ul>
+<p>Anti-entropy distributes responsibility across the cluster and allows primary delivery to be best-effort. </p>
+<h3 id="anti-entropy-categories">Anti-entropy categories</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>When it runs</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Foreground</strong></td>
+<td>During client operations</td>
+<td>Read repair, hinted handoff</td>
+</tr>
+<tr>
+<td><strong>Background</strong></td>
+<td>Periodically or continuously</td>
+<td>Merkle-tree comparison, version-log exchange</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="key-trade-off">Key trade-off</h3>
+<div class="highlight"><pre><span></span><code>Stronger immediate replication
+    → higher write latency
+    → less later repair
+
+Weaker immediate replication
+    → lower write latency and higher availability
+    → more divergence and repair work
+</code></pre></div>
+<h3 id="common-mistakes">Common mistakes</h3>
+<ul>
+<li>Treating missed replication as permanent data loss.</li>
+<li>Assuming eventual consistency means repair happens automatically without a mechanism.</li>
+<li>Requiring every write coordinator to remain alive until all replicas converge.</li>
+<li>Measuring only foreground request cost while ignoring repair traffic.</li>
+<li>Assuming every repair mechanism provides complete dataset coverage.</li>
+</ul>
+<h3 id="recall-questions">Recall questions</h3>
+<ol>
+<li>Why can primary replication succeed from the client’s perspective while replicas remain divergent?</li>
+<li>How does anti-entropy reduce dependence on the original coordinator?</li>
+<li>Which repair methods are limited to actively accessed records?</li>
+<li>How does weaker write coordination shift cost into later maintenance?</li>
+</ol>
+<hr />
+<h2 id="2-dissemination-patterns">2. Dissemination Patterns</h2>
+<h3 id="core-idea_1">Core idea</h3>
+<p>Cluster-wide information can be spread using three broad communication patterns.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>How it works</th>
+<th>Main limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Broadcast</strong></td>
+<td>One process sends to all known participants</td>
+<td>Sender bottleneck and dependency</td>
+</tr>
+<tr>
+<td><strong>Pairwise anti-entropy</strong></td>
+<td>Peers periodically compare state</td>
+<td>Convergence may be slow</td>
+</tr>
+<tr>
+<td><strong>Cooperative gossip</strong></td>
+<td>Recipients relay information further</td>
+<td>Duplicate messages</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="mental-model">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Broadcast:
+one speaker → everyone
+
+Anti-entropy:
+pairs compare notes periodically
+
+Gossip:
+everyone who hears becomes another speaker
+</code></pre></div>
+<h3 id="data-vs-metadata">Data vs metadata</h3>
+<p>Fast cooperative dissemination is especially useful for small, important metadata such as:</p>
+<ul>
+<li>Membership changes</li>
+<li>Failure suspicions</li>
+<li>Schema changes</li>
+<li>Partition ownership</li>
+<li>Node status</li>
+</ul>
+<p>Large user datasets are often repaired through more targeted comparison mechanisms. </p>
+<h3 id="common-mistakes_1">Common mistakes</h3>
+<ul>
+<li>Broadcasting large state on every change.</li>
+<li>Assuming every node maintains an accurate complete membership list.</li>
+<li>Using slow periodic repair for urgent leader or schema metadata.</li>
+<li>Using gossip without accounting for duplicates.</li>
+</ul>
+<h3 id="recall-questions_1">Recall questions</h3>
+<ol>
+<li>Why is direct broadcast suitable for small clusters but problematic at scale?</li>
+<li>Which information normally requires faster dissemination: user records or cluster membership?</li>
+<li>How does cooperative propagation remove the original sender as a single delivery dependency?</li>
+</ol>
+<hr />
+<h1 id="read-side-repair">Read-Side Repair</h1>
+<h2 id="3-read-repair">3. Read Repair</h2>
+<h3 id="core-idea_2">Core idea</h3>
+<p>Read repair detects divergence while reading a requested key or range.</p>
+<div class="highlight"><pre><span></span><code>Coordinator queries replicas
+    ↓
+Compare returned versions
+    ↓
+Select correct/latest result
+    ↓
+Send missing updates to stale replicas
+</code></pre></div>
+<p>Only data involved in the client request is compared. </p>
+<h3 id="mental-model_1">Mental model</h3>
+<p>A read doubles as a consistency inspection.</p>
+<div class="highlight"><pre><span></span><code>Client asks: “What is value K?”
+Coordinator also asks:
+“Do the replicas agree about K?”
+</code></pre></div>
+<h3 id="how-it-works">How it works</h3>
+<ol>
+<li>Send the read to multiple replicas.</li>
+<li>Collect values and version metadata.</li>
+<li>Reconcile conflicting results.</li>
+<li>Return the selected result.</li>
+<li>Update replicas missing the chosen version.</li>
+</ol>
+<h3 id="scope">Scope</h3>
+<p>Read repair is efficient when:</p>
+<ul>
+<li>Replicas are mostly synchronised.</li>
+<li>Divergence is rare.</li>
+<li>Frequently accessed data should be repaired quickly.</li>
+<li>Full-dataset comparison would be excessive.</li>
+</ul>
+<h3 id="limitation">Limitation</h3>
+<p>Data that is never read may remain divergent indefinitely unless another anti-entropy process repairs it.</p>
+<h3 id="common-mistakes_2">Common mistakes</h3>
+<ul>
+<li>Repairing only the coordinator’s local copy.</li>
+<li>Comparing values without version metadata.</li>
+<li>Assuming matching one field proves complete record equality.</li>
+<li>Relying solely on read repair for cold data.</li>
+<li>Returning a stale value before reconciling quorum responses.</li>
+</ul>
+<h3 id="quick-example">Quick example</h3>
+<div class="highlight"><pre><span></span><code>Replica A: K = V3
+Replica B: K = V3
+Replica C: K = V2
+</code></pre></div>
+<p>The coordinator returns <code>V3</code> and sends <code>V3</code> to replica C.</p>
+<h3 id="recall-questions_2">Recall questions</h3>
+<ol>
+<li>Why does read repair naturally limit comparison scope?</li>
+<li>Which records may never be repaired by this mechanism?</li>
+<li>What metadata is needed to determine which replica is stale?</li>
+<li>Why should read repair assume replicas are usually already close to agreement?</li>
+</ol>
+<hr />
+<h2 id="4-blocking-vs-asynchronous-read-repair">4. Blocking vs Asynchronous Read Repair</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Blocking repair</th>
+<th>Asynchronous repair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client waits for repair</td>
+<td>Client receives result before repair finishes</td>
+</tr>
+<tr>
+<td>Stronger immediate convergence</td>
+<td>Lower read latency</td>
+</tr>
+<tr>
+<td>Can provide monotonic quorum reads</td>
+<td>Subsequent reads may still hit stale replicas</td>
+</tr>
+<tr>
+<td>Lower availability</td>
+<td>Repair may fail after response</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="blocking-repair">Blocking repair</h3>
+<div class="highlight"><pre><span></span><code>Read replicas
+    ↓
+Detect divergence
+    ↓
+Repair stale replicas
+    ↓
+Wait for acknowledgments
+    ↓
+Return to client
+</code></pre></div>
+<p>Because the contacted replicas are repaired before completion, a later quorum read should not move backward to an older value, assuming no intervening write.</p>
+<h3 id="asynchronous-repair">Asynchronous repair</h3>
+<div class="highlight"><pre><span></span><code>Read replicas
+    ↓
+Return reconciled result
+    ↓
+Schedule repair
+</code></pre></div>
+<p>This protects request latency but does not guarantee that repair completes.</p>
+<h3 id="trade-off">Trade-off</h3>
+<div class="highlight"><pre><span></span><code>Wait for repair
+    → stronger monotonicity
+    → more latency and failure exposure
+
+Repair later
+    → faster response
+    → temporary divergence remains
+</code></pre></div>
+<h3 id="important-exception">Important exception</h3>
+<p>Blocking repair cannot guarantee monotonic reads when later requests use insufficient consistency levels or contact replicas outside the repaired set.</p>
+<h3 id="common-mistakes_3">Common mistakes</h3>
+<ul>
+<li>Calling asynchronous repair complete when it has only been scheduled.</li>
+<li>Assuming blocking repair always contacts every replica.</li>
+<li>Using blocking repair on every read without accounting for tail latency.</li>
+<li>Claiming monotonicity when subsequent reads use a weaker replica set.</li>
+</ul>
+<h3 id="recall-questions_3">Recall questions</h3>
+<ol>
+<li>Why can blocking repair improve monotonic reads?</li>
+<li>Which availability cost does blocking repair introduce?</li>
+<li>Under what later read policy can monotonicity still be lost?</li>
+<li>When is asynchronous repair preferable?</li>
+</ol>
+<hr />
+<h2 id="5-digest-reads">5. Digest Reads</h2>
+<h3 id="core-idea_3">Core idea</h3>
+<p>The coordinator can avoid transferring complete values from every replica.</p>
+<div class="highlight"><pre><span></span><code>Replica A → full value
+Replica B → hash digest
+Replica C → hash digest
+</code></pre></div>
+<p>The coordinator hashes the full value and compares it with the digests. </p>
+<h3 id="happy-path">Happy path</h3>
+<div class="highlight"><pre><span></span><code>All digests match
+    ↓
+Replicas probably contain identical data
+    ↓
+Return full value
+</code></pre></div>
+<h3 id="mismatch-path">Mismatch path</h3>
+<p>A digest mismatch reveals divergence but does not reveal:</p>
+<ul>
+<li>Which replica is newest</li>
+<li>Which replica is stale</li>
+<li>What data differs</li>
+</ul>
+<p>The coordinator must request full values, reconcile them and repair lagging replicas.</p>
+<h3 id="benefits">Benefits</h3>
+<ul>
+<li>Lower normal-case network traffic</li>
+<li>Less serialization work</li>
+<li>Fast equality comparison</li>
+<li>Full values transferred only when necessary</li>
+</ul>
+<h3 id="cost">Cost</h3>
+<ul>
+<li>Extra hash computation</li>
+<li>A mismatch requires another round trip</li>
+<li>Hash collisions are theoretically possible</li>
+<li>Digests must cover the same canonical representation</li>
+</ul>
+<h3 id="rule">Rule</h3>
+<p>A digest establishes likely equality, not ordering or recency.</p>
+<h3 id="common-mistakes_4">Common mistakes</h3>
+<ul>
+<li>Selecting a winner based only on digest value.</li>
+<li>Hashing different serialization formats on different replicas.</li>
+<li>Treating a hash mismatch as proof that the digest replica is stale.</li>
+<li>Using a digest as a replacement for version metadata.</li>
+<li>Forgetting the second full-read round after mismatch.</li>
+</ul>
+<h3 id="recall-questions_4">Recall questions</h3>
+<ol>
+<li>What does a matching digest establish?</li>
+<li>Why can a mismatch not identify the latest replica?</li>
+<li>Under which workload do digest reads save the most bandwidth?</li>
+<li>Why must all replicas hash a canonical representation?</li>
+</ol>
+<hr />
+<h1 id="write-side-repair">Write-Side Repair</h1>
+<h2 id="6-hinted-handoff">6. Hinted Handoff</h2>
+<h3 id="core-idea_4">Core idea</h3>
+<p>When a target replica is unavailable, another node temporarily stores the update with a <strong>hint</strong> identifying its intended destination.</p>
+<div class="highlight"><pre><span></span><code>Write intended for replica B
+    ↓ B unavailable
+Node D stores:
+[value + “deliver to B” hint]
+    ↓ B recovers
+D replays update to B
+    ↓
+Hint removed
+</code></pre></div>
+<h3 id="mental-model_2">Mental model</h3>
+<p>A healthy node acts as a temporary post office for an unavailable replica.</p>
+<h3 id="purpose">Purpose</h3>
+<p>Hinted handoff:</p>
+<ul>
+<li>Preserves recent missed writes</li>
+<li>Accelerates recovery after short outages</li>
+<li>Avoids immediate full-state comparison</li>
+<li>Improves write availability</li>
+</ul>
+<h3 id="hint-contents">Hint contents</h3>
+<p>A hint generally needs:</p>
+<ul>
+<li>Destination replica</li>
+<li>Key and value or mutation</li>
+<li>Version or timestamp</li>
+<li>Expiration or retention metadata</li>
+<li>Delivery status</li>
+</ul>
+<h3 id="important-distinction">Important distinction</h3>
+<p>A hint may not count as a normal readable replica because its primary purpose is deferred delivery.</p>
+<p>Whether it counts toward write consistency depends on the system’s consistency level and implementation.</p>
+<h3 id="common-mistakes_5">Common mistakes</h3>
+<ul>
+<li>Serving normal reads from a hint without defined semantics.</li>
+<li>Deleting the hint before destination acknowledgment.</li>
+<li>Retaining hints forever after a destination is permanently removed.</li>
+<li>Replaying an old hint over a newer value.</li>
+<li>Counting hints toward replication guarantees when the database does not.</li>
+</ul>
+<h3 id="recall-questions_5">Recall questions</h3>
+<ol>
+<li>Why is hinted handoff best suited to temporary failures?</li>
+<li>What metadata identifies where a hint should be replayed?</li>
+<li>Why might a hinted copy not count as a normal replica?</li>
+<li>How should replay handle a destination containing a newer version?</li>
+</ol>
+<hr />
+<h2 id="7-sloppy-quorums">7. Sloppy Quorums</h2>
+<h3 id="core-idea_5">Core idea</h3>
+<p>A sloppy quorum allows nonowner nodes to temporarily substitute for unavailable target replicas.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Intended replicas: A, B, C
+B unavailable
+Temporary write set: A, C, D
+</code></pre></div>
+<p>Node <code>D</code> stores the value with a hint for <code>B</code>.  </p>
+<h3 id="why-it-matters">Why it matters</h3>
+<p>A strict quorum requires responses from the key’s designated replicas.</p>
+<p>A sloppy quorum requires enough healthy nodes, even when some are not designated owners.</p>
+<h3 id="benefit">Benefit</h3>
+<ul>
+<li>Higher write availability</li>
+<li>Better tolerance of temporary replica loss</li>
+<li>Maintains the requested acknowledgment count</li>
+</ul>
+<h3 id="consistency-cost">Consistency cost</h3>
+<p>The temporary nodes used for a write may not be contacted by a later read.</p>
+<div class="highlight"><pre><span></span><code>Write goes to A, D, E
+Read goes to B, C
+    ↓
+Read may miss latest value
+</code></pre></div>
+<p>Sloppy quorum size does not guarantee read/write-set intersection over the same replica group. </p>
+<h3 id="strict-vs-sloppy-quorum">Strict vs sloppy quorum</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Strict quorum</th>
+<th>Sloppy quorum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uses designated replicas</td>
+<td>May use substitute nodes</td>
+</tr>
+<tr>
+<td>Better read/write intersection</td>
+<td>Higher failure-time availability</td>
+</tr>
+<tr>
+<td>May reject during owner outage</td>
+<td>Accepts more writes</td>
+</tr>
+<tr>
+<td>Less hinted data</td>
+<td>More handoff and repair work</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_6">Common mistakes</h3>
+<ul>
+<li>Applying the formula <code>R + W &gt; N</code> as though substitutes belonged to the same replica set.</li>
+<li>Forgetting to forward temporary copies to their owners.</li>
+<li>Treating acknowledgment count as proof of immediate consistency.</li>
+<li>Leaving duplicate substitute copies indefinitely.</li>
+<li>Reading only designated replicas immediately after a sloppy write and expecting the latest value.</li>
+</ul>
+<h3 id="recall-questions_6">Recall questions</h3>
+<ol>
+<li>How does a sloppy quorum differ from an ordinary quorum?</li>
+<li>Why can a later read miss a successfully acknowledged sloppy write?</li>
+<li>Which mechanism eventually restores the intended replica placement?</li>
+<li>What availability improvement is purchased with weaker intersection?</li>
+</ol>
+<hr />
+<h1 id="dataset-wide-repair">Dataset-Wide Repair</h1>
+<h2 id="8-merkle-trees">8. Merkle Trees</h2>
+<h3 id="core-idea_6">Core idea</h3>
+<p>A Merkle tree is a hierarchy of hashes representing data ranges.</p>
+<div class="highlight"><pre><span></span><code>                  Root hash
+                /           \
+        Range-group hash   Range-group hash
+          /       \          /       \
+      Range A   Range B   Range C   Range D
+</code></pre></div>
+<p>Leaf hashes represent record ranges. Each parent hash is calculated from its child hashes. </p>
+<h3 id="comparison-process">Comparison process</h3>
+<ol>
+<li>Compare replica root hashes.</li>
+<li>Root hashes match → represented datasets probably match.</li>
+<li>Root hashes differ → compare child hashes.</li>
+<li>Recurse only into differing subtrees.</li>
+<li>Locate inconsistent key ranges.</li>
+<li>Exchange and repair records in those ranges.</li>
+</ol>
+<h3 id="mental-model_3">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Compare summary of everything
+    ↓ mismatch
+Compare summaries of halves
+    ↓
+Narrow repeatedly
+    ↓
+Inspect only differing ranges
+</code></pre></div>
+<h3 id="why-it-matters_1">Why it matters</h3>
+<p>Without Merkle trees, full comparison could require exchanging every record.</p>
+<p>Merkle trees let replicas exchange compact summaries and inspect only likely differences.</p>
+<h3 id="tree-precision-trade-off">Tree precision trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Smaller leaf ranges</th>
+<th>Larger leaf ranges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Precise difference localisation</td>
+<td>Smaller tree</td>
+</tr>
+<tr>
+<td>More hashes and metadata</td>
+<td>Less metadata</td>
+</tr>
+<tr>
+<td>More comparison messages</td>
+<td>More records transferred during repair</td>
+</tr>
+<tr>
+<td>Higher recomputation cost</td>
+<td>Coarser repair</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="update-cost">Update cost</h3>
+<p>A change to one record requires recomputing hashes from its leaf range up to the root.</p>
+<div class="highlight"><pre><span></span><code>Record change
+    ↓
+Leaf hash changes
+    ↓
+Ancestor hashes change
+    ↓
+Root changes
+</code></pre></div>
+<h3 id="important-assumptions">Important assumptions</h3>
+<p>Replica trees must use the same:</p>
+<ul>
+<li>Key-range boundaries</li>
+<li>Record encoding</li>
+<li>Hash function</li>
+<li>Snapshot or comparison point</li>
+<li>Treatment of tombstones and versions</li>
+</ul>
+<h3 id="common-mistakes_7">Common mistakes</h3>
+<ul>
+<li>Comparing Merkle roots built from different snapshots.</li>
+<li>Using different range partitioning on each replica.</li>
+<li>Assuming a matching root proves semantic application correctness.</li>
+<li>Rebuilding the entire tree for every small update when incremental maintenance is available.</li>
+<li>Choosing leaves so coarse that nearly the whole dataset is transferred after one mismatch.</li>
+</ul>
+<h3 id="recall-questions_7">Recall questions</h3>
+<ol>
+<li>How does a Merkle tree reduce repair comparison cost?</li>
+<li>Why must replicas agree on range boundaries?</li>
+<li>How does leaf granularity affect metadata and repair precision?</li>
+<li>Which hashes change after one record update?</li>
+<li>What does a root mismatch reveal, and what does it not reveal?</li>
+</ol>
+<hr />
+<h2 id="9-bitmap-version-vectors">9. Bitmap Version Vectors</h2>
+<h3 id="core-idea_7">Core idea</h3>
+<p>Bitmap version vectors track which individual write events each replica has observed.</p>
+<p>Each write is represented as a <strong>dot</strong>:</p>
+<div class="highlight"><pre><span></span><code>(node ID, node-local sequence number)
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>(P2, 8)
+</code></pre></div>
+<p>means the eighth write coordinated by process <code>P2</code>. </p>
+<h3 id="per-node-event-ordering">Per-node event ordering</h3>
+<p>Each coordinator increments its own sequence number without gaps:</p>
+<div class="highlight"><pre><span></span><code>P1: 1, 2, 3, 4, ...
+P2: 1, 2, 3, 4, ...
+</code></pre></div>
+<p>A replica may have gaps in another node’s sequence because some writes were not delivered.</p>
+<h3 id="compact-representation">Compact representation</h3>
+<p>A replica can track:</p>
+<ul>
+<li>Highest consecutively observed sequence number</li>
+<li>Bitmap of additional out-of-order events</li>
+</ul>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Consecutive through: 3
+Bitmap after 3: 01101
+</code></pre></div>
+<p>This represents selected later events that arrived despite earlier gaps. </p>
+<h3 id="repair-process">Repair process</h3>
+<div class="highlight"><pre><span></span><code>Replica A sends event summary
+Replica B compares summaries
+    ↓
+Identify missing dots
+    ↓
+Retrieve records mapped to those dots
+    ↓
+Replicate only missing writes
+</code></pre></div>
+<p>A dotted causal container maps write dots to record and causal information. </p>
+<h3 id="benefits_1">Benefits</h3>
+<ul>
+<li>Precisely identifies missing recent writes</li>
+<li>Avoids full dataset comparison</li>
+<li>Retains causal relationships</li>
+<li>Efficient when outages are temporary</li>
+<li>Supports out-of-order delivery</li>
+</ul>
+<h3 id="costs">Costs</h3>
+<ul>
+<li>Requires retaining write logs</li>
+<li>Lagging replicas delay log truncation</li>
+<li>Metadata grows with gaps</li>
+<li>Node identity and sequence-number reuse must be controlled</li>
+<li>Records must remain recoverable from their dots</li>
+</ul>
+<h3 id="log-truncation">Log truncation</h3>
+<p>A prefix can be discarded only when every relevant replica has observed all events through that position.</p>
+<div class="highlight"><pre><span></span><code>All replicas observed P2 events 1…100
+    ↓
+Metadata and logs ≤100 may be truncated
+</code></pre></div>
+<h3 id="common-mistakes_8">Common mistakes</h3>
+<ul>
+<li>Treating the highest observed number as proof that all earlier events arrived.</li>
+<li>Reusing a node’s sequence-number stream after losing its identity.</li>
+<li>Truncating event logs while a replica remains behind.</li>
+<li>Keeping the bitmap without a way to recover the represented records.</li>
+<li>Ignoring causal relationships during repair.</li>
+</ul>
+<h3 id="recall-questions_8">Recall questions</h3>
+<ol>
+<li>What does a dot uniquely identify?</li>
+<li>Why are bitmaps needed in addition to a maximum sequence number?</li>
+<li>How do two replicas determine exactly which writes are missing?</li>
+<li>Why can a long-offline node prevent log truncation?</li>
+<li>Under what failure pattern are bitmap version vectors especially effective?</li>
+</ol>
+<hr />
+<h2 id="10-anti-entropy-mechanism-comparison">10. Anti-Entropy Mechanism Comparison</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Repair scope</th>
+<th>Best assumption</th>
+<th>Main limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Read repair</strong></td>
+<td>Requested keys or ranges</td>
+<td>Divergence is rare and data is read</td>
+<td>Cold data remains stale</td>
+</tr>
+<tr>
+<td><strong>Hinted handoff</strong></td>
+<td>Individual missed writes</td>
+<td>Failures are short-lived</td>
+<td>Hints can expire or accumulate</td>
+</tr>
+<tr>
+<td><strong>Merkle tree</strong></td>
+<td>Entire dataset, narrowed by ranges</td>
+<td>Replicas need complete comparison</td>
+<td>Tree construction and maintenance</td>
+</tr>
+<tr>
+<td><strong>Bitmap version vector</strong></td>
+<td>Exact missing write events</td>
+<td>Recent logs remain available</td>
+<td>Long outages block truncation</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="three-optimisation-dimensions">Three optimisation dimensions</h3>
+<p>Anti-entropy mechanisms mainly optimise one of:</p>
+<ol>
+<li><strong>Scope reduction</strong></li>
+</ol>
+<ul>
+<li>
+<p>Repair only queried or missed records.
+2. <strong>Recency</strong></p>
+</li>
+<li>
+<p>Retain recent event history for fast catch-up.
+3. <strong>Completeness</strong></p>
+</li>
+<li>
+<p>Compare whole datasets efficiently.</p>
+</li>
+</ul>
+<h3 id="selection-mental-model">Selection mental model</h3>
+<div class="highlight"><pre><span></span><code>Need to repair accessed records?
+    → Read repair
+
+Need to bridge a short node outage?
+    → Hinted handoff
+
+Need complete replica verification?
+    → Merkle tree
+
+Need exact recent missing operations?
+    → Bitmap version vector
+</code></pre></div>
+<h3 id="common-mistake">Common mistake</h3>
+<p>Expecting one mechanism to optimise scope, precision, completeness and storage simultaneously.</p>
+<h3 id="recall-questions_9">Recall questions</h3>
+<ol>
+<li>Which mechanism finds cold-data divergence?</li>
+<li>Which mechanism minimises repair to exact missing recent operations?</li>
+<li>Why are multiple anti-entropy mechanisms commonly combined?</li>
+<li>Which mechanism depends most directly on retained operation history?</li>
+</ol>
+<hr />
+<h1 id="gossip-dissemination">Gossip Dissemination</h1>
+<h2 id="11-epidemic-mental-model">11. Epidemic Mental Model</h2>
+<h3 id="core-idea_8">Core idea</h3>
+<p>Gossip distributes information cooperatively through randomly selected peers.</p>
+<p>Each process can be in one of three states relative to an update:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Susceptible</strong></td>
+<td>Has not received the update</td>
+</tr>
+<tr>
+<td><strong>Infective</strong></td>
+<td>Has update and actively propagates it</td>
+</tr>
+<tr>
+<td><strong>Removed</strong></td>
+<td>Stops propagating after losing interest</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="propagation">Propagation</h3>
+<div class="highlight"><pre><span></span><code>One node receives update
+    ↓ becomes infective
+Contacts random peers
+    ↓
+New peers become infective
+    ↓
+Propagation expands
+    ↓
+Nodes eventually stop forwarding
+</code></pre></div>
+<h3 id="why-gossip-is-robust">Why gossip is robust</h3>
+<ul>
+<li>No single broadcaster must remain available.</li>
+<li>Multiple paths may carry the same update.</li>
+<li>Random peer choice adapts around failed links.</li>
+<li>Nodes need not maintain one fixed topology.</li>
+<li>Flexible membership is supported.</li>
+</ul>
+<h3 id="fundamental-trade-off">Fundamental trade-off</h3>
+<div class="highlight"><pre><span></span><code>Redundant delivery
+    → resilience to message and node failure
+    → extra network traffic
+</code></pre></div>
+<p>Redundancy is not merely inefficiency; it is part of gossip’s reliability mechanism.</p>
+<h3 id="suitable-uses">Suitable uses</h3>
+<ul>
+<li>Membership</li>
+<li>Failure information</li>
+<li>Schema metadata</li>
+<li>Cluster configuration</li>
+<li>Small state updates</li>
+<li>Decentralised or mesh networks</li>
+</ul>
+<h3 id="common-mistakes_9">Common mistakes</h3>
+<ul>
+<li>Removing duplicate delivery and accidentally reducing reliability.</li>
+<li>Gossiping large payloads without size controls.</li>
+<li>Assuming every node receives the update at the same moment.</li>
+<li>Requiring complete membership knowledge at each node.</li>
+<li>Treating probabilistic dissemination as deterministic broadcast.</li>
+</ul>
+<h3 id="recall-questions_10">Recall questions</h3>
+<ol>
+<li>Why are duplicate messages essential to gossip robustness?</li>
+<li>What causes a susceptible process to become infective?</li>
+<li>Why is gossip suitable for changing membership?</li>
+<li>What state prevents an update from circulating forever?</li>
+</ol>
+<hr />
+<h2 id="12-gossip-mechanics">12. Gossip Mechanics</h2>
+<h3 id="fanout">Fanout</h3>
+<p>Each process periodically contacts <code>f</code> randomly chosen peers.</p>
+<div class="highlight"><pre><span></span><code>fanout = f
+</code></pre></div>
+<p>A larger fanout spreads information faster but generates more messages. </p>
+<h3 id="latency">Latency</h3>
+<p>Gossip latency is the time required for the cluster to converge.</p>
+<p>This differs slightly from the moment every node first receives the update because gossip may continue briefly afterward.</p>
+<h3 id="redundancy">Redundancy</h3>
+<p>Message redundancy measures repeated delivery overhead.</p>
+<div class="highlight"><pre><span></span><code>Higher redundancy
+    → more alternate propagation paths
+    → greater network and processing cost
+</code></pre></div>
+<h3 id="cluster-size-relationship">Cluster-size relationship</h3>
+<div class="highlight"><pre><span></span><code>Cluster grows
+    ↓
+Keep fanout fixed → convergence latency rises
+
+or
+
+Increase fanout → latency stabilises, traffic rises
+</code></pre></div>
+<h3 id="interest-loss">Interest loss</h3>
+<p>Nodes need a termination rule to stop forwarding an old update.</p>
+<p>Possible rules:</p>
+<ul>
+<li>Stop with a probability that increases over time.</li>
+<li>Stop after receiving a threshold number of duplicates.</li>
+<li>Stop after a fixed number of rounds.</li>
+<li>Stop after an expiry period.</li>
+</ul>
+<p>Duplicate counting can signal that the update is already widespread. </p>
+<h3 id="convergent-consistency">Convergent consistency</h3>
+<p>Older events are increasingly likely to have reached the same set of participants.</p>
+<div class="highlight"><pre><span></span><code>Recent event
+    → views may differ
+
+Older event
+    → views are more likely to agree
+</code></pre></div>
+<h3 id="common-mistakes_10">Common mistakes</h3>
+<ul>
+<li>Increasing fanout without estimating cluster-wide message volume.</li>
+<li>Stopping after one successful peer delivery.</li>
+<li>Forwarding every old message indefinitely.</li>
+<li>Treating convergence time as a strict deterministic bound.</li>
+<li>Assuming fanout alone determines performance.</li>
+</ul>
+<h3 id="recall-questions_11">Recall questions</h3>
+<ol>
+<li>How does fanout affect latency and redundancy?</li>
+<li>Why can gossip continue after every node has received an update?</li>
+<li>How can duplicate count estimate dissemination progress?</li>
+<li>What happens when cluster size grows but fanout remains unchanged?</li>
+</ol>
+<hr />
+<h2 id="13-gossip-scalability">13. Gossip Scalability</h2>
+<h3 id="core-idea_9">Core idea</h3>
+<p>Gossip can disseminate an update in approximately logarithmic rounds under suitable assumptions, but round complexity does not capture total message overhead.</p>
+<h3 id="mental-model_4">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Round 0: 1 informed node
+Round 1: several informed nodes
+Round 2: many informed nodes
+Round 3: most nodes informed
+</code></pre></div>
+<p>Each new receiver becomes another sender, producing exponential early growth.</p>
+<h3 id="important-distinction_1">Important distinction</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Round count</td>
+<td>How many propagation stages are needed?</td>
+</tr>
+<tr>
+<td>Message count</td>
+<td>How much total network traffic is generated?</td>
+</tr>
+<tr>
+<td>Redundancy</td>
+<td>How many deliveries repeat known information?</td>
+</tr>
+<tr>
+<td>Convergence probability</td>
+<td>How likely is complete dissemination?</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_11">Common mistakes</h3>
+<ul>
+<li>Calling gossip efficient based only on <code>O(log N)</code> rounds.</li>
+<li>Ignoring payload size when calculating overhead.</li>
+<li>Assuming probabilistic delivery gives an absolute completion guarantee.</li>
+<li>Choosing random peers from a biased or isolated subset.</li>
+</ul>
+<h3 id="recall-questions_12">Recall questions</h3>
+<ol>
+<li>Why can gossip spread rapidly in early rounds?</li>
+<li>Why does low round complexity not imply low message cost?</li>
+<li>Which peer-selection bias could prevent cluster-wide convergence?</li>
+</ol>
+<hr />
+<h1 id="overlay-networks">Overlay Networks</h1>
+<h2 id="14-fixed-overlay-networks">14. Fixed Overlay Networks</h2>
+<h3 id="core-idea_10">Core idea</h3>
+<p>A gossip system can create a temporary structured communication topology.</p>
+<p>An <strong>overlay network</strong> is a logical set of communication links constructed above the physical network.</p>
+<p>Peers may be selected using criteria such as:</p>
+<ul>
+<li>Network latency</li>
+<li>Geographic proximity</li>
+<li>Reliability</li>
+<li>Capacity</li>
+</ul>
+<h3 id="spanning-tree">Spanning tree</h3>
+<p>A spanning tree connects every node without cycles or redundant edges.</p>
+<div class="highlight"><pre><span></span><code>        A
+      /   \
+     B     C
+    / \     \
+   D   E     F
+</code></pre></div>
+<h3 id="benefits_2">Benefits</h3>
+<ul>
+<li>Predictable message paths</li>
+<li>Low duplicate delivery</li>
+<li>Fixed number of forwarding steps</li>
+<li>Lower network overhead than random gossip</li>
+</ul>
+<h3 id="weakness">Weakness</h3>
+<p>One failed edge can disconnect an entire subtree.</p>
+<div class="highlight"><pre><span></span><code>Parent link fails
+    ↓
+All descendants become unreachable through the tree
+</code></pre></div>
+<h3 id="island-risk">Island risk</h3>
+<p>Selecting peers mainly by proximity can form tightly connected groups with weak cross-group links.</p>
+<div class="highlight"><pre><span></span><code>Low local latency preference
+    ↓
+Regional clusters
+    ↓
+Few bridging edges
+    ↓
+Partition vulnerability
+</code></pre></div>
+<h3 id="common-mistakes_12">Common mistakes</h3>
+<ul>
+<li>Treating logical overlay links as independent of physical failure domains.</li>
+<li>Optimising only latency and creating isolated islands.</li>
+<li>Assuming a spanning tree remains valid after membership changes.</li>
+<li>Providing no fallback path for a failed parent link.</li>
+</ul>
+<h3 id="recall-questions_13">Recall questions</h3>
+<ol>
+<li>Why does a spanning tree reduce duplicate messages?</li>
+<li>How can one failed edge disconnect many nodes?</li>
+<li>Why can proximity-based selection create network islands?</li>
+<li>Which mechanism can provide fallback connectivity?</li>
+</ol>
+<hr />
+<h2 id="15-hybrid-tree-and-gossip-dissemination">15. Hybrid Tree and Gossip Dissemination</h2>
+<h3 id="core-idea_11">Core idea</h3>
+<p>A hybrid design uses:</p>
+<ul>
+<li>Structured tree broadcast during normal operation</li>
+<li>Gossip-based recovery when the tree is damaged</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Normal:
+efficient spanning-tree delivery
+
+Failure:
+redundant gossip paths repair or bypass tree
+</code></pre></div>
+<h3 id="trade-off_1">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tree</th>
+<th>Gossip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Message-efficient</td>
+<td>Failure-resilient</td>
+</tr>
+<tr>
+<td>Deterministic routes</td>
+<td>Probabilistic routes</td>
+</tr>
+<tr>
+<td>Fragile to broken edges</td>
+<td>Redundant traffic</td>
+</tr>
+<tr>
+<td>Low normal overhead</td>
+<td>Better recovery</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="mental-model_5">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Use structure for efficiency
+Use randomness for resilience
+</code></pre></div>
+<h3 id="common-mistakes_13">Common mistakes</h3>
+<ul>
+<li>Running full redundant gossip continuously when the tree is healthy.</li>
+<li>Disabling gossip before the tree can be repaired.</li>
+<li>Assuming the tree’s current membership is authoritative.</li>
+<li>Failing to detect broken overlay edges.</li>
+</ul>
+<h3 id="recall-questions_14">Recall questions</h3>
+<ol>
+<li>Which part of the hybrid reduces normal message traffic?</li>
+<li>Which part restores connectivity after failure?</li>
+<li>Why is neither the tree nor gossip alone optimal for every condition?</li>
+</ol>
+<hr />
+<h2 id="16-plumtree-eager-and-lazy-push">16. Plumtree: Eager and Lazy Push</h2>
+<h3 id="core-idea_12">Core idea</h3>
+<p>Plumtree combines:</p>
+<ul>
+<li><strong>Eager push:</strong> send full messages through a low-overhead broadcast tree.</li>
+<li><strong>Lazy push:</strong> send only message identifiers through additional gossip links.</li>
+</ul>
+<h3 id="normal-delivery">Normal delivery</h3>
+<div class="highlight"><pre><span></span><code>Sender
+    ↓ full message
+Eager tree peers
+    ↓
+Fast, low-duplicate dissemination
+</code></pre></div>
+<h3 id="lazy-recovery">Lazy recovery</h3>
+<div class="highlight"><pre><span></span><code>Node receives message ID
+    ↓
+Does not have message body
+    ↓
+Requests body from peer
+    ↓
+Repairs missing delivery
+</code></pre></div>
+<h3 id="why-ids-help">Why IDs help</h3>
+<p>Sending an identifier is cheaper than redundantly sending the complete payload.</p>
+<div class="highlight"><pre><span></span><code>Full message on efficient path
++
+small IDs on redundant paths
+=
+low normal overhead + recovery evidence
+</code></pre></div>
+<h3 id="tree-repair">Tree repair</h3>
+<p>If a node learns through lazy gossip that it missed a message, this signals a broken or inefficient eager path.</p>
+<p>The system can fetch the message and adjust the broadcast overlay.</p>
+<h3 id="latency-adaptation">Latency adaptation</h3>
+<p>Fast-responding peers tend to form the eager tree, so under stable conditions the tree can naturally favour lower-latency paths. </p>
+<h3 id="common-mistakes_14">Common mistakes</h3>
+<ul>
+<li>Treating a lazy message ID as the complete update.</li>
+<li>Requesting message bodies the node already holds.</li>
+<li>Removing all lazy links after forming the tree.</li>
+<li>Allowing message IDs to expire before delayed peers can recover.</li>
+<li>Assuming the fastest peer remains optimal indefinitely.</li>
+</ul>
+<h3 id="recall-questions_15">Recall questions</h3>
+<ol>
+<li>What information is sent through eager links?</li>
+<li>What information is sent through lazy links?</li>
+<li>How does a node detect that it missed the full message?</li>
+<li>Why does Plumtree usually generate less traffic than full epidemic gossip?</li>
+<li>How can lazy delivery help repair the eager tree?</li>
+</ol>
+<hr />
+<h1 id="partial-membership-views">Partial Membership Views</h1>
+<h2 id="17-why-partial-views">17. Why Partial Views?</h2>
+<h3 id="core-idea_13">Core idea</h3>
+<p>Maintaining a complete current list of every cluster member becomes expensive when:</p>
+<ul>
+<li>The cluster is large</li>
+<li>Membership changes frequently</li>
+<li>Nodes join and leave often</li>
+<li>Full broadcast is unnecessary</li>
+</ul>
+<p>A peer-sampling service gives each node a smaller overlapping subset of peers. </p>
+<h3 id="churn">Churn</h3>
+<p><strong>Churn</strong> is the rate at which nodes join and leave the system.</p>
+<p>Higher churn increases the cost of maintaining complete membership views.</p>
+<h3 id="mental-model_6">Mental model</h3>
+<div class="highlight"><pre><span></span><code>Each node knows a few neighbours
+    ↓
+Neighbour sets overlap
+    ↓
+Collectively the cluster remains connected
+</code></pre></div>
+<h3 id="trade-off_2">Trade-off</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Larger local view</th>
+<th>Smaller local view</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>More path redundancy</td>
+<td>Lower memory and traffic</td>
+</tr>
+<tr>
+<td>Faster discovery</td>
+<td>More dependence on sampling quality</td>
+</tr>
+<tr>
+<td>More membership updates</td>
+<td>Greater risk of isolation</td>
+</tr>
+<tr>
+<td>Higher connection cost</td>
+<td>Slower repair</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-mistakes_15">Common mistakes</h3>
+<ul>
+<li>Making partial views disjoint.</li>
+<li>Choosing only nearby peers.</li>
+<li>Letting peer lists become stale.</li>
+<li>Assuming every node needs to know every member.</li>
+<li>Reducing view size without validating overlay connectivity.</li>
+</ul>
+<h3 id="recall-questions_16">Recall questions</h3>
+<ol>
+<li>Why does churn make complete membership expensive?</li>
+<li>How can overlapping partial views preserve connectivity?</li>
+<li>Which failure appears if peer sampling becomes biased?</li>
+</ol>
+<hr />
+<h2 id="18-hyparview">18. HyParView</h2>
+<h3 id="core-idea_14">Core idea</h3>
+<p>HyParView maintains two membership sets.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>View</th>
+<th style="text-align: right;">Size</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Active view</strong></td>
+<td style="text-align: right;">Small</td>
+<td>Live communication and dissemination links</td>
+</tr>
+<tr>
+<td><strong>Passive view</strong></td>
+<td style="text-align: right;">Larger</td>
+<td>Candidate replacements and recovery</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="normal-operation">Normal operation</h3>
+<div class="highlight"><pre><span></span><code>Active peers
+    → maintain connections
+    → exchange cluster information
+
+Passive peers
+    → no primary connection
+    → retained as backups
+</code></pre></div>
+<h3 id="failure-recovery">Failure recovery</h3>
+<p>When active peer <code>P2</code> fails:</p>
+<ol>
+<li>Remove <code>P2</code> from the active view.</li>
+<li>Choose <code>P3</code> from the passive view.</li>
+<li>Attempt a connection.</li>
+<li>If connection succeeds, promote <code>P3</code>.</li>
+<li>If it fails, remove <code>P3</code> and try another candidate.</li>
+</ol>
+<h3 id="shuffle-operation">Shuffle operation</h3>
+<p>Nodes periodically exchange samples of their views.</p>
+<div class="highlight"><pre><span></span><code>Exchange peer samples
+    ↓
+Add received peers to passive view
+    ↓
+Remove oldest entries if capacity exceeded
+</code></pre></div>
+<p>This:</p>
+<ul>
+<li>Refreshes membership</li>
+<li>Increases diversity</li>
+<li>Removes stale bias</li>
+<li>Preserves bounded view size</li>
+</ul>
+<h3 id="bootstrap-priority">Bootstrap priority</h3>
+<p>A node with no active connections may receive priority.</p>
+<p>An already-connected peer may replace one of its current active links to help the isolated node join the overlay.</p>
+<h3 id="benefits_3">Benefits</h3>
+<ul>
+<li>Low normal message volume</li>
+<li>Bounded connection count</li>
+<li>Fast replacement after failures</li>
+<li>No full membership list</li>
+<li>Good recovery during topology changes</li>
+</ul>
+<h3 id="costs_1">Costs</h3>
+<ul>
+<li>Partial views can still become biased.</li>
+<li>Passive entries may be stale.</li>
+<li>View-size tuning affects resilience.</li>
+<li>Connection replacement may disrupt existing paths.</li>
+<li>Correct bootstrap behaviour is required.</li>
+</ul>
+<h3 id="common-mistakes_16">Common mistakes</h3>
+<ul>
+<li>Disseminating through passive peers as though they were active links.</li>
+<li>Allowing active and passive views to grow without bounds.</li>
+<li>Never refreshing the passive view.</li>
+<li>Rejecting every connection from an isolated joining node.</li>
+<li>Selecting replacements without removing failed candidates.</li>
+</ul>
+<h3 id="recall-questions_17">Recall questions</h3>
+<ol>
+<li>What is the functional difference between active and passive views?</li>
+<li>How does shuffling prevent peer lists from becoming stale?</li>
+<li>Why may a node with an empty active view receive special treatment?</li>
+<li>How does HyParView balance message efficiency and resilience?</li>
+<li>What happens when a passive replacement also fails?</li>
+</ol>
+<hr />
+<h2 id="19-plumtree-and-hyparview-relationship">19. Plumtree and HyParView Relationship</h2>
+<h3 id="core-idea_15">Core idea</h3>
+<p>The protocols solve complementary problems:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HyParView</strong></td>
+<td>Maintains a robust partial peer overlay</td>
+</tr>
+<tr>
+<td><strong>Plumtree</strong></td>
+<td>Disseminates messages efficiently over the overlay</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight"><pre><span></span><code>HyParView:
+Who should I connect to?
+
+Plumtree:
+How should messages flow through those connections?
+</code></pre></div>
+<p>Both rely on:</p>
+<ul>
+<li>Small normal communication sets</li>
+<li>Wider fallback connectivity</li>
+<li>No complete cluster view</li>
+<li>Recovery after failures or partitions</li>
+</ul>
+<h3 id="common-mistakes_17">Common mistakes</h3>
+<ul>
+<li>Treating membership sampling and message dissemination as the same concern.</li>
+<li>Building Plumtree over an overlay with no recovery mechanism.</li>
+<li>Assuming HyParView alone determines message ordering.</li>
+<li>Maintaining a global peer list despite using partial-view protocols.</li>
+</ul>
+<h3 id="recall-questions_18">Recall questions</h3>
+<ol>
+<li>Which protocol maintains peer membership?</li>
+<li>Which protocol chooses eager and lazy message propagation?</li>
+<li>Why are partial views useful even in clusters that are not extremely large?</li>
+</ol>
+<hr />
+<h2 id="20-chapter-12-design-summary">20. Chapter 12 Design Summary</h2>
+<h3 id="core-mental-model">Core mental model</h3>
+<div class="highlight"><pre><span></span><code>Primary replication
+    ↓ may miss updates
+Anti-entropy
+    ↓ repairs divergence
+
+Cluster metadata
+    ↓ needs broad dissemination
+Gossip and overlays
+    ↓ spread information robustly
+</code></pre></div>
+<h3 id="key-relationships">Key relationships</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Main benefit</th>
+<th>Main cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read repair</td>
+<td>Repairs accessed records</td>
+<td>Adds read latency</td>
+</tr>
+<tr>
+<td>Digest read</td>
+<td>Reduces normal response size</td>
+<td>Extra round on mismatch</td>
+</tr>
+<tr>
+<td>Hinted handoff</td>
+<td>Fast recovery from temporary outage</td>
+<td>Hint storage and replay</td>
+</tr>
+<tr>
+<td>Sloppy quorum</td>
+<td>Higher write availability</td>
+<td>Weaker read/write intersection</td>
+</tr>
+<tr>
+<td>Merkle tree</td>
+<td>Finds differences across large datasets</td>
+<td>Hash maintenance</td>
+</tr>
+<tr>
+<td>Bitmap version vector</td>
+<td>Precisely identifies missing writes</td>
+<td>Log and metadata retention</td>
+</tr>
+<tr>
+<td>Random gossip</td>
+<td>Resilient dissemination</td>
+<td>Duplicate traffic</td>
+</tr>
+<tr>
+<td>Spanning tree</td>
+<td>Message efficiency</td>
+<td>Fragile links</td>
+</tr>
+<tr>
+<td>Plumtree</td>
+<td>Efficient normal path plus repair</td>
+<td>Dual-path complexity</td>
+</tr>
+<tr>
+<td>HyParView</td>
+<td>Bounded robust membership view</td>
+<td>Sampling and view maintenance</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="anti-entropy-selection-rules">Anti-entropy selection rules</h3>
+<ul>
+<li>Use <strong>read repair</strong> when queried data should be repaired opportunistically.</li>
+<li>Use <strong>hinted handoff</strong> for recent writes missed during short outages.</li>
+<li>Use <strong>Merkle trees</strong> to inspect complete datasets without exchanging every record.</li>
+<li>Use <strong>bitmap version vectors</strong> when retained write history can identify exact gaps.</li>
+<li>Combine mechanisms because none covers every failure and access pattern efficiently.</li>
+</ul>
+<h3 id="gossip-rules">Gossip rules</h3>
+<ul>
+<li>Redundancy is part of reliability, not merely waste.</li>
+<li>Fanout trades message cost against convergence latency.</li>
+<li>Gossip requires an explicit interest-loss or expiry rule.</li>
+<li>Structured overlays reduce normal traffic but require redundant recovery paths.</li>
+<li>Partial peer views must overlap and be refreshed.</li>
+<li>Membership and message dissemination are distinct problems.</li>
+<li>Probabilistic convergence is not instantaneous global agreement.</li>
+</ul>
+<h3 id="common-conceptual-mistakes">Common conceptual mistakes</h3>
+<ul>
+<li>Assuming eventual propagation eliminates the need for anti-entropy.</li>
+<li>Treating acknowledgment count as proof that all designated replicas contain a write.</li>
+<li>Dropping hints or event logs before lagging replicas recover.</li>
+<li>Comparing Merkle trees built from inconsistent snapshots.</li>
+<li>Using only read repair for rarely accessed records.</li>
+<li>Removing gossip duplication without providing alternative failure paths.</li>
+<li>Creating low-latency peer islands with inadequate cross-group links.</li>
+<li>Requiring every node to maintain complete membership.</li>
+<li>Confusing dissemination convergence with consensus.</li>
+</ul>
+<h3 id="applied-recall-questions">Applied recall questions</h3>
+<ol>
+<li>A replica was offline for ten minutes and missed 100 recent writes. Which mechanism can replay those exact writes most efficiently?</li>
+<li>Two replicas may have diverged anywhere across a terabyte dataset. Which structure can narrow the differing ranges?</li>
+<li>A key has never been read since one replica missed its update. Why has read repair not fixed it?</li>
+<li>A sloppy-quorum write succeeds, but an immediate read returns the old value. Explain how the read and write sets failed to intersect.</li>
+<li>Digest responses disagree. What additional operations must the coordinator perform?</li>
+<li>Increasing gossip fanout reduced convergence time but overloaded the network. Which trade-off was encountered?</li>
+<li>A spanning-tree edge fails and disconnects a whole subtree. How can lazy gossip restore delivery?</li>
+<li>A HyParView active peer fails. Describe the passive-view recovery path.</li>
+<li>A node has observed event 10 from another coordinator but not event 9. Why cannot it represent its state using only “latest event = 10”?</li>
+<li>Why does combining read repair, hints and Merkle trees provide better coverage than any one mechanism?</li>
+</ol>
+        </article>
+
+        <nav class="pager" aria-label="Article navigation">
+          <a class="pager-card prev" href="ch05-12-replication-and-consistency.html">
+  <span class="pager-label"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Previous article</span></span>
+  <span class="pager-title">Replication and Consistency</span>
+  <span class="pager-sub">Chapter V: Database Internals</span>
+</a>
+          <a class="pager-card next" href="ch05-14-distributed-transactions.html">
+  <span class="pager-label"><span>Next article</span><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg></span>
+  <span class="pager-title">Distributed Transactions</span>
+  <span class="pager-sub">Chapter V: Database Internals</span>
+</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <section id="toc-sheet" class="toc-sheet" role="dialog" aria-modal="true" aria-labelledby="toc-sheet-title" hidden>
+    <div class="toc-sheet-head">
+      <h2 id="toc-sheet-title" class="toc-sheet-title">Contents</h2>
+      <button id="toc-sheet-close" class="toc-sheet-close" type="button" aria-label="Close contents">Close</button>
+    </div>
+    <div id="toc-sheet-body" class="toc-sheet-body"></div>
+  </section>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a class="dock-btn" href="ch05-12-replication-and-consistency.html" aria-label="Previous article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg><span>Prev</span></a>
+    <button id="mobile-menu-toggle" class="dock-btn" type="button" aria-controls="docs-sidebar" aria-expanded="false"><span>Chapters</span></button>
+    <button id="mobile-toc-toggle" class="dock-btn" type="button" aria-controls="toc-sheet" aria-expanded="false"><span>Contents</span></button>
+    <a class="dock-btn" href="ch05-14-distributed-transactions.html" aria-label="Next article"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg><span>Next</span></a>
+  </nav>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>
